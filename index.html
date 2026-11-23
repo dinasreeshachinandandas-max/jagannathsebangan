@@ -713,20 +713,62 @@
       renderLiveCalendar();
     }
 
+    function escapeCalendarHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function(ch) {
+        const map = {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        };
+        return map[ch] || ch;
+      });
+    }
+
+    function buildCalendarFullMessage(ev, fallbackDate) {
+      const item = ev || {};
+      const bhaktaName = String(item.name || item.fullName || '').trim() || 'ভক্ত';
+      const mobileText = String(item.phone || item.mobile || '').trim() || 'নেই';
+      const addressText = String(item.address || '').trim() || 'নেই';
+      const occasionText = String(item.occasion || '').trim() || 'নেই';
+      const sevaTypeText = String(item.sevaType || item.seva_type || item.type || '').trim() || 'নেই';
+      const dateText = String(item.date || item.eventDate || fallbackDate || '').trim() || 'নেই';
+      const timeText = String(item.time || item.eventTime || '').trim() || 'নেই';
+      const countText = String(item.count || item.prasadamQty || '').trim() || 'নেই';
+      const detailsText = String(item.details || item.specialNotes || '').trim() || 'নেই';
+      const statusText = String(item.status || 'Approved').trim();
+
+      return (
+        'জয় শ্রী রাধে রাধে ' + bhaktaName + '!\n' +
+        'শ্রী শ্রী জগন্নাথ সেবাঙ্গন থেকে আপনার বুকিং আবেদনটি অনুমোদিত (Approved) হয়েছে!\n\n' +
+        '🔔 নতুন বুকিং আবেদন!\n\n' +
+        '👤 নাম: ' + bhaktaName + '\n' +
+        '📞 মোবাইল/হোয়াটসঅ্যাপ: ' + mobileText + '\n' +
+        '📍 ঠিকানা: ' + addressText + '\n' +
+        '🎉 অনুষ্ঠান: ' + occasionText + '\n' +
+        '🛕 সেবার ধরন: ' + sevaTypeText + '\n' +
+        '📅 তারিখ: ' + dateText + '\n' +
+        '⏰ সময়: ' + timeText + '\n' +
+        '👥 সংখ্যা: ' + countText + '\n' +
+        '📝 বিশেষ বিবরণ: ' + detailsText + '\n' +
+        '⏳ স্ট্যাটাস: ' + statusText + '\n\n' +
+        'আপনার সেবা সুন্দরভাবে সম্পন্ন হোক। হরে কৃষ্ণ!'
+      );
+    }
+
     function showBookedDetails(dateStr) {
       const events = bookedEventsList.filter(ev => ev && ev.date === dateStr);
       const box = document.getElementById("eventDetailBox");
       const content = document.getElementById("eventDetailContent");
       if (!box || !content) return;
 
-      let html = `<p class="font-bold text-amber-950">📅 তারিখ: ${dateStr}</p>`;
+      let html = `<p class="font-bold text-amber-950 mb-2">📅 তারিখ: ${escapeCalendarHtml(dateStr)}</p>`;
       events.forEach(ev => {
+        const fullMsg = escapeCalendarHtml(buildCalendarFullMessage(ev, dateStr));
         html += `
-          <div class="bg-white p-2.5 rounded-lg border border-red-200 mt-1.5">
-            <p><strong>🎉 অনুষ্ঠান:</strong> ${ev.occasion || ''}</p>
-            <p><strong>👤 আয়োজক:</strong> ${ev.name || ''}</p>
-            <p><strong>📍 ঠিকানা:</strong> ${ev.address || ''}</p>
-            <p><strong>⏰ সময়:</strong> ${ev.time || ''} (${ev.status === 'Approved' ? '✅ অনুমোদিত' : '⏳ অপেক্ষমাণ'})</p>
+          <div class="bg-white p-3 rounded-xl border border-red-200 mt-2 shadow-xs">
+            <div style="white-space: pre-line;" class="text-xs sm:text-sm text-gray-800 leading-relaxed">${fullMsg}</div>
           </div>`;
       });
 
