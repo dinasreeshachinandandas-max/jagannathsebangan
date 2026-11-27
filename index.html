@@ -656,11 +656,41 @@
 
     const bnMonths = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
 
+    function normalizeEventDate(rawVal) {
+      if (!rawVal) return "";
+      const str = String(rawVal).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, '0');
+        const d = String(parsed.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return str.slice(0, 10);
+    }
+
+    function normalizeBookedEvent(ev) {
+      if (!ev || typeof ev !== 'object') return null;
+      const dateStr = normalizeEventDate(ev.date || ev.eventDate || ev.bookingDate || "");
+      return Object.assign({}, ev, {
+        date: dateStr,
+        name: ev.name || ev.fullName || "",
+        phone: ev.phone || ev.mobile || "",
+        sevaType: ev.sevaType || ev.seva_type || ev.type || "",
+        time: ev.time || ev.eventTime || "",
+        count: ev.count || ev.prasadamQty || "",
+        details: ev.details || ev.specialNotes || ""
+      });
+    }
+
     async function fetchBookedEvents() {
       try {
-        const response = await fetch(SCRIPT_URL);
+        const fetchUrl = SCRIPT_URL + (SCRIPT_URL.indexOf("?") === -1 ? "?action=bookedEvents" : "&action=bookedEvents");
+        const response = await fetch(fetchUrl, { method: 'GET', cache: 'no-store' });
         const result = await response.json();
-        bookedEventsList = Array.isArray(result) ? result : [];
+        const rawList = Array.isArray(result) ? result : (Array.isArray(result && result.events) ? result.events : (Array.isArray(result && result.data) ? result.data : []));
+        bookedEventsList = rawList.map(normalizeBookedEvent).filter(Boolean);
         renderLiveCalendar();
       } catch (err) {
         console.error("Calendar load error:", err);
@@ -796,6 +826,7 @@
       const details = document.getElementById('b_details').value;
 
       const formData = {
+        action: 'createBooking',
         fullName: name,
         phone: mobile,
         address: address,
