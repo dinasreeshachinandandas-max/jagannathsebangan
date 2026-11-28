@@ -22,7 +22,8 @@
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --success: #15803d;
-      --success-bg: #f0fdf4;
+      --whatsapp: #16a34a;
+      --sms: #1d4ed8;
       --shadow: 0 10px 28px rgba(93, 25, 11, 0.12);
       --radius: 16px;
     }
@@ -437,16 +438,39 @@
       font-weight: 700;
     }
 
-    .copy-msg-btn {
+    .action-btn-group {
       margin-top: 12px;
-      background: var(--success);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .copy-msg-btn,
+    .wa-send-btn,
+    .sms-send-btn {
       color: #fff;
       border: none;
       border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
+      padding: 8px 13px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .copy-msg-btn {
+      background: var(--success);
+    }
+
+    .wa-send-btn {
+      background: var(--whatsapp);
+    }
+
+    .sms-send-btn {
+      background: var(--sms);
     }
 
     .message-preview {
@@ -624,9 +648,17 @@
 
         <div id="slipSummary"></div>
 
-        <button type="button" class="copy-msg-btn" id="copyFullMessageBtn">
-          📋 পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করুন
-        </button>
+        <div class="action-btn-group">
+          <button type="button" class="copy-msg-btn" id="copyFullMessageBtn">
+            📋 পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করুন
+          </button>
+          <a href="#" class="wa-send-btn" id="slipWhatsappBtn" target="_blank" rel="noopener">
+            💬 WhatsApp-এ পাঠান
+          </a>
+          <a href="#" class="sms-send-btn" id="slipSmsBtn">
+            ✉️ SMS-এ পাঠান
+          </a>
+        </div>
 
         <div class="message-preview" id="fullDigitalMessagePreview"></div>
       </div>
@@ -643,7 +675,7 @@
     const MONOGRAM_IMG_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
     const FAVICON_IMG_URL = "https://jagannathsebangan.vercel.app/favicon.ico";
 
-    // গুগল অ্যাপস স্ক্রিপ্ট ওয়েব অ্যাপ URL (ভার্সন ৮৪)
+    // গুগল অ্যাপস স্ক্রিপ্ট ওয়েব অ্যাপ URL (ভার্সন ৮৬)
     const SCRIPT_URL =
       "https://script.google.com/macros/s/AKfycbwR0USa4t-GaBzyjuAodnmjh45P15Rkn-LpJQJaGV9rI1elgZZwqaRbPP-mS_U3MlaV/exec";
 
@@ -676,6 +708,8 @@
     const slipSummaryEl = document.getElementById("slipSummary");
     const fullDigitalMessagePreviewEl = document.getElementById("fullDigitalMessagePreview");
     const copyFullMessageBtnEl = document.getElementById("copyFullMessageBtn");
+    const slipWhatsappBtnEl = document.getElementById("slipWhatsappBtn");
+    const slipSmsBtnEl = document.getElementById("slipSmsBtn");
 
     function pad2(n) {
       return String(n).padStart(2, "0");
@@ -692,6 +726,35 @@
       const timeCompact = `${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
       const rand = Math.floor(100 + Math.random() * 900);
       return `JSB-${dateCompact}-${timeCompact}-${rand}`;
+    }
+
+    function normalizePhoneForIntl(rawPhone) {
+      const digits = String(rawPhone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("880")) return digits;
+      if (digits.startsWith("01") && digits.length === 11) return "88" + digits;
+      if (digits.startsWith("1") && digits.length === 10) return "880" + digits;
+      return digits;
+    }
+
+    function normalizePhoneForSms(rawPhone) {
+      const digits = String(rawPhone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("880")) return "+" + digits;
+      if (digits.startsWith("01") && digits.length === 11) return "+88" + digits;
+      return digits;
+    }
+
+    function buildWhatsappUrl(rawPhone, text) {
+      const intl = normalizePhoneForIntl(rawPhone);
+      const encoded = encodeURIComponent(text || "");
+      return intl ? `https://wa.me/${intl}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    }
+
+    function buildSmsUrl(rawPhone, text) {
+      const smsPhone = normalizePhoneForSms(rawPhone);
+      const encoded = encodeURIComponent(text || "");
+      return smsPhone ? `sms:${smsPhone}?body=${encoded}` : `sms:?body=${encoded}`;
     }
 
     // পূর্ণাঙ্গ ডিজিটাল সেবাপত্র মেসেজ জেনারেটর (মনোগ্রাম ও পোর্টাল লিংক: https://jagannathsebangan.vercel.app)
@@ -806,6 +869,23 @@
           const notes = item.notes || item.details || "নেই";
           const status = item.status || "Approved";
 
+          const plainMsg = buildFullDigitalMessage({
+            ticketId,
+            name,
+            phone,
+            address,
+            occasion,
+            serviceType,
+            date: dateStr,
+            timeSlot,
+            guests,
+            notes,
+            status
+          }).replace(/\*/g, "");
+
+          const waUrl = buildWhatsappUrl(phone, plainMsg);
+          const smsUrl = buildSmsUrl(phone, plainMsg);
+
           return `
             <div style="${idx > 0 ? "margin-top: 14px; padding-top: 14px; border-top: 1px dashed #fca5a5;" : ""}">
               <div class="seba-banner">
@@ -835,6 +915,11 @@
               <div class="seba-row">👥 <strong>সংখ্যা:</strong> ${guests}</div>
               <div class="seba-row">📝 <strong>বিশেষ বিবরণ:</strong> ${notes}</div>
               <div class="seba-row">⏳ <strong>স্ট্যাটাস:</strong> ${status}</div>
+
+              <div class="action-btn-group">
+                <a href="${waUrl}" class="wa-send-btn" target="_blank" rel="noopener">💬 WhatsApp-এ পাঠান</a>
+                <a href="${smsUrl}" class="sms-send-btn">✉️ SMS-এ পাঠান</a>
+              </div>
             </div>
           `;
         })
@@ -957,13 +1042,17 @@
           ...payload,
           status: "অনুমোদনের অপেক্ষায় (Pending Approval)"
         });
+        const plainShareMessage = fullMessage.replace(/\*/g, "");
 
         slipTicketIdEl.textContent = ticketId;
         slipSummaryEl.innerHTML = `
           <div><strong>ভক্তের নাম:</strong> ${name}</div>
+          <div><strong>মোবাইল / হোয়াটসঅ্যাপ:</strong> ${phone}</div>
           <div><strong>তারিখ ও সময়:</strong> ${date} (${timeSlot})</div>
           <div><strong>অনুষ্ঠান ও সেবা:</strong> ${occasion} — ${serviceType} (${guests} জন)</div>
         `;
+        slipWhatsappBtnEl.href = buildWhatsappUrl(phone, plainShareMessage);
+        slipSmsBtnEl.href = buildSmsUrl(phone, plainShareMessage);
         fullDigitalMessagePreviewEl.textContent = fullMessage;
         ticketSlipEl.classList.add("show");
 
