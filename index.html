@@ -1,932 +1,1026 @@
 <!DOCTYPE html>
-<html lang="bn" class="scroll-smooth">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" sizes="196x196" href="Tample_logo_192.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ | Global Portal</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন (Global Portal) — অনুষ্ঠান, প্রসাদ ও সেবা বুকিং</title>
+  <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
+  <link rel="shortcut icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
+
   <style>
+    :root {
+      --primary: #5d190b;
+      --primary-dark: #3e0f06;
+      --accent: #d97706;
+      --gold: #f59e0b;
+      --bg-cream: #fffdf7;
+      --card-bg: #ffffff;
+      --text-main: #291711;
+      --text-muted: #6b5349;
+      --border-soft: #ead7c3;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --shadow: 0 10px 28px rgba(93, 25, 11, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Hind Siliguri', 'Inter', sans-serif;
-      background-color: #fdfbf7;
-      color: #2d2d2d;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 45%, #fef3c7 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
     }
-    .hero-pattern {
-      background-image: radial-gradient(#d97706 0.75px, transparent 0.75px), radial-gradient(#d97706 0.75px, #fdfbf7 0.75px);
-      background-size: 30px 30px;
-      background-position: 0 0, 15px 15px;
+
+    header.top-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .goog-te-combo {
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid #d4a373;
-      background-color: #fff;
-      color: #2d2d2d;
-      font-size: 12px;
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #fffbeb;
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    .translate-box {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 26px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .container {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: #fff7ed;
+      border: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .month-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .nav-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.98);
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+    }
+
+    .day-cell {
+      min-height: 58px;
+      border-radius: 10px;
+      border: 1px solid #e7d8c9;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 3px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .day-cell.free:hover {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+
+    .day-cell.booked {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .day-cell.selected {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .day-num {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .day-tag {
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .sync-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: #fafaf9;
+      border: 1px dashed #d6d3d1;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .sync-btn {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-btn:hover {
+      background: #fff7ed;
+    }
+
+    .detail-box {
+      margin-top: 16px;
+      border: 1.5px solid #fca5a5;
+      background: #fff5f5;
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+
+    .detail-box.active {
+      display: block;
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .detail-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .close-btn {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seba-card {
+      background: #fff;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+
+    .seba-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #fee2e2;
+    }
+
+    .seba-banner img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+
+    .seba-row {
+      margin: 4px 0;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d6c3b0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(93, 25, 11, 0.12);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, #852410 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(93, 25, 11, 0.25);
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.96;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .ticket-slip {
+      margin-top: 20px;
+      border: 2px solid var(--accent);
+      background: #fffbeb;
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+
+    .ticket-slip.show {
+      display: block;
+    }
+
+    .ticket-slip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed #d97706;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ticket-badge {
+      background: var(--primary);
+      color: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .copy-msg-btn {
+      margin-top: 12px;
+      background: var(--success);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .message-preview {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px;
+      white-space: pre-wrap;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    footer.site-footer {
+      max-width: 1120px;
+      margin: 0 auto 36px;
+      padding: 0 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <img
+          src="https://jagannathsebangan.vercel.app/Tample_logo_192.png"
+          alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন মনোগ্রাম"
+          class="brand-logo"
+          onerror="this.src='https://jagannathsebangan.vercel.app/favicon.ico';"
+        />
+        <div>
+          <div class="brand-title">শ্রী শ্রী জগন্নাথ সেবাঙ্গন (Global Portal)</div>
+          <div class="brand-subtitle">
+            রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ
+          </div>
+        </div>
+      </div>
 
-  <div class="text-center my-3">
-    <a href="#booking-section" class="bg-amber-900 text-white px-6 py-2.5 rounded-full font-bold text-sm sm:text-base border-2 border-amber-400 shadow-md inline-block hover:bg-amber-950 transition">
-      📅 মহোৎসব ও অনুষ্ঠান বুকিং করুন
-    </a>
-  </div>
-
-  <div class="text-center mb-4 flex flex-wrap justify-center gap-2 px-2">
-    <a href="#google-calendar-section" class="bg-rose-900 text-white px-5 py-2 rounded-full font-bold text-xs sm:text-sm border-2 border-amber-300 shadow-sm inline-block hover:bg-rose-950 transition">
-      🌸 লাইভ সিডিউল ও খালি তারিখ ক্যালেন্ডার দেখুন
-    </a>
-    <a href="panjika.html" target="_self" class="bg-blue-600 text-white px-5 py-2 rounded-full font-bold text-xs sm:text-sm border-2 border-blue-300 shadow-sm inline-block hover:bg-blue-700 transition">
-      📖 আমাদের বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা দেখুন
-    </a>
-  </div>
-
-  <header class="bg-amber-950 text-amber-50 shadow-lg py-4 px-4 sm:px-8 sticky top-0 z-50 flex flex-wrap justify-between items-center">
-    <div class="flex items-center space-x-3">
-      <img src="Tample_logo_192.png" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন মনোগ্রাম" class="w-10 h-10 rounded-full border border-amber-300 object-cover bg-amber-900 flex-shrink-0" />
-      <span class="text-base sm:text-xl font-bold tracking-wide">শ্রী শ্রী জগন্নাথ সেবাঙ্গন (Global Portal)</span>
+      <div class="translate-box">
+        <div id="google_translate_element"></div>
+      </div>
     </div>
-    <div id="google_translate_element" class="mt-2 sm:mt-0 text-xs sm:text-sm"></div>
   </header>
 
-  <section class="hero-pattern bg-gradient-to-b from-amber-100/80 via-amber-50 to-white py-12 sm:py-16 px-4 sm:px-6 text-center border-b border-amber-200">
-    <div class="max-w-5xl mx-auto">
-      <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-6 rounded-full bg-amber-900 text-amber-100 flex items-center justify-center shadow-xl border-4 border-amber-300 overflow-hidden">
-        <img src="Tample_logo_192.png" alt="মনোগ্রাম" class="w-full h-full object-cover">
-      </div>
-      <div class="inline-block bg-amber-800 text-amber-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 shadow-sm">
-        🌟 International Sanatan Spiritual & Humanitarian Hub
-      </div>
-      <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-amber-950 mb-4 leading-tight">
-        শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ
-      </h1>
-      <p class="text-base sm:text-xl text-amber-900 font-bold mb-3 bg-amber-100/80 inline-block px-4 py-1.5 rounded-xl border border-amber-300 shadow-xs">
-        স্থাপিত: <span class="text-rose-800 font-extrabold text-lg sm:text-2xl tracking-wide underline decoration-amber-500">১৩৮০ বঙ্গাব্দ</span> | উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ
+  <main class="container">
+    <!-- বাম কলাম: লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার -->
+    <section class="card">
+      <h2 class="card-title">🗓️ লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার</h2>
+      <p class="card-desc">
+        অনুমোদিত বুকিংয়ের তারিখগুলো <strong>লাল (🎟️ বুকড)</strong> হিসেবে দেখানো হয়। বিস্তারিত সেবাপত্র দেখতে লাল তারিখে ক্লিক করুন।
       </p>
-      <div class="bg-white/95 border-2 border-amber-300 p-5 sm:p-6 rounded-2xl shadow-md max-w-4xl mx-auto mb-8 text-xs sm:text-sm md:text-base text-amber-950 font-medium leading-relaxed">
-        <p class="mb-2">
-          শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর শাখা মন্দির এবং <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong> কর্তৃক বিশ্বব্যাপী সনাতন ধর্ম প্রচার, ভক্তি সাধনা ও আর্তমানবতার সেবায় পরিচালিত একটি পবিত্র তীর্থপীঠ।
-        </p>
+
+      <div class="calendar-header">
+        <button type="button" class="nav-btn" id="prevMonthBtn">◀ পূর্ববর্তী</button>
+        <div class="month-label" id="monthLabel">নভেম্বর ২০২৬</div>
+        <button type="button" class="nav-btn" id="nextMonthBtn">পরবর্তী ▶</button>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-4">
-        <a href="#chief-advisor" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">👑 প্রধান উপদেষ্টা</a>
-        <a href="#guru-tribute" class="bg-rose-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-rose-900 transition">🙏 পরম আরাধ্য গুরুদেব</a>
-        <a href="#founder-tribute" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">🚩 প্রতিষ্ঠাতা সেবায়েত</a>
-        <a href="#land-donors" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">📜 ভূমি দাতাবৃন্দ</a>
-        <a href="#constitution" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">📜 গঠনতন্ত্র ও পরিচালনা বিধিমালা</a>
-        <a href="#future-roadmap" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">🚩 ভবিষ্যৎ ও চলমান সেবা প্রকল্প</a>
-        <a href="#transparency-section" class="bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-emerald-900 transition">🛡️ আন্তর্জাতিক স্বীকৃতি ও স্বচ্ছতা</a>
-        <a href="#testimonials" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">📜 মহাত্মাদের প্রশংসাপত্র</a>
-        <a href="#appeal-section" class="bg-rose-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-rose-800 transition">❤️ সহযোগিতার উদাত্ত আহ্বান</a>
+      <div class="weekdays">
+        <div>রবি</div>
+        <div>সোম</div>
+        <div>মঙ্গল</div>
+        <div>বুধ</div>
+        <div>বৃহঃ</div>
+        <div>শুক্র</div>
+        <div>শনি</div>
       </div>
-    </div>
-  </section>
 
-  <section id="chief-advisor" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-gradient-to-br from-amber-100 via-orange-50 to-amber-200 border-2 border-amber-400 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
-      <span class="bg-amber-900 text-amber-50 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block">
-        👑 মন্দিরের প্রধান উপদেষ্টা 👑
-      </span>
-      <div class="my-6 max-w-lg mx-auto overflow-hidden rounded-2xl border-4 border-amber-400 shadow-2xl bg-white p-2">
-        <img src="images/uploads/1000073439.jpg" onerror="this.parentElement.style.display='none'" alt="মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ" class="w-full h-auto rounded-xl object-cover">
+      <div class="calendar-grid" id="calendarGrid"></div>
+
+      <div class="sync-bar">
+        <span id="syncStatusText">🔄 স্বয়ংক্রিয় লাইভ সিংক সক্রিয় (প্রতি ৩০ সেকেন্ডে আপডেট)</span>
+        <button type="button" class="sync-btn" id="refreshNowBtn">↻ এখনই আপডেট করুন</button>
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950 mb-2 leading-snug">
-        জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ
-      </h2>
-      <p class="text-sm sm:text-lg font-bold text-rose-900 mb-2">
-        বর্তমান মহারাজ, কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ, কেশীঘাট, শ্রীধাম বৃন্দাবন
+
+      <div class="detail-box" id="bookedDetailBox">
+        <div class="detail-top">
+          <div class="detail-heading" id="detailHeading">🔴 বুকড অনুষ্ঠানের ডিজিটাল সেবাপত্র</div>
+          <button type="button" class="close-btn" id="closeDetailBtn">বন্ধ করুন ✕</button>
+        </div>
+        <div class="seba-card" id="sebaDetailContent"></div>
+      </div>
+    </section>
+
+    <!-- ডান কলাম: অনুষ্ঠান বুকিং আবেদন ফর্ম ও ডিজিটাল রসিদ -->
+    <section class="card">
+      <h2 class="card-title">📝 অনুষ্ঠান, প্রসাদ ও সেবা বুকিং আবেদন ফর্ম</h2>
+      <p class="card-desc">
+        সঠিক তথ্য দিয়ে ফর্ম সাবমিট করলে স্বয়ংক্রিয় PNR / টিকিট নম্বর তৈরি হবে এবং অনুমোদনের জন্য টেলিগ্রাম বটে পাঠানো হবে।
       </p>
-      <div class="bg-white/90 p-4 rounded-xl border border-amber-300 max-w-3xl mx-auto text-amber-950 text-xs sm:text-base font-semibold leading-relaxed shadow-sm">
-        "হে গুরুদেব, আপনার আগমনে আজ আনন্দিত বঙ্গভূমি। আপনার আশীর্বাদে প্রস্ফুটিত হোক প্রেম, ভক্তি ও শান্তিতে পূর্ণ হোক প্রতিটি হৃদয়।"
-      </div>
-    </div>
-  </section>
 
-  <section id="guru-tribute" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 border-2 border-amber-400 rounded-3xl p-6 sm:p-10 shadow-xl text-center">
-      <span class="bg-amber-800 text-amber-50 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block">
-        🙏 পরমারাধ্য শ্রী গুরুদেব স্মৃতি আলেখ্য ও শ্রদ্ধাঞ্জলি 🙏
-      </span>
-      <div class="my-6 max-w-md mx-auto overflow-hidden rounded-2xl border-4 border-amber-300 shadow-2xl bg-white p-2">
-        <img src="images/uploads/IMG-20261021-WA0001.jpg" onerror="this.parentElement.style.display='none'" alt="শ্রী গুরুদেব ১০৮ শ্রী শ্রী মুরারী দাস বাবাজি মহারাজ" class="w-full h-auto rounded-xl object-cover">
-      </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950 mb-3 leading-snug">
-        অনন্ত শ্রী বিভূষিত আন্তর্জাতিক পরিব্রাজক বৈষ্ণব চক্রবর্তী আচার্য কুম্ভমেলার মহা মণ্ডলেশ্বর সাক্ষাত রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রভুর কৃপা মূর্তি
-      </h2>
-      <h3 class="text-lg sm:text-2xl font-black text-rose-800 my-2">
-        ভক্ত-বৈষ্ণব সেবার আদর্শ স্থাপক অষ্টোতরশত শ্রী শ্রী মুরারী দাস বাবাজি মহারাজ
-      </h3>
-      <p class="text-xs sm:text-sm text-amber-900 font-bold mb-4">
-        (বৃন্দাবনস্থিত কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জের ভূতপূর্ব মহান্ত)
-      </p>
-    </div>
-  </section>
-
-  <section id="founder-tribute" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white border-2 border-amber-300 rounded-3xl p-6 sm:p-10 shadow-lg text-center">
-      <span class="bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-3 inline-block">
-        🚩 প্রতিষ্ঠাতা ও সেবায়েত স্মৃতিতর্পণ 🚩
-      </span>
-      <div class="my-4 max-w-sm mx-auto overflow-hidden rounded-2xl border-2 border-amber-300 shadow-md bg-amber-50 p-2">
-        <img src="images/uploads/IMG-20261021-WA0002.jpg" onerror="this.parentElement.style.display='none'" alt="গোপী কৃষ্ণ দাস" class="w-full h-auto rounded-xl object-cover">
-      </div>
-      <h3 class="text-xl sm:text-2xl font-bold text-amber-950 mb-1">
-        শ্রদ্ধাস্পদ নিত্যধামগত শ্রী যুক্ত গোপী কৃষ্ণ দাস (গোপী দাস বৈষ্ণব)
-      </h3>
-      <p class="text-xs sm:text-sm text-amber-800 font-bold mb-3">
-        প্রতিষ্ঠাতা ও সেবায়েত, আজন্ম ভক্তি ও সদাচার সাধনার মূর্তিমান প্রতীক, প্রাচীন মহাত্মা।
-      </p>
-    </div>
-  </section>
-
-  <section id="land-donors" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-lg border-2 border-amber-400">
-      <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 text-center border-b-2 border-amber-200 pb-3">
-        📜 মন্দিরের ভূমি দাতাদের নাম ও গভীর কৃতজ্ঞতা প্রকাশ
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 text-center shadow-xs">
-          <span class="text-xs bg-amber-200 text-amber-900 font-bold px-3 py-1 rounded-full">নিত্যধামগতস্য ভূমিদাতা</span>
-          <h3 class="text-lg font-bold text-amber-950 mt-2 mb-3">নিত্যধামগতস্য শ্রীযুক্ত ননী গোপাল সাহা</h3>
-        </div>
-        <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 text-center shadow-xs">
-          <span class="text-xs bg-amber-200 text-amber-900 font-bold px-3 py-1 rounded-full">নিত্যধামগতস্য ভূমিদাতা</span>
-          <h3 class="text-lg font-bold text-amber-950 mt-2 mb-3">নিত্যধামগতস্য শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
-        </div>
-        <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 text-center shadow-xs">
-          <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-3 py-1 rounded-full">সম্মানিত ভূমিদাতা</span>
-          <h3 class="text-lg font-bold text-amber-950 mt-2 mb-3">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
-        </div>
-        <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 text-center shadow-xs">
-          <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-3 py-1 rounded-full">সম্মানিত ভূমিদাতা</span>
-          <h3 class="text-lg font-bold text-amber-950 mt-2 mb-3">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="constitution" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-amber-400 text-center">
-      <span class="bg-amber-800 text-amber-50 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 inline-block">
-        অনুমোদিত সংবিধান ও পরিচালনা নীতি
-      </span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950 mb-3">
-        শ্রী শ্রী জগন্নাথ সেবাঙ্গন - গঠনতন্ত্র ও পরিচালনা বিধিমালা (২০২৬)
-      </h2>
-      <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 max-w-3xl mx-auto">
-        <a href="https://docs.google.com/document/d/18C2rIzzWp3O_TT-h965It1ccmXVRbFZsyeq3zrQhn88/edit?usp=drivesdk" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition inline-block text-sm sm:text-base">
-          📜 আমাদের গঠনতন্ত্র ও সংবিধান দেখুন
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="future-roadmap" class="py-6 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 border-2 border-amber-300 rounded-2xl p-6 sm:p-8 shadow-xl">
-      <div class="text-center mb-6">
-        <span class="inline-block bg-amber-800 text-amber-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm mb-2">
-          🚩 ভবিষ্যৎ ও চলমান সেবা প্রকল্প 🚩
-        </span>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-900 tracking-wide">
-          শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ
-        </h3>
-        <p class="text-xs sm:text-sm text-amber-800 mt-1 font-medium">
-          উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ
-        </p>
-      </div>
-      <p class="text-gray-800 text-sm sm:text-base leading-relaxed mb-6 text-center italic bg-white/70 p-4 rounded-xl border border-amber-200 shadow-inner">
-        মানবসেবাই মাধবসেবা—এই বৈষ্ণবীয় আদর্শকে সামনে রেখে আমাদের সংঘের মাধ্যমে সমাজের কল্যাণে এবং দুস্থ মানুষের মুখে হাসি ফোটাতে নানামুখী চলমান ও দীর্ঘমেয়াদী সেবা প্রকল্প বাস্তবায়নের উদ্যোগ গ্রহণ করা হয়েছে।
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-800">
-        <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
-          <span class="text-amber-700 text-xl">📖</span>
-          <div>
-            <h4 class="font-bold text-amber-900 text-sm sm:text-base">ধর্মীয় ও বৈষ্ণবীয় শিক্ষা প্রদান</h4>
-            <p class="text-xs sm:text-sm text-gray-700 mt-0.5">সনাতন ধর্মীয় মূল্যবোধ, গীতা পাঠ ও বৈষ্ণবীয় সদাচার শিক্ষা প্রদান করা।</p>
+      <form id="bookingForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="applicantName">ভক্তের / আবেদনকারীর নাম *</label>
+            <input type="text" id="applicantName" name="name" placeholder="যেমন: শ্রীবাস" required />
           </div>
-        </div>
-        <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
-          <span class="text-amber-700 text-xl">💼</span>
-          <div>
-            <h4 class="font-bold text-amber-900 text-sm sm:text-base">কর্মসংস্থান ও আত্মকর্মসংস্থান প্রশিক্ষণ</h4>
-            <p class="text-xs sm:text-sm text-gray-700 mt-0.5">বেকারদের জন্য বিভিন্ন কর্মমুখী প্রশিক্ষণের মাধ্যমে আত্মকর্মসংস্থানের সুযোগ তৈরি করা।</p>
-          </div>
-        </div>
-        <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
-          <span class="text-amber-700 text-xl">🐄</span>
-          <div>
-            <h4 class="font-bold text-amber-900 text-sm sm:text-base">গো-মাতা সেবা ও পালন</h4>
-            <p class="text-xs sm:text-sm text-gray-700 mt-0.5">গো-মাতা সেবা এবং গো-পালনের মাধ্যমে বৈষ্ণবীয় সংস্কৃতির প্রসার ও পরিচর্যা করা।</p>
-          </div>
-        </div>
-        <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
-          <span class="text-amber-700 text-xl">🪷</span>
-          <div>
-            <h4 class="font-bold text-amber-900 text-sm sm:text-base">অহিংস নীতি ও আদর্শ</h4>
-            <p class="text-xs sm:text-sm text-gray-700 mt-0.5">সর্বভূতে দয়া ও অহিংস নীতি জীবন ও সমাজে গ্রহণ ও বাস্তবায়ন করা।</p>
-          </div>
-        </div>
-        <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
-          <span class="text-amber-700 text-xl">🏡</span>
-          <div>
-            <h4 class="font-bold text-amber-900 text-sm sm:text-base">অনাথ ও বৃদ্ধাশ্রম</h4>
-            <p class="text-xs sm:text-sm text-gray-700 mt-0.5">অনাথ আশ্রম ও বৃদ্ধাশ্রম নির্মাণ এবং এর সার্বিক কার্যক্রম বাস্তবায়ন করা।</p>
-          </div>
-        </div>
-        <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
-          <span class="text-amber-700 text-xl">📚</span>
-          <div>
-            <h4 class="font-bold text-amber-900 text-sm sm:text-base">শিক্ষা ও মেধাবৃত্তি</h4>
-            <p class="text-xs sm:text-sm text-gray-700 mt-0.5">গরীব ও মেধাবী শিক্ষার্থীদের নিয়মিত বৃত্তি প্রদান এবং শিক্ষার প্রসার ঘটানো।</p>
-          </div>
-        </div>
-        <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
-          <span class="text-amber-700 text-xl">🩺</span>
-          <div>
-            <h4 class="font-bold text-amber-900 text-sm sm:text-base">চিকিৎসা সেবা</h4>
-            <p class="text-xs sm:text-sm text-gray-700 mt-0.5">দরিদ্র ও অসহায় রোগীদের জন্য জরুরি চিকিৎসা সেবা ও ওষুধের ব্যবস্থা করা।</p>
-          </div>
-        </div>
-        <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
-          <span class="text-amber-700 text-xl">🍲</span>
-          <div>
-            <h4 class="font-bold text-amber-900 text-sm sm:text-base">অন্নদান ও বস্ত্রদান</h4>
-            <p class="text-xs sm:text-sm text-gray-700 mt-0.5">দরিদ্র ও অসহায় মানুষদের মধ্যে নিয়মিত অন্নদান ও বস্ত্রদান সেবা প্রদান করা।</p>
-          </div>
-        </div>
-      </div>
-      <div class="mt-6 text-center border-t border-amber-200 pt-4">
-        <p class="text-xs sm:text-sm text-amber-900 font-bold">
-          🙏 "সকল জীবের কল্যাণে ভক্তিমার্গের পথে এগিয়ে চলাই আমাদের ব্রত।" 🙏
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <section id="transparency-section" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-emerald-950 text-emerald-50 p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-emerald-400">
-      <div class="text-center mb-6">
-        <span class="bg-emerald-800 text-emerald-100 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 inline-block">
-          🛡️ আন্তর্জাতিক স্বীকৃতি ও স্বচ্ছতা নীতি
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-200">
-          আন্তর্জাতিক দাতা সংস্থার স্বীকৃতি ও জবাবদিহিতা নিশ্চিতকরণ
-        </h2>
-      </div>
-      <div class="space-y-4 text-xs sm:text-base leading-relaxed text-emerald-100">
-        <div class="bg-emerald-900/80 p-5 rounded-2xl border border-emerald-700">
-          <h3 class="text-lg font-bold text-amber-300 mb-2">🌐 আন্তর্জাতিক গ্রহণযোগ্যতা ও ট্রাস্ট রেজিস্ট্রেশন</h3>
-          <p>শ্রী শ্রী জগন্নাথ সেবাঙ্গন বিশ্বজুড়ে সনাতনী সংস্কৃতি ও মানবিক সেবা বিস্তারে আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ ও আন্তর্জাতিক দাতা সংস্থাসমূহের সাথে যৌথ উদ্যোগে পরিচালিত।</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="testimonials" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-amber-400">
-      <div class="text-center mb-8 border-b-2 border-amber-200 pb-4">
-        <span class="bg-amber-800 text-amber-50 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 inline-block">
-          📜 মহাত্মাদের প্রশংসাপত্র
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950">
-          সাধু, বৈষ্ণব ও প্রবীণ মহাত্মাগণের প্রশংসাপত্র ও ভক্তিগাথা
-        </h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-amber-50 p-6 rounded-2xl border border-amber-300 shadow-sm relative">
-          <p class="text-xs sm:text-sm text-gray-800 italic leading-relaxed mb-4">
-            "উত্তর সাহাপুরের পবিত্র ভূমিতে প্রতিষ্ঠিত শ্রী শ্রী জগন্নাথ সেবাঙ্গন কেবল একটি মন্দির নয়, এটি ভক্তি, বৈষ্ণব সদাচার ও মানবসেবা অপূর্ব মিলনক্ষেত্র।"
-          </p>
-          <div class="border-t border-amber-200 pt-3">
-            <h4 class="font-bold text-amber-950 text-sm">— শ্রীমৎ ভক্তিসাধক বৈষ্ণব দাস বাবাজি মহারাজ</h4>
+          <div class="form-group">
+            <label for="applicantPhone">মোবাইল / হোয়াটসঅ্যাপ নম্বর *</label>
+            <input type="tel" id="applicantPhone" name="phone" placeholder="যেমন: 017XXXXXXXX" required />
           </div>
-        </div>
-        <div class="bg-amber-50 p-6 rounded-2xl border border-amber-300 shadow-sm relative">
-          <p class="text-xs sm:text-sm text-gray-800 italic leading-relaxed mb-4">
-            "মন্দিরের গো-সেবা, অন্নদান ও দরিদ্র শিক্ষার্থীদের শিক্ষা প্রসারে গৃহীত পদক্ষেপসমূহ অত্যন্ত প্রশংসনীয়।"
-          </p>
-          <div class="border-t border-amber-200 pt-3">
-            <h4 class="font-bold text-amber-950 text-sm">— পণ্ডিত শ্রী রামকৃষ্ণ শাস্ত্রী জী</h4>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="appeal-section" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-gradient-to-br from-rose-900 via-amber-950 to-rose-950 text-amber-50 p-6 sm:p-10 rounded-3xl shadow-2xl border-2 border-rose-400 text-center">
-      <span class="bg-rose-700 text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block shadow-md">
-        🙏 উদাত্ত আহ্বান ও বিনম্র প্রার্থনা 🙏
-      </span>
-      <h2 class="text-2xl sm:text-4xl font-black text-amber-200 mb-4 leading-tight">
-        স্বপ্নের শ্রীবৃন্দাবন বিনির্মাণে সকলের সার্বিক সহযোগিতা একান্ত কাম্য
-      </h2>
-      <div class="max-w-3xl mx-auto bg-amber-950/70 p-6 rounded-2xl border border-amber-700/80 mb-6 text-xs sm:text-base leading-relaxed text-amber-100 font-medium">
-        <p class="mb-4">
-          হে পরম ভক্তিবৃন্দ, সনাতন ধর্মের আলো ছড়াতে এবং আর্তমানবতার সেবায় প্রতিষ্ঠিত আমাদের এই শ্রী শ্রী জগন্নাথ সেবাঙ্গন কোনো একক ব্যক্তি বা গোষ্ঠীর নয়—এটি সমবেত ভক্তকুলের ভালোবাসার তীর্থক্ষেত্র।
-        </p>
-      </div>
-      <div>
-        <a href="#donation-section" class="bg-amber-500 text-amber-950 font-extrabold px-8 py-3.5 rounded-full shadow-lg hover:bg-amber-400 transition inline-block text-sm sm:text-base">
-          💳 এখনই আপনার সামর্থ্য অনুযায়ী অনুদান প্রদান করুন
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="bhagavat-items" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-amber-400">
-      <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-2 text-center border-b-2 border-amber-200 pb-3">
-        📖 শ্রী শ্রীমদ্ভগবতগীতা বা ভাগবত পারায়ণের প্রয়োজনীয় উপকরণ
-      </h2>
-      <p class="text-xs sm:text-sm text-center text-amber-800 font-bold mb-6">
-        (প্রতি আসনের জন্য - গুণিতক হারে প্রযোজ্য)
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-300">
-          <h3 class="font-bold text-amber-950 text-base mb-3 border-b border-amber-200 pb-1">📖 ১. গ্রন্থ ও বস্ত্র সংশ্লিষ্ট উপকরণ</h3>
-          <ul class="text-xs sm:text-sm text-gray-800 space-y-1.5">
-            <li>০১. শ্রী শ্রীমদ্ভগবতগীতা — ১টি</li>
-            <li>০২. গীতার বস্ত্র — ১টি</li>
-            <li>০৩. বসার আসন — ১টি</li>
-            <li>০৪. টাওয়েল — ১টি</li>
-            <li>১৫. ধুতি — ১টি</li>
-            <li>১৬. উত্তরীয় — ১টি</li>
-            <li>২৮. তুলসীর বস্ত্র — ১টি</li>
-            <li>২৯. রুমাল — ১টি</li>
-            <li>৩৮. ব্যাগ — ১টি</li>
-          </ul>
-        </div>
-        <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-300">
-          <h3 class="font-bold text-amber-950 text-base mb-3 border-b border-amber-200 pb-1">🥥 ২. পূজার্চনা ও বাসনপত্র</h3>
-          <ul class="text-xs sm:text-sm text-gray-800 space-y-1.5">
-            <li>০৫. জল ছকি — ১টি</li>
-            <li>০৬. জল শঙ্খ — ১টি</li>
-            <li>০৭. ত্রিপদী — ১টি</li>
-            <li>০৮. ঘণ্টা — ১টি</li>
-            <li>০৯. বড় থালা — ১টি</li>
-            <li>১০. ভোগের প্লেট — ১টি</li>
-            <li>১১. জলের গ্লাস — ১টি</li>
-            <li>১২. পঞ্চপাত্র — ১টি</li>
-            <li>১৩. আচমনের বাটি — ১টি</li>
-            <li>১৪. পূর্ণপাত্র — ১টি</li>
-            <li>২২. এক প্রদীপ — ১টি</li>
-            <li>২৩. ধূপদানী — ১টি</li>
-            <li>৩৪. সুবর্ণ (স্বর্ণের টুকরো) — ১টি</li>
-          </ul>
-        </div>
-        <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-300">
-          <h3 class="font-bold text-amber-950 text-base mb-3 border-b border-amber-200 pb-1">📿 ৩. জপ ও তুলসী সেবা</h3>
-          <ul class="text-xs sm:text-sm text-gray-800 space-y-1.5">
-            <li>১৭. জপ মালা — ১টি</li>
-            <li>১৮. জপথলি — ১টি</li>
-            <li>১৯. কণ্ঠীমালা (তুলসী) — ১টি</li>
-            <li>২০. তিলক — ১টি</li>
-            <li>২১. অগুরু — ১টি</li>
-            <li>২৬. তুলসী — পরিমাণ মত</li>
-            <li>২৭. তুলসীর টপ — ১টি</li>
-          </ul>
-        </div>
-        <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-300">
-          <h3 class="font-bold text-amber-950 text-base mb-3 border-b border-amber-200 pb-1">🌸 ৪. ফুল, ভোগ ও অন্যান্য সামগ্রী</h3>
-          <ul class="text-xs sm:text-sm text-gray-800 space-y-1.5">
-            <li>২৪. কাঁচা ফুল — পরিমাণ মত</li>
-            <li>২৫. কাঁচা ফুলের মালা — ২টি</li>
-            <li>৩০. কুলো (সকলের জন্য) — ১টি</li>
-            <li>৩১. কুলো সাজানী — ১টি</li>
-            <li>৩২. ধান, দূর্বা — পরিমাণ মত</li>
-            <li>৩৩. কলাপাতা — ৩ টুকরো</li>
-            <li>৩৫. দক্ষিণা — সামর্থ্য অনুযায়ী</li>
-            <li>৩৬. পাখা — ১টি</li>
-            <li>৩৭. চামর — ১টি</li>
-            <li>৩৯. কর্পূর, ঘি, মধু — পরিমাণ মত</li>
-            <li>৪০. ভোগের ফল ও মিষ্টি — পরিমাণ মত</li>
-            <li>৪১. মিনারেল জল — ১টি</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="google-calendar-section" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-amber-400 text-center">
-      <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-2 border-b-2 border-amber-200 pb-3">
-        🗓️ লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার (রেলওয়ে টিকিট সিস্টেম)
-      </h2>
-      <p class="text-gray-700 mb-2 text-xs sm:text-sm max-w-2xl mx-auto">
-        <span class="inline-block w-3 h-3 bg-red-600 rounded-full mr-1"></span> <strong>লাল (Red)</strong> তারিখগুলোতে ইতিমধ্যে অনুষ্ঠান বুকড রয়েছে (ক্লিক করলে বিস্তারিত দেখা যাবে)।
-        <span class="inline-block w-3 h-3 bg-emerald-100 border border-emerald-500 rounded-full ml-2 mr-1"></span> <strong>সাদা/সবুজ</strong> তারিখগুলো খালি আছে।
-      </p>
-      <div class="flex flex-wrap justify-center items-center gap-2 mb-4 text-xs text-emerald-900 font-semibold">
-        <span id="liveSyncStatus" class="bg-emerald-50 border border-emerald-300 px-3 py-1 rounded-full">🔄 স্বয়ংক্রিয় লাইভ সিংক সক্রিয়</span>
-        <button type="button" onclick="fetchBookedEvents()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 px-3 py-1 rounded-full transition">
-          ↻ এখনই আপডেট করুন
-        </button>
-      </div>
-
-      <div class="max-w-lg mx-auto bg-amber-50 p-4 sm:p-6 rounded-2xl border-2 border-amber-300 shadow-inner">
-        <div class="flex justify-between items-center mb-4">
-          <button onclick="changeMonth(-1)" class="bg-amber-900 text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold hover:bg-amber-950">◀ পূর্ববর্তী</button>
-          <h3 id="calMonthYear" class="text-lg sm:text-xl font-extrabold text-amber-950">লোড হচ্ছে...</h3>
-          <button onclick="changeMonth(1)" class="bg-amber-900 text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold hover:bg-amber-950">পরবর্তী ▶</button>
         </div>
 
-        <div class="grid grid-cols-7 gap-1 text-xs font-bold text-amber-900 mb-2">
-          <div class="text-red-600">রবি</div>
-          <div>সোম</div>
-          <div>মঙ্গল</div>
-          <div>বুধ</div>
-          <div>বৃহঃ</div>
-          <div>শুক্র</div>
-          <div>শনি</div>
+        <div class="form-group">
+          <label for="applicantAddress">ঠিকানা *</label>
+          <input type="text" id="applicantAddress" name="address" placeholder="গ্রাম / ইউনিয়ন / থানা / জেলা" required />
         </div>
 
-        <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 text-sm font-bold"></div>
-      </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="bookingDate">অনুষ্ঠানের তারিখ *</label>
+            <input type="date" id="bookingDate" name="date" required />
+          </div>
 
-      <div id="eventDetailBox" class="hidden max-w-lg mx-auto mt-4 bg-red-50 border-2 border-red-400 p-4 rounded-2xl text-left shadow-md">
-        <div class="flex justify-between items-center border-b border-red-200 pb-2 mb-2">
-          <span class="text-red-700 font-extrabold text-sm">🔴 বুকড অনুষ্ঠানের ডিজিটাল সেবাপত্র</span>
-          <button onclick="document.getElementById('eventDetailBox').classList.add('hidden')" class="text-xs bg-red-600 text-white px-2 py-0.5 rounded">বন্ধ করুন ✕</button>
-        </div>
-        <div id="eventDetailContent" class="text-xs sm:text-sm text-gray-800 space-y-1"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="booking-section" class="py-10 px-4 sm:px-6 max-w-4xl mx-auto w-full scroll-mt-20">
-    <div style="background-color: #ffffff; padding: 25px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 2px solid #d4a373;">
-      <h2 style="text-align: center; color: #8b4513; margin-bottom: 5px; font-size: 26px; font-weight: bold;">
-        🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন - অনুষ্ঠান বুকিং আবেদন ফর্ম (রেলওয়ে টিকিট সিস্টেম)
-      </h2>
-      <p style="text-align: center; color: #555555; margin-bottom: 25px; font-size: 14px;">
-        উপরের ক্যালেন্ডার থেকে খালি তারিখ দেখে আপনার অনুষ্ঠান, প্রসাদ বা সেবা আয়োজনের জন্য অনলাইনে আবেদন করুন।
-      </p>
-      <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #d4a373;">
-        <form id="eventBookingForm" onsubmit="submitEventBooking(event)">
-          <div style="margin-bottom: 15px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">আবেদনকারী ভক্তের নাম *</label>
-            <input type="text" id="b_name" placeholder="পূর্ণ নাম লিখুন" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
-          </div>
-          <div style="margin-bottom: 15px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">মোবাইল নম্বর (হোয়াটসঅ্যাপ সহ) *</label>
-            <input type="tel" id="b_mobile" placeholder="01711369035" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
-          </div>
-          <div style="margin-bottom: 15px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">পূর্ণ ঠিকানা *</label>
-            <textarea id="b_address" rows="2" placeholder="গ্রাম/মহল্লা, সেনবাগ, নোয়াখালী..." required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;"></textarea>
-          </div>
-          <div style="margin-bottom: 15px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">অনুষ্ঠানের উপলক্ষ বা নাম *</label>
-            <input type="text" id="b_occasion" placeholder="যেমন: জন্মাষ্টমী, অন্নপ্রাশন, বিবাহ বা বিশেষ মানত" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
-          </div>
-          <div style="margin-bottom: 15px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">সেবা বা অনুষ্ঠানের ধরন নির্বাচন করুন *</label>
-            <select id="b_type" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
-              <option value="">সিলেক্ট করুন...</option>
-              <option value="গোষ্ঠী প্রসাদ সেবা">গোষ্ঠী প্রসাদ সেবা</option>
-              <option value="প্রসাদের বাটা সংগ্রহ">প্রসাদের বাটা সংগ্রহ</option>
-              <option value="পূর্ণ মহাপ্রসাদ অনুষ্ঠান">পূর্ণ মহাপ্রসাদ অনুষ্ঠান / বিশাল আয়োজন</option>
-              <option value="বিশেষ পূজা ও হোমযজ্ঞ">বিশেষ পূজা ও হোমযজ্ঞ</option>
-            </select>
-          </div>
-          <div style="margin-bottom: 15px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">অনুষ্ঠানের তারিখ (ক্যালেন্ডার চেক করে দিন) *</label>
-            <input type="date" id="b_date" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
-          </div>
-          <div style="margin-bottom: 15px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">সময় / বেলা *</label>
-            <select id="b_time" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+          <div class="form-group">
+            <label for="timeSlot">সময় / বেলা *</label>
+            <select id="timeSlot" name="timeSlot" required>
+              <option value="">-- সময় / বেলা নির্বাচন করুন --</option>
               <option value="সকালে বাল্য ভোগ">সকালে বাল্য ভোগ</option>
-              <option value="দুপুরে রাজভোগ">দুপুরে রাজভোগ</option>
-              <option value="সন্ধ্যায় আরতি ও ভোগ">সন্ধ্যায় আরতি ও ভোগ</option>
+              <option value="দুপুরে রাজভোগ ও প্রসাদ বিতরণ">দুপুরে রাজভোগ ও প্রসাদ বিতরণ</option>
+              <option value="সন্ধ্যায় আরতি ও কীর্তন">সন্ধ্যায় আরতি ও কীর্তন</option>
+              <option value="সারাদিনব্যাপী বিশেষ সেবা">সারাদিনব্যাপী বিশেষ সেবা</option>
             </select>
           </div>
-          <div style="margin-bottom: 15px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">ভক্ত বা অতিথি সংখ্যা *</label>
-            <input type="number" id="b_count" placeholder="যেমন: ৫০ জন" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
-          </div>
-          <div style="margin-bottom: 20px;">
-            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">বিশেষ বিবরণ বা মেন্যু অনুরোধ</label>
-            <textarea id="b_details" rows="2" placeholder="যেমন: খিচুড়ি, ডাল, আলুর দম, পায়েস ইত্যাদি..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;"></textarea>
-          </div>
-          <button type="submit" style="width: 100%; background: #8b4513; color: white; padding: 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
-            🚀 অনুষ্ঠান বুকিং আবেদন সাবমিট করুন
-          </button>
-        </form>
-
-        <div id="latestTicketCard" class="hidden mt-6 bg-amber-50 border-2 border-amber-500 rounded-2xl p-4 text-left shadow-sm">
-          <div class="flex justify-between items-center border-b border-amber-300 pb-2 mb-2">
-            <span class="font-extrabold text-amber-950 text-sm">🎟️ ডিজিটাল বুকিং রসিদ / টিকিট স্লিপ</span>
-            <button type="button" onclick="document.getElementById('latestTicketCard').classList.add('hidden')" class="text-xs bg-amber-900 text-white px-2 py-0.5 rounded">বন্ধ করুন ✕</button>
-          </div>
-          <div id="latestTicketBody" style="white-space: pre-line;" class="text-xs sm:text-sm text-gray-800 leading-relaxed"></div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="committee" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-lg border-2 border-amber-400">
-      <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 text-center border-b-2 border-amber-200 pb-3">
-        মন্দিরের নব নির্বাচিত পরিচালনা পর্ষদ (Managing Committee)
-      </h2>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-amber-50 p-6 rounded-2xl border-2 border-amber-300 shadow-sm text-center">
-          <span class="inline-block bg-amber-200 text-amber-950 text-xs font-bold px-3 py-1 rounded-full mb-2">সভাপতি (President)</span>
-          <h3 class="text-xl font-extrabold text-amber-950 mb-1">শ্রীযুক্ত বাবু কৃষ্ণ গোপাল সাহা</h3>
-          <p class="text-sm text-gray-700 mb-3">মোবাইল ও হোয়াটসঅ্যাপ: <a href="tel:+8801717300520" class="text-rose-700 font-bold hover:underline">+880 1717-300520</a></p>
-        </div>
-        <div class="bg-amber-50 p-6 rounded-2xl border-2 border-amber-300 shadow-sm text-center">
-          <span class="inline-block bg-amber-200 text-amber-950 text-xs font-bold px-3 py-1 rounded-full mb-2">সাধারণ সম্পাদক (General Secretary)</span>
-          <h3 class="text-xl font-extrabold text-amber-950 mb-1">শ্রীযুক্ত বাবু শংকর মজুমদার</h3>
-          <p class="text-sm text-gray-700 mb-3">মোবাইল ও হোয়াটসঅ্যাপ: <a href="tel:+8801836188118" class="text-rose-700 font-bold hover:underline">+880 1836-188118</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="occasion">অনুষ্ঠানের উপলক্ষ *</label>
+            <input type="text" id="occasion" name="occasion" placeholder="যেমন: বিশেষ অনুষ্ঠান / জন্মতিথি / শ্রাদ্ধ" required />
+          </div>
 
-  <section id="donation-section" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-md border border-amber-200 text-center">
-      <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-4 border-b-2 border-amber-200 pb-3">
-        অনলাইন ডোনেশন ফর্ম, বিকাশ/নগদ ও ব্যাংক অ্যাকাউন্ট বিবরণী
-      </h2>
-      <div class="w-full bg-amber-50/80 p-6 sm:p-8 rounded-3xl border-2 border-dashed border-amber-400 flex flex-col items-center justify-center">
-        <div class="w-full max-w-xl bg-white p-5 rounded-2xl shadow-sm border border-pink-200 text-center mb-6">
-          <h3 class="text-lg font-bold text-pink-600 mb-2">📱 মোবাইল ফাইন্যান্সিয়াল সার্ভিস (MFS)</h3>
-          <div class="p-3 bg-pink-50 rounded-xl border border-pink-200 inline-block mb-3">
-            <p class="text-xs font-bold text-gray-800">বিকাশ ও নগদ (পার্সোনাল):</p>
-            <p class="text-base font-extrabold text-pink-700 tracking-wider">+8801711369035</p>
+          <div class="form-group">
+            <label for="serviceType">সেবার ধরন *</label>
+            <select id="serviceType" name="serviceType" required>
+              <option value="">-- সেবার ধরন নির্বাচন করুন --</option>
+              <option value="প্রসাদের বাটা সংগ্রহ">প্রসাদের বাটা সংগ্রহ</option>
+              <option value="পূর্ণাঙ্গ প্রসাদ সেবা">পূর্ণাঙ্গ প্রসাদ সেবা</option>
+              <option value="পূজা ও অর্চনা সেবা">পূজা ও অর্চনা সেবা</option>
+              <option value="বিশেষ ভোগ নিবেদন">বিশেষ ভোগ নিবেদন</option>
+            </select>
           </div>
         </div>
-        <div class="w-full max-w-xl bg-white p-6 rounded-2xl shadow-sm text-center border border-amber-200 mb-6">
-          <h3 class="text-xl font-bold text-red-600 mb-4">ব্যাংক অ্যাকাউন্ট বিবরণী</h3>
-          <p class="text-gray-700 mb-2"><strong>ব্যাংক নাম:</strong> অগ্রণী ব্যাংক পিএলসি (Agrani Bank PLC.)</p>
-          <p class="text-gray-700 mb-2"><strong>ব্রাঞ্চ:</strong> সেনবাগ বিআর ৭১৭৯ (Senbag BR 7179)</p>
-          <p class="text-gray-700 mb-2"><strong>রাউটিং নম্বর:</strong> 200755182</p>
-          <p class="text-gray-700 mb-2"><strong>অ্যাকাউন্ট নাম:</strong> শ্রী শ্রী জগন্নাথ সেবাঙ্গন</p>
-          <p class="text-gray-700 mb-2"><strong>অ্যাকাউন্ট নম্বর:</strong> 0200016213678</p>
-        </div>
-        <a href="https://form.jotform.com/262480864636062" target="_blank" class="inline-block bg-rose-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg hover:bg-rose-700 transition text-sm sm:text-base">
-          🙏 Donate via Jotform (অনলাইন ডোনেশন ফর্ম)
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <section id="contact-section" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto w-full scroll-mt-20">
-    <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-md border border-amber-200">
-      <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-200 pb-3 text-center">
-        যোগাযোগের ঠিকানা, অফিশিয়াল পেজ ও কিউআর কোড হাব (Official Links & QR Hub)
-      </h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 my-6 p-4 bg-amber-50/70 rounded-2xl border border-amber-200">
-        <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
-          <div id="qrcode-website" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
-          <span class="text-xs font-bold text-amber-950">ব্লগ আইডি কিউআর</span>
-          <a href="https://jagannathsebangan.blogspot.com/?m=1" target="_blank" class="text-blue-700 text-[11px] font-semibold hover:underline mt-1">ভিজিট করুন</a>
+        <div class="form-group">
+          <label for="guestCount">ভক্ত / প্রসাদ সংখ্যা *</label>
+          <input type="number" id="guestCount" name="guests" min="1" placeholder="যেমন: 20" required />
         </div>
-        <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
-          <div id="qrcode-map" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
-          <span class="text-xs font-bold text-amber-950">ম্যাপ কিউআর</span>
-          <a href="https://maps.app.goo.gl/eU7NkVTmxmCYjmuL8" target="_blank" class="text-emerald-700 text-[11px] font-semibold hover:underline mt-1">দিকনির্দেশনা</a>
-        </div>
-        <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
-          <div id="qrcode-youtube" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
-          <span class="text-xs font-bold text-amber-950">ইউটিউব চ্যানেল</span>
-          <a href="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared" target="_blank" class="text-red-600 text-[11px] font-semibold hover:underline mt-1">চ্যানেল দেখুন</a>
-        </div>
-        <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
-          <div id="qrcode-fb-page" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
-          <span class="text-xs font-bold text-amber-950">ফেসবুক পেজ</span>
-          <a href="https://www.facebook.com/share/19z8Uqfrjr/" target="_blank" class="text-blue-600 text-[11px] font-semibold hover:underline mt-1">পেইজ দেখুন</a>
-        </div>
-        <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
-          <div id="qrcode-fb-profile" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
-          <span class="text-xs font-bold text-amber-950">ফেসবুক আইডি</span>
-          <a href="https://www.facebook.com/share/1GiyxxLy8W/" target="_blank" class="text-blue-800 text-[11px] font-semibold hover:underline mt-1">আইডি দেখুন</a>
-        </div>
-        <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center col-span-2 sm:col-span-1">
-          <div id="qrcode-whatsapp" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
-          <span class="text-xs font-bold text-amber-950">হোয়াটসঅ্যাপ</span>
-          <a href="https://wa.me/8801711369035" target="_blank" class="text-emerald-800 text-[11px] font-semibold hover:underline mt-1">মেসেজ দিন</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <footer class="bg-amber-950 text-amber-100 text-center py-8 mt-auto px-4 text-xs sm:text-sm border-t border-amber-800">
-    <p class="mb-2">&copy; ২০২৬ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ। সর্বস্বত্ব সংরক্ষিত।</p>
+        <div class="form-group">
+          <label for="specialNotes">বিশেষ বিবরণ বা মেন্যু অনুরোধ</label>
+          <textarea id="specialNotes" name="notes" rows="3" placeholder="যেমন: লুচি সবজি, খিচুড়ি, পায়েস ইত্যাদি"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBookingBtn">
+          🎟️ অনুষ্ঠান বুকিং আবেদন সাবমিট করুন
+        </button>
+      </form>
+
+      <!-- সাবমিটের পর ডিজিটাল বুকিং রসিদ / পূর্ণাঙ্গ মেসেজ কার্ড -->
+      <div class="ticket-slip" id="ticketSlip">
+        <div class="ticket-slip-header">
+          <div>
+            <strong>🎟️ ডিজিটাল বুকিং রসিদ / টিকিট স্লিপ</strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+              পোর্টাল: <a href="https://jagannathsebangan.vercel.app" target="_blank" rel="noopener">https://jagannathsebangan.vercel.app</a>
+            </div>
+          </div>
+          <span class="ticket-badge" id="slipTicketId">JSB-...</span>
+        </div>
+
+        <div id="slipSummary"></div>
+
+        <button type="button" class="copy-msg-btn" id="copyFullMessageBtn">
+          📋 পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করুন
+        </button>
+
+        <div class="message-preview" id="fullDigitalMessagePreview"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ •
+    <a href="https://jagannathsebangan.vercel.app" target="_blank" rel="noopener">https://jagannathsebangan.vercel.app</a>
   </footer>
 
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'bn',
-        includedLanguages: 'en,bn,hi,es,fr,de',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-      }, 'google_translate_element');
-    }
-  </script>
-  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwR0USa4t-GaBzyjuAodnmjh45P15Rkn-LpJQJaGV9rI1elgZZwqaRbPP-mS_U3MlaV/exec";
-    let currentCalDate = new Date();
-    let bookedEventsList = [];
+    const PORTAL_URL = "https://jagannathsebangan.vercel.app";
+    const MONOGRAM_IMG_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
+    const FAVICON_IMG_URL = "https://jagannathsebangan.vercel.app/favicon.ico";
 
-    const bnMonths = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+    // গুগল অ্যাপস স্ক্রিপ্ট ওয়েব অ্যাপ URL (ভার্সন ৮৪)
+    const SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbwR0USa4t-GaBzyjuAodnmjh45P15Rkn-LpJQJaGV9rI1elgZZwqaRbPP-mS_U3MlaV/exec";
 
-    function normalizeEventDate(rawVal) {
-      if (!rawVal) return "";
-      const str = String(rawVal).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    const BN_MONTHS = [
+      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+      "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ];
+
+    const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBnNumber(num) {
+      return String(num).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+    }
+
+    // ডিফল্টভাবে ২০২৬ সালের নভেম্বর মাস প্রদর্শন (প্রয়োজনে পূর্ববর্তী/পরবর্তী বাটনে বদলানো যাবে)
+    let currentYear = 2026;
+    let currentMonth = 10; // 0-indexed: 10 = নভেম্বর
+    let bookedEventsMap = {}; // { "YYYY-MM-DD": [bookingObj, ...] }
+    let selectedDateStr = "";
+
+    const monthLabelEl = document.getElementById("monthLabel");
+    const calendarGridEl = document.getElementById("calendarGrid");
+    const syncStatusTextEl = document.getElementById("syncStatusText");
+    const bookedDetailBoxEl = document.getElementById("bookedDetailBox");
+    const detailHeadingEl = document.getElementById("detailHeading");
+    const sebaDetailContentEl = document.getElementById("sebaDetailContent");
+    const bookingFormEl = document.getElementById("bookingForm");
+    const submitBookingBtnEl = document.getElementById("submitBookingBtn");
+    const ticketSlipEl = document.getElementById("ticketSlip");
+    const slipTicketIdEl = document.getElementById("slipTicketId");
+    const slipSummaryEl = document.getElementById("slipSummary");
+    const fullDigitalMessagePreviewEl = document.getElementById("fullDigitalMessagePreview");
+    const copyFullMessageBtnEl = document.getElementById("copyFullMessageBtn");
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function formatIsoDate(year, monthIndex, day) {
+      return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
+    }
+
+    function generateTicketId(dateStr) {
+      const now = new Date();
+      const dateCompact = (dateStr || "").replace(/-/g, "") ||
+        `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}`;
+      const timeCompact = `${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
+      const rand = Math.floor(100 + Math.random() * 900);
+      return `JSB-${dateCompact}-${timeCompact}-${rand}`;
+    }
+
+    // পূর্ণাঙ্গ ডিজিটাল সেবাপত্র মেসেজ জেনারেটর (মনোগ্রাম ও পোর্টাল লিংক: https://jagannathsebangan.vercel.app)
+    function buildFullDigitalMessage(data) {
+      const statusText = data.status || "অনুমোদিত (Approved)";
+      const noteText = data.notes && data.notes.trim() ? data.notes.trim() : "নেই";
+
+      return [
+        "🌸🚩 ॐ 🚩🌸",
+        "━━━━━━━━━━━━━━━━━━━━",
+        `🖼️ মনোগ্রাম ও পোর্টাল: ${PORTAL_URL}`,
+        `✨ লোগো: ${MONOGRAM_IMG_URL}`,
+        `✨ আইকন: ${FAVICON_IMG_URL}`,
+        "🛕 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন* ও *রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ*",
+        "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী | স্থাপিত: ১৩৮০ বঙ্গাব্দ",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "",
+        `জয় শ্রী রাধে রাধে *${data.name}*!`,
+        "আপনার অনুষ্ঠান ও সেবা বুকিং আবেদনটি আনুষ্ঠানিকভাবে *অনুমোদিত (Approved)* হয়েছে এবং লাইভ সিডিউল ক্যালেন্ডারে সংরক্ষিত হয়েছে।",
+        "",
+        `🎟️ *টিকিট / বুকিং নম্বর:* ${data.ticketId}`,
+        `👤 *ভক্তের নাম:* ${data.name}`,
+        `📞 *মোবাইল / হোয়াটসঅ্যাপ:* ${data.phone}`,
+        `📍 *ঠিকানা:* ${data.address}`,
+        `🎉 *অনুষ্ঠানের উপলক্ষ:* ${data.occasion}`,
+        `🛕 *সেবার ধরন:* ${data.serviceType}`,
+        `📅 *তারিখ:* ${data.date}`,
+        `⏰ *সময় / বেলা:* ${data.timeSlot}`,
+        `👥 *সংখ্যা:* ${data.guests}`,
+        `📝 *বিশেষ বিবরণ:* ${noteText}`,
+        `⏳ *স্ট্যাটাস:* ${statusText}`,
+        "",
+        "🌸 নির্ধারিত সময়ে সেবায় উপস্থিত থাকার জন্য বিনীত অনুরোধ রইল।",
+        "🙏 *জয় শ্রী রাধে রাধে!*"
+      ].join("\n");
+    }
+
+    function normalizeDateKey(rawDate) {
+      if (!rawDate) return "";
+      const str = String(rawDate).trim();
+      const isoMatch = str.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (isoMatch) return isoMatch[1];
       const parsed = new Date(str);
       if (!isNaN(parsed.getTime())) {
-        const y = parsed.getFullYear();
-        const m = String(parsed.getMonth() + 1).padStart(2, '0');
-        const d = String(parsed.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+        return formatIsoDate(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
       }
-      return str.slice(0, 10);
+      return str;
     }
 
-    function normalizeBookedEvent(ev) {
-      if (!ev || typeof ev !== 'object') return null;
-      const dateStr = normalizeEventDate(ev.date || ev.eventDate || ev.bookingDate || "");
-      return Object.assign({}, ev, {
-        date: dateStr,
-        bookingId: ev.bookingId || ev.pnr || "",
-        name: ev.name || ev.fullName || "",
-        phone: ev.phone || ev.mobile || "",
-        address: ev.address || "",
-        occasion: ev.occasion || "",
-        sevaType: ev.sevaType || ev.seva_type || ev.type || "",
-        time: ev.time || ev.eventTime || "",
-        count: ev.count || ev.prasadamQty || "",
-        details: ev.details || ev.specialNotes || "",
-        status: ev.status || "Approved"
-      });
+    function renderCalendar() {
+      monthLabelEl.textContent = `${BN_MONTHS[currentMonth]} ${toBnNumber(currentYear)}`;
+      calendarGridEl.innerHTML = "";
+
+      const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "day-cell empty";
+        calendarGridEl.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = formatIsoDate(currentYear, currentMonth, day);
+        const dayBookings = bookedEventsMap[dateStr] || [];
+        const isBooked = dayBookings.length > 0;
+
+        const cell = document.createElement("div");
+        cell.className = `day-cell ${isBooked ? "booked" : "free"}`;
+        if (selectedDateStr === dateStr) {
+          cell.classList.add("selected");
+        }
+
+        const numEl = document.createElement("div");
+        numEl.className = "day-num";
+        numEl.textContent = toBnNumber(day);
+
+        const tagEl = document.createElement("div");
+        tagEl.className = "day-tag";
+        tagEl.textContent = isBooked ? "🎟️ বুকড" : "খালি";
+
+        cell.appendChild(numEl);
+        cell.appendChild(tagEl);
+
+        cell.addEventListener("click", () => {
+          selectedDateStr = dateStr;
+          renderCalendar();
+          if (isBooked) {
+            showBookedDetails(dateStr, dayBookings);
+          } else {
+            document.getElementById("bookingDate").value = dateStr;
+            bookedDetailBoxEl.classList.remove("active");
+          }
+        });
+
+        calendarGridEl.appendChild(cell);
+      }
     }
 
-    function updateSyncBadge(text) {
-      const el = document.getElementById("liveSyncStatus");
-      if (el) el.innerText = text;
+    function showBookedDetails(dateStr, bookings) {
+      detailHeadingEl.textContent = `🔴 বুকড অনুষ্ঠানের ডিজিটাল সেবাপত্র (${dateStr})`;
+      sebaDetailContentEl.innerHTML = bookings
+        .map((item, idx) => {
+          const ticketId = item.ticketId || item.pnr || item.id || `JSB-${dateStr.replace(/-/g, "")}-${idx + 1}`;
+          const name = item.name || item.applicantName || "ভক্ত";
+          const phone = item.phone || item.mobile || "-";
+          const address = item.address || "-";
+          const occasion = item.occasion || item.event || "বিশেষ অনুষ্ঠান";
+          const serviceType = item.serviceType || item.service || "প্রসাদ সেবা";
+          const timeSlot = item.timeSlot || item.time || "-";
+          const guests = item.guests || item.count || "-";
+          const notes = item.notes || item.details || "নেই";
+          const status = item.status || "Approved";
+
+          return `
+            <div style="${idx > 0 ? "margin-top: 14px; padding-top: 14px; border-top: 1px dashed #fca5a5;" : ""}">
+              <div class="seba-banner">
+                <img
+                  src="${MONOGRAM_IMG_URL}"
+                  alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন মনোগ্রাম"
+                  onerror="this.src='${FAVICON_IMG_URL}';"
+                />
+                <div>
+                  <div><strong>🌸🚩 ॐ 🚩🌸</strong></div>
+                  <div><strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong></div>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">
+                    উত্তর সাহাপুর, সেনবাগ, নোয়াখালী | স্থাপিত: ১৩৮০ বঙ্গাব্দ<br/>
+                    পোর্টাল: <a href="${PORTAL_URL}" target="_blank" rel="noopener">${PORTAL_URL}</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="seba-row">🎟️ <strong>টিকিট / বুকিং নম্বর:</strong> ${ticketId}</div>
+              <div class="seba-row">👤 <strong>ভক্তের নাম:</strong> ${name}</div>
+              <div class="seba-row">📞 <strong>মোবাইল / হোয়াটসঅ্যাপ:</strong> ${phone}</div>
+              <div class="seba-row">📍 <strong>ঠিকানা:</strong> ${address}</div>
+              <div class="seba-row">🎉 <strong>অনুষ্ঠানের উপলক্ষ:</strong> ${occasion}</div>
+              <div class="seba-row">🛕 <strong>সেবার ধরন:</strong> ${serviceType}</div>
+              <div class="seba-row">📅 <strong>তারিখ:</strong> ${dateStr}</div>
+              <div class="seba-row">⏰ <strong>সময় / বেলা:</strong> ${timeSlot}</div>
+              <div class="seba-row">👥 <strong>সংখ্যা:</strong> ${guests}</div>
+              <div class="seba-row">📝 <strong>বিশেষ বিবরণ:</strong> ${notes}</div>
+              <div class="seba-row">⏳ <strong>স্ট্যাটাস:</strong> ${status}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      bookedDetailBoxEl.classList.add("active");
+      bookedDetailBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     async function fetchBookedEvents() {
       try {
-        updateSyncBadge("🔄 লাইভ সিডিউল আপডেট হচ্ছে...");
-        const fetchUrl = SCRIPT_URL + (SCRIPT_URL.indexOf("?") === -1 ? "?action=bookedEvents" : "&action=bookedEvents") + "&_t=" + Date.now();
-        const response = await fetch(fetchUrl, { method: 'GET', cache: 'no-store' });
-        const result = await response.json();
-        const rawList = Array.isArray(result) ? result : (Array.isArray(result && result.events) ? result.events : (Array.isArray(result && result.data) ? result.data : []));
-        bookedEventsList = rawList.map(normalizeBookedEvent).filter(Boolean);
-        renderLiveCalendar();
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        updateSyncBadge(`🟢 লাইভ সিংক সক্রিয় (${hh}:${mm})`);
+        const res = await fetch(`${SCRIPT_URL}?action=bookedEvents&_t=${Date.now()}`, {
+          method: "GET"
+        });
+        const data = await res.json();
+        const list = Array.isArray(data)
+          ? data
+          : Array.isArray(data.events)
+          ? data.events
+          : Array.isArray(data.bookings)
+          ? data.bookings
+          : [];
+
+        const nextMap = {};
+        list.forEach((ev) => {
+          const status = String(ev.status || "Approved").toLowerCase();
+          if (status === "rejected" || status === "cancelled") return;
+          const key = normalizeDateKey(ev.date || ev.bookingDate);
+          if (!key) return;
+          if (!nextMap[key]) nextMap[key] = [];
+          nextMap[key].push({ ...ev, date: key });
+        });
+
+        bookedEventsMap = nextMap;
+        renderCalendar();
+
+        const nowTime = new Date().toLocaleTimeString("bn-BD", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        syncStatusTextEl.textContent = `✅ লাইভ সিংক সক্রিয় • সর্বশেষ আপডেট: ${nowTime}`;
       } catch (err) {
-        console.error("Calendar load error:", err);
-        bookedEventsList = [];
-        renderLiveCalendar();
-        updateSyncBadge("🟡 অফলাইন/পুনরায় চেষ্টা চলছে...");
+        syncStatusTextEl.textContent = "⚠️ লাইভ সিংক পুনরায় চেষ্টা করা হচ্ছে...";
       }
     }
 
-    function renderLiveCalendar() {
-      const year = currentCalDate.getFullYear();
-      const month = currentCalDate.getMonth();
-      const monthYearEl = document.getElementById("calMonthYear");
-      const grid = document.getElementById("calendarGrid");
-      if (!monthYearEl || !grid) return;
-
-      monthYearEl.innerText = `${bnMonths[month]} ${year}`;
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      grid.innerHTML = "";
-
-      for (let i = 0; i < firstDay; i++) {
-        grid.innerHTML += `<div></div>`;
+    document.getElementById("prevMonthBtn").addEventListener("click", () => {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
       }
+      renderCalendar();
+    });
 
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const dayEvents = bookedEventsList.filter(ev => ev && ev.date === dateStr);
-
-        if (dayEvents.length > 0) {
-          grid.innerHTML += `
-            <button type="button" onclick="showBookedDetails('${dateStr}')"
-              class="bg-red-600 text-white py-2.5 rounded-xl shadow-md hover:bg-red-700 transition relative flex flex-col items-center justify-center border border-red-800">
-              <span>${day}</span>
-              <span class="text-[9px] font-normal leading-none mt-0.5">🎟️ বুকড</span>
-            </button>`;
-        } else {
-          grid.innerHTML += `
-            <button type="button" onclick="selectFreeDate('${dateStr}')"
-              class="bg-white text-emerald-950 py-2.5 rounded-xl border border-emerald-300 hover:bg-emerald-100 transition flex flex-col items-center justify-center">
-              <span>${day}</span>
-              <span class="text-[9px] text-emerald-700 font-normal leading-none mt-0.5">খালি</span>
-            </button>`;
-        }
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
       }
-    }
+      renderCalendar();
+    });
 
-    function changeMonth(step) {
-      currentCalDate.setMonth(currentCalDate.getMonth() + step);
-      renderLiveCalendar();
-    }
+    document.getElementById("refreshNowBtn").addEventListener("click", () => {
+      syncStatusTextEl.textContent = "🔄 এখনই আপডেট হচ্ছে...";
+      fetchBookedEvents();
+    });
 
-    function escapeCalendarHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, function(ch) {
-        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-        return map[ch] || ch;
-      });
-    }
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      bookedDetailBoxEl.classList.remove("active");
+    });
 
-    function buildCalendarFullMessage(ev, fallbackDate) {
-      const item = ev || {};
-      const ticketNo = String(item.bookingId || '').trim() || 'অনুমোদিত টিকিট';
-      const bhaktaName = String(item.name || item.fullName || '').trim() || 'ভক্ত';
-      const mobileText = String(item.phone || item.mobile || '').trim() || 'নেই';
-      const addressText = String(item.address || '').trim() || 'নেই';
-      const occasionText = String(item.occasion || '').trim() || 'নেই';
-      const sevaTypeText = String(item.sevaType || item.seva_type || item.type || '').trim() || 'নেই';
-      const dateText = String(item.date || item.eventDate || fallbackDate || '').trim() || 'নেই';
-      const timeText = String(item.time || item.eventTime || '').trim() || 'নেই';
-      const countText = String(item.count || item.prasadamQty || '').trim() || 'নেই';
-      const detailsText = String(item.details || item.specialNotes || '').trim() || 'নেই';
-      const statusText = String(item.status || 'Approved').trim();
+    bookingFormEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
-      return (
-        '🪷 🚩 ॐ 🚩 🪷\n' +
-        '━━━━━━━━━━━━━━━━━━━━\n' +
-        '🖼️ মনোগ্রাম: https://jagannathsebangan.blogspot.com/Tample_logo_192.png\n' +
-        '✨ আইকন: https://jagannathsebangan.blogspot.com/favicon.ico\n' +
-        '🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ\n' +
-        '📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী | স্থাপিত: ১৩৮০ বঙ্গাব্দ\n' +
-        '━━━━━━━━━━━━━━━━━━━━\n' +
-        'জয় শ্রী রাধে রাধে ' + bhaktaName + '!\n' +
-        'এই তারিখের বুকিংটি অনুমোদিত (Approved) হয়েছে:\n\n' +
-        '🎟️ টিকিট / বুকিং নম্বর: ' + ticketNo + '\n' +
-        '👤 ভক্তের নাম: ' + bhaktaName + '\n' +
-        '📞 মোবাইল / হোয়াটসঅ্যাপ: ' + mobileText + '\n' +
-        '📍 ঠিকানা: ' + addressText + '\n' +
-        '🎉 অনুষ্ঠানের উপলক্ষ: ' + occasionText + '\n' +
-        '🛕 সেবার ধরন: ' + sevaTypeText + '\n' +
-        '📅 তারিখ: ' + dateText + '\n' +
-        '⏰ সময় / বেলা: ' + timeText + '\n' +
-        '👥 সংখ্যা: ' + countText + '\n' +
-        '📝 বিশেষ বিবরণ: ' + detailsText + '\n' +
-        '⏳ স্ট্যাটাস: ' + statusText + '\n' +
-        '━━━━━━━━━━━━━━━━━━━━\n' +
-        'জয় শ্রী রাধে রাধে!'
-      );
-    }
+      const name = document.getElementById("applicantName").value.trim();
+      const phone = document.getElementById("applicantPhone").value.trim();
+      const address = document.getElementById("applicantAddress").value.trim();
+      const date = document.getElementById("bookingDate").value.trim();
+      const timeSlot = document.getElementById("timeSlot").value.trim();
+      const occasion = document.getElementById("occasion").value.trim();
+      const serviceType = document.getElementById("serviceType").value.trim();
+      const guests = document.getElementById("guestCount").value.trim();
+      const notes = document.getElementById("specialNotes").value.trim();
+      const ticketId = generateTicketId(date);
 
-    function showBookedDetails(dateStr) {
-      const events = bookedEventsList.filter(ev => ev && ev.date === dateStr);
-      const box = document.getElementById("eventDetailBox");
-      const content = document.getElementById("eventDetailContent");
-      if (!box || !content) return;
-
-      let html = `
-        <div class="flex items-center gap-2 mb-2">
-          <img src="Tample_logo_192.png" alt="মন্দিরের মনোগ্রাম" class="w-8 h-8 rounded-full border border-red-400 object-cover bg-white">
-          <p class="font-bold text-amber-950">📅 তারিখ: ${escapeCalendarHtml(dateStr)}</p>
-        </div>
-      `;
-      events.forEach(ev => {
-        const fullMsg = escapeCalendarHtml(buildCalendarFullMessage(ev, dateStr));
-        html += `
-          <div class="bg-white p-3 rounded-xl border border-red-200 mt-2 shadow-xs">
-            <div style="white-space: pre-line;" class="text-xs sm:text-sm text-gray-800 leading-relaxed">${fullMsg}</div>
-          </div>`;
-      });
-
-      content.innerHTML = html;
-      box.classList.remove("hidden");
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function selectFreeDate(dateStr) {
-      const dateInput = document.getElementById("b_date");
-      const section = document.getElementById("booking-section");
-      if (dateInput) dateInput.value = dateStr;
-      if (section) section.scrollIntoView({ behavior: "smooth" });
-    }
-
-    async function submitEventBooking(event) {
-      event.preventDefault();
-      const name = document.getElementById('b_name').value.trim();
-      const mobile = document.getElementById('b_mobile').value.trim();
-      const address = document.getElementById('b_address').value.trim();
-      const occasion = document.getElementById('b_occasion').value.trim();
-      const type = document.getElementById('b_type').value.trim();
-      const date = document.getElementById('b_date').value.trim();
-      const time = document.getElementById('b_time').value.trim();
-      const count = document.getElementById('b_count').value.trim();
-      const details = document.getElementById('b_details').value.trim();
-
-      const formData = {
-        action: 'createBooking',
-        fullName: name,
-        phone: mobile,
-        address: address,
-        occasion: occasion,
-        sevaType: type,
-        eventDate: date,
-        eventTime: time,
-        prasadamQty: count,
-        specialNotes: details
+      const payload = {
+        action: "createBooking",
+        ticketId,
+        pnr: ticketId,
+        name,
+        phone,
+        address,
+        date,
+        timeSlot,
+        occasion,
+        serviceType,
+        guests,
+        notes,
+        portalUrl: PORTAL_URL,
+        monogramUrl: MONOGRAM_IMG_URL,
+        faviconUrl: FAVICON_IMG_URL,
+        status: "Pending"
       };
+
+      submitBookingBtnEl.disabled = true;
+      submitBookingBtnEl.textContent = "⏳ সাবমিট ও টেলিগ্রামে পাঠানো হচ্ছে...";
 
       try {
         await fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(formData)
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
         });
 
-        const ticketPreview =
-          '🪷 🚩 ॐ 🚩 🪷\n' +
-          '━━━━━━━━━━━━━━━━━━━━\n' +
-          '🖼️ মনোগ্রাম: https://jagannathsebangan.blogspot.com/Tample_logo_192.png\n' +
-          '✨ আইকন: https://jagannathsebangan.blogspot.com/favicon.ico\n' +
-          '🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — বুকিং আবেদন রসিদ\n' +
-          '📌 স্ট্যাটাস: 🟡 অনুমোদনের অপেক্ষায় (Pending)\n' +
-          '👤 ভক্তের নাম: ' + name + '\n' +
-          '📞 মোবাইল: ' + mobile + '\n' +
-          '🎉 অনুষ্ঠান: ' + occasion + '\n' +
-          '🛕 সেবার ধরন: ' + type + '\n' +
-          '📅 তারিখ: ' + date + '\n' +
-          '⏰ সময়: ' + time + '\n' +
-          '👥 সংখ্যা: ' + count + '\n' +
-          '🙏 চূড়ান্ত অনুমোদনের পর টেলিগ্রামে ডিজিটাল টিকিট ও ক্যালেন্ডারে যুক্ত হবে।';
+        const fullMessage = buildFullDigitalMessage({
+          ...payload,
+          status: "অনুমোদনের অপেক্ষায় (Pending Approval)"
+        });
 
-        const ticketCard = document.getElementById('latestTicketCard');
-        const ticketBody = document.getElementById('latestTicketBody');
-        if (ticketCard && ticketBody) {
-          ticketBody.innerText = ticketPreview;
-          ticketCard.classList.remove('hidden');
-        }
+        slipTicketIdEl.textContent = ticketId;
+        slipSummaryEl.innerHTML = `
+          <div><strong>ভক্তের নাম:</strong> ${name}</div>
+          <div><strong>তারিখ ও সময়:</strong> ${date} (${timeSlot})</div>
+          <div><strong>অনুষ্ঠান ও সেবা:</strong> ${occasion} — ${serviceType} (${guests} জন)</div>
+        `;
+        fullDigitalMessagePreviewEl.textContent = fullMessage;
+        ticketSlipEl.classList.add("show");
 
-        alert("🌸 শ্রী শ্রী জগন্নাথ সেবাঙ্গন\n\nধন্যবাদ " + name + "!\nআপনার 'অনুষ্ঠান বুকিং আবেদন ফর্ম' সফলভাবে সাবমিট হয়েছে এবং অনুমোদনের জন্য টেলিগ্রাম বটে পাঠানো হয়েছে।");
-        document.getElementById('eventBookingForm').reset();
-        setTimeout(fetchBookedEvents, 1500);
+        alert(
+          `🌸 শ্রী শ্রী জগন্নাথ সেবাঙ্গন\n\nধন্যবাদ ${name} !\nআপনার 'অনুষ্ঠান বুকিং আবেদন ফর্ম' সফলভাবে সাবমিট হয়েছে এবং অনুমোদনের জন্য টেলিগ্রাম বটে পাঠানো হয়েছে।\nটিকিট নম্বর: ${ticketId}`
+        );
+
+        bookingFormEl.reset();
+        setTimeout(fetchBookedEvents, 2000);
       } catch (error) {
-        console.error('Error:', error);
-        alert("বুকিং সাবমিট করার সময় একটি সমস্যা হয়েছে। দয়া করে আবার চেষ্টা করুন।");
+        alert("দুঃখিত, আবেদন পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+      } finally {
+        submitBookingBtnEl.disabled = false;
+        submitBookingBtnEl.textContent = "🎟️ অনুষ্ঠান বুকিং আবেদন সাবমিট করুন";
       }
-    }
+    });
 
-    function renderQRCode(elementId, text) {
-      var container = document.getElementById(elementId);
-      if (!container) return;
-      var encodedText = encodeURIComponent(text);
-      var fallbackImg = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodedText}" alt="QR Code" class="w-20 h-20">`;
-
+    copyFullMessageBtnEl.addEventListener("click", async () => {
+      const textToCopy = fullDigitalMessagePreviewEl.textContent || "";
+      if (!textToCopy) return;
       try {
-        if (typeof qrcode !== 'undefined') {
-          var qr = qrcode(0, 'M');
-          qr.addData(text);
-          qr.make();
-          container.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1 });
-        } else {
-          container.innerHTML = fallbackImg;
-        }
-      } catch (e) {
-        container.innerHTML = fallbackImg;
+        await navigator.clipboard.writeText(textToCopy);
+        copyFullMessageBtnEl.textContent = "✅ পূর্ণাঙ্গ মেসেজ কপি হয়েছে!";
+        setTimeout(() => {
+          copyFullMessageBtnEl.textContent = "📋 পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করুন";
+        }, 2500);
+      } catch (_) {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = textToCopy;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        copyFullMessageBtnEl.textContent = "✅ পূর্ণাঙ্গ মেসেজ কপি হয়েছে!";
+        setTimeout(() => {
+          copyFullMessageBtnEl.textContent = "📋 পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করুন";
+        }, 2500);
       }
-    }
+    });
 
-    function initPageWidgets() {
-      renderLiveCalendar();
-      fetchBookedEvents();
-      setInterval(fetchBookedEvents, 30000);
-      renderQRCode('qrcode-website', 'https://jagannathsebangan.blogspot.com/?m=1');
-      renderQRCode('qrcode-map', 'https://maps.app.goo.gl/eU7NkVTmxmCYjmuL8');
-      renderQRCode('qrcode-youtube', 'https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared');
-      renderQRCode('qrcode-fb-page', 'https://www.facebook.com/share/19z8Uqfrjr/');
-      renderQRCode('qrcode-fb-profile', 'https://www.facebook.com/share/1GiyxxLy8W/');
-      renderQRCode('qrcode-whatsapp', 'https://wa.me/8801711369035');
-    }
-
-    if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', initPageWidgets);
-    } else {
-      initPageWidgets();
-    }
+    renderCalendar();
+    fetchBookedEvents();
+    setInterval(fetchBookedEvents, 30000);
   </script>
 
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "bn",
+          includedLanguages: "bn,en,hi,sa",
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        },
+        "google_translate_element"
+      );
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
