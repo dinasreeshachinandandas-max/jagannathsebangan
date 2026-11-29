@@ -1,12 +1,17 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন (Global Portal) — অনুষ্ঠান, প্রসাদ ও সেবা বুকিং</title>
+  <link rel="manifest" href="/manifest.json" />
+  <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ | Global Portal</title>
   <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
   <link rel="shortcut icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
-  <link rel="apple-touch-icon" href="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
+  <link rel="apple-touch-icon" sizes="196x196" href="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 
   <style>
     :root {
@@ -40,11 +45,26 @@
     }
 
     body {
-      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif;
       background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 45%, #fef3c7 100%);
       color: var(--text-main);
       line-height: 1.65;
       min-height: 100vh;
+    }
+
+    .hero-pattern {
+      background-image: radial-gradient(#d97706 0.75px, transparent 0.75px), radial-gradient(#d97706 0.75px, #fdfbf7 0.75px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+
+    .goog-te-combo {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #d4a373;
+      background-color: #fff;
+      color: #2d2d2d;
+      font-size: 12px;
     }
 
     header.top-header {
@@ -696,6 +716,7 @@
   </style>
 </head>
 <body>
+  <!-- দ্রুত নেভিগেশন বার ও গুগল ট্রান্সলেট -->
   <header class="top-header">
     <div class="header-inner">
       <div class="brand-box">
@@ -725,11 +746,68 @@
       <a href="#committee-71-section" class="nav-pill">👥 উপদেষ্টা ও ৭১ সদস্য পর্ষদ</a>
       <a href="#donation-section" class="nav-pill">💝 অনলাইন ডোনেশন</a>
       <a href="#certificates-section" class="nav-pill">📜 প্রশংসা পত্র ও সার্টিফিকেট</a>
+      <a href="#chief-advisor" class="nav-pill">👑 প্রধান উপদেষ্টা</a>
+      <a href="#constitution" class="nav-pill">📜 গঠনতন্ত্র</a>
+      <a href="#bhagavat-items" class="nav-pill">📖 ভাগবত উপকরণ</a>
+      <a href="#contact-section" class="nav-pill">📱 QR ও যোগাযোগ</a>
+      <a href="panjika.html" target="_self" class="nav-pill">📖 বৈষ্ণবীয় পঞ্জিকা</a>
     </nav>
   </header>
 
+  <!-- ত্বরিত অ্যাকশন ব্যানার -->
+  <div class="max-w-6xl mx-auto px-4 pt-4 text-center">
+    <div class="mb-3">
+      <a href="#booking-calendar-section" class="bg-amber-900 text-white px-6 py-2.5 rounded-full font-bold text-sm sm:text-base border-2 border-amber-400 shadow-md inline-block hover:bg-amber-950 transition">
+        📅 মহোৎসব ও অনুষ্ঠান বুকিং করুন
+      </a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2">
+      <a href="#booking-calendar-section" class="bg-rose-900 text-white px-5 py-2 rounded-full font-bold text-xs sm:text-sm border-2 border-amber-300 shadow-sm inline-block hover:bg-rose-950 transition">
+        🌸 লাইভ সিডিউল ও খালি তারিখ ক্যালেন্ডার দেখুন
+      </a>
+      <a href="panjika.html" target="_self" class="bg-blue-600 text-white px-5 py-2 rounded-full font-bold text-xs sm:text-sm border-2 border-blue-300 shadow-sm inline-block hover:bg-blue-700 transition">
+        📖 আমাদের বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা দেখুন
+      </a>
+    </div>
+  </div>
+
+  <!-- গ্লোবাল হিরো সেকশন (সংযোজিত) -->
+  <section class="hero-pattern bg-gradient-to-b from-amber-100/80 via-amber-50 to-white py-10 sm:py-14 px-4 sm:px-6 text-center border-b border-amber-200 mt-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-5 rounded-full bg-amber-900 text-amber-100 flex items-center justify-center shadow-xl border-4 border-amber-300 overflow-hidden">
+        <img src="Tample_logo_192.png" alt="মনোগ্রাম" onerror="this.src='https://jagannathsebangan.vercel.app/Tample_logo_192.png';" class="w-full h-full object-cover">
+      </div>
+      <div class="inline-block bg-amber-800 text-amber-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-3 shadow-sm">
+        🌟 International Sanatan Spiritual & Humanitarian Hub
+      </div>
+      <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-amber-950 mb-3 leading-tight">
+        শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ
+      </h1>
+      <p class="text-base sm:text-xl text-amber-900 font-bold mb-4 bg-amber-100/80 inline-block px-4 py-1.5 rounded-xl border border-amber-300 shadow-xs">
+        স্থাপিত: <span class="text-rose-800 font-extrabold text-lg sm:text-2xl tracking-wide underline decoration-amber-500">১৩৮০ বঙ্গাব্দ</span> | উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ
+      </p>
+      <div class="bg-white/95 border-2 border-amber-300 p-5 sm:p-6 rounded-2xl shadow-md max-w-4xl mx-auto mb-6 text-xs sm:text-sm md:text-base text-amber-950 font-medium leading-relaxed">
+        <p>
+          শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর শাখা মন্দির এবং <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong> কর্তৃক বিশ্বব্যাপী সনাতন ধর্ম প্রচার, ভক্তি সাধনা ও আর্তমানবতার সেবায় পরিচালিত একটি পবিত্র তীর্থপীঠ।
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
+        <a href="#chief-advisor" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">👑 প্রধান উপদেষ্টা</a>
+        <a href="#guru-tribute" class="bg-rose-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-rose-900 transition">🙏 পরম আরাধ্য গুরুদেব</a>
+        <a href="#founder-tribute" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">🚩 প্রতিষ্ঠাতা সেবায়েত</a>
+        <a href="#land-donors" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">📜 ভূমি দাতাবৃন্দ</a>
+        <a href="#constitution" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">📜 গঠনতন্ত্র ও পরিচালনা বিধিমালা</a>
+        <a href="#future-roadmap" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">🚩 ভবিষ্যৎ ও চলমান সেবা প্রকল্প</a>
+        <a href="#transparency-section" class="bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-emerald-900 transition">🛡️ আন্তর্জাতিক স্বীকৃতি ও স্বচ্ছতা</a>
+        <a href="#testimonials" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">📜 মহাত্মাদের প্রশংসাপত্র</a>
+        <a href="#appeal-section" class="bg-rose-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-rose-800 transition">❤️ সহযোগিতার উদাত্ত আহ্বান</a>
+      </div>
+    </div>
+  </section>
+
   <main class="main-stack">
-    <!-- ১. লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার ও অনুষ্ঠান বুকিং আবেদন ফর্ম -->
+    <!-- ১. লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার ও অনুষ্ঠান বুকিং আবেদন ফর্ম (শতভাগ অপরিবর্তিত) -->
     <section id="booking-calendar-section" class="section-block">
       <div class="section-banner">
         <h2>🗓️ লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার ও বুকিং</h2>
@@ -979,6 +1057,189 @@
       </div>
     </section>
 
+    <!-- সংযোজিত সেকশনসমূহ: প্রধান উপদেষ্টা, পরম আরাধ্য গুরুদেব, প্রতিষ্ঠাতা সেবায়েত, ভূমি দাতাবৃন্দ -->
+    <section id="chief-advisor" class="section-block">
+      <div class="bg-gradient-to-br from-amber-100 via-orange-50 to-amber-200 border-2 border-amber-400 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
+        <span class="bg-amber-900 text-amber-50 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block">
+          👑 মন্দিরের প্রধান উপদেষ্টা 👑
+        </span>
+        <div class="my-6 max-w-lg mx-auto overflow-hidden rounded-2xl border-4 border-amber-400 shadow-2xl bg-white p-2">
+          <img src="images/uploads/1000073439.jpg" onerror="this.parentElement.style.display='none'" alt="মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ" class="w-full h-auto rounded-xl object-cover">
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950 mb-2 leading-snug">
+          জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ
+        </h2>
+        <p class="text-sm sm:text-lg font-bold text-rose-900 mb-3">
+          বর্তমান মহারাজ, কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ, কেশীঘাট, শ্রীধাম বৃন্দাবন
+        </p>
+        <div class="bg-white/90 p-4 rounded-xl border border-amber-300 max-w-3xl mx-auto text-amber-950 text-xs sm:text-base font-semibold leading-relaxed shadow-sm">
+          "হে গুরুদেব, আপনার আগমনে আজ আনন্দিত বঙ্গভূমি। আপনার আশীর্বাদে প্রস্ফুটিত হোক প্রেম, ভক্তি ও শান্তিতে পূর্ণ হোক প্রতিটি হৃদয়।"
+        </div>
+      </div>
+    </section>
+
+    <section id="guru-tribute" class="section-block">
+      <div class="bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 border-2 border-amber-400 rounded-3xl p-6 sm:p-10 shadow-xl text-center">
+        <span class="bg-amber-800 text-amber-50 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block">
+          🙏 পরমারাধ্য শ্রী গুরুদেব স্মৃতি আলেখ্য ও শ্রদ্ধাঞ্জলি 🙏
+        </span>
+        <div class="my-6 max-w-md mx-auto overflow-hidden rounded-2xl border-4 border-amber-300 shadow-2xl bg-white p-2">
+          <img src="images/uploads/IMG-20261021-WA0001.jpg" onerror="this.parentElement.style.display='none'" alt="শ্রী গুরুদেব ১০৮ শ্রী শ্রী মুরারী দাস বাবাজি মহারাজ" class="w-full h-auto rounded-xl object-cover">
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950 mb-3 leading-snug">
+          অনন্ত শ্রী বিভূষিত আন্তর্জাতিক পরিব্রাজক বৈষ্ণব চক্রবর্তী আচার্য কুম্ভমেলার মহা মণ্ডলেশ্বর সাক্ষাত রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রভুর কৃপা মূর্তি
+        </h2>
+        <h3 class="text-lg sm:text-2xl font-black text-rose-800 my-2">
+          ভক্ত-বৈষ্ণব সেবার আদর্শ স্থাপক অষ্টোতরশত শ্রী শ্রী মুরারী দাস বাবাজি মহারাজ
+        </h3>
+        <p class="text-xs sm:text-sm text-amber-900 font-bold">
+          (বৃন্দাবনস্থিত কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জের ভূতপূর্ব মহান্ত)
+        </p>
+      </div>
+    </section>
+
+    <section id="founder-tribute" class="section-block">
+      <div class="bg-white border-2 border-amber-300 rounded-3xl p-6 sm:p-10 shadow-lg text-center">
+        <span class="bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-3 inline-block">
+          🚩 প্রতিষ্ঠাতা ও সেবায়েত স্মৃতিতর্পণ 🚩
+        </span>
+        <div class="my-4 max-w-sm mx-auto overflow-hidden rounded-2xl border-2 border-amber-300 shadow-md bg-amber-50 p-2">
+          <img src="images/uploads/IMG-20261021-WA0002.jpg" onerror="this.parentElement.style.display='none'" alt="গোপী কৃষ্ণ দাস" class="w-full h-auto rounded-xl object-cover">
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold text-amber-950 mb-1">
+          শ্রদ্ধাস্পদ নিত্যধামগত শ্রী যুক্ত গোপী কৃষ্ণ দাস (গোপী দাস বৈষ্ণব)
+        </h3>
+        <p class="text-xs sm:text-sm text-amber-800 font-bold">
+          প্রতিষ্ঠাতা ও সেবায়েত, আজন্ম ভক্তি ও সদাচার সাধনার মূর্তিমান প্রতীক, প্রাচীন মহাত্মা।
+        </p>
+      </div>
+    </section>
+
+    <section id="land-donors" class="section-block">
+      <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-lg border-2 border-amber-400">
+        <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 text-center border-b-2 border-amber-200 pb-3">
+          📜 মন্দিরের ভূমি দাতাদের নাম ও গভীর কৃতজ্ঞতা প্রকাশ
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 text-center shadow-xs">
+            <span class="text-xs bg-amber-200 text-amber-900 font-bold px-3 py-1 rounded-full">নিত্যধামগতস্য ভূমিদাতা</span>
+            <h3 class="text-lg font-bold text-amber-950 mt-2">নিত্যধামগতস্য শ্রীযুক্ত ননী গোপাল সাহা</h3>
+          </div>
+          <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 text-center shadow-xs">
+            <span class="text-xs bg-amber-200 text-amber-900 font-bold px-3 py-1 rounded-full">নিত্যধামগতস্য ভূমিদাতা</span>
+            <h3 class="text-lg font-bold text-amber-950 mt-2">নিত্যধামগতস্য শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
+          </div>
+          <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 text-center shadow-xs">
+            <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-3 py-1 rounded-full">সম্মানিত ভূমিদাতা</span>
+            <h3 class="text-lg font-bold text-amber-950 mt-2">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
+          </div>
+          <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 text-center shadow-xs">
+            <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-3 py-1 rounded-full">সম্মানিত ভূমিদাতা</span>
+            <h3 class="text-lg font-bold text-amber-950 mt-2">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- গঠনতন্ত্র ও ভবিষ্যৎ/চলমান সেবা প্রকল্প (সংযোজিত) -->
+    <section id="constitution" class="section-block">
+      <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-amber-400 text-center">
+        <span class="bg-amber-800 text-amber-50 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 inline-block">
+          অনুমোদিত সংবিধান ও পরিচালনা নীতি
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950 mb-3">
+          শ্রী শ্রী জগন্নাথ সেবাঙ্গন - গঠনতন্ত্র ও পরিচালনা বিধিমালা (২০২৬)
+        </h2>
+        <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 max-w-3xl mx-auto">
+          <a href="https://docs.google.com/document/d/18C2rIzzWp3O_TT-h965It1ccmXVRbFZsyeq3zrQhn88/edit?usp=drivesdk" target="_blank" rel="noopener" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition inline-block text-sm sm:text-base">
+            📜 আমাদের গঠনতন্ত্র ও সংবিধান দেখুন
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="future-roadmap" class="section-block">
+      <div class="bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 border-2 border-amber-300 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="text-center mb-6">
+          <span class="inline-block bg-amber-800 text-amber-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm mb-2">
+            🚩 ভবিষ্যৎ ও চলমান সেবা প্রকল্প 🚩
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-900 tracking-wide">
+            শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ
+          </h3>
+          <p class="text-xs sm:text-sm text-amber-800 mt-1 font-medium">
+            উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ
+          </p>
+        </div>
+        <p class="text-gray-800 text-sm sm:text-base leading-relaxed mb-6 text-center italic bg-white/70 p-4 rounded-xl border border-amber-200 shadow-inner">
+          মানবসেবাই মাধবসেবা—এই বৈষ্ণবীয় আদর্শকে সামনে রেখে আমাদের সংঘের মাধ্যমে সমাজের কল্যাণে এবং দুস্থ মানুষের মুখে হাসি ফোটাতে নানামুখী চলমান ও দীর্ঘমেয়াদী সেবা প্রকল্প বাস্তবায়নের উদ্যোগ গ্রহণ করা হয়েছে।
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-800">
+          <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
+            <span class="text-amber-700 text-xl">📖</span>
+            <div>
+              <h4 class="font-bold text-amber-900 text-sm sm:text-base">ধর্মীয় ও বৈষ্ণবীয় শিক্ষা প্রদান</h4>
+              <p class="text-xs sm:text-sm text-gray-700 mt-0.5">সনাতন ধর্মীয় মূল্যবোধ, গীতা পাঠ ও বৈষ্ণবীয় সদাচার শিক্ষা প্রদান করা।</p>
+            </div>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
+            <span class="text-amber-700 text-xl">💼</span>
+            <div>
+              <h4 class="font-bold text-amber-900 text-sm sm:text-base">কর্মসংস্থান ও আত্মকর্মসংস্থান প্রশিক্ষণ</h4>
+              <p class="text-xs sm:text-sm text-gray-700 mt-0.5">বেকারদের জন্য বিভিন্ন কর্মমুখী প্রশিক্ষণের মাধ্যমে আত্মকর্মসংস্থানের সুযোগ তৈরি করা।</p>
+            </div>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
+            <span class="text-amber-700 text-xl">🐄</span>
+            <div>
+              <h4 class="font-bold text-amber-900 text-sm sm:text-base">গো-মাতা সেবা ও পালন</h4>
+              <p class="text-xs sm:text-sm text-gray-700 mt-0.5">গো-মাতা সেবা এবং গো-পালনের মাধ্যমে বৈষ্ণবীয় সংস্কৃতির প্রসার ও পরিচর্যা করা।</p>
+            </div>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
+            <span class="text-amber-700 text-xl">🪷</span>
+            <div>
+              <h4 class="font-bold text-amber-900 text-sm sm:text-base">অহিংস নীতি ও আদর্শ</h4>
+              <p class="text-xs sm:text-sm text-gray-700 mt-0.5">সর্বভূতে দয়া ও অহিংস নীতি জীবন ও সমাজে গ্রহণ ও বাস্তবায়ন করা।</p>
+            </div>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
+            <span class="text-amber-700 text-xl">🏡</span>
+            <div>
+              <h4 class="font-bold text-amber-900 text-sm sm:text-base">অনাথ ও বৃদ্ধাশ্রম</h4>
+              <p class="text-xs sm:text-sm text-gray-700 mt-0.5">অনাথ আশ্রম ও বৃদ্ধাশ্রম নির্মাণ এবং এর সার্বিক কার্যক্রম বাস্তবায়ন করা।</p>
+            </div>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
+            <span class="text-amber-700 text-xl">📚</span>
+            <div>
+              <h4 class="font-bold text-amber-900 text-sm sm:text-base">শিক্ষা ও মেধাবৃত্তি</h4>
+              <p class="text-xs sm:text-sm text-gray-700 mt-0.5">গরীব ও মেধাবী শিক্ষার্থীদের নিয়মিত বৃত্তি প্রদান এবং শিক্ষার প্রসার ঘটানো।</p>
+            </div>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
+            <span class="text-amber-700 text-xl">🩺</span>
+            <div>
+              <h4 class="font-bold text-amber-900 text-sm sm:text-base">চিকিৎসা সেবা</h4>
+              <p class="text-xs sm:text-sm text-gray-700 mt-0.5">দরিদ্র ও অসহায় রোগীদের জন্য জরুরি চিকিৎসা সেবা ও ওষুধের ব্যবস্থা করা।</p>
+            </div>
+          </div>
+          <div class="bg-white/90 p-4 rounded-xl border-l-4 border-amber-600 shadow-sm flex items-start space-x-3">
+            <span class="text-amber-700 text-xl">🍲</span>
+            <div>
+              <h4 class="font-bold text-amber-900 text-sm sm:text-base">অন্নদান ও বস্ত্রদান</h4>
+              <p class="text-xs sm:text-sm text-gray-700 mt-0.5">দরিদ্র ও অসহায় মানুষদের মধ্যে নিয়মিত অন্নদান ও বস্ত্রদান সেবা প্রদান করা।</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 text-center border-t border-amber-200 pt-4">
+          <p class="text-xs sm:text-sm text-amber-900 font-bold">
+            🙏 "সকল জীবের কল্যাণে ভক্তিমার্গের পথে এগিয়ে চলাই আমাদের ব্রত।" 🙏
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- ৪. প্রধান উপদেষ্টা, সকল উপদেষ্টা মন্ডলী, পৃষ্ঠপোষক মন্ডলী ও ৭১ সদস্য বিশিষ্ট পরিচালনা পর্ষদ -->
     <section id="committee-71-section" class="section-block">
       <div class="section-banner">
@@ -1008,6 +1269,25 @@
           <ul class="seva-list">
             <li>সভাপতি, সহ-সভাপতি, সাধারণ সম্পাদক, যুগ্ম সম্পাদক, সাংগঠনিক সম্পাদক ও কোষাধ্যক্ষসহ মোট <strong>৭১ সদস্য</strong>।</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- নব নির্বাচিত পরিচালনা পর্ষদ (সংযোজিত) -->
+      <div id="committee" class="bg-white p-6 sm:p-8 rounded-3xl shadow-lg border-2 border-amber-400 mb-6">
+        <h3 class="text-xl sm:text-2xl font-bold text-amber-950 mb-5 text-center border-b-2 border-amber-200 pb-3">
+          মন্দিরের নব নির্বাচিত পরিচালনা পর্ষদ (Managing Committee)
+        </h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-amber-50 p-6 rounded-2xl border-2 border-amber-300 shadow-sm text-center">
+            <span class="inline-block bg-amber-200 text-amber-950 text-xs font-bold px-3 py-1 rounded-full mb-2">সভাপতি (President)</span>
+            <h4 class="text-xl font-extrabold text-amber-950 mb-1">শ্রীযুক্ত বাবু কৃষ্ণ গোপাল সাহা</h4>
+            <p class="text-sm text-gray-700">মোবাইল ও হোয়াটসঅ্যাপ: <a href="tel:+8801717300520" class="text-rose-700 font-bold hover:underline">+880 1717-300520</a></p>
+          </div>
+          <div class="bg-amber-50 p-6 rounded-2xl border-2 border-amber-300 shadow-sm text-center">
+            <span class="inline-block bg-amber-200 text-amber-950 text-xs font-bold px-3 py-1 rounded-full mb-2">সাধারণ সম্পাদক (General Secretary)</span>
+            <h4 class="text-xl font-extrabold text-amber-950 mb-1">শ্রীযুক্ত বাবু শংকর মজুমদার</h4>
+            <p class="text-sm text-gray-700">মোবাইল ও হোয়াটসঅ্যাপ: <a href="tel:+8801836188118" class="text-rose-700 font-bold hover:underline">+880 1836-188118</a></p>
+          </div>
         </div>
       </div>
 
@@ -1115,6 +1395,30 @@
             </a>
           </div>
         </div>
+
+        <!-- মোবাইল ফাইন্যান্সিয়াল সার্ভিস, ব্যাংক বিবরণী ও Jotform লিংক (সংযোজিত) -->
+        <div class="w-full bg-amber-50/80 p-6 sm:p-8 rounded-3xl border-2 border-dashed border-amber-400 flex flex-col items-center justify-center mt-8">
+          <div class="w-full max-w-xl bg-white p-5 rounded-2xl shadow-sm border border-pink-200 text-center mb-6">
+            <h4 class="text-lg font-bold text-pink-600 mb-2">📱 মোবাইল ফাইন্যান্সিয়াল সার্ভিস (MFS)</h4>
+            <div class="p-3 bg-pink-50 rounded-xl border border-pink-200 inline-block">
+              <p class="text-xs font-bold text-gray-800">বিকাশ ও নগদ (পার্সোনাল):</p>
+              <p class="text-base font-extrabold text-pink-700 tracking-wider">+8801711369035</p>
+            </div>
+          </div>
+
+          <div class="w-full max-w-xl bg-white p-6 rounded-2xl shadow-sm text-center border border-amber-200 mb-6">
+            <h4 class="text-xl font-bold text-red-600 mb-4">ব্যাংক অ্যাকাউন্ট বিবরণী</h4>
+            <p class="text-gray-700 mb-2"><strong>ব্যাংক নাম:</strong> অগ্রণী ব্যাংক পিএলসি (Agrani Bank PLC.)</p>
+            <p class="text-gray-700 mb-2"><strong>ব্রাঞ্চ:</strong> সেনবাগ বিআর ৭১৭৯ (Senbag BR 7179)</p>
+            <p class="text-gray-700 mb-2"><strong>রাউটিং নম্বর:</strong> 200755182</p>
+            <p class="text-gray-700 mb-2"><strong>অ্যাকাউন্ট নাম:</strong> শ্রী শ্রী জগন্নাথ সেবাঙ্গন</p>
+            <p class="text-gray-700 mb-2"><strong>অ্যাকাউন্ট নম্বর:</strong> 0200016213678</p>
+          </div>
+
+          <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="inline-block bg-rose-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg hover:bg-rose-700 transition text-sm sm:text-base">
+            🙏 Donate via Jotform (অনলাইন ডোনেশন ফর্ম)
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1160,19 +1464,208 @@
         </div>
       </div>
     </section>
+
+    <!-- আন্তর্জাতিক স্বীকৃতি ও স্বচ্ছতা, মহাত্মাদের প্রশংসাপত্র, উদাত্ত আহ্বান ও ভাগবত উপকরণ (সংযোজিত) -->
+    <section id="transparency-section" class="section-block">
+      <div class="bg-emerald-950 text-emerald-50 p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-emerald-400">
+        <div class="text-center mb-6">
+          <span class="bg-emerald-800 text-emerald-100 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 inline-block">
+            🛡️ আন্তর্জাতিক স্বীকৃতি ও স্বচ্ছতা নীতি
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-200">
+            আন্তর্জাতিক দাতা সংস্থার স্বীকৃতি ও জবাবদিহিতা নিশ্চিতকরণ
+          </h2>
+        </div>
+        <div class="space-y-4 text-xs sm:text-base leading-relaxed text-emerald-100">
+          <div class="bg-emerald-900/80 p-5 rounded-2xl border border-emerald-700">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">🌐 আন্তর্জাতিক গ্রহণযোগ্যতা ও ট্রাস্ট রেজিস্ট্রেশন</h3>
+            <p>শ্রী শ্রী জগন্নাথ সেবাঙ্গন বিশ্বজুড়ে সনাতনী সংস্কৃতি ও মানবিক সেবা বিস্তারে আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ ও আন্তর্জাতিক দাতা সংস্থাসমূহের সাথে যৌথ উদ্যোগে পরিচালিত।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section-block">
+      <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-amber-400">
+        <div class="text-center mb-8 border-b-2 border-amber-200 pb-4">
+          <span class="bg-amber-800 text-amber-50 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 inline-block">
+            📜 মহাত্মাদের প্রশংসাপত্র
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950">
+            সাধু, বৈষ্ণব ও প্রবীণ মহাত্মাগণের প্রশংসাপত্র ও ভক্তিগাথা
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-amber-50 p-6 rounded-2xl border border-amber-300 shadow-sm relative">
+            <p class="text-xs sm:text-sm text-gray-800 italic leading-relaxed mb-4">
+              "উত্তর সাহাপুরের পবিত্র ভূমিতে প্রতিষ্ঠিত শ্রী শ্রী জগন্নাথ সেবাঙ্গন কেবল একটি মন্দির নয়, এটি ভক্তি, বৈষ্ণব সদাচার ও মানবসেবা অপূর্ব মিলনক্ষেত্র।"
+            </p>
+            <div class="border-t border-amber-200 pt-3">
+              <h4 class="font-bold text-amber-950 text-sm">— শ্রীমৎ ভক্তিসাধক বৈষ্ণব দাস বাবাজি মহারাজ</h4>
+            </div>
+          </div>
+          <div class="bg-amber-50 p-6 rounded-2xl border border-amber-300 shadow-sm relative">
+            <p class="text-xs sm:text-sm text-gray-800 italic leading-relaxed mb-4">
+              "মন্দিরের গো-সেবা, অন্নদান ও দরিদ্র শিক্ষার্থীদের শিক্ষা প্রসারে গৃহীত পদক্ষেপসমূহ অত্যন্ত প্রশংসনীয়।"
+            </p>
+            <div class="border-t border-amber-200 pt-3">
+              <h4 class="font-bold text-amber-950 text-sm">— পণ্ডিত শ্রী রামকৃষ্ণ শাস্ত্রী জী</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="appeal-section" class="section-block">
+      <div class="bg-gradient-to-br from-rose-900 via-amber-950 to-rose-950 text-amber-50 p-6 sm:p-10 rounded-3xl shadow-2xl border-2 border-rose-400 text-center">
+        <span class="bg-rose-700 text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block shadow-md">
+          🙏 উদাত্ত আহ্বান ও বিনম্র প্রার্থনা 🙏
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-amber-200 mb-4 leading-tight">
+          স্বপ্নের শ্রীবৃন্দাবন বিনির্মাণে সকলের সার্বিক সহযোগিতা একান্ত কাম্য
+        </h2>
+        <div class="max-w-3xl mx-auto bg-amber-950/70 p-6 rounded-2xl border border-amber-700/80 mb-6 text-xs sm:text-base leading-relaxed text-amber-100 font-medium">
+          <p>
+            হে পরম ভক্তিবৃন্দ, সনাতন ধর্মের আলো ছড়াতে এবং আর্তমানবতার সেবায় প্রতিষ্ঠিত আমাদের এই শ্রী শ্রী জগন্নাথ সেবাঙ্গন কোনো একক ব্যক্তি বা গোষ্ঠীর নয়—এটি সমবেত ভক্তকুলের ভালোবাসার তীর্থক্ষেত্র।
+          </p>
+        </div>
+        <div>
+          <a href="#donation-section" class="bg-amber-500 text-amber-950 font-extrabold px-8 py-3.5 rounded-full shadow-lg hover:bg-amber-400 transition inline-block text-sm sm:text-base">
+            💳 এখনই আপনার সামর্থ্য অনুযায়ী অনুদান প্রদান করুন
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="bhagavat-items" class="section-block">
+      <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-amber-400">
+        <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-2 text-center border-b-2 border-amber-200 pb-3">
+          📖 শ্রী শ্রীমদ্ভগবতগীতা বা ভাগবত পারায়ণের প্রয়োজনীয় উপকরণ
+        </h2>
+        <p class="text-xs sm:text-sm text-center text-amber-800 font-bold mb-6">
+          (প্রতি আসনের জন্য - গুণিতক হারে প্রযোজ্য)
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-300">
+            <h3 class="font-bold text-amber-950 text-base mb-3 border-b border-amber-200 pb-1">📖 ১. গ্রন্থ ও বস্ত্র সংশ্লিষ্ট উপকরণ</h3>
+            <ul class="text-xs sm:text-sm text-gray-800 space-y-1.5">
+              <li>০১. শ্রী শ্রীমদ্ভগবতগীতা — ১টি</li>
+              <li>০২. গীতার বস্ত্র — ১টি</li>
+              <li>০৩. বসার আসন — ১টি</li>
+              <li>০৪. টাওয়েল — ১টি</li>
+              <li>১৫. ধুতি — ১টি</li>
+              <li>১৬. উত্তরীয় — ১টি</li>
+              <li>২৮. তুলসীর বস্ত্র — ১টি</li>
+              <li>২৯. রুমাল — ১টি</li>
+              <li>৩৮. ব্যাগ — ১টি</li>
+            </ul>
+          </div>
+          <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-300">
+            <h3 class="font-bold text-amber-950 text-base mb-3 border-b border-amber-200 pb-1">🥥 ২. পূজার্চনা ও বাসনপত্র</h3>
+            <ul class="text-xs sm:text-sm text-gray-800 space-y-1.5">
+              <li>০৫. জল ছকি — ১টি</li>
+              <li>০৬. জল শঙ্খ — ১টি</li>
+              <li>০৭. ত্রিপদী — ১টি</li>
+              <li>০৮. ঘণ্টা — ১টি</li>
+              <li>০৯. বড় থালা — ১টি</li>
+              <li>১০. ভোগের প্লেট — ১টি</li>
+              <li>১১. জলের গ্লাস — ১টি</li>
+              <li>১২. পঞ্চপাত্র — ১টি</li>
+              <li>১৩. আচমনের বাটি — ১টি</li>
+              <li>১৪. পূর্ণপাত্র — ১টি</li>
+              <li>২২. এক প্রদীপ — ১টি</li>
+              <li>২৩. ধূপদানী — ১টি</li>
+              <li>৩৪. সুবর্ণ (স্বর্ণের টুকরো) — ১টি</li>
+            </ul>
+          </div>
+          <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-300">
+            <h3 class="font-bold text-amber-950 text-base mb-3 border-b border-amber-200 pb-1">📿 ৩. জপ ও তুলসী সেবা</h3>
+            <ul class="text-xs sm:text-sm text-gray-800 space-y-1.5">
+              <li>১৭. জপ মালা — ১টি</li>
+              <li>১৮. জপথলি — ১টি</li>
+              <li>১৯. কণ্ঠীমালা (তুলসী) — ১টি</li>
+              <li>২০. তিলক — ১টি</li>
+              <li>২১. অগুরু — ১টি</li>
+              <li>২৬. তুলসী — পরিমাণ মত</li>
+              <li>২৭. তুলসীর টপ — ১টি</li>
+            </ul>
+          </div>
+          <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-300">
+            <h3 class="font-bold text-amber-950 text-base mb-3 border-b border-amber-200 pb-1">🌸 ৪. ফুল, ভোগ ও অন্যান্য সামগ্রী</h3>
+            <ul class="text-xs sm:text-sm text-gray-800 space-y-1.5">
+              <li>২৪. কাঁচা ফুল — পরিমাণ মত</li>
+              <li>২৫. কাঁচা ফুলের মালা — ২টি</li>
+              <li>৩০. কুলো (সকলের জন্য) — ১টি</li>
+              <li>৩১. কুলো সাজানী — ১টি</li>
+              <li>৩২. ধান, দূর্বা — পরিমাণ মত</li>
+              <li>৩৩. কলাপাতা — ৩ টুকরো</li>
+              <li>৩৫. দক্ষিণা — সামর্থ্য অনুযায়ী</li>
+              <li>৩৬. পাখা — ১টি</li>
+              <li>৩৭. চামর — ১টি</li>
+              <li>৩৯. কর্পূর, ঘি, মধু — পরিমাণ মত</li>
+              <li>৪০. ভোগের ফল ও মিষ্টি — পরিমাণ মত</li>
+              <li>৪১. মিনারেল জল — ১টি</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- অফিশিয়াল পেজ ও কিউআর কোড হাব (সংযোজিত) -->
+    <section id="contact-section" class="section-block">
+      <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-md border border-amber-200">
+        <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-200 pb-3 text-center">
+          যোগাযোগের ঠিকানা, অফিশিয়াল পেজ ও কিউআর কোড হাব (Official Links & QR Hub)
+        </h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 my-6 p-4 bg-amber-50/70 rounded-2xl border border-amber-200">
+          <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
+            <div id="qrcode-website" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
+            <span class="text-xs font-bold text-amber-950">ব্লগ আইডি কিউআর</span>
+            <a href="https://jagannathsebangan.blogspot.com/?m=1" target="_blank" rel="noopener" class="text-blue-700 text-[11px] font-semibold hover:underline mt-1">ভিজিট করুন</a>
+          </div>
+          <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
+            <div id="qrcode-map" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
+            <span class="text-xs font-bold text-amber-950">ম্যাপ কিউআর</span>
+            <a href="https://maps.app.goo.gl/eU7NkVTmxmCYjmuL8" target="_blank" rel="noopener" class="text-emerald-700 text-[11px] font-semibold hover:underline mt-1">দিকনির্দেশনা</a>
+          </div>
+          <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
+            <div id="qrcode-youtube" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
+            <span class="text-xs font-bold text-amber-950">ইউটিউব চ্যানেল</span>
+            <a href="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared" target="_blank" rel="noopener" class="text-red-600 text-[11px] font-semibold hover:underline mt-1">চ্যানেল দেখুন</a>
+          </div>
+          <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
+            <div id="qrcode-fb-page" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
+            <span class="text-xs font-bold text-amber-950">ফেসবুক পেজ</span>
+            <a href="https://www.facebook.com/share/19z8Uqfrjr/" target="_blank" rel="noopener" class="text-blue-600 text-[11px] font-semibold hover:underline mt-1">পেইজ দেখুন</a>
+          </div>
+          <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
+            <div id="qrcode-fb-profile" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
+            <span class="text-xs font-bold text-amber-950">ফেসবুক আইডি</span>
+            <a href="https://www.facebook.com/share/1GiyxxLy8W/" target="_blank" rel="noopener" class="text-blue-800 text-[11px] font-semibold hover:underline mt-1">আইডি দেখুন</a>
+          </div>
+          <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center col-span-2 sm:col-span-1">
+            <div id="qrcode-whatsapp" class="mb-2 flex justify-center bg-white p-1 rounded border min-h-[100px] items-center"></div>
+            <span class="text-xs font-bold text-amber-950">হোয়াটসঅ্যাপ</span>
+            <a href="https://wa.me/8801711369035" target="_blank" rel="noopener" class="text-emerald-800 text-[11px] font-semibold hover:underline mt-1">মেসেজ দিন</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ •
     <a href="https://jagannathsebangan.vercel.app" target="_blank" rel="noopener">https://jagannathsebangan.vercel.app</a>
+    <div class="mt-1">&copy; ২০২৬ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ। সর্বস্বত্ব সংরক্ষিত।</div>
   </footer>
 
+  <!-- মূল বুকিং, ক্যালেন্ডার, ডোনেশন ও QR কোড স্ক্রিপ্ট -->
   <script>
     const PORTAL_URL = "https://jagannathsebangan.vercel.app";
     const MONOGRAM_IMG_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
     const FAVICON_IMG_URL = "https://jagannathsebangan.vercel.app/favicon.ico";
 
-    // গুগল অ্যাপস স্ক্রিপ্ট ওয়েব অ্যাপ URL
+    // গুগল অ্যাপস স্ক্রিপ্ট ওয়েব অ্যাপ URL (মূল বুকিং সিস্টেম)
     const SCRIPT_URL =
       "https://script.google.com/macros/s/AKfycbwR0USa4t-GaBzyjuAodnmjh45P15Rkn-LpJQJaGV9rI1elgZZwqaRbPP-mS_U3MlaV/exec";
 
@@ -1697,10 +2190,46 @@
       }
     });
 
-    renderCalendar();
-    renderCommittee71();
-    fetchBookedEvents();
-    setInterval(fetchBookedEvents, 30000);
+    // কিউআর কোড রেন্ডারার (সংযোজিত হাবের জন্য)
+    function renderQRCode(elementId, text) {
+      const container = document.getElementById(elementId);
+      if (!container) return;
+      const encodedText = encodeURIComponent(text);
+      const fallbackImg = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodedText}" alt="QR Code" class="w-20 h-20">`;
+
+      try {
+        if (typeof qrcode !== "undefined") {
+          const qr = qrcode(0, "M");
+          qr.addData(text);
+          qr.make();
+          container.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1 });
+        } else {
+          container.innerHTML = fallbackImg;
+        }
+      } catch (e) {
+        container.innerHTML = fallbackImg;
+      }
+    }
+
+    function initPortalWidgets() {
+      renderCalendar();
+      renderCommittee71();
+      fetchBookedEvents();
+      setInterval(fetchBookedEvents, 30000);
+
+      renderQRCode("qrcode-website", "https://jagannathsebangan.blogspot.com/?m=1");
+      renderQRCode("qrcode-map", "https://maps.app.goo.gl/eU7NkVTmxmCYjmuL8");
+      renderQRCode("qrcode-youtube", "https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared");
+      renderQRCode("qrcode-fb-page", "https://www.facebook.com/share/19z8Uqfrjr/");
+      renderQRCode("qrcode-fb-profile", "https://www.facebook.com/share/1GiyxxLy8W/");
+      renderQRCode("qrcode-whatsapp", "https://wa.me/8801711369035");
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", initPortalWidgets);
+    } else {
+      initPortalWidgets();
+    }
   </script>
 
   <script>
@@ -1708,7 +2237,7 @@
       new google.translate.TranslateElement(
         {
           pageLanguage: "bn",
-          includedLanguages: "bn,en,hi,sa",
+          includedLanguages: "bn,en,hi,sa,es,fr,de",
           layout: google.translate.TranslateElement.InlineLayout.SIMPLE
         },
         "google_translate_element"
