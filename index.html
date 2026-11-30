@@ -553,7 +553,8 @@
 
     .copy-msg-btn,
     .wa-send-btn,
-    .sms-send-btn {
+    .sms-send-btn,
+    .tg-approve-btn {
       color: #fff;
       border: none;
       border-radius: 9px;
@@ -577,6 +578,10 @@
 
     .sms-send-btn {
       background: var(--sms);
+    }
+
+    .tg-approve-btn {
+      background: #0284c7;
     }
 
     .message-preview {
@@ -741,6 +746,9 @@
 
     <nav class="portal-nav" aria-label="মন্দির পোর্টাল বিভাগসমূহ">
       <a href="#booking-calendar-section" class="nav-pill">🗓️ লাইভ ক্যালেন্ডার ও বুকিং</a>
+      <a href="#personal-program-calendar-section" class="nav-pill">🔔 ক্যালেন্ডার ও এলার্ম</a>
+      <a href="#media-gallery-section" class="nav-pill">📸 ছবি ও ভিডিও গ্যালারি</a>
+      <a href="#comments-section" class="nav-pill">💬 মন্তব্য ও ভক্তিবার্তা</a>
       <a href="#temple-history-section" class="nav-pill">🛕 মন্দিরের বিবরণ ও সেবা সংকল্প</a>
       <a href="#gurudev-donors-section" class="nav-pill">🙏 গুরুদেব ও ভূমি দাতা</a>
       <a href="#committee-71-section" class="nav-pill">👥 উপদেষ্টা ও ৭১ সদস্য পর্ষদ</a>
@@ -771,7 +779,7 @@
     </div>
   </div>
 
-  <!-- গ্লোবাল হিরো সেকশন (সংযোজিত) -->
+  <!-- গ্লোবাল হিরো সেকশন -->
   <section class="hero-pattern bg-gradient-to-b from-amber-100/80 via-amber-50 to-white py-10 sm:py-14 px-4 sm:px-6 text-center border-b border-amber-200 mt-4">
     <div class="max-w-5xl mx-auto">
       <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-5 rounded-full bg-amber-900 text-amber-100 flex items-center justify-center shadow-xl border-4 border-amber-300 overflow-hidden">
@@ -807,7 +815,7 @@
   </section>
 
   <main class="main-stack">
-    <!-- ১. লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার ও অনুষ্ঠান বুকিং আবেদন ফর্ম (শতভাগ অপরিবর্তিত) -->
+    <!-- ১. লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার ও অনুষ্ঠান বুকিং আবেদন ফর্ম -->
     <section id="booking-calendar-section" class="section-block">
       <div class="section-banner">
         <h2>🗓️ লাইভ অনুষ্ঠান সিডিউল ক্যালেন্ডার ও বুকিং</h2>
@@ -942,7 +950,6 @@
               <span class="ticket-badge" id="slipTicketId">JSB-...</span>
             </div>
 
-            <!-- বুকিং রসিদের ভেতরে মনোগ্রাম ও QR বক্স (সংযোজিত) -->
             <div id="bookingMonogramQrBox" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; border:1px solid #fcd34d; border-radius:12px; padding:12px; margin-bottom:12px;">
               <div style="display:flex; align-items:center; gap:10px;">
                 <img
@@ -980,6 +987,187 @@
 
             <div class="message-preview" id="fullDigitalMessagePreview"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- গুগল ক্যালেন্ডার: ব্যক্তিগত নিমন্ত্রণ, ভাগবত পাঠ, পারায়ণ, মিটিং, রেড মার্ক, অ্যাপ্রুভ ও এলার্ম বার্তা -->
+    <section id="personal-program-calendar-section" class="section-block">
+      <div class="section-banner">
+        <h2>🔔 ব্যক্তিগত নিমন্ত্রণ, ভাগবত পাঠ, পারায়ণ ও মিটিং ক্যালেন্ডার</h2>
+        <span>রেড মার্ক (🔴), টেলিগ্রাম অ্যাপ্রুভ, হোয়াটসঅ্যাপ কনফার্মেশন ও এলার্ম সিস্টেম</span>
+      </div>
+
+      <!-- এলার্ম বার্তা ব্যানার -->
+      <div id="programAlarmBanner" style="display:none; background:#fef2f2; border:2px solid #dc2626; color:#7f1d1d; border-radius:14px; padding:14px 16px; margin-bottom:16px; box-shadow:0 6px 18px rgba(220,38,38,0.15);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:1rem;">🚨 প্রোগ্রাম এলার্ম বার্তা:</strong>
+            <span id="programAlarmText" style="font-weight:600; margin-left:6px;"></span>
+          </div>
+          <button type="button" onclick="document.getElementById('programAlarmBanner').style.display='none';" style="background:#dc2626; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer;">
+            বন্ধ করুন ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- বাম কলাম: এমবেডেড গুগল ক্যালেন্ডার + রেড মার্ক তারিখ পিলসমূহ -->
+        <div class="card">
+          <h3 class="card-title">🗓️ গুগল ক্যালেন্ডার (লাইভ ভিউ ও রেড মার্ক তারিখ)</h3>
+          <p class="card-desc">
+            ক্যালেন্ডারের ইভেন্টগুলো লাইভ দেখা যাচ্ছে। নিচের <strong>লাল চিহ্নিত তারিখ (🔴)</strong> বা ডান পাশের যেকোনো প্রোগ্রামে ক্লিক করলে পর্দায় বিস্তারিত তথ্য ভেসে উঠবে।
+          </p>
+
+          <div style="border:1px solid var(--border-soft); border-radius:12px; overflow:hidden; background:#fff;">
+            <iframe
+              id="googleCalendarIframe"
+              src="https://calendar.google.com/calendar/embed?src=a772e069b143169840148bfc3647160b489ef652b142e1fbbe40a01d36eb0cae%40group.calendar.google.com&ctz=Asia%2FDhaka&hl=bn"
+              style="border:0; width:100%; height:420px;"
+              frameborder="0"
+              scrolling="no"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <!-- রেড মার্ক তারিখসমূহ (ক্লিক করলে বিস্তারিত তথ্য ভেসে উঠবে) -->
+          <div style="margin-top:12px; background:#fff5f5; border:1px solid #fecaca; border-radius:12px; padding:12px;">
+            <div style="font-size:0.86rem; font-weight:700; color:#b91c1c; margin-bottom:8px;">
+              🔴 রেড মার্ক প্রোগ্রাম তারিখসমূহ (বিস্তারিত দেখতে ক্লিক করুন):
+            </div>
+            <div id="gcalRedMarkDates" style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span style="font-size:0.82rem; color:#7f1d1d;">ইভেন্ট লোড হচ্ছে...</span>
+            </div>
+          </div>
+
+          <!-- ক্লিক করলে পর্দায় ভেসে ওঠা বিস্তারিত তথ্য + টেলিগ্রাম অ্যাপ্রুভ + হোয়াটসঅ্যাপ কনফার্মেশন -->
+          <div id="gcalProgramDetailModal" style="display:none; margin-top:14px; background:#fff; border:2px solid #dc2626; border-radius:14px; padding:14px; box-shadow:0 8px 20px rgba(220,38,38,0.14);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid #fee2e2; padding-bottom:8px; margin-bottom:10px;">
+              <strong style="color:#b91c1c; font-size:1rem;">🔴 নির্বাচিত প্রোগ্রামের বিস্তারিত তথ্য</strong>
+              <button type="button" onclick="document.getElementById('gcalProgramDetailModal').style.display='none';" style="background:#dc2626; color:#fff; border:none; border-radius:7px; padding:4px 10px; font-weight:700; cursor:pointer; font-size:0.8rem;">
+                বন্ধ করুন ✕
+              </button>
+            </div>
+            <div id="gcalProgramDetailBody" style="font-size:0.9rem; line-height:1.6;"></div>
+            <div id="gcalProgramActions" class="action-btn-group" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="sync-bar">
+            <span id="gcalAutoSyncStatus">🔄 গুগল ক্যালেন্ডার অটো-আপডেট সক্রিয়</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="sync-btn" id="enableAlarmBtn">🔔 এলার্ম অনুমতি দিন</button>
+              <button type="button" class="sync-btn" id="refreshGcalBtn">↻ এখনই আপডেট করুন</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ডান কলাম: বিস্তারিত তথ্য উপাত্ত, অ্যাপ্রুভ বাটন ও এলার্ম তালিকা -->
+        <div class="card">
+          <h3 class="card-title">📋 প্রোগ্রামের সম্পূর্ণ বিবরণ, অ্যাপ্রুভ ও এলার্ম বার্তা</h3>
+          <p class="card-desc">
+            নিমন্ত্রণ, ভাগবত পাঠ, পারায়ণ বা মিটিংয়ের বিস্তারিত তথ্য দেখুন; কোনো প্রোগ্রামে ক্লিক করলে বিস্তারিত ভেসে উঠবে এবং <strong>টেলিগ্রাম অ্যাপ্রুভ</strong> করলে হোয়াটসঅ্যাপ কনফার্মেশন মেসেজ প্রস্তুত/পাঠানো যাবে:
+          </p>
+
+          <div id="upcomingProgramsList" style="display:flex; flex-direction:column; gap:12px; max-height:560px; overflow-y:auto;">
+            <div style="padding:12px; border-radius:12px; background:#fffaf0; border:1px solid #f3e2c7; font-size:0.9rem;">
+              ⏳ গুগল ক্যালেন্ডার থেকে প্রোগ্রামের তথ্য লোড হচ্ছে...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- মন্দিরের অনুষ্ঠানের ছবি ও ভিডিও প্রকাশের গঠনমূলক গ্যালারি -->
+    <section id="media-gallery-section" class="section-block">
+      <div class="section-banner">
+        <h2>📸 মন্দিরের অনুষ্ঠানের ছবি ও ভিডিও গ্যালারি</h2>
+        <span>মহোৎসব, ভাগবত পাঠ, পারায়ণ ও সেবার স্মৃতিচিত্র</span>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <div>
+            <h3 class="card-title" style="margin-bottom:2px;">🎬 অনুষ্ঠান ছবি ও ভিডিও সংগ্রহশালা</h3>
+            <p class="card-desc" style="margin-bottom:0;">
+              বিভাগ অনুযায়ী ছবি বা ভিডিও ফিল্টার করে দেখুন অথবা নতুন ছবি/ভিডিওর লিংক যুক্ত করুন।
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="sync-btn" onclick="filterMediaGallery('all')">সব দেখুন</button>
+            <button type="button" class="sync-btn" onclick="filterMediaGallery('photo')">📸 শুধু ছবি</button>
+            <button type="button" class="sync-btn" onclick="filterMediaGallery('video')">🎥 শুধু ভিডিও</button>
+          </div>
+        </div>
+
+        <div id="mediaGalleryGrid" class="three-col-grid"></div>
+
+        <!-- নতুন ছবি বা ভিডিও যুক্ত করার ফর্ম -->
+        <details style="margin-top:18px; background:#fffaf0; border:1px solid #ead7c3; border-radius:12px; padding:14px;">
+          <summary style="font-weight:700; color:#5d190b; cursor:pointer;">➕ নতুন অনুষ্ঠানের ছবি বা ভিডিও গ্যালারিতে যুক্ত করুন</summary>
+          <form id="addMediaForm" style="margin-top:12px;">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="mediaTitle">অনুষ্ঠানের শিরোনাম *</label>
+                <input type="text" id="mediaTitle" placeholder="যেমন: শ্রীমদ্ভাগবত পারায়ণ মহোৎসব" required />
+              </div>
+              <div class="form-group">
+                <label for="mediaType">ধরন *</label>
+                <select id="mediaType" required>
+                  <option value="photo">ছবি (Photo)</option>
+                  <option value="video">ভিডিও (YouTube / MP4 লিংক)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="mediaUrl">ছবি বা ভিডিওর লিংক *</label>
+                <input type="url" id="mediaUrl" placeholder="https://..." required />
+              </div>
+              <div class="form-group">
+                <label for="mediaDate">তারিখ / উপলক্ষ</label>
+                <input type="text" id="mediaDate" placeholder="যেমন: ৩০ নভেম্বর ২০২৬" />
+              </div>
+            </div>
+            <button type="submit" class="submit-btn">📸 গ্যালারিতে যুক্ত করুন</button>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <!-- সকলের মন্তব্য প্রদান করার সিস্টেম -->
+    <section id="comments-section" class="section-block">
+      <div class="section-banner">
+        <h2>💬 সকলের মন্তব্য ও ভক্তিবার্তা</h2>
+        <span>ভক্ত, দর্শনার্থী ও শুভানুধ্যায়ীদের মতামত ও আশীর্বাদ</span>
+      </div>
+
+      <div class="container">
+        <div class="card">
+          <h3 class="card-title">✍️ আপনার মন্তব্য লিখুন</h3>
+          <p class="card-desc">
+            মন্দিরের সেবা, অনুষ্ঠান, পঞ্জিকা বা যেকোনো বিষয়ে আপনার মতামত বা ভক্তিবার্তা লিখে জমা দিন।
+          </p>
+          <form id="visitorCommentForm">
+            <div class="form-group">
+              <label for="commenterName">আপনার নাম *</label>
+              <input type="text" id="commenterName" placeholder="আপনার পূর্ণ নাম" required />
+            </div>
+            <div class="form-group">
+              <label for="commenterAddress">ঠিকানা / শহর</label>
+              <input type="text" id="commenterAddress" placeholder="যেমন: সেনবাগ, নোয়াখালী" />
+            </div>
+            <div class="form-group">
+              <label for="commentText">মন্তব্য / ভক্তিবার্তা *</label>
+              <textarea id="commentText" rows="3" placeholder="আপনার মন্তব্য বা শুভেচ্ছা বার্তা লিখুন..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">💬 মন্তব্য প্রকাশ করুন</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">📜 প্রকাশিত মন্তব্যসমূহ</h3>
+          <p class="card-desc">ভক্ত ও দর্শনার্থীদের সাম্প্রতিক মন্তব্যগুলো নিচে প্রদর্শিত হচ্ছে:</p>
+          <div id="commentsFeedList" style="display:flex; flex-direction:column; gap:12px; max-height:420px; overflow-y:auto;"></div>
         </div>
       </div>
     </section>
@@ -1079,7 +1267,7 @@
       </div>
     </section>
 
-    <!-- সংযোজিত সেকশনসমূহ: প্রধান উপদেষ্টা, পরম আরাধ্য গুরুদেব, প্রতিষ্ঠাতা সেবায়েত, ভূমি দাতাবৃন্দ -->
+    <!-- প্রধান উপদেষ্টা, পরম আরাধ্য গুরুদেব, প্রতিষ্ঠাতা সেবায়েত, ভূমি দাতাবৃন্দ -->
     <section id="chief-advisor" class="section-block">
       <div class="bg-gradient-to-br from-amber-100 via-orange-50 to-amber-200 border-2 border-amber-400 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
         <span class="bg-amber-900 text-amber-50 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block">
@@ -1163,7 +1351,7 @@
       </div>
     </section>
 
-    <!-- গঠনতন্ত্র ও ভবিষ্যৎ/চলমান সেবা প্রকল্প (সংযোজিত) -->
+    <!-- গঠনতন্ত্র ও ভবিষ্যৎ/চলমান সেবা প্রকল্প -->
     <section id="constitution" class="section-block">
       <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-amber-400 text-center">
         <span class="bg-amber-800 text-amber-50 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 inline-block">
@@ -1294,7 +1482,7 @@
         </div>
       </div>
 
-      <!-- নব নির্বাচিত পরিচালনা পর্ষদ (সংযোজিত) -->
+      <!-- নব নির্বাচিত পরিচালনা পর্ষদ -->
       <div id="committee" class="bg-white p-6 sm:p-8 rounded-3xl shadow-lg border-2 border-amber-400 mb-6">
         <h3 class="text-xl sm:text-2xl font-bold text-amber-950 mb-5 text-center border-b-2 border-amber-200 pb-3">
           মন্দিরের নব নির্বাচিত পরিচালনা পর্ষদ (Managing Committee)
@@ -1411,7 +1599,6 @@
             <span class="ticket-badge" id="donationReceiptId">DON-...</span>
           </div>
 
-          <!-- অনুদান রসিদের ভেতরে মনোগ্রাম ও QR বক্স (সংযোজিত) -->
           <div id="donationMonogramQrBox" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; border:1px solid #fcd34d; border-radius:12px; padding:12px; margin-bottom:12px;">
             <div style="display:flex; align-items:center; gap:10px;">
               <img
@@ -1441,7 +1628,7 @@
           </div>
         </div>
 
-        <!-- মোবাইল ফাইন্যান্সিয়াল সার্ভিস, ব্যাংক বিবরণী ও Jotform লিংক (সংযোজিত) -->
+        <!-- মোবাইল ফাইন্যান্সিয়াল সার্ভিস, ব্যাংক বিবরণী ও Jotform লিংক -->
         <div class="w-full bg-amber-50/80 p-6 sm:p-8 rounded-3xl border-2 border-dashed border-amber-400 flex flex-col items-center justify-center mt-8">
           <div class="w-full max-w-xl bg-white p-5 rounded-2xl shadow-sm border border-pink-200 text-center mb-6">
             <h4 class="text-lg font-bold text-pink-600 mb-2">📱 মোবাইল ফাইন্যান্সিয়াল সার্ভিস (MFS)</h4>
@@ -1510,7 +1697,7 @@
       </div>
     </section>
 
-    <!-- আন্তর্জাতিক স্বীকৃতি ও স্বচ্ছতা, মহাত্মাদের প্রশংসাপত্র, উদাত্ত আহ্বান ও ভাগবত উপকরণ (সংযোজিত) -->
+    <!-- আন্তর্জাতিক স্বীকৃতি ও স্বচ্ছতা, মহাত্মাদের প্রশংসাপত্র, উদাত্ত আহ্বান ও ভাগবত উপকরণ -->
     <section id="transparency-section" class="section-block">
       <div class="bg-emerald-950 text-emerald-50 p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-emerald-400">
         <div class="text-center mb-6">
@@ -1656,7 +1843,7 @@
       </div>
     </section>
 
-    <!-- অফিশিয়াল পেজ ও কিউআর কোড হাব (সংযোজিত) -->
+    <!-- অফিশিয়াল পেজ ও কিউআর কোড হাব -->
     <section id="contact-section" class="section-block">
       <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-md border border-amber-200">
         <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-200 pb-3 text-center">
@@ -1704,13 +1891,17 @@
     <div class="mt-1">&copy; ২০২৬ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ। সর্বস্বত্ব সংরক্ষিত।</div>
   </footer>
 
-  <!-- মূল বুকিং, ক্যালেন্ডার, ডোনেশন ও QR কোড স্ক্রিপ্ট -->
+  <!-- মূল বুকিং, ক্যালেন্ডার, অ্যাপ্রুভ, গ্যালারি, মন্তব্য, ডোনেশন ও QR কোড স্ক্রিপ্ট -->
   <script>
     const PORTAL_URL = "https://jagannathsebangan.vercel.app";
     const MONOGRAM_IMG_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
     const FAVICON_IMG_URL = "https://jagannathsebangan.vercel.app/favicon.ico";
 
-    // গুগল অ্যাপস স্ক্রিপ্ট ওয়েব অ্যাপ URL (মূল বুকিং সিস্টেম)
+    // গুগল ক্যালেন্ডার ID (শ্রী শ্রী জগন্নাথ সেবাঙ্গন, সেনবাগ)
+    const SEBANGAN_CALENDAR_ID =
+      "a772e069b143169840148bfc3647160b489ef652b142e1fbbe40a01d36eb0cae@group.calendar.google.com";
+
+    // গুগল অ্যাপস স্ক্রিপ্ট ওয়েব অ্যাপ URL
     const SCRIPT_URL =
       "https://script.google.com/macros/s/AKfycbwR0USa4t-GaBzyjuAodnmjh45P15Rkn-LpJQJaGV9rI1elgZZwqaRbPP-mS_U3MlaV/exec";
 
@@ -1728,6 +1919,7 @@
     let currentMonth = 10; // 0-indexed: 10 = নভেম্বর
     let bookedEventsMap = {}; // { "YYYY-MM-DD": [bookingObj, ...] }
     let selectedDateStr = "";
+    let latestCalendarPrograms = [];
 
     const monthLabelEl = document.getElementById("monthLabel");
     const calendarGridEl = document.getElementById("calendarGrid");
@@ -2039,6 +2231,446 @@
       }
     }
 
+    // গুগল ক্যালেন্ডার প্রোগ্রাম তালিকা, রেড মার্ক, পর্দায় বিস্তারিত তথ্য, টেলিগ্রাম অ্যাপ্রুভ ও হোয়াটসঅ্যাপ কনফার্মেশন
+    const GCAL_FEED_ENDPOINT = `${SCRIPT_URL}?action=calendarEvents&calendarId=${encodeURIComponent(SEBANGAN_CALENDAR_ID)}`;
+    const triggeredAlarmKeys = new Set();
+
+    function playGentleAlarmBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (_) {}
+    }
+
+    function triggerProgramAlarm(program) {
+      const alarmKey = `${program.title || ""}_${program.start || ""}`;
+      if (triggeredAlarmKeys.has(alarmKey)) return;
+      triggeredAlarmKeys.add(alarmKey);
+
+      const msg = `${program.title || "নির্ধারিত প্রোগ্রাম"} (${program.timeText || ""})${program.location ? " — স্থান: " + program.location : ""}`;
+      const banner = document.getElementById("programAlarmBanner");
+      const textEl = document.getElementById("programAlarmText");
+      if (banner && textEl) {
+        textEl.textContent = msg;
+        banner.style.display = "block";
+      }
+
+      playGentleAlarmBeep();
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("🔔 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — প্রোগ্রাম এলার্ম", {
+            body: msg,
+            icon: MONOGRAM_IMG_URL
+          });
+        } catch (_) {}
+      }
+    }
+
+    function openGcalProgramDetail(index) {
+      const prog = latestCalendarPrograms[index];
+      if (!prog) return;
+
+      const modalEl = document.getElementById("gcalProgramDetailModal");
+      const bodyEl = document.getElementById("gcalProgramDetailBody");
+      const actionsEl = document.getElementById("gcalProgramActions");
+      if (!modalEl || !bodyEl || !actionsEl) return;
+
+      const phoneMatch = `${prog.description || ""} ${prog.location || ""}`.match(/(?:\+?880|0)1[3-9]\d{8}/);
+      const targetPhone = prog.phone || (phoneMatch ? phoneMatch[0] : "");
+      const confirmText = [
+        "🌸🚩 ॐ 🚩🌸",
+        "🛕 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন* — কনফার্মেশন বার্তা",
+        `📌 *প্রোগ্রাম:* ${prog.title || "প্রোগ্রাম"}`,
+        `🕒 *সময়:* ${prog.timeText || "-"}`,
+        prog.location ? `📍 *স্থান:* ${prog.location}` : "",
+        prog.description ? `📝 *বিস্তারিত:* ${prog.description}` : "",
+        "✅ আপনার প্রোগ্রামটি *অনুমোদিত (Approved)* হয়েছে।",
+        `🌐 ${PORTAL_URL}`
+      ].filter(Boolean).join("\n");
+
+      bodyEl.innerHTML = `
+        <div style="margin-bottom:6px;">📌 <strong>প্রোগ্রাম / বিষয়:</strong> ${prog.title || "প্রোগ্রাম"}</div>
+        <div style="margin-bottom:6px;">🕒 <strong>তারিখ ও সময়:</strong> ${prog.timeText || "-"}</div>
+        <div style="margin-bottom:6px;">📍 <strong>স্থান:</strong> ${prog.location || "উল্লেখ নেই"}</div>
+        <div style="margin-bottom:6px;">🏷️ <strong>স্ট্যাটাস:</strong> ${prog.approved ? "✅ অ্যাপ্রুভড (Approved)" : "⏳ অনুমোদনের অপেক্ষায়"}</div>
+        <div style="background:#fffaf0; border:1px solid #f3e2c7; border-radius:8px; padding:10px; margin-top:8px;">
+          <strong>বিস্তারিত তথ্য উপাত্ত:</strong><br/>
+          ${prog.description || "কোনো অতিরিক্ত বিবরণ নেই।"}
+        </div>
+      `;
+
+      const waHref = buildWhatsappUrl(targetPhone, confirmText.replace(/\*/g, ""));
+      actionsEl.innerHTML = `
+        <button type="button" class="tg-approve-btn" onclick="approveProgramViaTelegram(${index})">
+          ✈️ টেলিগ্রাম বটে অ্যাপ্রুভ ও হোয়াটসঅ্যাপ মেসেজ পাঠান
+        </button>
+        <a href="${waHref}" target="_blank" rel="noopener" class="wa-send-btn">
+          💬 WhatsApp কনফার্মেশন খুলুন
+        </a>
+      `;
+
+      modalEl.style.display = "block";
+      modalEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function approveProgramViaTelegram(index) {
+      const prog = latestCalendarPrograms[index];
+      if (!prog) return;
+
+      const phoneMatch = `${prog.description || ""} ${prog.location || ""}`.match(/(?:\+?880|0)1[3-9]\d{8}/);
+      const targetPhone = prog.phone || (phoneMatch ? phoneMatch[0] : "");
+      const confirmMsg = [
+        "🌸🚩 ॐ 🚩🌸",
+        "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — কনফার্মেশন মেসেজ",
+        `প্রোগ্রাম: ${prog.title || "প্রোগ্রাম"}`,
+        `সময়: ${prog.timeText || "-"}`,
+        prog.location ? `স্থান: ${prog.location}` : "",
+        prog.description ? `বিবরণ: ${prog.description}` : "",
+        "স্ট্যাটাস: অনুমোদিত (Approved)",
+        `পোর্টাল: ${PORTAL_URL}`
+      ].filter(Boolean).join("\n");
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "approveAndNotifyWhatsapp",
+            channel: "telegram_bot_to_whatsapp",
+            title: prog.title || "প্রোগ্রাম",
+            start: prog.start || "",
+            timeText: prog.timeText || "",
+            location: prog.location || "",
+            description: prog.description || "",
+            whatsappPhone: targetPhone,
+            message: confirmMsg,
+            portalUrl: PORTAL_URL
+          })
+        });
+      } catch (_) {}
+
+      prog.approved = true;
+      renderProgramsAndCheckAlarms(latestCalendarPrograms);
+      openGcalProgramDetail(index);
+
+      if (targetPhone) {
+        window.open(buildWhatsappUrl(targetPhone, confirmMsg), "_blank", "noopener");
+        alert(`✅ টেলিগ্রাম বটে অ্যাপ্রুভ পাঠানো হয়েছে এবং হোয়াটসঅ্যাপ (${targetPhone}) কনফার্মেশন মেসেজ প্রস্তুত করা হয়েছে!`);
+      } else {
+        alert("✅ টেলিগ্রাম বটে অ্যাপ্রুভ বার্তা পাঠানো হয়েছে! (ইভেন্টের বিবরণে কোনো হোয়াটসঅ্যাপ নম্বর না থাকায় সাধারণ WhatsApp শেয়ার লিংক খোলা যাবে।)");
+      }
+    }
+
+    function renderRedMarkDates(programs) {
+      const container = document.getElementById("gcalRedMarkDates");
+      if (!container) return;
+
+      const datedItems = programs
+        .map((p, idx) => ({ ...p, _idx: idx, _dateKey: normalizeDateKey(p.start) }))
+        .filter((p) => p._dateKey);
+
+      if (datedItems.length === 0) {
+        container.innerHTML = `<span style="font-size:0.82rem; color:#7f1d1d;">বর্তমানে ক্যালেন্ডারে কোনো লাল চিহ্নিত ইভেন্ট নেই।</span>`;
+        return;
+      }
+
+      container.innerHTML = datedItems
+        .map(
+          (item) => `
+          <button
+            type="button"
+            onclick="openGcalProgramDetail(${item._idx})"
+            style="background:#dc2626; color:#fff; border:none; border-radius:999px; padding:5px 12px; font-size:0.8rem; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(220,38,38,0.25);"
+          >
+            🔴 ${toBnNumber(item._dateKey)} • ${item.title || "প্রোগ্রাম"}
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    function renderProgramsAndCheckAlarms(programs) {
+      latestCalendarPrograms = Array.isArray(programs) ? programs : [];
+      renderRedMarkDates(latestCalendarPrograms);
+
+      const listEl = document.getElementById("upcomingProgramsList");
+      const statusEl = document.getElementById("gcalAutoSyncStatus");
+      if (!listEl) return;
+
+      const now = Date.now();
+
+      if (latestCalendarPrograms.length === 0) {
+        listEl.innerHTML = `
+          <div style="padding:14px; border-radius:12px; background:#fffaf0; border:1px solid #f3e2c7; font-size:0.9rem;">
+            <strong>📌 তথ্য:</strong> বর্তমানে কোনো তালিকাভুক্ত ব্যক্তিগত নিমন্ত্রণ, ভাগবত পাঠ, পারায়ণ বা মিটিং নেই। গুগল ক্যালেন্ডারে ইভেন্ট যোগ করলে এখানে আপডেট হবে।
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = latestCalendarPrograms
+          .map((p, idx) => {
+            const startMs = p.start ? new Date(p.start).getTime() : NaN;
+            const diffMinutes = !isNaN(startMs) ? Math.round((startMs - now) / 60000) : null;
+
+            if (diffMinutes !== null && diffMinutes <= 15 && diffMinutes >= -5) {
+              triggerProgramAlarm(p);
+            }
+
+            const alarmBadge =
+              diffMinutes !== null && diffMinutes > 0 && diffMinutes <= 60
+                ? `<span style="background:#fef2f2; color:#dc2626; border:1px solid #fca5a5; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:700;">⏰ ${toBnNumber(diffMinutes)} মিনিট পর এলার্ম</span>`
+                : `<span style="background:#fef3c7; color:#5d190b; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:700;">🔴 ${p.approved ? "✅ অ্যাপ্রুভড" : (p.category || "প্রোগ্রাম")}</span>`;
+
+            return `
+              <div onclick="openGcalProgramDetail(${idx})" style="cursor:pointer; background:#fff5f5; border:1.5px solid #fca5a5; border-radius:12px; padding:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+                  <strong style="color:#b91c1c; font-size:0.98rem;">🔴 ${p.title || "প্রোগ্রাম"}</strong>
+                  ${alarmBadge}
+                </div>
+                <div style="font-size:0.84rem; color:#6b5349;">🕒 <strong>সময়:</strong> ${p.timeText || "-"}</div>
+                ${p.location ? `<div style="font-size:0.84rem; color:#6b5349;">📍 <strong>স্থান:</strong> ${p.location}</div>` : ""}
+                ${p.description ? `<div style="font-size:0.86rem; color:#291711; margin-top:6px; background:#fff; padding:8px 10px; border-radius:8px; border:1px solid #fecaca;">${p.description}</div>` : ""}
+                <div style="margin-top:8px; font-size:0.78rem; color:#b91c1c; font-weight:700;">
+                  👆 বিস্তারিত দেখতে ও টেলিগ্রাম অ্যাপ্রুভ/হোয়াটসঅ্যাপ মেসেজ পাঠাতে ক্লিক করুন
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      if (statusEl) {
+        const timeNow = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        statusEl.textContent = `✅ গুগল ক্যালেন্ডার অটো-আপডেট সক্রিয় • সর্বশেষ সিংক: ${timeNow}`;
+      }
+    }
+
+    async function syncGoogleCalendarPrograms() {
+      try {
+        const res = await fetch(`${GCAL_FEED_ENDPOINT}&_t=${Date.now()}`);
+        const data = await res.json();
+        const rawList = Array.isArray(data) ? data : Array.isArray(data.events) ? data.events : [];
+
+        const normalized = rawList.map((ev) => {
+          const startIso = ev.start || ev.startTime || "";
+          const dt = startIso ? new Date(startIso) : null;
+          const timeText = dt && !isNaN(dt.getTime())
+            ? dt.toLocaleString("bn-BD", { dateStyle: "medium", timeStyle: "short" })
+            : (ev.timeText || "");
+          return {
+            title: ev.title || ev.summary || "প্রোগ্রাম",
+            start: startIso,
+            timeText,
+            location: ev.location || "",
+            description: ev.description || "",
+            phone: ev.phone || "",
+            approved: Boolean(ev.approved),
+            category: ev.category || "নিমন্ত্রণ / সেবা / মিটিং"
+          };
+        });
+
+        renderProgramsAndCheckAlarms(normalized);
+      } catch (_) {
+        const statusEl = document.getElementById("gcalAutoSyncStatus");
+        if (statusEl) {
+          statusEl.textContent = "🗓️ গুগল ক্যালেন্ডার এমবেড সক্রিয় (ইভেন্ট যুক্ত হলে ক্যালেন্ডারে দেখাবে)";
+        }
+        const listEl = document.getElementById("upcomingProgramsList");
+        if (listEl && listEl.textContent.includes("লোড হচ্ছে")) {
+          listEl.innerHTML = `
+            <div style="padding:12px; border-radius:12px; background:#fffaf0; border:1px solid #f3e2c7; font-size:0.88rem;">
+              বাম পাশের গুগল ক্যালেন্ডারে আপনার নিমন্ত্রণ, ভাগবত পাঠ, পারায়ণ বা মিটিং সরাসরি দেখা যাচ্ছে। ইভেন্ট তালিকা, রেড মার্ক ও অ্যাপ্রুভ সিস্টেম স্বয়ংক্রিয়ভাবে পুল করতে Google Apps Script-এ <code>action=calendarEvents</code> ও <code>action=approveAndNotifyWhatsapp</code> যুক্ত থাকলে তা এখানে দেখাবে।
+            </div>
+          `;
+        }
+        renderRedMarkDates([]);
+      }
+    }
+
+    // মন্দিরের অনুষ্ঠানের ছবি ও ভিডিও গ্যালারি
+    let templeMediaItems = [
+      {
+        id: "m1",
+        type: "photo",
+        title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও সেবাকুঞ্জ মনোগ্রাম",
+        date: "স্থাপিত: ১৩৮০ বঙ্গাব্দ",
+        url: "https://jagannathsebangan.vercel.app/Tample_logo_192.png"
+      },
+      {
+        id: "m2",
+        type: "photo",
+        title: "মন্দির প্রাঙ্গণ ও মহোৎসব স্মৃতিচিত্র",
+        date: "উত্তর সাহাপুর, সেনবাগ",
+        url: "images/uploads/1000073439.jpg"
+      },
+      {
+        id: "m3",
+        type: "video",
+        title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন অফিশিয়াল ভিডিও চ্যানেল",
+        date: "কীর্তন ও অনুষ্ঠান ভিডিও",
+        url: "https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared"
+      }
+    ];
+
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return "";
+      const watchMatch = url.match(/[?&]v=([^&]+)/);
+      if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+      const shortMatch = url.match(/youtu\.be\/([^?&]+)/);
+      if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+      return "";
+    }
+
+    function filterMediaGallery(filterType = "all") {
+      const grid = document.getElementById("mediaGalleryGrid");
+      if (!grid) return;
+
+      const items = templeMediaItems.filter((item) => filterType === "all" || item.type === filterType);
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="card"><p class="card-desc" style="margin:0;">এই বিভাগে কোনো ছবি বা ভিডিও নেই।</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map((item) => {
+          let mediaHtml = "";
+          if (item.type === "video") {
+            const ytEmbed = getYoutubeEmbedUrl(item.url);
+            if (ytEmbed) {
+              mediaHtml = `<iframe src="${ytEmbed}" style="width:100%; height:200px; border-radius:10px; border:0;" allowfullscreen loading="lazy"></iframe>`;
+            } else if (/\.mp4($|\?)/i.test(item.url)) {
+              mediaHtml = `<video src="${item.url}" controls style="width:100%; height:200px; border-radius:10px; background:#000;"></video>`;
+            } else {
+              mediaHtml = `
+                <div style="height:200px; border-radius:10px; background:#fff7ed; border:1px solid #fed7aa; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; text-align:center;">
+                  <div style="font-size:2rem;">🎥</div>
+                  <div style="font-size:0.85rem; font-weight:700; color:#5d190b; margin-top:6px;">ভিডিও লিংক</div>
+                  <a href="${item.url}" target="_blank" rel="noopener" style="margin-top:8px; background:#dc2626; color:#fff; padding:6px 12px; border-radius:8px; font-size:0.82rem; font-weight:700; text-decoration:none;">▶ ভিডিও দেখুন</a>
+                </div>
+              `;
+            }
+          } else {
+            mediaHtml = `<img src="${item.url}" alt="${item.title}" onerror="this.src='${MONOGRAM_IMG_URL}';" style="width:100%; height:200px; object-fit:cover; border-radius:10px; border:1px solid #ead7c3;" />`;
+          }
+
+          return `
+            <div style="background:#fffaf0; border:1px solid #ead7c3; border-radius:14px; padding:12px;">
+              ${mediaHtml}
+              <div style="margin-top:10px; font-weight:700; color:#5d190b; font-size:0.98rem;">${item.title}</div>
+              <div style="font-size:0.8rem; color:#6b5349; margin-top:2px;">📅 ${item.date || "অনুষ্ঠান সংগ্রহ"} • ${item.type === "video" ? "ভিডিও" : "ছবি"}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("addMediaForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("mediaTitle").value.trim();
+      const type = document.getElementById("mediaType").value;
+      const url = document.getElementById("mediaUrl").value.trim();
+      const date = document.getElementById("mediaDate").value.trim() || "সাম্প্রতিক অনুষ্ঠান";
+
+      templeMediaItems.unshift({
+        id: "m_" + Date.now(),
+        type,
+        title,
+        date,
+        url
+      });
+
+      filterMediaGallery("all");
+      e.target.reset();
+      alert("✅ নতুন ছবি/ভিডিও গ্যালারিতে যুক্ত করা হয়েছে!");
+    });
+
+    // সকলের মন্তব্য প্রদান ও প্রদর্শন সিস্টেম
+    let visitorComments = [
+      {
+        name: "শ্রীবাস চন্দ্র বৈষ্ণব",
+        address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
+        text: "জয় শ্রী রাধে রাধে! শ্রী শ্রী জগন্নাথ সেবাঙ্গনের সকল ভক্তি ও সেবামূলক কার্যক্রম উত্তরোত্তর সমৃদ্ধ হোক।",
+        time: "৩০ নভেম্বর ২০২৬"
+      }
+    ];
+
+    function renderVisitorComments() {
+      const listEl = document.getElementById("commentsFeedList");
+      if (!listEl) return;
+
+      listEl.innerHTML = visitorComments
+        .map(
+          (c) => `
+          <div style="background:#fffaf0; border:1px solid #ead7c3; border-radius:12px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong style="color:#5d190b; font-size:0.95rem;">🙏 ${c.name}</strong>
+              <span style="font-size:0.78rem; color:#6b5349;">${c.time || ""}</span>
+            </div>
+            ${c.address ? `<div style="font-size:0.8rem; color:#6b5349;">📍 ${c.address}</div>` : ""}
+            <div style="margin-top:6px; font-size:0.9rem; color:#291711; background:#fff; padding:8px 10px; border-radius:8px; border:1px solid #f3e2c7;">
+              ${c.text}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("visitorCommentForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("commenterName").value.trim();
+      const address = document.getElementById("commenterAddress").value.trim();
+      const text = document.getElementById("commentText").value.trim();
+      const time = new Date().toLocaleString("bn-BD", { dateStyle: "medium", timeStyle: "short" });
+
+      const newComment = { name, address, text, time };
+      visitorComments.unshift(newComment);
+      renderVisitorComments();
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "addComment",
+            ...newComment,
+            portalUrl: PORTAL_URL
+          })
+        });
+      } catch (_) {}
+
+      e.target.reset();
+      alert("💬 আপনার মন্তব্য সফলভাবে প্রকাশ করা হয়েছে!");
+    });
+
+    document.getElementById("enableAlarmBtn")?.addEventListener("click", async () => {
+      if ("Notification" in window && Notification.permission !== "granted") {
+        await Notification.requestPermission();
+      }
+      playGentleAlarmBeep();
+      alert("🔔 এলার্ম ও নোটিফিকেশন সিস্টেম সক্রিয় করা হয়েছে!");
+    });
+
+    document.getElementById("refreshGcalBtn")?.addEventListener("click", () => {
+      const iframe = document.getElementById("googleCalendarIframe");
+      if (iframe && iframe.src) {
+        iframe.src = iframe.src;
+      }
+      syncGoogleCalendarPrograms();
+    });
+
     document.getElementById("prevMonthBtn").addEventListener("click", () => {
       currentMonth--;
       if (currentMonth < 0) {
@@ -2296,7 +2928,7 @@
       } catch (_) {}
     }
 
-    // কিউআর কোড রেন্ডারার (সংযোজিত হাবের জন্য)
+    // কিউআর কোড রেন্ডারার
     function renderQRCode(elementId, text) {
       const container = document.getElementById(elementId);
       if (!container) return;
@@ -2320,9 +2952,13 @@
     function initPortalWidgets() {
       renderCalendar();
       renderCommittee71();
+      filterMediaGallery("all");
+      renderVisitorComments();
       fetchBookedEvents();
+      syncGoogleCalendarPrograms();
       verifyReceiptFromUrlQuery();
       setInterval(fetchBookedEvents, 30000);
+      setInterval(syncGoogleCalendarPrograms, 120000);
 
       renderQRCode("qrcode-website", "https://jagannathsebangan.blogspot.com/?m=1");
       renderQRCode("qrcode-map", "https://maps.app.goo.gl/eU7NkVTmxmCYjmuL8");
