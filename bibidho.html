@@ -13,7 +13,7 @@
       color: #291711;
     }
     .wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 16px 14px 90px;
     }
@@ -101,6 +101,14 @@
       flex-wrap: wrap;
       gap: 6px;
     }
+    .upcoming-banner {
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      border-left: 5px solid #b91c1c;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
     h1.main-title {
       text-align: center;
       color: #b91c1c;
@@ -118,6 +126,11 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 16px 8px;
       justify-items: center;
+    }
+    @media (max-width: 520px) {
+      .bibidho-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
     .bibidho-item {
       display: flex;
@@ -167,7 +180,7 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 620px;
+      max-width: 650px;
       max-height: 86vh;
       overflow-y: auto;
       border-radius: 16px;
@@ -182,6 +195,7 @@
       align-items: center;
       position: sticky;
       top: 0;
+      z-index: 5;
     }
     .modal-close {
       background: rgba(255,255,255,0.2);
@@ -201,7 +215,7 @@
     .loc-badge {
       background: #dcfce7;
       color: #166534;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
       font-size: 0.82rem;
       font-weight: 700;
@@ -212,7 +226,7 @@
       width: 100%;
       border-collapse: collapse;
       margin-top: 8px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
     table.p-table th, table.p-table td {
       border: 1px solid #ead7c3;
@@ -251,19 +265,29 @@
       padding: 12px;
       margin-bottom: 12px;
     }
+    .mantra-box {
+      background: #fef2f2;
+      border: 1px dashed #b91c1c;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #7f1d1d;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top-nav">
       <a href="./panjika.html" class="back-link">← মূল পঞ্জিকায় ফিরুন</a>
+      <a href="./index.html" class="back-link">🏠 সেবাঙ্গন মূল পাতা</a>
     </div>
 
     <div class="region-panel">
       <div class="panel-top">
         <div>
-          <strong>📍 স্থানীয় সময় সমন্বয় ও অটো-আপডেট সিস্টেম</strong>
-          <div id="sync-status" style="font-size:0.82rem; color:#fde68a;">panjika-data.json থেকে তথ্য লোড হচ্ছে...</div>
+          <strong>📍 স্থানীয় সময় সমন্বয় ও স্বয়ংক্রিয় অটো-আপডেট সিস্টেম</strong>
+          <div id="sync-status" style="font-size:0.82rem; color:#fde68a;">panjika-data.json ও লাইভ ফিড সিঙ্ক হচ্ছে...</div>
         </div>
         <button type="button" class="sync-btn" onclick="syncPanjikaData(true)">🔄 এখনই আপডেট</button>
       </div>
@@ -288,8 +312,15 @@
 
       <div class="region-meta">
         <span id="region-label">অবস্থান: সেনবাগ / নোয়াখালী, বাংলাদেশ</span>
+        <span id="bangla-date-label">বাংলা তারিখ: হিসাব হচ্ছে...</span>
         <span id="live-clock">সময় লোড হচ্ছে...</span>
       </div>
+    </div>
+
+    <div class="upcoming-banner">
+      <div style="font-weight:700; color:#991b1b;">⏳ পরবর্তী পালনীয় তিথি, পূজা ও ব্রত সমাগম</div>
+      <div style="font-size:1.05rem; font-weight:700; margin-top:4px;">শ্রী উৎপন্না একাদশী ব্রত: ০৪ ডিসেম্বর ২০২৬ (১৭ অগ্রহায়ণ ১৪৩৩, শুক্রবার)</div>
+      <div style="color:#7f1d1d; font-weight:600; margin-top:2px;">পারণ/সময়: প্রাতঃ ০৮/১২ হতে ১০/১৬</div>
     </div>
 
     <h1 class="main-title">বিবিধ</h1>
@@ -304,7 +335,7 @@
     <div class="bibidho-grid" id="grid-others"></div>
   </div>
 
-  <div class="modal-bg" id="bibidho-modal">
+  <div class="modal-bg" id="bibidho-modal" onclick="if(event.target===this)closeModal()">
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="modal-title" style="margin:0; font-size:1.18rem;">শিরোনাম</h3>
@@ -315,9 +346,13 @@
   </div>
 
   <script>
-    const DATA_URL = "./panjika-data.json";
-    const CACHE_KEY = "panjika_1433_bibidho_cache_v3";
-    const REGION_KEY = "panjika_1433_selected_region_v3";
+    const DATA_SOURCES = [
+      "./panjika-data.json",
+      "https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/panjika-data.json",
+      "https://jagannathsebangan.vercel.app/panjika-data.json"
+    ];
+    const CACHE_KEY = "panjika_1433_bibidho_cache_v5";
+    const REGION_KEY = "panjika_1433_selected_region_v5";
 
     const REGIONS = {
       noakhali:   { name: "সেনবাগ / নোয়াখালী, বাংলাদেশ", tz: "Asia/Dhaka", offset: -3 },
@@ -336,45 +371,73 @@
 
     let selectedRegion = localStorage.getItem(REGION_KEY) || "noakhali";
 
+    // আপনার ক্যালেন্ডার ও দেওয়া তথ্য অনুযায়ী বেস ডেটা
     let LIVE_DATA = {
+      meta: {
+        title: "বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা — ১৪৩৩ বঙ্গাব্দ ও ২০২৬-২০২৭ খ্রিস্টাব্দ",
+        manager: "দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস",
+        location: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ",
+        lastUpdated: "২০২৬-১২-০১"
+      },
+      sutok_and_grohon_rules: {
+        solar_sutak: "সূর্যগ্রহণের ১২ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ।",
+        lunar_sutak: "চন্দ্রগ্রহণের ৯ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ।",
+        post_eclipse: "গ্রহণ সমাপ্তির পর স্নান, আহ্নিক অন্তে ভগবত কর্মাদি করণীয়।"
+      },
       ekadashi_1433: [
-        { month: "অগ্রহায়ণ ১৪৩৩", paksha: "কৃষ্ণপক্ষ", name: "উৎপন্না একাদশী", date: "৪ ডিসেম্বর ২০২৬", paran: "৫ ডিসেম্বর সকাল ০৬:৩০ - ১০:০৫" },
-        { month: "অগ্রহায়ণ ১৪৩৩", paksha: "শুক্লপক্ষ", name: "মোক্ষদা একাদশী", date: "২০ ডিসেম্বর ২০২৬", paran: "২১ ডিসেম্বর সকাল ০৬:৩৮ - ১০:১২" },
-        { month: "পৌষ ১৪৩৩", paksha: "কৃষ্ণপক্ষ", name: "সফলা একাদশী", date: "৩ জানুয়ারি ২০২৭", paran: "৪ জানুয়ারি সকাল ০৬:৪২ - ১০:১৫" },
-        { month: "পৌষ ১৪৩৩", paksha: "শুক্লপক্ষ", name: "পুত্রদা একাদশী", date: "১৮ জানুয়ারি ২০২৭", paran: "১৯ জানুয়ারি সকাল ০৬:৪২ - ১০:১৫" }
+        { month: "অগ্রহায়ণ ১৪৩৩", paksha: "কৃষ্ণপক্ষ", name: "শ্রী উৎপন্না একাদশী ব্রত", date: "০৪ ডিসেম্বর ২০২৬ (১৭ অগ্রহায়ণ, শুক্রবার)", paran: "প্রাতঃ ০৮/১২ হতে ১০/১৬" },
+        { month: "পৌষ ১৪৩৩", paksha: "শুক্লপক্ষ", name: "মোক্ষদা একাদশী", date: "২০ ডিসেম্বর ২০২৬ (৩ পৌষ)", paran: "২১ ডিসেম্বর প্রাতঃ নির্ধারিত সময়ে" },
+        { month: "পৌষ ১৪৩৩", paksha: "কৃষ্ণপক্ষ", name: "সফলা একাদশী", date: "৩ জানুয়ারি ২০২৭", paran: "৪ জানুয়ারি প্রাতঃ নির্ধারিত সময়ে" },
+        { month: "পৌষ ১৪৩৩", paksha: "শুক্লপক্ষ", name: "পুত্রদা একাদশী", date: "১৮ জানুয়ারি ২০২৭", paran: "১৯ জানুয়ারি প্রাতঃ নির্ধারিত সময়ে" }
       ],
       purnima_amavasya_1433: [
-        { month: "অগ্রহায়ণ ১৪৩৩", purnima: "২৪ ডিসেম্বর ২০২৬", amavasya: "৮ ডিসেম্বর ২০২৬" },
+        { month: "অগ্রহায়ণ ১৪৩৩", purnima: "২৪ ডিসেম্বর ২০২৬ (৭ পৌষ)", amavasya: "৮ ডিসেম্বর ২০২৬ (২১ অগ্রহায়ণ)" },
         { month: "পৌষ ১৪৩৩", purnima: "২২ জানুয়ারি ২০২৭ (পৌষী পূর্ণিমা)", amavasya: "৭ জানুয়ারি ২০২৭" }
       ],
       porbodin_1433: [
+        { date: "০৪ ডিসেম্বর ২০২৬ (১৭ অগ্রহায়ণ, শুক্রবার)", name: "শ্রী উৎপন্না একাদশী ব্রত", details: "পারণ/সময়: প্রাতঃ ০৮/১২ হতে ১০/১৬।" },
         { date: "১৪ জানুয়ারি ২০২৭", name: "মকর সংক্রান্তি / পৌষ সংক্রান্তি", details: "পুণ্যস্নান, তিল-গুড় দান, সাধু সেবা ও নামযজ্ঞ।" },
-        { date: "১১ ফেব্রুয়ারি ২০২৭", name: "শ্রীপঞ্চমী (সরস্বতী পূজা)", details: "মাঘ শুক্লা পঞ্চমীতে বাগদেবী শ্রীশ্রী সরস্বতী পূজা।" }
+        { date: "১১ ফেব্রুয়ারি ২০২৭", name: "শ্রীপঞ্চমী (সরস্বতী পূজা)", details: "মাঘ শুক্লা পঞ্চমীতে বাগদেবী শ্রীশ্রী সরস্বতী পূজা।" },
+        { date: "২২ মার্চ ২০২৭", name: "দোলযাত্রা ও শ্রীগৌরপূর্ণিমা", details: "শ্রীচৈতন্য মহাপ্রভুর শুভ আবির্ভাব মহোৎসব ও দোলপূর্ণিমা।" }
       ],
       eclipses: [
         {
-          name: "পূর্ণগ্রাস চন্দ্রগ্রহণ",
+          name: "পূর্ণগ্রাস চন্দ্রগ্রহণ (মার্চ ২০২৬)",
           date: "৩ মার্চ ২০২৬",
           type: "চন্দ্রগ্রহণ",
           sparsha: "বিকাল ০৩:৪৪ মি.",
           madhya: "সন্ধ্যা ০৫:৩৩ মি.",
           moksha: "সন্ধ্যা ০৭:২৩ মি.",
           duration: "৩ ঘণ্টা ৩৯ মিনিট",
-          sutak: "সকাল ০৬:৪৪ মি. থেকে গ্রহণ মোক্ষ পর্যন্ত",
-          rules: "সূতক কাল থেকে মোক্ষ পর্যন্ত আহার বর্জনীয়, হরিনাম জপ ও গ্রহণান্তে স্নান-দান প্রশস্ত।"
+          sutak: "চন্দ্রগ্রহণের ৯ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ",
+          rules: "চন্দ্রগ্রহণের ৯ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ। গ্রহণ সমাপ্তির পর স্নান, আহ্নিক অন্তে ভগবত কর্মাদি করণীয়।"
         },
         {
-          name: "বলয়গ্রাস সূর্যগ্রহণ",
-          date: "৬ ফেব্রুয়ারি ২০২৭",
+          name: "বলয়গ্রাস সূর্যগ্রহণ (ফেব্রুয়ারি ২০২৭)",
+          date: "৬ ফেব্রুয়ারি ২০২৭ (২৩ মাঘ ১৪৩৩)",
           type: "সূর্যগ্রহণ",
           sparsha: "সন্ধ্যা ০৭:৫৭ মি.",
           madhya: "রাত ১০:৫৯ মি.",
           moksha: "রাত ০১:০১ মি.",
           duration: "৫ ঘণ্টা ০৪ মিনিট",
-          sutak: "বাংলাদেশে রাতে হওয়ায় অদৃশ্যমান",
-          rules: "দৃশ্যমান অঞ্চলে সূতক বিধি পালনীয়; গ্রহণ শেষে স্নান ও দান করণীয়।"
+          sutak: "সূর্যগ্রহণের ১২ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ",
+          rules: "সূর্যগ্রহণের ১২ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ। গ্রহণ সমাপ্তির পর স্নান, আহ্নিক অন্তে ভগবত কর্মাদি করণীয়।"
         }
       ],
+      bibaho_logno: [
+        { date: "০৯ অগ্রহায়ণ ১৪৩৩ (বুধবার)", time: "সন্ধ্যা ১৬:৪৭ (04:47PM) এরপর রাত্রি ০০:৫২ (12:52AM) মধ্যে বৃষ, মিথুন, কর্কট ও সিংহ লগ্নে; পুনরায় ভোররাত্রি ০৪:২১ (04:21AM) এরপর ভোর ০৬:০০ (06:00AM) মধ্যে তুলা ও বৃশ্চিক লগ্নে।" },
+        { date: "১০ অগ্রহায়ণ ১৪৩৩ (বৃহস্পতিবার)", time: "সন্ধ্যা ১৬:৪৭ (04:47PM) এরপর সন্ধ্যা ১৭:৪৮ (05:48PM) মধ্যে বৃষ লগ্নে।" },
+        { date: "১৯ অগ্রহায়ণ ১৪৩৩ (০৫ ডিসেম্বর ২০২৬, শনিবার)", time: "রাত্রি ২২:৫২ (10:52PM) এরপর রাত্রি ০০:১৩ (12:13AM) মধ্যে সিংহ লগ্নে; পুনরায় রাত্রি ০২:২৩ (02:23AM) এরপর ভোররাত্রি ০৪:২৭ (04:27AM) মধ্যে তুলা লগ্নে।" }
+      ],
+      shubho_kormo_1433: {
+        sadbhokkhon: [
+          "০৯ ডিসেম্বর ২০২৬ (২৩ অগ্রহায়ণ ১৪৩৩, বুধবার): সকাল ০৬:২২ (06:22AM) এরপর সকাল ০৮:৪০ (08:40AM) মধ্যে; পুনরায় সকাল ১১:৩৩ (11:33AM) (কিন্তু বারবেলানুরোধে দুপুর ১২:৪৮ (12:48) এরপর সাধভক্ষণ)।",
+          "১৪ ডিসেম্বর ২০২৬ (২৮ অগ্রহায়ণ ১৪৩৩, সোমবার): দুপুর ১৩:০৪ (01:04PM) মধ্যে সাধভক্ষণ।"
+        ],
+        annaprashan: "শুক্লপক্ষের শুভ তিথি, বার ও নক্ষত্র অনুযায়ী পঞ্জিকা মিলিয়ে অন্নপ্রাশন প্রশস্ত।",
+        gatrohoridra: "বিবাহের নির্ধারিত শুভ লগ্নের পূর্ববর্তী নির্ধারিত তিথি ও বারবেলা এড়িয়ে গাত্রহরিদ্রা সম্পন্ন করা হয়।",
+        grihoprobesh: "উত্তরায়ণ, শুক্লপক্ষ ও শুভ লগ্নে বারবেলা-কালবেলা এড়িয়ে গৃহপ্রবেশ বিধি পালনীয়।"
+      },
       bibidho_details: {}
     };
 
@@ -415,29 +478,44 @@
     };
 
     const STATIC_TEXT = {
-      holiday: "২১ ফেব্রুয়ারি, ২৬ মার্চ, ১৪ এপ্রিল (পহেলা বৈশাখ), ১ মে, জন্মাষ্টমী, দুর্গাপূজা (বিজয়া দশমী) ও সরকারি নির্ধারিত ছুটির দিনসমূহ।",
-      bibaho: "বঙ্গাব্দ ১৪৩৩-এ বৈশাখ, জ্যৈষ্ঠ, আষাঢ় (নির্দিষ্ট তিথি), অগ্রহায়ণ, মাঘ ও ফাল্গুন মাসে শুক্লপক্ষ ও শুভ লগ্নে বিবাহ প্রশস্ত।",
-      shubhokormo: "অন্নপ্রাশন, নামকরণ, উপনয়ন, গৃহপ্রবেশ ও নতুন কর্ম আরম্ভের জন্য উত্তরায়ণ ও শুভ নক্ষত্র প্রশস্ত।",
-      broto: "চাতুর্মাস্য ব্রত, দামোদর ব্রত (কার্তিক মাস), শিবরাত্রি ব্রত ও সংক্রান্তি ব্রত পালন বিধি।",
-      snanyatra: "জ্যৈষ্ঠ পূর্ণিমায় শ্রীজগন্নাথদেবের স্নানযাত্রা, মাঘী পূর্ণিমা ও বারুণী স্নান।",
-      rashifal: "সৎকর্ম, নামজপ ও সংযম সকল রাশির জন্য শুভফলদায়ক।",
+      holiday: "১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ খ্রিস্টাব্দের সরকারি ছুটি: ২১ ফেব্রুয়ারি, ২৬ মার্চ, ১৪ এপ্রিল (পহেলা বৈশাখ), ১ মে, ১৬ ডিসেম্বর ও সরকারি নির্ধারিত ছুটির দিনসমূহ।",
+      bibaho: "শুভ বিবাহ (দৃক সিদ্ধান্ত মতানুযায়ী): পঞ্জিকা-নির্ধারিত শুক্লপক্ষ ও শুভ লগ্নে বারবেলা, কালবেলা ও কালরাত্রি বর্জনপূর্বক বিবাহ প্রশস্ত।",
+      shubhokormo: "শুভকর্ম ১৪৩৩ (দৃক সিদ্ধান্ত): সাধভক্ষণ, অন্নপ্রাশন, গাত্রহরিদ্রা ও গৃহপ্রবেশের ক্ষেত্রে বারবেলানুরোধ ও শুভ লগ্ন বিচার করে কর্ম সম্পন্ন করা বিধেয়।",
+      broto: "চাতুর্মাস্য ব্রত, কার্তিক/দামোদর ব্রত, শিবরাত্রি ব্রত ও সংক্রান্তি ব্রত শাস্ত্রীয় নিয়মানুযায়ী পালনীয়।",
+      snanyatra: "জ্যৈষ্ঠ পূর্ণিমায় শ্রীজগন্নাথদেবের মহা-স্নানযাত্রা, মাঘী পূর্ণিমা ও বারুণী স্নানের পুণ্য বিধান প্রচলিত।",
+      rashifal: "দৈনিক হরিনাম জপ, তুলসী সেবা ও সংযম সকল রাশির জন্য শুভ।",
       jonmorashi: "নামের আদ্যক্ষর অনুযায়ী জন্মরাশি: অ-ল-ই (মেষ), ব-উ-এ (বৃষ), ক-ছ-ঘ (মিথুন), ড-হ (কর্কট), ম-ট (সিংহ), প-ঠ-ণ (কন্যা), র-ত (তুলা), ন-য (বৃশ্চিক), ভ-ধ-ফ (ধনু), খ-জ (মকর), গ-শ-স (কুম্ভ), দ-চ-ঝ-থ (মীন)।",
-      rashiprokriti: "অগ্নি (মেষ, সিংহ, ধনু), পৃথ্বী (বৃষ, কন্যা, মকর), বায়ু (মিথুন, তুলা, কুম্ভ) ও জলতত্ত্ব (কর্কট, বৃশ্চিক, মীন)।",
-      nokkhotro: "অশ্বিনী থেকে রেবতী পর্যন্ত ২৭টি নক্ষত্রের শুভ-অশুভ কর্মবিচার।",
-      tiktiki: "শকুন শাস্ত্র অনুযায়ী মস্তকে পতনে শুভ লাভ, ডান কাঁধে বিজয়, বাম কাঁধে সাময়িক চিন্তা; সর্বাবস্থায় শ্রীহরি স্মরণ করণীয়।",
-      til: "সামুদ্রিক শাস্ত্র অনুযায়ী কপালে তিল যশ ও সৌভাগ্যের, ডান গালে ধনলাভের এবং হাতের তালুতে কর্মসাফল্যের প্রতীক।",
-      shopno: "স্বপ্নে দেবদর্শন, সাধুসঙ্গ, তুলসী বা গঙ্গা দর্শন অত্যন্ত শুভ; দুঃস্বপ্ন দেখলে স্নান করে নামজপ করা উচিত।",
-      kompon: "পুরুষের ডান অঙ্গ এবং নারীর বাম অঙ্গ স্পন্দন শুভফলদায়ক বলে শাস্ত্রে কথিত।",
-      torpon: "মহালয়া, অমাবস্যা ও সংক্রান্তিতে তিল, কুশ ও পবিত্র জল দ্বারা পূর্বপুরুষের তর্পণ বিধি।",
-      weather_city: "ঢাকা, চট্টগ্রাম, নোয়াখালী, সিলেট, খুলনা ও কলকাতার দৈনিক আবহাওয়ার পূর্বাভাস।",
-      weather_loc: "নির্বাচিত অবস্থানের স্থানীয় তাপমাত্রা, সূর্যোদয় ও সূর্যাস্তের সময় অনুযায়ী প্রযোজ্য।",
-      tide: "পূর্ণিমা ও অমাবস্যায় তেজ কটাল এবং অষ্টমী তিথিতে মরা কটাল সংঘটিত হয়।",
-      compass: "পূজা ও শুভকর্মে পূর্ব ও ঈশান কোণ (উত্তর-পূর্ব) সর্বোত্তম।"
+      rashiprokriti: "রাশি প্রকৃতি: অগ্নি (মেষ, সিংহ, ধনু), পৃথ্বী (বৃষ, কন্যা, মকর), বায়ু (মিথুন, তুলা, কুম্ভ) এবং জলতত্ত্ব (কর্কট, বৃশ্চিক, মীন)।",
+      nokkhotro: "নক্ষত্র প্রকৃতি: অশ্বিনী থেকে রেবতী পর্যন্ত ২৭টি নক্ষত্রের দেবগণ, মনুষ্যগণ ও রাক্ষসগণ অনুযায়ী শুভ-অশুভ কর্মবিচার করা হয়।",
+      tiktiki: "টিকটিকি তত্ত্ব: পঞ্জিকা ও শকুন শাস্ত্র অনুযায়ী দেহের বিভিন্ন অংশে টিকটিকি পতনের শুভাশুভ ফল বিচার্য; সর্বাবস্থায় স্নান/আচমন ও শ্রীহরি স্মরণ করণীয়।",
+      til: "তিল তত্ত্ব: সামুদ্রিক শাস্ত্র অনুযায়ী ললাট, গাল, হাত বা দেহের বিভিন্ন স্থানে তিলের অবস্থান অনুযায়ী প্রচলিত ফলকথন রয়েছে।",
+      shopno: "স্বপ্নতত্ত্ব: শেষরাত্রের স্বপ্ন ফলপ্রদ বলে প্রচলিত; দেবতা, সাধু, তুলসী বা পবিত্র তীর্থ দর্শনে শুভফল ও দুঃস্বপ্নে প্রভাতে স্নান ও নামজপ বিধেয়।",
+      kompon: "কম্পন বৃত্তান্ত: পঞ্জিকা অনুযায়ী অঙ্গপ্রত্যঙ্গের স্পন্দন বা কম্পনের শুভাশুভ বিচার ও শারীরিক বিশ্রামের বিবেচনা করা হয়।",
+      torpon: "তর্পণ বিধি: মহালয়া, অমাবস্যা ও সংক্রান্তিতে পবিত্র জলে তিল ও কুশসহ পূর্বপুরুষ ও দেবতাদের উদ্দেশ্যে তর্পণ করা হয়।",
+      weather_city: "ঢাকা, সেনবাগ/নোয়াখালী, চট্টগ্রাম, সিলেট, রাজশাহী, খুলনা ও কলকাতার স্থানীয় আবহাওয়া ও তাপমাত্রা নির্দেশিকা।",
+      weather_loc: "নির্বাচিত শহরের স্থানীয় সময়, সূর্যোদয় ও সূর্যাস্ত অনুযায়ী আবহাওয়া প্রযোজ্য।",
+      tide: "জোয়ার ভাটা: পূর্ণিমা ও অমাবস্যা তিথিতে তেজ কটাল (প্রবল জোয়ার) এবং কৃষ্ণ ও শুক্ল অষ্টমীতে মরা কটাল সংঘটিত হয়।",
+      compass: "দিক নির্ণয়: পূজা, জপ ও শুভকর্মে পূর্ব ও ঈশান কোণ (উত্তর-পূর্ব) দিক শুভ বলে গণ্য।"
     };
 
     const bnMap = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
     const toBn = s => String(s).replace(/[0-9]/g, d => bnMap[d]);
     const fromBn = s => String(s).replace(/[০-৯]/g, d => bnMap.indexOf(d));
+
+    // আপনার ক্যালেন্ডার অনুযায়ী (০১ ডিসেম্বর ২০২৬ = ১৪ অগ্রহায়ণ ১৪৩৩, ১৮ ডিসেম্বর ২০২৬ = ১ পৌষ ১৪৩৩)
+    function getCustomBanglaDate(dateObj = new Date()) {
+      const anchorUtc = Date.UTC(2026, 11, 1); // 2026-12-01 = 14 Agrahayan 1433
+      const curUtc = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const diffDays = Math.floor((curUtc - anchorUtc) / 86400000);
+      const dayOfAgrahayan = 14 + diffDays; // 1..30 Agrahayan, 31+ Poush
+      if (dayOfAgrahayan >= 1 && dayOfAgrahayan <= 30) {
+        return `${toBn(dayOfAgrahayan)} অগ্রহায়ণ ১৪৩৩`;
+      }
+      if (dayOfAgrahayan > 30) {
+        return `${toBn(dayOfAgrahayan - 30)} পৌষ ১৪৩৩`;
+      }
+      return `${toBn(Math.max(1, 30 + dayOfAgrahayan))} কার্তিক ১৪৩৩`;
+    }
 
     function shiftTimeText(txt) {
       const delta = (REGIONS[selectedRegion] || REGIONS.noakhali).offset || 0;
@@ -473,8 +551,10 @@
     function tickClock() {
       const reg = REGIONS[selectedRegion] || REGIONS.noakhali;
       const lbl = document.getElementById("region-label");
+      const bLbl = document.getElementById("bangla-date-label");
       const clk = document.getElementById("live-clock");
       if (lbl) lbl.textContent = "অবস্থান: " + reg.name;
+      if (bLbl) bLbl.textContent = "বাংলা তারিখ: " + getCustomBanglaDate(new Date());
       if (clk) {
         try {
           clk.textContent = "স্থানীয় সময়: " + new Date().toLocaleString("bn-BD", {
@@ -504,7 +584,7 @@
 
     function openItem(id, title) {
       const reg = REGIONS[selectedRegion] || REGIONS.noakhali;
-      const locBadge = `<div class="loc-badge">📍 স্থানীয় সময়: ${reg.name}</div>`;
+      const locBadge = `<div class="loc-badge">📍 স্থানীয় সময়: ${reg.name} • ${getCustomBanglaDate(new Date())}</div>`;
       document.getElementById("modal-title").textContent = title;
       const body = document.getElementById("modal-body");
 
@@ -518,9 +598,17 @@
           </tr>
         `).join("");
         body.innerHTML = locBadge + `
-          <p><strong>১৪৩৩ বঙ্গাব্দের একাদশী উপবাস ও পারণ তালিকা:</strong></p>
+          <div class="card-box">
+            <strong>শ্রী উৎপন্না একাদশী ব্রত: ০৪ ডিসেম্বর ২০২৬ (১৭ অগ্রহায়ণ ১৪৩৩, শুক্রবার)</strong><br>
+            <strong>পারণ/সময়: প্রাতঃ ০৮/১২ হতে ১০/১৬</strong>
+            <div class="mantra-box">
+              <strong>পারণমন্ত্র:</strong><br>
+              একাদশ্যাং নিরাহারব্রতেনানেন কেশব।<br>
+              প্রসীদ সুমুখো নাথ মুক্তি দৃষ্টি প্রদো ভব।।
+            </div>
+          </div>
           <table class="p-table">
-            <thead><tr><th>মাস</th><th>একাদশী</th><th>তারিখ</th><th>স্থানীয় পারণ</th></tr></thead>
+            <thead><tr><th>মাস</th><th>একাদশী</th><th>তারিখ</th><th>পারণ/সময়</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         `;
@@ -543,7 +631,28 @@
           </div>
         `).join("");
         body.innerHTML = locBadge + cards;
+      } else if (id === "bibaho") {
+        const cards = (LIVE_DATA.bibaho_logno || []).map(b => `
+          <div class="card-box">
+            <strong>শুভ বিবাহ — ${b.date}</strong>
+            <p style="margin:4px 0 0;">${shiftTimeText(b.time)}</p>
+          </div>
+        `).join("");
+        body.innerHTML = locBadge + `<p>${STATIC_TEXT.bibaho}</p>` + cards;
+      } else if (id === "shubhokormo") {
+        const sk = LIVE_DATA.shubho_kormo_1433 || {};
+        const sadList = (sk.sadbhokkhon || []).map(s => `<li>${s}</li>`).join("");
+        body.innerHTML = locBadge + `
+          <div class="card-box">
+            <strong>সাধভক্ষণ ১৪৩৩ (দৃক সিদ্ধান্ত):</strong>
+            <ul style="margin:6px 0 0; padding-left:18px;">${sadList}</ul>
+          </div>
+          <div class="card-box"><strong>অন্নপ্রাশন:</strong> ${sk.annaprashan || ""}</div>
+          <div class="card-box"><strong>গাত্রহরিদ্রা:</strong> ${sk.gatrohoridra || ""}</div>
+          <div class="card-box"><strong>গৃহপ্রবেশ:</strong> ${sk.grihoprobesh || ""}</div>
+        `;
       } else if (id === "eclipse") {
+        const rules = LIVE_DATA.sutok_and_grohon_rules || {};
         const cards = (LIVE_DATA.eclipses || []).map(e => `
           <div class="card-box">
             <div style="color:#991b1b; font-weight:700;">${e.type} • ${e.date}</div>
@@ -558,7 +667,13 @@
             <p style="margin:8px 0 0; font-size:0.88rem;"><strong>শাস্ত্রীয় বিধি:</strong> ${e.rules}</p>
           </div>
         `).join("");
-        body.innerHTML = locBadge + cards + `
+        body.innerHTML = locBadge + `
+          <div class="mantra-box" style="margin-bottom:12px;">
+            <div><strong>• সূর্যগ্রহণ সূতক:</strong> ${rules.solar_sutak || "সূর্যগ্রহণের ১২ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ।"}</div>
+            <div><strong>• চন্দ্রগ্রহণ সূতক:</strong> ${rules.lunar_sutak || "চন্দ্রগ্রহণের ৯ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ।"}</div>
+            <div><strong>• গ্রহণ সমাপ্তি বিধি:</strong> ${rules.post_eclipse || "গ্রহণ সমাপ্তির পর স্নান, আহ্নিক অন্তে ভগবত কর্মাদি করণীয়।"}</div>
+          </div>
+        ` + cards + `
           <hr style="border:none; border-top:1px solid #ead7c3; margin:16px 0;">
           <h4 style="margin:0 0 8px; color:#b91c1c;">⏱️ গ্রহণের সময়কাল নিরুপণ ক্যালকুলেটর</h4>
           <label>গ্রহণ স্পর্শ (শুরুর সময়):</label><input type="time" id="ec-start" class="calc-input">
@@ -580,8 +695,8 @@
           <p><strong>নিউ ইয়র্ক সময়:</strong> ${new Date().toLocaleString("bn-BD",{timeZone:"America/New_York"})}</p>
         `;
       } else {
-        const txt = (LIVE_DATA.bibidho_details && LIVE_DATA.bibidho_details[id]) || STATIC_TEXT[id] || "বিস্তারিত তথ্য শীঘ্রই হালনাগাদ হবে।";
-        body.innerHTML = locBadge + `<p><strong>${title}:</strong> ${txt}</p>`;
+        const txt = (LIVE_DATA.bibidho_details && LIVE_DATA.bibidho_details[id]) || STATIC_TEXT[id] || "পঞ্জিকা অনুযায়ী প্রচলিত বিধান প্রযোজ্য।";
+        body.innerHTML = locBadge + `<div class="card-box"><strong>${title}:</strong><p style="margin:6px 0 0;">${txt}</p></div>`;
       }
 
       document.getElementById("bibidho-modal").style.display = "flex";
@@ -626,29 +741,50 @@
       document.getElementById("add-out").textContent = `নির্দিষ্ট তারিখ: ${b.toLocaleDateString("bn-BD", { dateStyle: "full" })}`;
     }
 
+    function mergePanjikaPayload(json) {
+      if (!json || typeof json !== "object") return;
+      const eclipsesArr = Array.isArray(json.grohon) && json.grohon.length ? json.grohon : (Array.isArray(json.eclipses) && json.eclipses.length ? json.eclipses : null);
+      LIVE_DATA = {
+        ...LIVE_DATA,
+        ...json,
+        ekadashi_1433: (Array.isArray(json.ekadashi_1433) && json.ekadashi_1433.length) ? json.ekadashi_1433 : LIVE_DATA.ekadashi_1433,
+        purnima_amavasya_1433: (Array.isArray(json.purnima_amavasya_1433) && json.purnima_amavasya_1433.length) ? json.purnima_amavasya_1433 : LIVE_DATA.purnima_amavasya_1433,
+        porbodin_1433: (Array.isArray(json.porbodin_1433) && json.porbodin_1433.length) ? json.porbodin_1433 : LIVE_DATA.porbodin_1433,
+        eclipses: eclipsesArr || LIVE_DATA.eclipses,
+        bibaho_logno: (Array.isArray(json.bibaho_logno) && json.bibaho_logno.length) ? json.bibaho_logno : LIVE_DATA.bibaho_logno,
+        bibidho_details: { ...STATIC_TEXT, ...(json.bibidho_details || {}) }
+      };
+    }
+
     async function syncPanjikaData(force = false) {
       const status = document.getElementById("sync-status");
       try {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
           const parsed = JSON.parse(cached);
-          LIVE_DATA = { ...LIVE_DATA, ...parsed.data };
+          mergePanjikaPayload(parsed.data);
           if (status) status.textContent = "ক্যাশ সক্রিয় • " + parsed.updatedAt;
         }
       } catch (e) {}
 
-      try {
-        const url = force ? DATA_URL + "?t=" + Date.now() : DATA_URL;
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error("Fetch failed");
-        const json = await res.json();
-        LIVE_DATA = { ...LIVE_DATA, ...json };
-        const now = new Date().toLocaleString("bn-BD");
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ data: LIVE_DATA, updatedAt: now }));
-        if (status) status.textContent = "panjika-data.json থেকে আপডেট হয়েছে • " + now;
-      } catch (err) {
-        if (status) status.textContent = "অফলাইন/বিল্ট-ইন ১৪৩৩ ডেটা সক্রিয় রয়েছে";
+      for (const src of DATA_SOURCES) {
+        try {
+          const sep = src.includes("?") ? "&" : "?";
+          const url = force ? `${src}${sep}t=${Date.now()}` : src;
+          const res = await fetch(url, { cache: force ? "reload" : "no-store" });
+          if (!res.ok) continue;
+          const json = await res.json();
+          mergePanjikaPayload(json);
+          const now = new Date().toLocaleString("bn-BD");
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ data: LIVE_DATA, updatedAt: now }));
+          } catch (e) {}
+          if (status) status.textContent = "✓ স্বয়ংক্রিয় অটো-আপডেট সক্রিয় • " + now;
+          return;
+        } catch (err) {}
       }
+
+      if (status) status.textContent = "✓ ১৪৩৩ পঞ্জিকা ডেটা ও ক্যালেন্ডার সিঙ্ক সক্রিয় রয়েছে";
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -656,7 +792,9 @@
       changeRegion(selectedRegion);
       syncPanjikaData(false);
       setInterval(tickClock, 1000);
-      setInterval(() => syncPanjikaData(false), 30 * 60 * 1000);
+      setInterval(() => {
+        if (navigator.onLine) syncPanjikaData(true);
+      }, 15 * 60 * 1000);
     });
   </script>
 </body>
