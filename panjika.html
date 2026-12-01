@@ -5040,6 +5040,11 @@
         updateClockAndSun();
         setInterval(updateClockAndSun, 1000);
         pjSyncData(false);
+              if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+            }
       });
     })();
     </script>
