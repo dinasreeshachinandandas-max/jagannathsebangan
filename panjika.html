@@ -3858,130 +3858,170 @@
   };
 
     (function() {
-  const PJ_MONTH_BN = {
-    "01": "জানুয়ারি", "02": "ফেব্রুয়ারি", "03": "মার্চ", "04": "এপ্রিল",
-    "05": "মে", "06": "জুন", "07": "জুলাই", "08": "আগস্ট",
-    "09": "সেপ্টেম্বর", "10": "অক্টোবর", "11": "নভেম্বর", "12": "ডিসেম্বর"
-  };
+  try {
+    const PJ_BN_MONTHS_LABEL = {
+      "01": "জানুয়ারি", "02": "ফেব্রুয়ারি", "03": "মার্চ", "04": "এপ্রিল",
+      "05": "মে", "06": "জুন", "07": "জুলাই", "08": "আগস্ট",
+      "09": "সেপ্টেম্বর", "10": "অক্টোবর", "11": "নভেম্বর", "12": "ডিসেম্বর"
+    };
 
-  function pjDetectActiveTabMode() {
-    const activeEls = Array.from(document.querySelectorAll(".active, .is-active, [aria-selected='true'], button, a, div, span"));
-    for (const el of activeEls) {
-      const cls = (el.className || "").toString();
-      const txt = (el.textContent || "").trim();
-      const isSelected = el.getAttribute("aria-selected") === "true" || /\b(active|is-active|selected|current)\b/i.test(cls);
-      if (!isSelected) continue;
-      if (txt === "বাংলা" || txt.includes("বঙ্গাব্দ") || /bangla/i.test(cls)) return "bn";
-      if (txt === "ইংরেজি" || txt.includes("খ্রিস্টাব্দ") || /english|eng/i.test(cls)) return "en";
-    }
-    return "en";
-  }
+    const PJ_BN_MONTH_TO_CODE = {
+      "জানুয়ারি": "01", "জানুয়ারি": "01",
+      "ফেব্রুয়ারি": "02", "ফেব্রুয়ারি": "02",
+      "মার্চ": "03", "এপ্রিল": "04", "মে": "05", "জুন": "06",
+      "জুলাই": "07", "আগস্ট": "08", "সেপ্টেম্বর": "09",
+      "অক্টোবর": "10", "নভেম্বর": "11", "ডিসেম্বর": "12"
+    };
 
-  function pjFormatDateForTab(isoDate, mode) {
-    const parts = isoDate.split("-");
-    if (parts.length !== 3) return isoDate;
-    const dayNum = parseInt(parts[2], 10);
-    const dayBn = (typeof toBn === "function") ? toBn(String(dayNum).padStart(2, "0")) : String(dayNum);
-    const yearBn = (typeof toBn === "function") ? toBn(parts[0]) : parts[0];
-    const mBn = PJ_MONTH_BN[parts[1]] || parts[1];
-
-    if (mode === "bn") {
-      return `${dayBn} ${mBn} ${yearBn} (বঙ্গাব্দ/পঞ্জিকা)`;
-    }
-    return `${dayBn} ${mBn} ${yearBn} (${isoDate})`;
-  }
-
-  function pjFindTargetListContainer() {
-    const selectors = [
-      "#pj-day-cards-container",
-      "#day-details-list",
-      "#panjika-day-list",
-      ".pj-day-list",
-      "#pj-grid-panjika"
-    ];
-    for (const sel of selectors) {
-      const el = document.querySelector(sel);
-      if (el) return el;
+    function pjSafeToBn(val) {
+      return (typeof toBn === "function") ? toBn(val) : String(val);
     }
 
-    let box = document.getElementById("pj-synced-tab-day-cards");
-    if (!box) {
+    function pjSafeFromBn(val) {
+      return (typeof fromBn === "function") ? fromBn(val) : String(val);
+    }
+
+    function pjParseBnDateToIso(bnDateStr) {
+      if (!bnDateStr) return null;
+      const cleaned = pjSafeFromBn(String(bnDateStr)).replace(/,/g, " ").trim();
+      const parts = cleaned.split(/\s+/);
+      if (parts.length < 3) return null;
+      const dayNum = parseInt(parts[0], 10);
+      const monthCode = PJ_BN_MONTH_TO_CODE[parts[1]];
+      const yearStr = parts[2];
+      if (isNaN(dayNum) || !monthCode || !yearStr) return null;
+      return `${yearStr}-${monthCode}-${String(dayNum).padStart(2, "0")}`;
+    }
+
+    window.pjGetMergedDayMap = function() {
+      const src = (typeof pjData !== "undefined" && pjData) ? pjData : {};
+      const map = Object.assign({}, src.day_details || {});
+
+      (src.ekadashi_1433 || []).forEach(function(item) {
+        const iso = pjParseBnDateToIso(item && item.date);
+        if (iso && !map[iso]) {
+          map[iso] = {
+            title: `${item.name || "একাদশী"}${item.paksha ? " (" + item.paksha + ")" : ""}`,
+            description: `${item.month || ""} • পারণ: ${item.paran || "পঞ্জিকা অনুযায়ী"}`,
+            image: item.image || ""
+          };
+        }
+      });
+
+      (src.porbodin_1433 || []).forEach(function(item) {
+        const iso = pjParseBnDateToIso(item && item.date);
+        if (iso && !map[iso]) {
+          map[iso] = {
+            title: item.name || "পর্বদিন",
+            description: item.details || "",
+            image: item.image || ""
+          };
+        }
+      });
+
+      return map;
+    };
+
+    function pjDetectCalendarMode() {
+      const activeNodes = Array.from(document.querySelectorAll(".active, .is-active, [aria-selected='true'], button, a, div, span"));
+      for (const el of activeNodes) {
+        const cls = (el.className || "").toString();
+        const txt = (el.textContent || "").trim();
+        const selected = el.getAttribute("aria-selected") === "true" || /\b(active|is-active|selected|current)\b/i.test(cls);
+        if (!selected) continue;
+        if (txt === "বাংলা" || txt.includes("বঙ্গাব্দ") || /bangla/i.test(cls)) return "bn";
+        if (txt === "ইংরেজি" || txt.includes("খ্রিস্টাব্দ") || /english|eng/i.test(cls)) return "en";
+      }
+      return "en";
+    }
+
+    function pjFormatCardDate(isoDate, mode) {
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const dayBn = pjSafeToBn(String(parseInt(parts[2], 10)).padStart(2, "0"));
+      const yearBn = pjSafeToBn(parts[0]);
+      const monthBn = PJ_BN_MONTHS_LABEL[parts[1]] || parts[1];
+      if (mode === "bn") {
+        return `${dayBn} ${monthBn} ${yearBn} • বাংলা ভিউ`;
+      }
+      return `${dayBn} ${monthBn} ${yearBn} (${isoDate})`;
+    }
+
+    function pjGetCardsContainer() {
+      const existing = document.querySelector("#pj-day-cards-container, #day-details-list, #panjika-day-list, #pj-final-day-cards");
+      if (existing) return existing;
+
       const anchor = document.querySelector("#panjika-bibidho-local-section") || document.body;
-      box = document.createElement("div");
-      box.id = "pj-synced-tab-day-cards";
-      box.style.cssText = "max-width:760px;margin:14px auto;background:#fff;border:1px solid #e5d5c5;border-radius:12px;overflow:hidden;";
+      const box = document.createElement("section");
+      box.id = "pj-final-day-cards";
+      box.style.cssText = "max-width:760px;margin:16px auto;background:#fff;border:1px solid #e5d5c5;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.04);";
+
       if (anchor === document.body) {
         document.body.appendChild(box);
       } else {
         anchor.parentNode.insertBefore(box, anchor);
       }
-    }
-    return box;
-  }
-
-  window.pjSyncCardsWithActiveTab = function(forcedMode) {
-    const mode = forcedMode || pjDetectActiveTabMode();
-    const map = (typeof window.pjGetMergedDayMap === "function") ? window.pjGetMergedDayMap() : {};
-    const dates = Object.keys(map).sort();
-    const container = pjFindTargetListContainer();
-    if (!container) return;
-
-    if (!dates.length) {
-      container.innerHTML = `<div style="padding:14px;color:#6b7280;font-size:0.9rem;">এই মুহূর্তে কোনো দিনের বিশেষ বিবরণ যুক্ত করা হয়নি।</div>`;
-      return;
+      return box;
     }
 
-    container.innerHTML = dates.map(iso => {
-      const info = map[iso] || {};
-      const dateLabel = pjFormatDateForTab(iso, mode);
-      const tabBadge = (mode === "bn") ? "বাংলা ভিউ" : "ইংরেজি ভিউ";
-      const imgHtml = info.image
-        ? `<img src="${info.image}" alt="${info.title || dateLabel}" loading="lazy" onerror="this.style.display='none'" style="width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid #e5d5c5;flex-shrink:0;">`
-        : "";
+    window.pjRenderDualDayCards = function(forcedMode) {
+      try {
+        const container = pjGetCardsContainer();
+        if (!container) return;
 
-      return `
-        <div class="pj-tab-day-card" data-iso="${iso}" style="padding:12px 14px;border-bottom:1px solid #f0e4d8;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;">
-          <div style="flex:1;min-width:0;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="color:#8b1e24;font-size:0.98rem;">${dateLabel}</strong>
-              <span style="font-size:0.74rem;background:#fef3c7;color:#78350f;padding:2px 8px;border-radius:999px;font-weight:600;">${tabBadge}</span>
+        const mode = forcedMode || pjDetectCalendarMode();
+        const map = window.pjGetMergedDayMap();
+        const dates = Object.keys(map).sort();
+
+        if (!dates.length) {
+          container.innerHTML = `<div style="padding:12px 14px;color:#6b7280;font-size:0.88rem;">panjika-data.json-এ day_details বা উৎসব/একাদশীর তথ্য যোগ করলে এখানে ছবি ও বিবরণসহ দেখাবে।</div>`;
+          return;
+        }
+
+        container.innerHTML = dates.map(function(iso) {
+          const info = map[iso] || {};
+          const imgTag = info.image
+            ? `<img src="${info.image}" alt="${info.title || iso}" loading="lazy" onerror="this.style.display='none'" style="width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #e5d5c5;flex-shrink:0;">`
+            : "";
+
+          return `
+            <div class="pj-day-entry-card" data-iso="${iso}" style="padding:12px 14px;border-bottom:1px solid #f0e4d8;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;">
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="color:#8b1e24;font-size:0.96rem;">${pjFormatCardDate(iso, mode)}</strong>
+                  <span style="font-size:0.74rem;background:#fef3c7;color:#78350f;padding:2px 8px;border-radius:999px;font-weight:600;">${mode === "bn" ? "বাংলা ক্যালেন্ডার" : "ইংরেজি ক্যালেন্ডার"}</span>
+                </div>
+                ${info.title ? `<div style="font-weight:700;color:#111827;font-size:0.94rem;margin-top:4px;">${info.title}</div>` : ""}
+                ${info.description ? `<div style="color:#4b5563;font-size:0.85rem;line-height:1.45;margin-top:3px;">${info.description}</div>` : ""}
+              </div>
+              ${imgTag}
             </div>
-            ${info.title ? `<div style="font-weight:700;color:#111827;font-size:0.95rem;margin-top:4px;">${info.title}</div>` : ""}
-            ${info.description ? `<div style="color:#4b5563;font-size:0.86rem;line-height:1.5;margin-top:3px;">${info.description}</div>` : ""}
-          </div>
-          ${imgHtml}
-        </div>
-      `;
-    }).join("");
-  };
+          `;
+        }).join("");
+      } catch (err) {}
+    };
 
-  function pjBindExistingTabClicks() {
     document.addEventListener("click", function(e) {
       const target = e.target.closest("button, a, div, span");
       if (!target) return;
       const txt = (target.textContent || "").trim();
       if (txt === "বাংলা" || txt.includes("বঙ্গাব্দ")) {
-        setTimeout(() => window.pjSyncCardsWithActiveTab("bn"), 80);
+        setTimeout(function() { window.pjRenderDualDayCards("bn"); }, 90);
       } else if (txt === "ইংরেজি" || txt.includes("খ্রিস্টাব্দ")) {
-        setTimeout(() => window.pjSyncCardsWithActiveTab("en"), 80);
+        setTimeout(function() { window.pjRenderDualDayCards("en"); }, 90);
+      } else if (txt.includes("আপডেট")) {
+        setTimeout(function() { window.pjRenderDualDayCards(); }, 600);
       }
     });
 
-    if (typeof window.pjSyncData === "function" && !window.pjSyncData._pjTabHooked) {
-      const prevSync = window.pjSyncData;
-      window.pjSyncData = async function(force) {
-        const out = await prevSync.apply(this, arguments);
-        window.pjSyncCardsWithActiveTab();
-        return out;
-      };
-      window.pjSyncData._pjTabHooked = true;
-    }
+    document.addEventListener("DOMContentLoaded", function() {
+      setTimeout(function() { window.pjRenderDualDayCards(); }, 450);
+    });
 
-    document.addEventListener("DOMContentLoaded", () => setTimeout(() => window.pjSyncCardsWithActiveTab(), 300));
-    window.addEventListener("load", () => setTimeout(() => window.pjSyncCardsWithActiveTab(), 600));
-  }
-
-  pjBindExistingTabClicks();
+    window.addEventListener("load", function() {
+      setTimeout(function() { window.pjRenderDualDayCards(); }, 900);
+    });
+  } catch (e) {}
 })();
   document.addEventListener("DOMContentLoaded", () => {
     pjRenderGrids();
