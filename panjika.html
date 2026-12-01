@@ -4023,6 +4023,217 @@
     });
   } catch (e) {}
 })();
+    <script>
+(function() {
+  try {
+    const PJ_ITEMS = [
+      { key: "holiday", label: "সরকারি ছুটি", emoji: "🏖️", img: "" },
+      { key: "bibaho", label: "বিবাহ তারিখ ও লগ্ন", emoji: "💍", img: "" },
+      { key: "shubhokormo", label: "শুভকর্ম ও যাত্রা", emoji: "🪔", img: "" },
+      { key: "ekadashi", label: "একাদশীর উপবাস", emoji: "🌙", img: "" },
+      { key: "tithi", label: "পূর্ণিমা অমাবস্যা", emoji: "🌗", img: "" },
+      { key: "porbodin", label: "পর্বদিন ও উৎসব", emoji: "🎉", img: "" },
+      { key: "grohon", label: "গ্রহণ ও সূতক সময়কাল", emoji: "🌑", img: "" },
+      { key: "mritodosh", label: "মৃত দোষ ও প্রতিকার", emoji: "🛡️", img: "" },
+      { key: "rashifal", label: "আজকের রাশিফল", emoji: "♈", img: "" },
+      { key: "jonmorashi", label: "জন্মরাশি ও নক্ষত্র", emoji: "✨", img: "" },
+      { key: "jogini", label: "যোগিনী ও যাত্রা", emoji: "🧭", img: "" },
+      { key: "torpon", label: "তর্পণ বিধি", emoji: "🏺", img: "" },
+      { key: "weather_loc", label: "সময় ও অবস্থান", emoji: "🌐", img: "" },
+      { key: "tide", label: "জোয়ার ভাটা", emoji: "🌊", img: "" },
+      { key: "compass", label: "দিক নির্ণয়", emoji: "🧭", img: "" }
+    ];
+
+    function pjDataSafe() {
+      return (typeof pjData !== "undefined" && pjData) ? pjData : {};
+    }
+
+    function pjModal() {
+      let m = document.getElementById("pj-unified-modal");
+      if (m) return m;
+      m = document.createElement("div");
+      m.id = "pj-unified-modal";
+      m.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:99999;padding:16px;overflow-y:auto;align-items:center;justify-content:center;";
+      m.innerHTML = `
+        <div style="background:#fff;max-width:640px;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.28);border:1px solid #e5d5c5;margin:auto;">
+          <div style="background:#8b1e24;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+            <strong id="pj-m-title" style="font-size:1rem;">বিস্তারিত</strong>
+            <button type="button" id="pj-m-close" style="background:rgba(255,255,255,0.2);color:#fff;border:none;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer;">✕ বন্ধ</button>
+          </div>
+          <div id="pj-m-body" style="padding:16px;max-height:75vh;overflow-y:auto;font-size:0.9rem;line-height:1.55;color:#1f2937;"></div>
+        </div>
+      `;
+      document.body.appendChild(m);
+      m.addEventListener("click", e => {
+        if (e.target === m || e.target.id === "pj-m-close") m.style.display = "none";
+      });
+      return m;
+    }
+
+    function pjGrohonHtml(src) {
+      const list = Array.isArray(src.grohon) ? src.grohon : (Array.isArray(src.eclipses) ? src.eclipses : []);
+      const ruleBox = `
+        <div style="padding:10px 12px;margin-bottom:10px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;font-size:0.84rem;color:#7f1d1d;line-height:1.55;">
+          <div><strong>☀️ সূর্যগ্রহণ:</strong> গ্রহণের <strong>১২ ঘণ্টা পূর্ব থেকে</strong> সূতক কাল প্রারম্ভ।</div>
+          <div><strong>🌙 চন্দ্রগ্রহণ:</strong> গ্রহণের <strong>৯ ঘণ্টা পূর্ব থেকে</strong> সূতক কাল প্রারম্ভ।</div>
+          <div><strong>🕉️ গ্রহণ সমাপ্তির পর:</strong> স্নান, আহ্নিক অন্তে ভগবত কর্মাদি করণীয়।</div>
+        </div>
+      `;
+      if (!list.length) return ruleBox;
+      return ruleBox + list.map(g => `
+        <div style="border:1px solid #f1dada;background:#fffafa;border-radius:10px;padding:12px;margin-bottom:10px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;">
+          <div style="flex:1;">
+            <div style="font-weight:700;color:#8b1e24;">🌑 ${g.name || "গ্রহণ"} ${g.type ? "(" + g.type + ")" : ""}</div>
+            ${g.date ? `<div><strong>তারিখ:</strong> ${g.date}</div>` : ""}
+            ${g.sparsha ? `<div><strong>স্পর্শ:</strong> ${g.sparsha}</div>` : ""}
+            ${g.madhya ? `<div><strong>মধ্য:</strong> ${g.madhya}</div>` : ""}
+            ${g.moksha ? `<div><strong>মোক্ষ:</strong> ${g.moksha}</div>` : ""}
+            ${g.duration ? `<div><strong>স্থিতিকাল:</strong> ${g.duration}</div>` : ""}
+            <div><strong>সূতক:</strong> ${g.sutak || (g.type && g.type.includes("চন্দ্র") ? "চন্দ্রগ্রহণের ৯ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ" : "সূর্যগ্রহণের ১২ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ")}</div>
+            <div><strong>করণীয়:</strong> ${g.rules || "গ্রহণ সমাপ্তির পর স্নান, আহ্নিক অন্তে ভগবত কর্মাদি করণীয়।"}</div>
+          </div>
+          ${g.image ? `<img src="${g.image}" alt="" loading="lazy" onerror="this.style.display='none'" style="width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #e5d5c5;">` : `<div style="font-size:1.8rem;">🌑</div>`}
+        </div>
+      `).join("");
+    }
+
+    function pjBibahoHtml(src) {
+      const list = Array.isArray(src.bibaho_logno) ? src.bibaho_logno : [];
+      const base = (src.bibidho_details && src.bibidho_details.bibaho) || "";
+      const cards = list.map(b => `
+        <div style="border:1px solid #f0e4d8;background:#fffdfb;border-radius:10px;padding:10px 12px;margin-bottom:8px;">
+          <div style="font-weight:700;color:#8b1e24;">💍 তারিখ: ${b.date || ""}</div>
+          <div><strong>বিবাহ লগ্ন:</strong> ${b.logno_start || "—"} থেকে ${b.logno_end || "—"} পর্যন্ত</div>
+          ${b.note ? `<div style="color:#374151;margin-top:3px;">${b.note}</div>` : ""}
+        </div>
+      `).join("");
+      return (base ? `<div style="margin-bottom:10px;">${base}</div>` : "") + (cards || `<div>নির্ধারিত তিথি ও লগ্ন অনুযায়ী বিবাহ শুভ সময় বিচার্য।</div>`);
+    }
+
+    window.pjOpenPopup = function(key) {
+      const src = pjDataSafe();
+      const item = PJ_ITEMS.find(x => x.key === key) || { label: "বিবরণ", emoji: "📌" };
+      const m = pjModal();
+      document.getElementById("pj-m-title").textContent = `${item.emoji} ${item.label}`;
+      const body = document.getElementById("pj-m-body");
+
+      if (key === "grohon") {
+        body.innerHTML = pjGrohonHtml(src);
+      } else if (key === "bibaho") {
+        body.innerHTML = pjBibahoHtml(src);
+      } else if (key === "mritodosh") {
+        const md = src.mritodosh || {};
+        body.innerHTML = `
+          <div style="padding:12px;border:1px solid #fde68a;background:#fffbeb;border-radius:10px;">
+            <div style="font-weight:700;color:#92400e;margin-bottom:6px;">🛡️ মৃত দোষ ও প্রতিকার</div>
+            <div><strong>মৃত দোষ:</strong> ${md.status || "তিথি, বার ও নক্ষত্র ভেদে মৃত দোষ নির্ধারিত হয়।"}</div>
+            <div style="margin-top:6px;"><strong>প্রতিকার:</strong> ${md.remedy || "প্রয়োজনে স্নান, আহ্নিক ও ভগবত কর্মাদি সহ শাস্ত্রসম্মত প্রতিকার পালন করুন।"}</div>
+          </div>
+        `;
+      } else {
+        const txt = (src.bibidho_details && src.bibidho_details[key]) || "বিস্তারিত তথ্য পঞ্জিকা নির্দেশিকা অনুযায়ী প্রযোজ্য।";
+        body.innerHTML = `<div style="font-size:2rem;margin-bottom:8px;">${item.emoji}</div><div>${txt}</div>`;
+      }
+      m.style.display = "flex";
+    };
+
+    function pjDayCard(iso, d, mode) {
+      const pic = d.image
+        ? `<img src="${d.image}" alt="" loading="lazy" onerror="this.style.display='none'" style="width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid #e5d5c5;flex-shrink:0;">`
+        : `<div style="width:62px;height:62px;border-radius:10px;background:#fef3c7;border:1px solid #fde68a;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">🗓️</div>`;
+
+      const rows = [];
+      if (d.bar) rows.push(`<strong>বার:</strong> ${d.bar}`);
+      if (d.tithi) rows.push(`<strong>তিথি:</strong> ${d.tithi}`);
+      if (d.nokkhotro) rows.push(`<strong>নক্ষত্র:</strong> ${d.nokkhotro}`);
+      if (d.shubhodin) rows.push(`<strong>শুভদিন:</strong> ${d.shubhodin}`);
+      if (d.shubhokormo) rows.push(`<strong>শুভকর্ম:</strong> ${d.shubhokormo}`);
+      if (d.jatra) rows.push(`<strong>যাত্রা:</strong> ${d.jatra}`);
+      if (d.jogini) rows.push(`<strong>যোগিনী:</strong> ${d.jogini}`);
+      if (d.rashifal) rows.push(`<strong>আজকের রাশিফল:</strong> ${d.rashifal}`);
+      if (d.jonmorashi || d.jonmo_nokkhotro || d.borno || d.gon || d.dosha) {
+        rows.push(`<strong>জন্মরাশি/নক্ষত্র/বর্ণ/গণ/দশা:</strong> ${[d.jonmorashi, d.jonmo_nokkhotro, d.borno, d.gon, d.dosha].filter(Boolean).join(" • ")}`);
+      }
+      if (d.mritodosh || d.protikar) {
+        rows.push(`<strong>মৃত দোষ ও প্রতিকার:</strong> ${[d.mritodosh, d.protikar].filter(Boolean).join(" | প্রতিকার: ")}`);
+      }
+      if (d.bibaho_logno) rows.push(`<strong>বিবাহ লগ্ন:</strong> ${d.bibaho_logno}`);
+
+      return `
+        <div style="padding:12px 14px;border-top:1px solid #f0e4d8;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;">
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="color:#8b1e24;">${mode === "bn" ? "🇧🇩 বাংলা ক্যালেন্ডার • " + iso : "🌍 ইংরেজি ক্যালেন্ডার • " + iso}</strong>
+              <span style="font-size:0.72rem;background:#fef3c7;color:#78350f;padding:2px 8px;border-radius:999px;font-weight:600;">${mode === "bn" ? "বাংলা ভিউ" : "ইংরেজি ভিউ"}</span>
+            </div>
+            ${d.title ? `<div style="font-weight:700;color:#111827;margin-top:4px;">${d.title}</div>` : ""}
+            ${d.description ? `<div style="color:#374151;font-size:0.84rem;margin-top:2px;">${d.description}</div>` : ""}
+            ${rows.length ? `<div style="margin-top:6px;font-size:0.82rem;color:#1f2937;">${rows.map(r => `<div>• ${r}</div>`).join("")}</div>` : ""}
+          </div>
+          ${pic}
+        </div>
+      `;
+    }
+
+    window.pjRenderSuite = function(mode = "bn") {
+      const src = pjDataSafe();
+      const days = src.day_details || {};
+      let box = document.getElementById("pj-suite-root");
+      if (!box) {
+        box = document.createElement("section");
+        box.id = "pj-suite-root";
+        box.style.cssText = "max-width:760px;margin:16px auto;background:#fff;border:1px solid #e5d5c5;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.05);";
+        document.body.appendChild(box);
+      }
+
+      const btns = PJ_ITEMS.map(it => `
+        <button type="button" onclick="window.pjOpenPopup('${it.key}')" style="padding:8px 10px;border:1px solid #ead7c3;border-radius:10px;background:#fffdfb;color:#7f1d1d;font-weight:600;font-size:0.82rem;display:flex;align-items:center;gap:6px;text-align:left;cursor:pointer;">
+          <span>${it.emoji}</span><span>${it.label}</span>
+        </button>
+      `).join("");
+
+      const dateKeys = Object.keys(days).sort();
+      const dayHtml = dateKeys.length
+        ? dateKeys.map(k => pjDayCard(k, days[k] || {}, mode)).join("")
+        : `<div style="padding:12px 14px;color:#6b7280;font-size:0.85rem;">day_details-এ দিন যোগ করলে পূর্ণাঙ্গ তথ্য দেখাবে।</div>`;
+
+      box.innerHTML = `
+        <div style="background:#8b1e24;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="font-weight:700;font-size:0.96rem;">✨ পঞ্জিকা, বিবিধ পপ-আপ, লগ্ন ও গ্রহণ সময়সূচি</div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" onclick="window.pjRenderSuite('bn')" style="padding:6px 12px;border-radius:8px;border:none;font-weight:700;cursor:pointer;background:${mode === "bn" ? "#facc15" : "rgba(255,255,255,0.18)"};color:${mode === "bn" ? "#111827" : "#fff"};">🗓️ বাংলা ক্যালেন্ডার</button>
+            <button type="button" onclick="window.pjRenderSuite('en')" style="padding:6px 12px;border-radius:8px;border:none;font-weight:700;cursor:pointer;background:${mode === "en" ? "#facc15" : "rgba(255,255,255,0.18)"};color:${mode === "en" ? "#111827" : "#fff"};">🌍 ইংরেজি ক্যালেন্ডার</button>
+          </div>
+        </div>
+        <div style="padding:12px 14px;">
+          <div style="font-weight:700;color:#7f1d1d;font-size:0.88rem;margin-bottom:8px;">📌 বিবিধ অপশন (ক্লিক করলে পপ-আপ খুলবে)</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px;">${btns}</div>
+        </div>
+        <div style="padding:0 14px 12px;">
+          <div style="font-weight:700;color:#7f1d1d;font-size:0.88rem;margin-bottom:6px;">🌑 গ্রহণ ও সূতক সময়কাল নিরূপণ</div>
+          ${pjGrohonHtml(src)}
+        </div>
+        <div>
+          <div style="padding:10px 14px 4px;font-weight:700;color:#7f1d1d;font-size:0.88rem;">🖼️ দিনভিত্তিক বিবরণ, দশা, মৃত দোষ ও ছবি</div>
+          ${dayHtml}
+        </div>
+      `;
+    };
+
+    document.addEventListener("click", e => {
+      const el = e.target.closest("button, a, div, span");
+      if (!el) return;
+      const t = (el.textContent || "").trim();
+      if (t === "বাংলা" || t.includes("বঙ্গাব্দ")) setTimeout(() => window.pjRenderSuite("bn"), 120);
+      else if (t === "ইংরেজি" || t.includes("খ্রিস্টাব্দ")) setTimeout(() => window.pjRenderSuite("en"), 120);
+      else if (t.includes("আপডেট") || t.includes("বিবিধ")) setTimeout(() => window.pjRenderSuite("bn"), 450);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => setTimeout(() => window.pjRenderSuite("bn"), 500));
+    window.addEventListener("load", () => setTimeout(() => window.pjRenderSuite("bn"), 900));
+  } catch (err) {}
+})();
+</script>
   document.addEventListener("DOMContentLoaded", () => {
     pjRenderGrids();
     pjChangeRegion(pjRegion);
