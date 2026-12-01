@@ -1,4 +1,4 @@
-const CACHE_NAME = "vaishnava-panjika-offline-v5";
+const CACHE_NAME = "vaishnava-panjika-offline-v6";
 const OFFLINE_URLS = [
   "./",
   "./panjika.html",
@@ -11,7 +11,9 @@ const OFFLINE_URLS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(OFFLINE_URLS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(OFFLINE_URLS.map((url) => cache.add(url)))
+    )
   );
   self.skipWaiting();
 });
@@ -25,6 +27,12 @@ self.addEventListener("activate", (event) => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("fetch", (event) => {
