@@ -4400,13 +4400,22 @@
       updateLiveClock();
       pjUpdateClock();
       configureAutoSyncTimer();
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js')
-          .then(() => { isSwRegistered = true; updateConnectionStatus(); })
-          .catch(() => { isSwRegistered = false; updateConnectionStatus(); });
-      }
-    });
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./panjika-sw.js", { scope: "./" })
+      .then((reg) => {
+        isSwRegistered = true;
+        reg.update().catch(() => {});
+        if (typeof updateConnectionStatus === "function") updateConnectionStatus();
+      })
+      .catch(() => {
+        isSwRegistered = false;
+        if (typeof updateConnectionStatus === "function") updateConnectionStatus();
+      });
+  });
+}
   </script>
+  <script src="panjika-auto-sync.js"></script>
 </body>
 </html>
