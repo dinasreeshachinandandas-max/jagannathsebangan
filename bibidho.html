@@ -109,6 +109,123 @@
       padding: 12px 14px;
       margin-bottom: 16px;
     }
+    .featured-mantra-card {
+      background: linear-gradient(145deg, #fffdf5 0%, #fff2d6 100%);
+      border: 2px solid #e5b354;
+      border-top: 5px solid #991b1b;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(153, 27, 27, 0.09);
+    }
+    .featured-mantra-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px dashed #d9a441;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .featured-mantra-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin: 0;
+    }
+    .copy-mantra-btn {
+      background: #991b1b;
+      color: #fffbeb;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .copy-mantra-btn:hover {
+      background: #7f1d1d;
+    }
+    .tilak-grid-box {
+      background: #ffffff;
+      border: 1px solid #f0d79c;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .tilak-grid-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #991b1b;
+    }
+    .tilak-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 14px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .tilak-row-item {
+      padding: 4px 6px;
+      border-bottom: 1px dotted #ecd9b0;
+    }
+    .tilak-row-item.full-span {
+      grid-column: 1 / -1;
+      background: #fef2f2;
+      border-radius: 8px;
+      border: 1px solid #f3c2c2;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin-top: 4px;
+    }
+    @media (max-width: 580px) {
+      .tilak-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sevangan-footer-card {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+      color: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(127, 29, 29, 0.22);
+      line-height: 1.65;
+    }
+    .sevangan-leader {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+    .sevangan-org {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .sevangan-service {
+      font-size: 0.92rem;
+      color: #fef3c7;
+      margin-bottom: 10px;
+    }
+    .sevangan-wa-link {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid #bbf7d0;
+    }
+    .sevangan-wa-link:hover {
+      background: #15803d;
+    }
     h1.main-title {
       text-align: center;
       color: #b91c1c;
@@ -271,8 +388,14 @@
       border-radius: 10px;
       padding: 10px 12px;
       margin-top: 10px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
       color: #7f1d1d;
+    }
+    .tilak-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      line-height: 1.7;
     }
   </style>
 </head>
@@ -323,6 +446,57 @@
       <div style="color:#7f1d1d; font-weight:600; margin-top:2px;">পারণ/সময়: প্রাতঃ ০৮/১২ হতে ১০/১৬</div>
     </div>
 
+    <!-- মূল পর্দায় স্থায়ী তিলক ও ব্রত মন্ত্র কার্ড -->
+    <section class="featured-mantra-card" aria-label="তিলক ধারণ ও ব্রত মন্ত্র">
+      <div class="featured-mantra-head">
+        <h2 class="featured-mantra-title">🪷 দ্বাদশ অঙ্গের তিলক মন্ত্র, ব্রত সমর্পণ ও পারণ মন্ত্র</h2>
+        <button type="button" class="copy-mantra-btn" id="copy-all-mantra-btn" onclick="copyAllMantras()">📋 সব মন্ত্র কপি করুন</button>
+      </div>
+
+      <div class="tilak-grid-box">
+        <h3>🪔 দ্বাদশ অঙ্গে তিলক ধারণ মন্ত্র (মস্তকে বাসুদেব সহ)</h3>
+        <div class="tilak-two-col">
+          <div class="tilak-row-item">১. ললাট — <em>ওঁ কেশবায় নমঃ</em></div>
+          <div class="tilak-row-item">২. উদর — <em>ওঁ নারায়ণায় নমঃ</em></div>
+          <div class="tilak-row-item">৩. বক্ষ — <em>ওঁ মাধবায় নমঃ</em></div>
+          <div class="tilak-row-item">৪. কণ্ঠ — <em>ওঁ গোবিন্দায় নমঃ</em></div>
+          <div class="tilak-row-item">৫. দক্ষিণ কুক্ষি — <em>ওঁ বিষ্ণবে নমঃ</em></div>
+          <div class="tilak-row-item">৬. দক্ষিণ বাহু — <em>ওঁ মধুসূদনায় নমঃ</em></div>
+          <div class="tilak-row-item">৭. দক্ষিণ কণ্ঠদেশ — <em>ওঁ ত্রিবিক্রমায় নমঃ</em></div>
+          <div class="tilak-row-item">৮. বাম কুক্ষি — <em>ওঁ বামনায় নমঃ</em></div>
+          <div class="tilak-row-item">৯. বাম বাহু — <em>ওঁ শ্রীধরায় নমঃ</em></div>
+          <div class="tilak-row-item">১০. বাম কণ্ঠদেশ — <em>ওঁ হৃষীকেশায় নমঃ</em></div>
+          <div class="tilak-row-item">১১. পৃষ্ঠের নিম্নভাগ — <em>ওঁ পদ্মনাভায় নমঃ</em></div>
+          <div class="tilak-row-item">১২. পৃষ্ঠের ঊর্ধ্বভাগ — <em>ওঁ দামোদরায় নমঃ</em></div>
+          <div class="tilak-row-item full-span">১৩. মস্তক — <em>ওঁ বাসুদেবায় নমঃ</em></div>
+        </div>
+      </div>
+
+      <div class="mantra-box">
+        <strong>🙏 ব্রত সমর্পণ মন্ত্র:</strong><br>
+        “অজ্ঞানতিমিরান্ধস্য ব্রতেনানেন কেশব।<br>
+        প্রসীদ সুমুখো নাথ প্রদোভব (প্রদীয়তাম) ॥”
+      </div>
+
+      <div class="mantra-box">
+        <strong>🍽️ পারণকালের করণীয় মন্ত্র:</strong><br>
+        “তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া।<br>
+        ব্রতেনানেন সন্তুষ্টঃ স্বতি ভক্তিং প্রযচ্ছ মে॥”
+      </div>
+    </section>
+
+    <!-- সেবাঙ্গন পরিচয় ও সনাতনী জিজ্ঞাসা কার্ড -->
+    <section class="sevangan-footer-card" aria-label="সেবাঙ্গন পরিচয় ও যোগাযোগ">
+      <div class="sevangan-leader">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস, অধ্যক্ষ</div>
+      <div class="sevangan-org">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ।</div>
+      <div class="sevangan-service">আপনার সেবায় নিয়োজিত।</div>
+      <div>
+        <a href="https://wa.me/8801711369035" target="_blank" rel="noopener noreferrer" class="sevangan-wa-link">
+          💬 আপনার যেকোন সনাতনী জিজ্ঞাসায় (হোয়াটসঅ্যাপ করুন) +8801711369035
+        </a>
+      </div>
+    </section>
+
     <h1 class="main-title">বিবিধ</h1>
 
     <h2 class="sec-title">উৎসব ও বিবিধ তালিকা</h2>
@@ -371,13 +545,12 @@
 
     let selectedRegion = localStorage.getItem(REGION_KEY) || "noakhali";
 
-    // আপনার ক্যালেন্ডার ও দেওয়া তথ্য অনুযায়ী বেস ডেটা
     let LIVE_DATA = {
       meta: {
         title: "বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা — ১৪৩৩ বঙ্গাব্দ ও ২০২৬-২০২৭ খ্রিস্টাব্দ",
         manager: "দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস",
         location: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ",
-        lastUpdated: "২০২৬-১২-০১"
+        lastUpdated: "২০২৬-১২-০২"
       },
       sutok_and_grohon_rules: {
         solar_sutak: "সূর্যগ্রহণের ১২ ঘণ্টা পূর্ব থেকে সূতক কাল প্রারম্ভ।",
@@ -477,6 +650,37 @@
       ]
     };
 
+    const TILAK_AND_MANTRA_HTML = `
+      <div class="card-box">
+        <strong>দ্বাদশ অঙ্গে তিলক ধারণ মন্ত্র:</strong>
+        <ol class="tilak-list">
+          <li>ললাট — <em>ওঁ কেশবায় নমঃ</em></li>
+          <li>উদর — <em>ওঁ নারায়ণায় নমঃ</em></li>
+          <li>বক্ষ — <em>ওঁ মাধবায় নমঃ</em></li>
+          <li>কণ্ঠ — <em>ওঁ গোবিন্দায় নমঃ</em></li>
+          <li>দক্ষিণ কুক্ষি — <em>ওঁ বিষ্ণবে নমঃ</em></li>
+          <li>দক্ষিণ বাহু — <em>ওঁ মধুসূদনায় নমঃ</em></li>
+          <li>দক্ষিণ কণ্ঠদেশ — <em>ওঁ ত্রিবিক্রমায় নমঃ</em></li>
+          <li>বাম কুক্ষি — <em>ওঁ বামনায় নমঃ</em></li>
+          <li>বাম বাহু — <em>ওঁ শ্রীধরায় নমঃ</em></li>
+          <li>বাম কণ্ঠদেশ — <em>ওঁ হৃষীকেশায় নমঃ</em></li>
+          <li>পৃষ্ঠের নিম্নভাগ — <em>ওঁ পদ্মনাভায় নমঃ</em></li>
+          <li>পৃষ্ঠের ঊর্ধ্বভাগ — <em>ওঁ দামোদরায় নমঃ</em></li>
+          <li>মস্তক — <em>ওঁ বাসুদেবায় নমঃ</em></li>
+        </ol>
+      </div>
+      <div class="mantra-box">
+        <strong>ব্রত সমর্পণ মন্ত্র:</strong><br>
+        “অজ্ঞানতিমিরান্ধস্য ব্রতেনানেন কেশব।<br>
+        প্রসীদ সুমুখো নাথ প্রদোভব (প্রদীয়তাম) ॥”
+      </div>
+      <div class="mantra-box">
+        <strong>পারণকালের করণীয় মন্ত্র:</strong><br>
+        “তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া।<br>
+        ব্রতেনানেন সন্তুষ্টঃ স্বতি ভক্তিং প্রযচ্ছ মে॥”
+      </div>
+    `;
+
     const STATIC_TEXT = {
       holiday: "১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ খ্রিস্টাব্দের সরকারি ছুটি: ২১ ফেব্রুয়ারি, ২৬ মার্চ, ১৪ এপ্রিল (পহেলা বৈশাখ), ১ মে, ১৬ ডিসেম্বর ও সরকারি নির্ধারিত ছুটির দিনসমূহ।",
       bibaho: "শুভ বিবাহ (দৃক সিদ্ধান্ত মতানুযায়ী): পঞ্জিকা-নির্ধারিত শুক্লপক্ষ ও শুভ লগ্নে বারবেলা, কালবেলা ও কালরাত্রি বর্জনপূর্বক বিবাহ প্রশস্ত।",
@@ -502,12 +706,51 @@
     const toBn = s => String(s).replace(/[0-9]/g, d => bnMap[d]);
     const fromBn = s => String(s).replace(/[০-৯]/g, d => bnMap.indexOf(d));
 
-    // আপনার ক্যালেন্ডার অনুযায়ী (০১ ডিসেম্বর ২০২৬ = ১৪ অগ্রহায়ণ ১৪৩৩, ১৮ ডিসেম্বর ২০২৬ = ১ পৌষ ১৪৩৩)
+    function copyAllMantras() {
+      const plainText = [
+        "দ্বাদশ অঙ্গে তিলক ধারণ মন্ত্র:",
+        "১. ললাট — ওঁ কেশবায় নমঃ",
+        "২. উদর — ওঁ নারায়ণায় নমঃ",
+        "৩. বক্ষ — ওঁ মাধবায় নমঃ",
+        "৪. কণ্ঠ — ওঁ গোবিন্দায় নমঃ",
+        "৫. দক্ষিণ কুক্ষি — ওঁ বিষ্ণবে নমঃ",
+        "৬. দক্ষিণ বাহু — ওঁ মধুসূদনায় নমঃ",
+        "৭. দক্ষিণ কণ্ঠদেশ — ওঁ ত্রিবিক্রমায় নমঃ",
+        "৮. বাম কুক্ষি — ওঁ বামনায় নমঃ",
+        "৯. বাম বাহু — ওঁ শ্রীধরায় নমঃ",
+        "১০. বাম কণ্ঠদেশ — ওঁ হৃষীকেশায় নমঃ",
+        "১১. পৃষ্ঠের নিম্নভাগ — ওঁ পদ্মনাভায় নমঃ",
+        "১২. পৃষ্ঠের ঊর্ধ্বভাগ — ওঁ দামোদরায় নমঃ",
+        "১৩. মস্তক — ওঁ বাসুদেবায় নমঃ",
+        "",
+        "ব্রত সমর্পণ মন্ত্র:",
+        "“অজ্ঞানতিমিরান্ধস্য ব্রতেনানেন কেশব।",
+        "প্রসীদ সুমুখো নাথ প্রদোভব (প্রদীয়তাম) ॥”",
+        "",
+        "পারণকালের করণীয় মন্ত্র:",
+        "“তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া।",
+        "ব্রতেনানেন সন্তুষ্টঃ স্বতি ভক্তিং প্রযচ্ছ মে॥”"
+      ].join("\n");
+
+      const btn = document.getElementById("copy-all-mantra-btn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plainText).then(() => {
+          if (btn) {
+            const old = btn.textContent;
+            btn.textContent = "✓ কপি হয়েছে!";
+            setTimeout(() => { btn.textContent = old; }, 2000);
+          }
+        }).catch(() => alert(plainText));
+      } else {
+        alert(plainText);
+      }
+    }
+
     function getCustomBanglaDate(dateObj = new Date()) {
-      const anchorUtc = Date.UTC(2026, 11, 1); // 2026-12-01 = 14 Agrahayan 1433
+      const anchorUtc = Date.UTC(2026, 11, 1);
       const curUtc = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
       const diffDays = Math.floor((curUtc - anchorUtc) / 86400000);
-      const dayOfAgrahayan = 14 + diffDays; // 1..30 Agrahayan, 31+ Poush
+      const dayOfAgrahayan = 14 + diffDays;
       if (dayOfAgrahayan >= 1 && dayOfAgrahayan <= 30) {
         return `${toBn(dayOfAgrahayan)} অগ্রহায়ণ ১৪৩৩`;
       }
@@ -601,17 +844,22 @@
           <div class="card-box">
             <strong>শ্রী উৎপন্না একাদশী ব্রত: ০৪ ডিসেম্বর ২০২৬ (১৭ অগ্রহায়ণ ১৪৩৩, শুক্রবার)</strong><br>
             <strong>পারণ/সময়: প্রাতঃ ০৮/১২ হতে ১০/১৬</strong>
-            <div class="mantra-box">
-              <strong>পারণমন্ত্র:</strong><br>
-              একাদশ্যাং নিরাহারব্রতেনানেন কেশব।<br>
-              প্রসীদ সুমুখো নাথ মুক্তি দৃষ্টি প্রদো ভব।।
-            </div>
           </div>
+          ${TILAK_AND_MANTRA_HTML}
           <table class="p-table">
             <thead><tr><th>মাস</th><th>একাদশী</th><th>তারিখ</th><th>পারণ/সময়</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         `;
+      } else if (id === "broto" || id === "vaishnava") {
+        const cards = (LIVE_DATA.porbodin_1433 || []).map(p => `
+          <div class="card-box">
+            <strong>${p.date} — ${p.name}</strong>
+            <p style="margin:4px 0 0;">${p.details}</p>
+          </div>
+        `).join("");
+        const extraNote = `<div class="card-box"><strong>${title}:</strong><p style="margin:6px 0 0;">${(LIVE_DATA.bibidho_details && LIVE_DATA.bibidho_details[id]) || STATIC_TEXT[id] || "পঞ্জিকা অনুযায়ী প্রচলিত বিধান প্রযোজ্য।"}</p></div>`;
+        body.innerHTML = locBadge + extraNote + TILAK_AND_MANTRA_HTML + (id === "vaishnava" ? cards : "");
       } else if (id === "purnima") {
         const rows = (LIVE_DATA.purnima_amavasya_1433 || []).map(r => `
           <tr><td>${r.month}</td><td>${r.purnima}</td><td>${r.amavasya}</td></tr>
@@ -623,7 +871,7 @@
             <tbody>${rows}</tbody>
           </table>
         `;
-      } else if (id === "porbodin" || id === "vaishnava") {
+      } else if (id === "porbodin") {
         const cards = (LIVE_DATA.porbodin_1433 || []).map(p => `
           <div class="card-box">
             <strong>${p.date} — ${p.name}</strong>
