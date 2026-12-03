@@ -760,7 +760,106 @@ footer.site-footer {
     <a href="panjika.html" target="_self" class="nav-pill">📖 বৈষ্ণবীয় পঞ্জিকা</a>
   </nav>
 </header>
+(function () {
+  "use strict";
 
+  const DONATION_URL = "https://form.jotform.com/262480864636062";
+  const PROMO_PAGE = "mandir-promo.html";
+
+  function buildPromoBar() {
+    if (document.getElementById("sebangan-universal-promo-bar")) return;
+
+    const bar = document.createElement("div");
+    bar.id = "sebangan-universal-promo-bar";
+    bar.style.cssText = [
+      "margin: 10px auto",
+      "max-width: 920px",
+      "padding: 12px 14px",
+      "border-radius: 14px",
+      "background: #fbf5e8",
+      "border: 1px solid #e6dac6",
+      "display: flex",
+      "flex-wrap: wrap",
+      "align-items: center",
+      "justify-content: space-between",
+      "gap: 10px",
+      "box-shadow: 0 4px 12px rgba(35, 25, 21, 0.05)"
+    ].join(";");
+
+    const info = document.createElement("div");
+    info.style.cssText = "font-size: 13.5px; line-height: 1.5; color: #231915;";
+    info.innerHTML = [
+      '<strong style="color:#6e0f20;">🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong>',
+      '<span style="display:block;font-size:12.5px;color:#65564e;">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • অবকাঠামোগত উন্নয়ন, নিত্য সেবা ও উৎসবের অনুদান ও প্রচারণা</span>'
+    ].join("");
+
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;";
+
+    const promoLink = document.createElement("a");
+    promoLink.href = PROMO_PAGE;
+    promoLink.textContent = "📣 ফ্রি প্রচারণা অ্যাপ";
+    promoLink.style.cssText = "text-decoration:none;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;background:#9e1b32;color:#fff;";
+
+    const donateLink = document.createElement("a");
+    donateLink.href = DONATION_URL;
+    donateLink.target = "_blank";
+    donateLink.rel = "noopener";
+    donateLink.textContent = "💝 অনুদান ফর্ম";
+    donateLink.style.cssText = "text-decoration:none;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;background:#c88a1e;color:#fff;";
+
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "📋 প্রচার বার্তা কপি";
+    copyBtn.style.cssText = "cursor:pointer;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;background:#fff;color:#6e0f20;border:1px solid #9e1b32;";
+
+    copyBtn.addEventListener("click", async () => {
+      const shareText = [
+        "🕉️ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+        "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী | 📞 01711369035",
+        "🙏 ধারাবাহিক অবকাঠামোগত উন্নয়ন, নিত্য সেবা ও উৎসবের জন্য অনুদান দিন:",
+        DONATION_URL,
+        "🔗 ফ্রি প্রচারণা অ্যাপ: " + new URL(PROMO_PAGE, window.location.href).href,
+        "হরে কৃষ্ণ! রাধে রাধে।"
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(shareText);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = shareText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      copyBtn.textContent = "✓ কপি হয়েছে";
+      setTimeout(() => {
+        copyBtn.textContent = "📋 প্রচার বার্তা কপি";
+      }, 2000);
+    });
+
+    actions.appendChild(promoLink);
+    actions.appendChild(donateLink);
+    actions.appendChild(copyBtn);
+
+    bar.appendChild(info);
+    bar.appendChild(actions);
+
+    const anchor = document.body.firstElementChild;
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(bar, anchor);
+    } else {
+      document.body.prepend(bar);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", buildPromoBar, { once: true });
+  } else {
+    buildPromoBar();
+  }
+})();
 <div class="max-w-6xl mx-auto px-4 pt-4 text-center">
   <div class="mb-3">
     <a href="#booking-calendar-section" class="bg-amber-900 text-white px-6 py-2.5 rounded-full font-bold text-sm sm:text-base border-2 border-amber-400 shadow-md inline-block hover:bg-amber-950 transition">
