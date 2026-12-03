@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "panjika_1433_3_0_cache";
+  const STORAGE_KEY = "panjika_1433_to_1434_cache";
   const SAVED_TZ_KEY = "panjikaTimezone";
   const SOURCES = [
     "./panjika-data.json",
@@ -19,8 +19,50 @@
     { id: "Australia/Sydney", label: "অস্ট্রেলিয়া (AEST/AEDT)" }
   ];
 
+  const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  const BN_MONTHS = [
+    "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+    "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+  ];
+  const BN_WEEKDAYS = [
+    "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"
+  ];
+
   let activeSyncPromise = null;
   let lastMetaSignature = "";
+
+  function toBanglaDigits(input) {
+    return String(input).replace(/\d/g, (d) => BN_DIGITS[Number(d)] ?? d);
+  }
+
+  function normalizeText(str) {
+    return String(str || "").replace(/\s+/g, " ").trim();
+  }
+
+  function formatIsoToBanglaEnglishDate(isoDate) {
+    const parts = String(isoDate || "").split("-").map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return "";
+    const [year, month, day] = parts;
+    const monthName = BN_MONTHS[month - 1];
+    if (!monthName) return "";
+    return `${toBanglaDigits(String(day).padStart(2, "0"))} ${monthName} ${toBanglaDigits(year)}`;
+  }
+
+  function formatIsoToBanglaWeekday(isoDate, tz) {
+    const parts = String(isoDate || "").split("-").map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return "";
+    try {
+      const dt = new Date(`${isoDate}T12:00:00Z`);
+      const wdShort = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz || "Asia/Dhaka",
+        weekday: "short"
+      }).format(dt);
+      const map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return BN_WEEKDAYS[map[wdShort]] || "";
+    } catch (_) {
+      return "";
+    }
+  }
 
   function readCache() {
     try {
@@ -34,25 +76,17 @@
   }
 
   function writeCache(data, sourceUrl) {
+    const payload = {
+      data,
+      sourceUrl: sourceUrl || "cache",
+      version: data?.meta?.schema_version || "",
+      updatedAtIso: data?.meta?.last_updated_iso || data?.meta?.lastUpdated || "",
+      syncedAtLocal: new Date().toLocaleTimeString("bn-BD")
+    };
     try {
-      const payload = {
-        data,
-        sourceUrl: sourceUrl || "cache",
-        version: data?.meta?.schema_version || "",
-        updatedAtIso: data?.meta?.last_updated_iso || data?.meta?.lastUpdated || "",
-        syncedAtLocal: new Date().toLocaleTimeString("bn-BD")
-      };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      return payload;
-    } catch (_) {
-      return {
-        data,
-        sourceUrl: sourceUrl || "memory",
-        version: data?.meta?.schema_version || "",
-        updatedAtIso: data?.meta?.last_updated_iso || data?.meta?.lastUpdated || "",
-        syncedAtLocal: new Date().toLocaleTimeString("bn-BD")
-      };
-    }
+    } catch (_) {}
+    return payload;
   }
 
   function findTimezoneSelects() {
@@ -124,15 +158,43 @@
     return new Date().toISOString().slice(0, 10);
   }
 
-  function resolveViewedDateKey(data) {
+  function getYearEditorConfig(data) {
+    const editor = data?.era_and_year_config || data?.year_edition_editor || {};
+    const cal = data?.calendar_config || {};
+    return {
+      activeBanglaYear: editor.active_bangla_year || "১৪৩৩",
+      yearEndIso: editor.year_end_iso || "2027-04-14",
+      sourceNote: editor.source_edition_note || editor.source_panjika_note || "১৪৩৩ বঙ্গাব্দ পঞ্জিকা",
+      todayIso: cal.today_iso || "2026-12-03",
+      todayBangla: cal.today_bangla || "",
+      coverEras: editor.cover_eras || null
+    };
+  }
+
+  function resolveEffectiveDateKey(data, tz) {
+    const cfg = getYearEditorConfig(data);
+    let candidate = cfg.todayIso;
+
     if (typeof global.getViewedDateKey === "function") {
       try {
-        const k = global.getViewedDateKey();
-        if (k) return String(k).trim();
+        const viewed = global.getViewedDateKey();
+        if (viewed) candidate = String(viewed).trim();
       } catch (_) {}
+    } else {
+      const realToday = getCurrentDateIsoInTimezone(tz);
+      if (realToday) candidate = realToday;
     }
-    const tz = getActiveTimezone(data);
-    return getCurrentDateIsoInTimezone(tz) || data?.calendar_config?.today_iso || new Date().toISOString().slice(0, 10);
+
+    // ১৪৩৩ চৈত্র শেষ হওয়ার তারিখ (year_end_iso) পার হয়ে গেলে এবং নতুন বছরের ডেটা না থাকলে
+    // শেষ নির্ধারিত তারিখে স্থির রাখবে যাতে ভুল তারিখ না দেখায়
+    if (cfg.yearEndIso && candidate > cfg.yearEndIso) {
+      const hasNewYearOverride = Boolean(data?.daily_overrides && data.daily_overrides[candidate]);
+      if (!hasNewYearOverride) {
+        return cfg.yearEndIso;
+      }
+    }
+
+    return candidate;
   }
 
   function setTextIfExists(id, value) {
@@ -145,6 +207,134 @@
     if (typeof html !== "string" || !html.trim()) return;
     const el = document.getElementById(id);
     if (el) el.innerHTML = html;
+  }
+
+  // কভারের মূল বর্ণনা অপরিবর্তিত রেখে শুধু সালগুলো (বঙ্গাব্দ, শ্রীকৃষ্ণাব্দ, শ্রী গৌরাব্দ, খ্রিস্টাব্দ, শকাব্দ, সংবৎ) আপডেট করে
+  function applyCoverErasOnly(data) {
+    const cfg = getYearEditorConfig(data);
+    const eras = cfg.coverEras;
+    if (!eras || typeof eras !== "object") return;
+
+    const parts = [];
+    if (eras.bangabda) parts.push(`বঙ্গাব্দ-${eras.bangabda}`);
+    if (eras.krishnabda) parts.push(`শ্রীকৃষ্ণাব্দ-${eras.krishnabda}`);
+    if (eras.gaurabda) parts.push(`শ্রী গৌরাব্দ-${eras.gaurabda}`);
+    if (eras.khristabda) parts.push(`খ্রিস্টাব্দ-${eras.khristabda}`);
+    if (eras.shakabda) parts.push(`শকাব্দ-${eras.shakabda}`);
+    if (eras.sambat) parts.push(`সংবৎ-${eras.sambat}`);
+
+    if (!parts.length) return;
+    const eraText = parts.join(", ");
+
+    setTextIfExists("cover-era-years", eraText);
+    setTextIfExists("panjika-era-years", eraText);
+
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.children.length > 0) return;
+      const txt = normalizeText(el.textContent);
+      if (txt.includes("বঙ্গাব্দ-") && txt.includes("শ্রীকৃষ্ণাব্দ-") && txt.includes("খ্রিস্টাব্দ-")) {
+        el.textContent = eraText;
+      }
+    });
+  }
+
+  function findCalendarRowByIso(data, dateKey) {
+    const calMap = data?.bangla_calendar_1433 || data?.bangla_calendar;
+    if (!calMap || typeof calMap !== "object") return null;
+
+    const bnDateStr = formatIsoToBanglaEnglishDate(dateKey);
+    const parts = String(dateKey || "").split("-").map(Number);
+    const shortNoZero = parts.length === 3
+      ? `${toBanglaDigits(parts[2])} ${BN_MONTHS[parts[1] - 1]} ${toBanglaDigits(parts[0])}`
+      : "";
+
+    for (const rows of Object.values(calMap)) {
+      if (!Array.isArray(rows)) continue;
+      for (const row of rows) {
+        if (!row || typeof row !== "object") continue;
+        const eng = normalizeText(row.eng);
+        if (eng === bnDateStr || (shortNoZero && eng === shortNoZero)) {
+          return row;
+        }
+      }
+    }
+    return null;
+  }
+
+  function findEventsForDate(data, dateKey) {
+    const bnDateStr = formatIsoToBanglaEnglishDate(dateKey);
+    const parts = String(dateKey || "").split("-").map(Number);
+    const shortNoZero = parts.length === 3
+      ? `${toBanglaDigits(parts[2])} ${BN_MONTHS[parts[1] - 1]} ${toBanglaDigits(parts[0])}`
+      : "";
+    const dayMonth = parts.length === 3
+      ? `${toBanglaDigits(String(parts[2]).padStart(2, "0"))} ${BN_MONTHS[parts[1] - 1]}`
+      : "";
+
+    const matches = (txt) => {
+      const t = normalizeText(txt);
+      if (!t) return false;
+      return (
+        (bnDateStr && t.includes(bnDateStr)) ||
+        (shortNoZero && t.includes(shortNoZero)) ||
+        (dayMonth && t.includes(dayMonth))
+      );
+    };
+
+    const ekadashiList = Array.isArray(data?.ekadashi_1433) ? data.ekadashi_1433 : (Array.isArray(data?.ekadashi) ? data.ekadashi : []);
+    const purnimaList = Array.isArray(data?.purnima_amavasya_1433) ? data.purnima_amavasya_1433 : (Array.isArray(data?.purnima_amavasya) ? data.purnima_amavasya : []);
+    const porbodinList = Array.isArray(data?.porbodin_1433) ? data.porbodin_1433 : (Array.isArray(data?.porbodin) ? data.porbodin : []);
+    const grohonList = Array.isArray(data?.grohon) ? data.grohon : [];
+
+    return {
+      ekadashi: ekadashiList.filter((x) => matches(x?.date)),
+      purnimaAmavasya: purnimaList.filter((x) => matches(x?.date) || matches(x?.purnima) || matches(x?.amavasya)),
+      porbodin: porbodinList.filter((x) => matches(x?.date)),
+      grohon: grohonList.filter((x) => matches(x?.date))
+    };
+  }
+
+  function buildDaySummaryFromJson(data, dateKey, tz) {
+    const cal = data?.calendar_config || {};
+    const row = findCalendarRowByIso(data, dateKey);
+    const events = findEventsForDate(data, dateKey);
+
+    const weekday = row?.bar || formatIsoToBanglaWeekday(dateKey, tz);
+    const engFormatted = row?.eng || formatIsoToBanglaEnglishDate(dateKey);
+    const banglaDate = (dateKey === cal.today_iso && cal.today_bangla)
+      ? cal.today_bangla
+      : (row?.bangla || "");
+
+    const headerDate = (dateKey === cal.today_iso && cal.today_bangla)
+      ? cal.today_bangla
+      : (banglaDate && engFormatted
+        ? `${banglaDate} (${weekday ? `${weekday}, ` : ""}${engFormatted})`
+        : (engFormatted || dateKey));
+
+    const notes = [];
+    if (row?.note) notes.push(row.note);
+    events.ekadashi.forEach((e) => {
+      notes.push(`${e.name}${e.paran ? ` — পারণ: ${e.paran}` : ""}`);
+    });
+    events.purnimaAmavasya.forEach((p) => {
+      if (p.tithi) notes.push(p.tithi);
+    });
+    events.porbodin.forEach((b) => {
+      const label = b.name || b.porbodin;
+      if (label) notes.push(`${label}${b.details ? ` (${b.details})` : ""}`);
+    });
+    events.grohon.forEach((g) => {
+      if (g.name) notes.push(`${g.name}${g.sparsha ? ` (${g.sparsha} - ${g.moksha || ""})` : ""}`);
+    });
+
+    const uniqueNotes = Array.from(new Set(notes.filter(Boolean)));
+    const firstEkadashi = events.ekadashi[0] || null;
+
+    return {
+      headerDate,
+      noteText: uniqueNotes.join(" • "),
+      ekadashi: firstEkadashi
+    };
   }
 
   function syncTimezones(data) {
@@ -200,7 +390,7 @@
     });
   }
 
-  function pickOverrideForDate(data, dateKey) {
+  function pickOverrideForDate(data, dateKey, tz) {
     const overrides = data?.daily_overrides;
     if (!overrides || typeof overrides !== "object") return null;
 
@@ -208,11 +398,10 @@
     if (!rule) return null;
 
     if (rule.cutoff_time_24h && rule.before_cutoff && rule.after_cutoff) {
-      const [cHourStr, cMinStr] = String(rule.cutoff_time_24h).split(":");
-      const cHour = Number(cHourStr);
-      const cMin = Number(cMinStr);
+      const [hStr, mStr] = String(rule.cutoff_time_24h).split(":");
+      const cHour = Number(hStr);
+      const cMin = Number(mStr);
       if (!Number.isNaN(cHour) && !Number.isNaN(cMin)) {
-        const tz = getActiveTimezone(data);
         const currentMins = getMinutesInTimezone(tz);
         const cutoffMins = cHour * 60 + cMin;
         return currentMins < cutoffMins ? rule.before_cutoff : rule.after_cutoff;
@@ -261,58 +450,64 @@
     if (!data || typeof data !== "object") return;
 
     syncTimezones(data);
+    applyCoverErasOnly(data);
 
     const meta = data.meta || {};
     const cal = data.calendar_config || {};
     const tithiRule = cal.today_tithi_rule || {};
     const upcoming = cal.upcoming_brata || {};
     const bibidho = data.bibidho_details || {};
-    const dateKey = resolveViewedDateKey(data);
-    const activeRule = pickOverrideForDate(data, dateKey);
+    const tz = getActiveTimezone(data);
+    const dateKey = resolveEffectiveDateKey(data, tz);
+    const activeRule = pickOverrideForDate(data, dateKey, tz);
+    const dayInfo = buildDaySummaryFromJson(data, dateKey, tz);
 
-    // তারিখ ও পঞ্জিকা হেডার
-    if (dateKey === cal.today_iso && cal.today_bangla) {
-      setTextIfExists("today-bangla-date", cal.today_bangla);
-    }
+    setTextIfExists("today-bangla-date", dayInfo.headerDate);
 
-    // তিথি, পক্ষ, নক্ষত্র, যোগ, করণ, রাশি
     setTextIfExists("today-paksha", tithiRule.paksha);
     setTextIfExists("today-next-tithi", tithiRule.next_tithi);
     setTextIfExists("today-yoga", tithiRule.yoga);
     setTextIfExists("today-karana", tithiRule.karana);
     setTextIfExists("today-rashi", tithiRule.chandra_rashi);
 
-    // আজকের তিথি ও ব্রত তথ্য (override থাকলে তা অগ্রাধিকার পাবে)
-    const tithiName = activeRule?.tithi_name || tithiRule.current_tithi;
-    setTextIfExists("tithi-badge", tithiName);
-    setTextIfExists("ring-tithi-label", tithiName);
+    const tithiLabel = activeRule?.tithi_name
+      || dayInfo.ekadashi?.name
+      || dayInfo.noteText
+      || tithiRule.current_tithi;
+    setTextIfExists("tithi-badge", tithiLabel);
+    setTextIfExists("ring-tithi-label", tithiLabel);
 
-    setTextIfExists("today-vrat", activeRule?.vrat_text || upcoming.name);
-    setTextIfExists("today-tithi", activeRule?.tithi_schedule || tithiRule.current_tithi);
-    setTextIfExists("autoTithiStatus", activeRule?.tithi_schedule || tithiRule.current_tithi);
+    const vratLabel = activeRule?.vrat_text
+      || (dayInfo.ekadashi?.name
+        ? `${dayInfo.ekadashi.name}${dayInfo.ekadashi.paran ? ` • পারণ: ${dayInfo.ekadashi.paran}` : ""}`
+        : (dayInfo.noteText || upcoming.name));
+    setTextIfExists("today-vrat", vratLabel);
+
+    const scheduleLabel = activeRule?.tithi_schedule
+      || (dayInfo.noteText ? `${dayInfo.headerDate} — ${dayInfo.noteText}` : tithiRule.current_tithi);
+    setTextIfExists("today-tithi", scheduleLabel);
+    setTextIfExists("autoTithiStatus", scheduleLabel);
+
     setTextIfExists("today-nakshatra", activeRule?.nakshatra_schedule || tithiRule.nakshatra);
-    setTextIfExists("today-paran", activeRule?.paran_time || upcoming.paran);
+    setTextIfExists("today-paran", activeRule?.paran_time || dayInfo.ekadashi?.paran || upcoming.paran);
 
-    // একাদশী ও পারণ তথ্য
     setTextIfExists("upcoming-brata-name", upcoming.name);
     setTextIfExists("upcoming-brata-date", upcoming.date);
     setTextIfExists("upcoming-brata-paran", upcoming.paran);
     setTextIfExists("upcoming-brata-mantra", upcoming.mantra || upcoming.brata_samorpon_mantra);
     setTextIfExists("upcoming-paran-mantra", upcoming.paran_mantra);
 
-    // বৈষ্ণবীয় বার্তা
     const msgs = Array.isArray(data.auto_messages) && data.auto_messages.length > 0
       ? data.auto_messages
       : (Array.isArray(data.daily_auto_messages) ? data.daily_auto_messages : []);
-    const dayIndex = Math.abs(new Date(`${dateKey}T00:00:00Z`).getUTCDate() || 0) % (msgs.length || 1);
-    const bani = activeRule?.bani_text || msgs[dayIndex] || msgs[0];
+    const dayNum = Math.abs(new Date(`${dateKey}T00:00:00Z`).getUTCDate() || 0);
+    const bani = activeRule?.bani_text || (msgs.length ? msgs[dayNum % msgs.length] : "");
 
     if (bani) {
       setHtmlIfExists("auto-vaishnava-daily-msg", `<strong>🕉️ আজকের বৈষ্ণবীয় বার্তা:</strong> ${bani}`);
       setTextIfExists("manager-daily-bani", `🙏 "${bani}"`);
     }
 
-    // বিবিধ তথ্য
     setTextIfExists("bibidho-jatra-jogini", bibidho.jatra_jogini);
     setTextIfExists("bibidho-dik-shul", bibidho.dik_shul);
     setTextIfExists("bibidho-shubhokormo", bibidho.shubhokormo);
@@ -320,7 +515,6 @@
 
     fillPlaceholders(data);
 
-    // হোস্ট পেজের কাস্টম হুক থাকলে সেটিও চালানো
     if (typeof global.applyExternalFeedPayload === "function") {
       try { global.applyExternalFeedPayload(data, dateKey, activeRule); } catch (_) {}
     }
@@ -330,11 +524,9 @@
     }
   }
 
-  function updateSyncStatusBadge(statusText) {
+  function updateSyncStatusBadge(htmlText) {
     const el = document.getElementById("external-sync-status");
-    if (el) {
-      el.innerHTML = statusText;
-    }
+    if (el) el.innerHTML = htmlText;
   }
 
   async function syncFromSources(force = false) {
@@ -349,17 +541,15 @@
       }
 
       if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        updateSyncStatusBadge(
-          `<strong>সিঙ্ক স্ট্যাটাস:</strong> অফলাইন মোড — সংরক্ষিত ডেটা সক্রিয়`
-        );
+        updateSyncStatusBadge("<strong>সিঙ্ক স্ট্যাটাস:</strong> অফলাইন মোড — সংরক্ষিত ডেটা সক্রিয়");
         return cached?.data || null;
       }
 
       for (const source of SOURCES) {
         try {
-          const separator = source.includes("?") ? "&" : "?";
-          const fetchUrl = force ? `${source}${separator}_ts=${Date.now()}` : source;
-          const res = await fetch(fetchUrl, { cache: "no-store" });
+          const sep = source.includes("?") ? "&" : "?";
+          const url = force ? `${source}${sep}_ts=${Date.now()}` : source;
+          const res = await fetch(url, { cache: "no-store" });
           if (!res.ok) continue;
 
           const json = await res.json();
@@ -388,26 +578,21 @@
             applyAllDataToDom(json);
           }
 
-          const verText = saved.version ? ` (v${saved.version})` : "";
+          const yearLabel = getYearEditorConfig(json).activeBanglaYear;
+          const verLabel = saved.version ? ` (v${saved.version})` : "";
           updateSyncStatusBadge(
-            `<strong>সিঙ্ক স্ট্যাটাস:</strong> ✓ অটো-আপডেট সক্রিয়${verText} • ${saved.syncedAtLocal}`
+            `<strong>সিঙ্ক স্ট্যাটাস:</strong> ✓ ${yearLabel} বঙ্গাব্দ সক্রিয়${verLabel} • ${saved.syncedAtLocal}`
           );
           return json;
-        } catch (_) {
-          // পরবর্তী সোর্স চেষ্টা করবে
-        }
+        } catch (_) {}
       }
 
       if (cached && cached.data) {
-        updateSyncStatusBadge(
-          `<strong>সিঙ্ক স্ট্যাটাস:</strong> ক্যাশ ডেটা সক্রিয় (${cached.syncedAtLocal || "সংরক্ষিত"})`
-        );
+        updateSyncStatusBadge(`<strong>সিঙ্ক স্ট্যাটাস:</strong> ক্যাশ ডেটা সক্রিয় (${cached.syncedAtLocal || "সংরক্ষিত"})`);
         return cached.data;
       }
 
-      updateSyncStatusBadge(
-        `<strong>সিঙ্ক স্ট্যাটাস:</strong> লোকাল ডিফল্ট মোড সক্রিয়`
-      );
+      updateSyncStatusBadge("<strong>সিঙ্ক স্ট্যাটাস:</strong> লোকাল ডিফল্ট মোড সক্রিয়");
       return null;
     })();
 
@@ -440,14 +625,12 @@
     boot();
   }
 
-  // প্রতি ১০ মিনিটে দৃশ্যমান অবস্থায় স্বয়ংক্রিয় সিঙ্ক
   setInterval(() => {
     if (document.visibilityState === "visible") {
       syncFromSources(true);
     }
   }, 10 * 60 * 1000);
 
-  // প্রতি ১ মিনিটে কাট-অফ সময় (যেমন ১৫:১৬) ও তারিখ পরিবর্তনের সাথে সাথে ওভাররাইড রিফ্রেশ
   setInterval(() => {
     const latest = readCache()?.data;
     if (latest) applyAllDataToDom(latest);
@@ -477,14 +660,16 @@
     },
     getStatus: () => {
       const cached = readCache();
+      const tz = getActiveTimezone(cached?.data);
+      const cfg = getYearEditorConfig(cached?.data);
       return {
         hasCachedData: Boolean(cached?.data),
         sourceUrl: cached?.sourceUrl || null,
         version: cached?.version || null,
-        updatedAtIso: cached?.updatedAtIso || null,
-        syncedAtLocal: cached?.syncedAtLocal || null,
-        activeTimezone: getActiveTimezone(cached?.data),
-        viewedDateKey: resolveViewedDateKey(cached?.data)
+        activeBanglaYear: cfg.activeBanglaYear,
+        yearEndIso: cfg.yearEndIso,
+        effectiveDateKey: resolveEffectiveDateKey(cached?.data, tz),
+        syncedAtLocal: cached?.syncedAtLocal || null
       };
     }
   };
