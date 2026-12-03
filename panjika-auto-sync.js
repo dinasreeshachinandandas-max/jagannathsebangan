@@ -17,6 +17,8 @@
     { id: "Australia/Sydney", label: "অস্ট্রেলিয়া (AEST/AEDT)" }
   ];
 
+  let isSyncing = false;
+
   function getCachedPayload() {
     try {
       const raw = localStorage.getItem(AUTO_SYNC_KEY);
@@ -62,9 +64,8 @@
     return Array.from(found);
   }
 
-  function runHostViewHooks(tzValue) {
+  function runHostViewHooks() {
     const hooks = [
-      () => typeof global.pjChangeRegion === "function" && global.pjChangeRegion(tzValue),
       () => typeof global.refreshFullViewForViewedDate === "function" && global.refreshFullViewForViewedDate(),
       () => typeof global.updateLiveClock === "function" && global.updateLiveClock(),
       () => typeof global.pjUpdateClock === "function" && global.pjUpdateClock(),
@@ -126,7 +127,10 @@
               other.value = selectEl.value;
             }
           });
-          runHostViewHooks(selectEl.value);
+          if (typeof global.getRealCurrentDateInTimezone === "function" && "currentViewedDate" in global) {
+            global.currentViewedDate = global.getRealCurrentDateInTimezone(selectEl.value);
+          }
+          runHostViewHooks();
           const cached = getCachedPayload();
           if (cached?.data) applyDateOverrideIfPresent(cached.data);
         });
@@ -239,47 +243,54 @@
   }
 
   async function syncPanjikaJson(force = false) {
-    const cached = getCachedPayload();
-    if (cached && cached.data) {
-      applyPayloadToUi(cached.data);
-    } else {
-      populateInternationalTimezones(null);
-    }
+    if (isSyncing) return getCachedPayload()?.data || null;
+    isSyncing = true;
 
-    if (!navigator.onLine) return cached?.data || null;
+    try {
+      const cached = getCachedPayload();
+      if (cached && cached.data) {
+        applyPayloadToUi(cached.data);
+      } else {
+        populateInternationalTimezones(null);
+      }
 
-    for (const src of SOURCES) {
-      try {
-        const sep = src.includes("?") ? "&" : "?";
-        const url = force ? `${src}${sep}_ts=${Date.now()}` : src;
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) continue;
-        const json = await res.json();
-        if (!json || typeof json !== "object") continue;
+      if (!navigator.onLine) return cached?.data || null;
 
-        const prevVersion = cached?.version || "";
-        const prevUpdated = cached?.updatedAtIso || "";
-        const nextVersion = json?.meta?.schema_version || "";
-        const nextUpdated = json?.meta?.last_updated_iso || json?.meta?.lastUpdated || "";
+      for (const src of SOURCES) {
+        try {
+          const sep = src.includes("?") ? "&" : "?";
+          const url = force ? `${src}${sep}_ts=${Date.now()}` : src;
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (!json || typeof json !== "object") continue;
 
-        saveCachedPayload(json);
-        applyPayloadToUi(json);
+          const prevVersion = cached?.version || "";
+          const prevUpdated = cached?.updatedAtIso || "";
+          const nextVersion = json?.meta?.schema_version || "";
+          const nextUpdated = json?.meta?.last_updated_iso || json?.meta?.lastUpdated || "";
 
-        if ((nextVersion && nextVersion !== prevVersion) || (nextUpdated && nextUpdated !== prevUpdated)) {
-          runHostViewHooks(findAllTimezoneSelects()[0]?.value || json?.meta?.default_timezone || "Asia/Dhaka");
+          saveCachedPayload(json);
           applyPayloadToUi(json);
-        }
 
-        const st = document.getElementById("external-sync-status");
-        if (st) {
-          const verLabel = nextVersion ? ` (v${nextVersion})` : "";
-          st.innerHTML = `<strong>সিঙ্ক স্ট্যাটাস:</strong> ✓ JSON অটো-আপডেট সক্রিয়${verLabel} • ${new Date().toLocaleTimeString("bn-BD")}`;
-        }
-        return json;
-      } catch (e) {}
+          if ((nextVersion && nextVersion !== prevVersion) || (nextUpdated && nextUpdated !== prevUpdated)) {
+            runHostViewHooks();
+            applyPayloadToUi(json);
+          }
+
+          const st = document.getElementById("external-sync-status");
+          if (st) {
+            const verLabel = nextVersion ? ` (v${nextVersion})` : "";
+            st.innerHTML = `<strong>সিঙ্ক স্ট্যাটাস:</strong> ✓ JSON অটো-আপডেট সক্রিয়${verLabel} • ${new Date().toLocaleTimeString("bn-BD")}`;
+          }
+          return json;
+        } catch (e) {}
+      }
+
+      return cached?.data || null;
+    } finally {
+      isSyncing = false;
     }
-
-    return cached?.data || null;
   }
 
   global.panjikaAutoSync = {
@@ -303,7 +314,11 @@
     bootSync();
   }
 
-  setInterval(() => syncPanjikaJson(true), 10 * 60 * 1000);
+  setInterval(() => {
+    if (document.visibilityState === "visible" && navigator.onLine) {
+      syncPanjikaJson(true);
+    }
+  }, 15 * 60 * 1000);
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
