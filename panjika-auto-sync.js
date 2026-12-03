@@ -1,9 +1,20 @@
-ঐ(function (global) {
-  const AUTO_SYNC_KEY = "panjika_1433_full_sync_v3";
+(function (global) {
+  const AUTO_SYNC_KEY = "panjika_1433_full_sync_v4";
+  const SAVED_TZ_KEY = "panjikaTimezone";
   const SOURCES = [
     "./panjika-data.json",
     "https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/panjika-data.json",
     "https://jagannathsebangan.vercel.app/panjika-data.json"
+  ];
+
+  const DEFAULT_TIMEZONES = [
+    { id: "Asia/Dhaka", label: "বাংলাদেশ (BST, UTC+06:00) — সেনবাগ/ঢাকা" },
+    { id: "Asia/Kolkata", label: "ভারত (IST, UTC+05:30) — কলকাতা" },
+    { id: "Asia/Riyadh", label: "সৌদি আরব / মধ্যপ্রাচ্য (AST, UTC+03:00)" },
+    { id: "Asia/Dubai", label: "সংযুক্ত আরব আমিরাত (GST, UTC+04:00)" },
+    { id: "Europe/London", label: "যুক্তরাজ্য (GMT/BST)" },
+    { id: "America/New_York", label: "যুক্তরাষ্ট্র পূর্ব (EST/EDT)" },
+    { id: "Australia/Sydney", label: "অস্ট্রেলিয়া (AEST/AEDT)" }
   ];
 
   function getCachedPayload() {
@@ -29,6 +40,93 @@
     } catch (e) {}
   }
 
+  function findTimezoneSelect() {
+    return (
+      document.getElementById("timezoneSelect") ||
+      document.getElementById("tzSelect") ||
+      document.querySelector('select[name*="timezone" i], select[id*="timezone" i], select[id*="tz" i]')
+    );
+  }
+
+  function triggerViewRefreshForTimezone(tzValue) {
+    const selectEl = findTimezoneSelect();
+    const chosenOpt = selectEl?.options?.[selectEl.selectedIndex];
+    const labelText = chosenOpt ? chosenOpt.textContent : tzValue;
+
+    const tzDisplay = document.getElementById("selectedTzDisplay");
+    const tzLabel = document.getElementById("panjikaTzLabel");
+    if (tzDisplay && labelText) tzDisplay.textContent = labelText;
+    if (tzLabel && labelText) tzLabel.textContent = labelText;
+
+    if (typeof global.pjChangeRegion === "function") {
+      try { global.pjChangeRegion(tzValue); } catch (e) {}
+    }
+    if (typeof global.refreshFullViewForViewedDate === "function") {
+      try { global.refreshFullViewForViewedDate(); } catch (e) {}
+    }
+    if (typeof global.updateLiveClock === "function") {
+      try { global.updateLiveClock(); } catch (e) {}
+    }
+    if (typeof global.pjUpdateClock === "function") {
+      try { global.pjUpdateClock(); } catch (e) {}
+    }
+
+    const cached = getCachedPayload();
+    if (cached?.data) {
+      applyDateOverrideIfPresent(cached.data);
+    }
+  }
+
+  function populateInternationalTimezones(data) {
+    const selectEl = findTimezoneSelect();
+    if (!selectEl) return;
+
+    const list = Array.isArray(data?.timezones) && data.timezones.length > 0
+      ? data.timezones
+      : DEFAULT_TIMEZONES;
+
+    let preferredTz = null;
+    try {
+      preferredTz = localStorage.getItem(SAVED_TZ_KEY);
+    } catch (e) {}
+    if (!preferredTz) {
+      preferredTz = selectEl.value || data?.meta?.default_timezone || "Asia/Dhaka";
+    }
+
+    const existingValues = new Set(Array.from(selectEl.options).map((opt) => opt.value));
+    list.forEach((item) => {
+      if (!item || !item.id || !item.label) return;
+      if (!existingValues.has(item.id)) {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.label;
+        selectEl.appendChild(opt);
+        existingValues.add(item.id);
+      }
+    });
+
+    if (preferredTz && existingValues.has(preferredTz)) {
+      selectEl.value = preferredTz;
+    }
+
+    const activeOpt = selectEl.options[selectEl.selectedIndex];
+    const activeLabel = activeOpt ? activeOpt.textContent : preferredTz;
+    const tzDisplay = document.getElementById("selectedTzDisplay");
+    const tzLabel = document.getElementById("panjikaTzLabel");
+    if (tzDisplay && activeLabel) tzDisplay.textContent = activeLabel;
+    if (tzLabel && activeLabel) tzLabel.textContent = activeLabel;
+
+    if (!selectEl.dataset.autoSyncTzBound) {
+      selectEl.dataset.autoSyncTzBound = "1";
+      selectEl.addEventListener("change", () => {
+        try {
+          localStorage.setItem(SAVED_TZ_KEY, selectEl.value);
+        } catch (e) {}
+        triggerViewRefreshForTimezone(selectEl.value);
+      });
+    }
+  }
+
   function applyDateOverrideIfPresent(data) {
     if (!data) return;
     const key = typeof global.getViewedDateKey === "function"
@@ -41,7 +139,7 @@
     let selected = rule;
     if (rule.cutoff_time_24h && rule.before_cutoff && rule.after_cutoff) {
       const [cHour, cMin] = String(rule.cutoff_time_24h).split(":").map(Number);
-      const tz = document.getElementById("timezoneSelect")?.value || data?.meta?.default_timezone || "Asia/Dhaka";
+      const tz = findTimezoneSelect()?.value || data?.meta?.default_timezone || "Asia/Dhaka";
       let hr24 = new Date().getHours();
       let min = new Date().getMinutes();
       try {
@@ -89,13 +187,21 @@
     }
   }
 
+  function applyPayloadToUi(data) {
+    if (!data) return;
+    populateInternationalTimezones(data);
+    if (typeof global.applyExternalFeedPayload === "function") {
+      try { global.applyExternalFeedPayload(data); } catch (e) {}
+    }
+    applyDateOverrideIfPresent(data);
+  }
+
   async function syncPanjikaJson(force = false) {
     const cached = getCachedPayload();
     if (cached && cached.data) {
-      if (typeof global.applyExternalFeedPayload === "function") {
-        global.applyExternalFeedPayload(cached.data);
-      }
-      applyDateOverrideIfPresent(cached.data);
+      applyPayloadToUi(cached.data);
+    } else {
+      populateInternationalTimezones(null);
     }
 
     if (!navigator.onLine) return cached?.data || null;
@@ -115,17 +221,13 @@
         const nextUpdated = json?.meta?.last_updated_iso || json?.meta?.lastUpdated || "";
 
         saveCachedPayload(json);
-
-        if (typeof global.applyExternalFeedPayload === "function") {
-          global.applyExternalFeedPayload(json);
-        }
-        applyDateOverrideIfPresent(json);
+        applyPayloadToUi(json);
 
         if ((nextVersion && nextVersion !== prevVersion) || (nextUpdated && nextUpdated !== prevUpdated)) {
           if (typeof global.refreshFullViewForViewedDate === "function") {
-            global.refreshFullViewForViewedDate();
+            try { global.refreshFullViewForViewedDate(); } catch (e) {}
           }
-          applyDateOverrideIfPresent(json);
+          applyPayloadToUi(json);
         }
 
         const st = document.getElementById("external-sync-status");
@@ -142,11 +244,22 @@
 
   global.panjikaAutoSync = {
     syncNow: () => syncPanjikaJson(true),
-    applyOverrides: applyDateOverrideIfPresent
+    applyOverrides: applyDateOverrideIfPresent,
+    refreshTimezones: () => populateInternationalTimezones(getCachedPayload()?.data || null)
   };
 
   document.addEventListener("DOMContentLoaded", () => {
     syncPanjikaJson(false);
-    setInterval(() => syncPanjikaJson(true), 15 * 60 * 1000);
+    setInterval(() => syncPanjikaJson(true), 10 * 60 * 1000);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      syncPanjikaJson(true);
+    }
+  });
+
+  window.addEventListener("online", () => {
+    syncPanjikaJson(true);
   });
 })(window);
