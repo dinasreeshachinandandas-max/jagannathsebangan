@@ -1,4 +1,4 @@
-const CACHE_NAME = "vaishnava-panjika-offline-v1433.3.0";
+const CACHE_NAME = "vaishnava-panjika-offline-v1433.3.2";
 const OFFLINE_URLS = [
   "./",
   "./panjika.html",
@@ -40,22 +40,35 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-  if (url.origin === self.location.origin) {
-    const isDataJson = url.pathname.endsWith("/panjika-data.json") || url.pathname.endsWith("panjika-data.json");
-    const fetchReq = isDataJson ? new Request(event.request, { cache: "no-store" }) : event.request;
+  if (url.origin !== self.location.origin) return;
 
-    event.respondWith(
-      fetch(fetchReq)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return networkResponse;
-        })
-        .catch(() =>
-          caches.match(event.request).then((cached) => cached || caches.match("./panjika.html"))
-        )
-    );
-  }
+  const isDataJson =
+    url.pathname.endsWith("/panjika-data.json") ||
+    url.pathname.endsWith("panjika-data.json");
+
+  const fetchReq = isDataJson
+    ? new Request(event.request, { cache: "no-store" })
+    : event.request;
+
+  event.respondWith(
+    fetch(fetchReq)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, clone);
+          });
+        }
+        return networkResponse;
+      })
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+
+        if (event.request.mode === "navigate") {
+          return (await caches.match("./panjika.html")) || (await caches.match("./"));
+        }
+        return Response.error();
+      })
+  );
 });
