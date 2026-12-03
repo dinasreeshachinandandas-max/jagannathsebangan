@@ -1,4 +1,4 @@
-(function (global) {
+ঐ(function (global) {
   const AUTO_SYNC_KEY = "panjika_1433_full_sync_v3";
   const SOURCES = [
     "./panjika-data.json",
