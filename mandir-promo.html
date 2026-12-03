@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন — ফ্রি প্রচারণা, সেবা, অনুদান ও ভক্তি অ্যাপ</title>
+  <meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — বৈষ্ণবীয় পঞ্জিকা, একাদশী-পারণ, উৎসব, দৈনিক সেবা সময়সূচি, অনুদান আহ্বান, মতামত ও ফ্রি প্রচারণা অ্যাপ।" />
+  <meta name="theme-color" content="#9e1b32" />
+  <link rel="manifest" href="manifest-panjika.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="Tample_logo_192.png" />
+  <link rel="apple-touch-icon" href="Tample_logo_192.png" />
+
+  <style>
+    :root {
+      --bg: #f6f2e9;
+      --card: #fffdf9;
+      --primary: #9e1b32;
+      --primary-dark: #6e0f20;
+      --accent: #c88a1e;
+      --text: #231915;
+      --muted: #65564e;
+      --border: #e6dac6;
+      --soft: #fbf5e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #f3ecdd 0%, var(--bg) 45%, #efe7d6 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 44px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #b8293d 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 28px rgba(110, 15, 32, 0.22);
+      border: 1px solid rgba(255, 224, 150, 0.35);
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 4px;
+      background: #fff8e7;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 248, 231, 0.18);
+      border: 1px solid rgba(255, 230, 165, 0.5);
+      color: #ffeab3;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .hero .sub {
+      font-size: 15px;
+      color: #ffeec2;
+      margin-bottom: 14px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .meta-pill {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 5px 11px;
+      border-radius: 10px;
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 4px 14px rgba(35, 25, 21, 0.05);
+    }
+
+    .card-title {
+      font-size: 18px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .highlight-box {
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .info-box {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .info-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .service-box {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .service-box h3 {
+      font-size: 16px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .service-box p {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .schedule-table th {
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .schedule-table tr:nth-child(even) td {
+      background: #fcfaf5;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+    }
+
+    .event-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .event-item {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .event-item strong {
+      color: var(--primary-dark);
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .event-item span {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .template-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .promo-poster {
+      background: linear-gradient(135deg, #fff8e7 0%, #f9ebd2 100%);
+      border: 1px dashed var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .promo-text {
+      white-space: pre-line;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .field textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .saved-notes {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .note-pill {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .contact-card {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .contact-card p {
+      margin-bottom: 6px;
+    }
+
+    .status-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #231915;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="logo-wrap">
+        <img src="Tample_logo_192.png" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন লোগো" onerror="this.src='profile.png'" />
+      </div>
+      <div class="badge">১০০% বিনামূল্যে • বৈষ্ণব সেবা, পঞ্জিকা ও হরিনাম প্রচারণা</div>
+      <h1 id="promo-org-title">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</h1>
+      <p class="sub" id="promo-panjika-title">বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা (১৪৩৩ বঙ্গাব্দ), একাদশী-পারণ, উৎসব, সেবা ও প্রচারণা অ্যাপ</p>
+      <div class="meta-strip">
+        <span class="meta-pill" id="promo-location">📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</span>
+        <span class="meta-pill" id="promo-contact">📞 01711369035</span>
+        <span class="meta-pill" id="promo-manager">🙏 দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title">🗓️ আজকের পঞ্জিকা ও বৈষ্ণবীয় বার্তা</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <div class="info-label">আজকের তারিখ</div>
+          <div class="info-val" id="today-bangla-date">১৬ অগ্রহায়ণ ১৪৩৩ (বৃহস্পতিবার, ০৩ ডিসেম্বর ২০২৬)</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">বর্তমান তিথি ও ব্রত</div>
+          <div class="info-val" id="today-vrat">কৃষ্ণ দশমী — বৈষ্ণব নিত্যসেবা ও হরিনাম জপ</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">আসন্ন বিশেষ ব্রত</div>
+          <div class="info-val" id="upcoming-brata-name">শ্রী শ্রী উৎপন্না একাদশী ব্রত</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">পারণ ও সময় নির্দেশিকা</div>
+          <div class="info-val" id="today-paran">পরদিন (বাংলাদেশ সময় অনুযায়ী) প্রাতঃ ০৮-১২ হতে ১০-১৬ মধ্যে</div>
+        </div>
+      </div>
+
+      <div class="highlight-box" id="auto-vaishnava-daily-msg">
+        <strong>🕉️ আজকের বৈষ্ণবীয় বার্তা:</strong> যত্নপূর্বক হরিনাম জপ করুন, দয়া ও বিনয় বজায় রাখুন এবং সকলের মঙ্গল কামনা করুন। রাধে রাধে।
+      </div>
+
+      <div class="btn-row">
+        <a href="panjika.html" class="btn btn-primary">📖 সম্পূর্ণ পঞ্জিকা দেখুন</a>
+        <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="btn btn-gold">💝 অনুদান প্রদান করুন</a>
+        <a href="calendar.html" class="btn btn-outline">📅 ক্যালেন্ডার</a>
+        <a href="bibidho.html" class="btn btn-outline">📚 বিবিধ নিয়মাবলি</a>
+        <button type="button" id="installAppBtn" class="btn btn-outline" style="display:none;">📲 অ্যাপ ইনস্টল করুন</button>
+      </div>
+    </section>
+
+    <section class="card" id="donation-appeal-section">
+      <h2 class="card-title">🙏 মন্দিরের উন্নয়ন, নিত্য সেবা ও উৎসবের জন্য অনুদান আহ্বান</h2>
+      <p style="font-size:14px; color:var(--text); margin-bottom:10px;">
+        <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong>-এর ধারাবাহিক অবকাঠামোগত উন্নয়ন বজায় রাখতে, নিত্য সেবা নির্বিঘ্নে পরিচালনা করতে এবং আসন্ন উৎসব ও মহোৎসব সুষ্ঠুভাবে সম্পন্ন করতে সকল ভক্ত, শুভানুধ্যায়ী ও সধর্মপ্রাণ মানুষের আন্তরিক অনুদান একান্ত কাম্য।
+      </p>
+
+      <div class="grid-3">
+        <div class="service-box">
+          <h3>🏗️ অবকাঠামোগত উন্নয়ন</h3>
+          <p>মন্দির ও সেবাকুঞ্জের প্রাঙ্গণ, নির্মাণ, সংস্কার ও ভক্তদের সুবিধা বৃদ্ধির ধারাবাহিক উন্নয়ন কাজে সহায়তা।</p>
+        </div>
+        <div class="service-box">
+          <h3>🪔 নিত্য ভোগ ও আরতি সেবা</h3>
+          <p>দৈনিক শ্রীবিগ্রহ সেবা, ভোগ নিবেদন, আরতি, হরিনাম সংকীর্তন ও প্রসাদ সেবার ধারাবাহিকতা রক্ষা।</p>
+        </div>
+        <div class="service-box">
+          <h3>🎉 উৎসব ও পর্বদিন</h3>
+          <p>একাদশী, জন্মাষ্টমী, রাধাষ্টমী, রথযাত্রা, গৌরপূর্ণিমা ও অন্যান্য বিশেষ পার্বণ ভক্তিভরে উদযাপন।</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <strong>📝 অনুদান ফর্ম লিঙ্ক:</strong>
+        <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" style="color:var(--primary-dark); font-weight:700; word-break:break-all;">
+          https://form.jotform.com/262480864636062
+        </a>
+      </div>
+
+      <div class="btn-row">
+        <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="btn btn-primary">
+          💝 অনুদান ফর্ম খুলুন
+        </a>
+        <button type="button" id="copyDonationLinkBtn" class="btn btn-outline">
+          🔗 অনুদান ফর্ম লিঙ্ক কপি করুন
+        </button>
+        <a id="waDonationAppealLink" target="_blank" rel="noopener" class="btn btn-gold">
+          💬 WhatsApp-এ অনুদান অনুরোধ পাঠান
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">🛕 সেবা ও উৎসবের সময়সূচি নির্দেশিকা</h2>
+      <table class="schedule-table" aria-label="সেবা ও উৎসবের সময়সূচি">
+        <thead>
+          <tr>
+            <th>বিভাগ</th>
+            <th>সেবা ও কর্মসূচি</th>
+            <th>সময় ও নির্দেশিকা</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>প্রাতঃ সেবা</strong></td>
+            <td>উত্থান, তিলক স্মরণ, তুলসী সেবা ও নামজপ</td>
+            <td>প্রাতঃকালীন পবিত্র প্রহরে (স্থানীয় সময় অনুযায়ী)</td>
+          </tr>
+          <tr>
+            <td><strong>মধ্যাহ্ন সেবা</strong></td>
+            <td>শ্রীবিগ্রহ ভোগ নিবেদন, আরতি ও প্রসাদ বিতরণ</td>
+            <td>মধ্যাহ্ন নির্ধারিত সময়ে</td>
+          </tr>
+          <tr>
+            <td><strong>সন্ধ্যা সেবা</strong></td>
+            <td>সন্ধ্যা আরতি, হরিনাম সংকীর্তন ও বৈষ্ণবীয় বার্তা</td>
+            <td>সন্ধ্যাবেলায় ভক্ত সমাগমে</td>
+          </tr>
+          <tr>
+            <td><strong>ব্রত ও পারণ</strong></td>
+            <td>একাদশী উপবাস ও পরদিন নির্ধারিত পারণ সময়</td>
+            <td>পঞ্জিকা ও স্থানীয় সময় অনুযায়ী নির্ধারিত</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-3">
+        <div class="service-box">
+          <h3>🙏 হরিনাম ও সংকীর্তন</h3>
+          <p>নিত্য নামজপ, তুলসী সেবা, বৈষ্ণবীয় প্রার্থনা ও ভক্তিমূলক বার্তা প্রচারের মাধ্যমে ভক্তিভাব জাগরণ।</p>
+        </div>
+        <div class="service-box">
+          <h3>📖 বিশুদ্ধ বৈষ্ণব পঞ্জিকা</h3>
+          <p>১৪৩৩ বঙ্গাব্দের একাদশী, পারণ সময়, পূর্ণিমা-অমাবস্যা, গ্রহণ-সূতক ও পর্বদিনের নির্ভুল তথ্য সহজ ভাষায় উপস্থাপন।</p>
+        </div>
+        <div class="service-box">
+          <h3>📣 ফ্রি ধর্মীয় ও সামাজিক প্রচারণা</h3>
+          <p>কোনো ফি ছাড়াই ভক্ত ও পরিচিতজনদের মাঝে উৎসব, মহোৎসব, অনুদান আহ্বান ও সৎকর্মের বার্তা দ্রুত ছড়িয়ে দেওয়ার ব্যবস্থা।</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">🎉 আসন্ন একাদশী, উৎসব ও পর্বদিন</h2>
+      <ul class="event-list" id="promo-events-list">
+        <li class="event-item">
+          <strong>শ্রী শ্রী উৎপন্না একাদশী ব্রত</strong>
+          <span>১৭ অগ্রহায়ণ ১৪৩৩ বঙ্গাব্দ, ০৪ ডিসেম্বর ২০২৬ খ্রিস্টাব্দ, শুক্রবার • পারণ: পরদিন (বাংলাদেশ সময় অনুযায়ী) প্রাতঃ ০৮-১২ হতে ১০-১৬ মধ্যে</span>
+        </li>
+        <li class="event-item">
+          <strong>শ্রী বীরচন্দ্র প্রভুর আবির্ভাব তিথি</strong>
+          <span>১৩ ডিসেম্বর ২০২৬ (২৬ অগ্রহায়ণ ১৪৩৩) • ভগবান শ্রীনিত্যানন্দ প্রভুর পুত্র ও বৈষ্ণব আচার্য স্মরণ</span>
+        </li>
+        <li class="event-item">
+          <strong>মোক্ষদা একাদশী ও গীতা জয়ন্তী</strong>
+          <span>২০ ডিসেম্বর ২০২৬ (৩ পৌষ ১৪৩৩) • পারণ: ২১ ডিসেম্বর প্রাতঃ নির্ধারিত সময়ে</span>
+        </li>
+        <li class="event-item">
+          <strong>মহান বিজয় দিবস</strong>
+          <span>১৬ ডিসেম্বর ২০২৬ (২৯ অগ্রহায়ণ ১৪৩৩) • জাতীয় দিবস ও মঙ্গল প্রার্থনা</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">📣 মন্দিরের ফ্রি প্রচারণা ও অনুদান বার্তা তৈরি করুন</h2>
+      <div class="template-tabs" role="tablist" aria-label="প্রচার বার্তার ধরন">
+        <button type="button" class="tab-btn active" data-mode="general">সাধারণ প্রচার ও অনুদান বার্তা</button>
+        <button type="button" class="tab-btn" data-mode="ekadashi">একাদশী ও ব্রত বার্তা</button>
+        <button type="button" class="tab-btn" data-mode="seba">নিত্য সেবা ও উন্নয়ন অনুদান</button>
+      </div>
+
+      <div class="promo-poster">
+        <div><strong>ভক্ত, সেবায়েত ও পরিচিতজনদের সাথে সহজেই শেয়ার করুন:</strong></div>
+        <div class="promo-text" id="promo-share-text"></div>
+        <div class="btn-row">
+          <button type="button" id="copyPromoBtn" class="btn btn-primary">📋 প্রচার বার্তা কপি করুন</button>
+          <a id="waShareLink" target="_blank" rel="noopener" class="btn btn-gold">💬 WhatsApp-এ পাঠান</a>
+          <button type="button" id="nativeShareBtn" class="btn btn-outline">📤 আরও শেয়ার</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">✉️ ভক্তদের মতামত, সেবা অনুরোধ ও দ্রুত বার্তা</h2>
+      <form class="form-grid" id="devoteeFeedbackForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="devoteeName">আপনার নাম</label>
+            <input type="text" id="devoteeName" placeholder="যেমন: শ্রীমান ভক্ত / নাম লিখুন" />
+          </div>
+          <div class="field">
+            <label for="devoteeTopic">বিষয় নির্বাচন করুন</label>
+            <select id="devoteeTopic">
+              <option value="মন্দির উন্নয়ন, নিত্য সেবা ও উৎসবের অনুদান">মন্দির উন্নয়ন, নিত্য সেবা ও উৎসবের অনুদান</option>
+              <option value="মতামত ও শুভেচ্ছা">মতামত ও শুভেচ্ছা</option>
+              <option value="একাদশী ও পঞ্জিকা জিজ্ঞাসা">একাদশী ও পঞ্জিকা জিজ্ঞাসা</option>
+              <option value="প্রচারণায় যুক্ত হতে চাই">প্রচারণায় যুক্ত হতে চাই</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="devoteeMessage">আপনার বার্তা বা মতামত</label>
+          <textarea id="devoteeMessage" placeholder="আপনার মতামত, অনুদান বা সেবার বার্তা এখানে লিখুন..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">💾 বার্তা সংরক্ষণ ও প্রস্তুত করুন</button>
+          <a id="directWaContactBtn" target="_blank" rel="noopener" class="btn btn-gold">📞 সরাসরি WhatsApp-এ পাঠান</a>
+          <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="btn btn-outline">💝 অনুদান ফর্ম লিঙ্ক</a>
+          <button type="button" id="clearNotesBtn" class="btn btn-outline">🗑️ সংরক্ষিত তালিকা মুছুন</button>
+        </div>
+      </form>
+      <div class="saved-notes" id="savedDevoteeNotes"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">📍 যোগাযোগ ও অবস্থান তথ্য</h2>
+      <div class="contact-card">
+        <p><strong>প্রতিষ্ঠান:</strong> <span id="detail-org">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</span></p>
+        <p><strong>পরিচালনা:</strong> <span id="detail-manager">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস</span></p>
+        <p><strong>ঠিকানা:</strong> <span id="detail-loc">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</span></p>
+        <p><strong>ফোন / যোগাযোগ:</strong> <span id="detail-phone">01711369035</span></p>
+        <p><strong>অনুদান ফর্ম:</strong> <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" style="color:var(--primary-dark); font-weight:600;">https://form.jotform.com/262480864636062</a></p>
+        <p><strong>ব্যবহার নীতি:</strong> এই প্রচারণামূলক ও পঞ্জিকা অ্যাপটি সম্পূর্ণ বিনামূল্যে সেবা, অনুদান আহ্বান ও ধর্মীয় তথ্য প্রচারের উদ্দেশ্যে নির্মিত।</p>
+      </div>
+    </section>
+
+    <div class="status-note" id="external-sync-status">
+      <strong>সিঙ্ক স্ট্যাটাস:</strong> পঞ্জিকা ডেটা লোড হচ্ছে...
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">কপি সম্পন্ন হয়েছে!</div>
+
+  <script src="panjika-auto-sync.js"></script>
+  <script>
+    (function () {
+      const DONATION_URL = "https://form.jotform.com/262480864636062";
+      const FEEDBACK_KEY = "jagannath_sebangan_devotee_notes_v1";
+      const toastEl = document.getElementById("toastBox");
+      let currentMode = "general";
+      let latestData = {};
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function buildDonationAppealText(data) {
+        const org = data?.meta?.organization || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ";
+        const loc = data?.meta?.location || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ";
+        const phone = data?.meta?.contact || "01711369035";
+        return [
+          `🙏 হরে কৃষ্ণ! রাধে রাধে।`,
+          `${org}-এর ধারাবাহিক অবকাঠামোগত উন্নয়ন বজায় রাখতে, নিত্য সেবা পরিচালনা করতে এবং উৎসব সুষ্ঠুভাবে সম্পন্ন করতে অনুদান প্রদান করুন।`,
+          `💝 অনুদান ফর্ম: ${DONATION_URL}`,
+          `📍 ${loc} | 📞 ${phone}`
+        ].join("\n");
+      }
+
+      function buildShareMessage(data, mode) {
+        const org = data?.meta?.organization || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ";
+        const loc = data?.meta?.location || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ";
+        const phone = data?.meta?.contact || "01711369035";
+        const todayStr = document.getElementById("today-bangla-date")?.textContent?.trim() || "";
+        const vratStr = document.getElementById("today-vrat")?.textContent?.trim() || "";
+        const upcomingName = data?.calendar_config?.upcoming_brata?.name || "শ্রী শ্রী উৎপন্না একাদশী ব্রত";
+        const upcomingDate = data?.calendar_config?.upcoming_brata?.date || "১৭ অগ্রহায়ণ ১৪৩৩ বঙ্গাব্দ, ০৪ ডিসেম্বর ২০২৬ খ্রিস্টাব্দ, শুক্রবার";
+        const upcomingParan = data?.calendar_config?.upcoming_brata?.paran || "পরদিন (বাংলাদেশ সময় অনুযায়ী) প্রাতঃ ০৮-১২ হতে ১০-১৬ মধ্যে";
+        const pageUrl = window.location.href;
+
+        if (mode === "ekadashi") {
+          return [
+            `🙏 ${upcomingName}`,
+            `📅 তারিখ: ${upcomingDate}`,
+            `⏰ পারণ: ${upcomingParan}`,
+            `🕉️ আয়োজনে: ${org}`,
+            `💝 মন্দিরের উন্নয়ন, নিত্য সেবা ও উৎসবের অনুদান ফর্ম: ${DONATION_URL}`,
+            `📍 ${loc} | 📞 ${phone}`,
+            `🔗 বিস্তারিত পঞ্জিকা: ${pageUrl}`,
+            `হরে কৃষ্ণ! রাধে রাধে।`
+          ].join("\n");
+        }
+
+        if (mode === "seba") {
+          return [
+            `🛕 ${org}`,
+            `✨ ধারাবাহিক অবকাঠামোগত উন্নয়ন, নিত্য ভোগ-আরতি সেবা ও উৎসবের জন্য অনুদান আহ্বান`,
+            `💝 অনুদান ফর্ম: ${DONATION_URL}`,
+            `📍 ঠিকানা: ${loc} | 📞 যোগাযোগ: ${phone}`,
+            `🔗 ফ্রি প্রচারণা ও পঞ্জিকা অ্যাপ: ${pageUrl}`,
+            `সকলের মঙ্গল কামনায় — রাধে রাধে।`
+          ].join("\n");
+        }
+
+        return [
+          `🕉️ ${org}`,
+          `📍 ঠিকানা: ${loc} | যোগাযোগ: ${phone}`,
+          todayStr ? `🗓️ আজ: ${todayStr}` : "",
+          vratStr ? `✨ তিথি/সেবা: ${vratStr}` : "",
+          `🙏 আসন্ন ব্রত: ${upcomingName}`,
+          `💝 অবকাঠামোগত উন্নয়ন, নিত্য সেবা ও উৎসবের জন্য অনুদান দিন: ${DONATION_URL}`,
+          `🔗 পঞ্জিকা ও ফ্রি প্রচারণা অ্যাপ: ${pageUrl}`,
+          `হরে কৃষ্ণ! রাধে রাধে।`
+        ].filter(Boolean).join("\n");
+      }
+
+      function updateDirectWhatsappLink(data) {
+        const rawPhone = String(data?.meta?.contact || "01711369035").replace(/\D/g, "");
+        const intlPhone = rawPhone.startsWith("880") ? rawPhone : (rawPhone.startsWith("0") ? `88${rawPhone}` : `880${rawPhone}`);
+        const name = document.getElementById("devoteeName")?.value?.trim() || "ভক্ত";
+        const topic = document.getElementById("devoteeTopic")?.value || "মন্দির উন্নয়ন, নিত্য সেবা ও উৎসবের অনুদান";
+        const msg = document.getElementById("devoteeMessage")?.value?.trim() || "মন্দিরের উন্নয়ন, নিত্য সেবা ও উৎসবের বিষয়ে যুক্ত হতে চাই।";
+        const text = `প্রণাম / রাধে রাধে,\nনাম: ${name}\nবিষয়: ${topic}\nবার্তা: ${msg}\nঅনুদান ফর্ম: ${DONATION_URL}`;
+        const waBtn = document.getElementById("directWaContactBtn");
+        if (waBtn) {
+          waBtn.href = `https://wa.me/${intlPhone}?text=${encodeURIComponent(text)}`;
+        }
+      }
+
+      function loadSavedNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(FEEDBACK_KEY) || "[]");
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function renderSavedNotes() {
+        const container = document.getElementById("savedDevoteeNotes");
+        if (!container) return;
+        const notes = loadSavedNotes();
+        if (!notes.length) {
+          container.innerHTML = "";
+          return;
+        }
+        container.innerHTML = notes
+          .slice(0, 5)
+          .map((n) => `<div class="note-pill"><strong>${n.name || "ভক্ত"}</strong> (${n.topic}) — ${n.message} <span style="color:#65564e;">[${n.time}]</span></div>`)
+          .join("");
+      }
+
+      function renderPromoFromData(data) {
+        if (!data) return;
+        latestData = data;
+
+        if (data.meta?.organization) {
+          document.getElementById("promo-org-title").textContent = data.meta.organization;
+          document.getElementById("detail-org").textContent = data.meta.organization;
+        }
+        if (data.meta?.title) {
+          document.getElementById("promo-panjika-title").textContent = data.meta.title;
+        }
+        if (data.meta?.location) {
+          document.getElementById("promo-location").textContent = `📍 ${data.meta.location}`;
+          document.getElementById("detail-loc").textContent = data.meta.location;
+        }
+        if (data.meta?.contact) {
+          document.getElementById("promo-contact").textContent = `📞 ${data.meta.contact}`;
+          document.getElementById("detail-phone").textContent = data.meta.contact;
+        }
+        if (data.meta?.manager) {
+          document.getElementById("promo-manager").textContent = `🙏 ${data.meta.manager}`;
+          document.getElementById("detail-manager").textContent = data.meta.manager;
+        }
+
+        const listEl = document.getElementById("promo-events-list");
+        const events = [];
+        if (data.calendar_config?.upcoming_brata?.name) {
+          const ub = data.calendar_config.upcoming_brata;
+          events.push({
+            title: ub.name,
+            meta: `${ub.date || ""}${ub.paran ? ` • পারণ: ${ub.paran}` : ""}`
+          });
+        }
+        if (Array.isArray(data.porbodin_1433)) {
+          data.porbodin_1433.forEach((p) => {
+            const title = p.name || p.porbodin || "";
+            if (!title) return;
+            if (events.some((item) => item.title === title)) return;
+            events.push({
+              title,
+              meta: `${p.date || ""}${p.details ? ` • ${p.details}` : ""}`
+            });
+          });
+        }
+        if (listEl && events.length) {
+          listEl.innerHTML = events
+            .slice(0, 5)
+            .map((ev) => `<li class="event-item"><strong>${ev.title}</strong><span>${ev.meta}</span></li>`)
+            .join("");
+        }
+
+        const donationText = buildDonationAppealText(latestData);
+        const waDonationLink = document.getElementById("waDonationAppealLink");
+        if (waDonationLink) {
+          waDonationLink.href = `https://wa.me/?text=${encodeURIComponent(donationText)}`;
+        }
+
+        const shareText = buildShareMessage(latestData, currentMode);
+        const promoBox = document.getElementById("promo-share-text");
+        const waLink = document.getElementById("waShareLink");
+        if (promoBox) promoBox.textContent = shareText;
+        if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+        updateDirectWhatsappLink(latestData);
+      }
+
+      document.getElementById("copyDonationLinkBtn")?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(DONATION_URL);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = DONATION_URL;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("অনুদান ফর্মের লিঙ্ক কপি হয়েছে!");
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentMode = btn.dataset.mode || "general";
+          renderPromoFromData(latestData);
+        });
+      });
+
+      document.getElementById("copyPromoBtn")?.addEventListener("click", async () => {
+        const txt = document.getElementById("promo-share-text")?.textContent || "";
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("প্রচার বার্তা কপি হয়েছে!");
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("প্রচার বার্তা কপি হয়েছে!");
+        }
+      });
+
+      document.getElementById("nativeShareBtn")?.addEventListener("click", async () => {
+        const txt = document.getElementById("promo-share-text")?.textContent || "";
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: document.getElementById("promo-org-title")?.textContent || "মন্দির প্রচারণা অ্যাপ",
+              text: txt,
+              url: window.location.href
+            });
+          } catch (_) {}
+        } else {
+          showToast("WhatsApp বা কপি বোতাম ব্যবহার করুন।");
+        }
+      });
+
+      ["devoteeName", "devoteeTopic", "devoteeMessage"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", () => updateDirectWhatsappLink(latestData));
+        document.getElementById(id)?.addEventListener("change", () => updateDirectWhatsappLink(latestData));
+      });
+
+      document.getElementById("devoteeFeedbackForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("devoteeName")?.value?.trim() || "ভক্ত";
+        const topic = document.getElementById("devoteeTopic")?.value || "মন্দির উন্নয়ন, নিত্য সেবা ও উৎসবের অনুদান";
+        const message = document.getElementById("devoteeMessage")?.value?.trim() || "";
+        if (!message) {
+          showToast("অনুগ্রহ করে একটি বার্তা লিখুন।");
+          return;
+        }
+        const notes = loadSavedNotes();
+        notes.unshift({
+          name,
+          topic,
+          message,
+          time: new Date().toLocaleTimeString("bn-BD")
+        });
+        try {
+          localStorage.setItem(FEEDBACK_KEY, JSON.stringify(notes.slice(0, 10)));
+        } catch (_) {}
+        updateDirectWhatsappLink(latestData);
+        renderSavedNotes();
+        showToast("বার্তা সংরক্ষিত ও WhatsApp লিঙ্ক প্রস্তুত হয়েছে!");
+      });
+
+      document.getElementById("clearNotesBtn")?.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(FEEDBACK_KEY);
+        } catch (_) {}
+        renderSavedNotes();
+        showToast("সংরক্ষিত তালিকা মুছে ফেলা হয়েছে।");
+      });
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("installAppBtn");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = "inline-flex";
+      });
+      installBtn?.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+      });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./panjika-sw.js").catch(() => {});
+        });
+      }
+
+      window.addEventListener("panjika:synced", (e) => {
+        if (e.detail?.data) renderPromoFromData(e.detail.data);
+      });
+
+      renderSavedNotes();
+      setTimeout(() => {
+        const cached = window.PanjikaAutoSync?.getCached?.()?.data || window.panjikaAutoSync?.getCached?.()?.data;
+        renderPromoFromData(cached || {});
+      }, 250);
+    })();
+  </script>
+</body>
+</html>
