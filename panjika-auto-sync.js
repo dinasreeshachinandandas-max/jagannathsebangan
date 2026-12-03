@@ -3,6 +3,10 @@
 
   const STORAGE_KEY = "panjika_1433_to_1434_cache";
   const SAVED_TZ_KEY = "panjikaTimezone";
+  const CUSTOM_BN_KEY = "panjikaDirectBanglaEntriesV1";
+  const IDB_NAME = "VaishnavaPanjikaIDB_v1";
+  const IDB_STORE = "panjika_records";
+
   const SOURCES = [
     "./panjika-data.json",
     "https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/panjika-data.json",
@@ -64,6 +68,26 @@
     }
   }
 
+  function saveBackupToIDB(payload) {
+    if (typeof indexedDB === "undefined") return;
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = (e) => {
+        try {
+          const db = e.target.result;
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put({ id: "latest_panjika_feed", payload, savedAt: Date.now() });
+        } catch (_) {}
+      };
+    } catch (_) {}
+  }
+
   function readCache() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -86,7 +110,28 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch (_) {}
+    saveBackupToIDB(payload);
     return payload;
+  }
+
+  function readCustomBanglaOverride(dateKey) {
+    try {
+      const raw = localStorage.getItem(CUSTOM_BN_KEY);
+      if (!raw) return null;
+      const map = JSON.parse(raw);
+      const item = map && map[dateKey];
+      if (!item || typeof item !== "object") return null;
+      return {
+        tithi_name: item.tithiName || "",
+        vrat_text: item.tithiName || "",
+        paran_time: item.paranTime || "",
+        tithi_schedule: item.tithiSchedule || "",
+        nakshatra_schedule: item.nakshatraSchedule || "",
+        bani_text: item.baniText || ""
+      };
+    } catch (_) {
+      return null;
+    }
   }
 
   function findTimezoneSelects() {
@@ -185,8 +230,6 @@
       if (realToday) candidate = realToday;
     }
 
-    // ১৪৩৩ চৈত্র শেষ হওয়ার তারিখ (year_end_iso) পার হয়ে গেলে এবং নতুন বছরের ডেটা না থাকলে
-    // শেষ নির্ধারিত তারিখে স্থির রাখবে যাতে ভুল তারিখ না দেখায়
     if (cfg.yearEndIso && candidate > cfg.yearEndIso) {
       const hasNewYearOverride = Boolean(data?.daily_overrides && data.daily_overrides[candidate]);
       if (!hasNewYearOverride) {
@@ -209,7 +252,6 @@
     if (el) el.innerHTML = html;
   }
 
-  // কভারের মূল বর্ণনা অপরিবর্তিত রেখে শুধু সালগুলো (বঙ্গাব্দ, শ্রীকৃষ্ণাব্দ, শ্রী গৌরাব্দ, খ্রিস্টাব্দ, শকাব্দ, সংবৎ) আপডেট করে
   function applyCoverErasOnly(data) {
     const cfg = getYearEditorConfig(data);
     const eras = cfg.coverEras;
@@ -385,30 +427,49 @@
 
           const latest = readCache()?.data || data;
           applyAllDataToDom(latest);
+          [global.updateLiveClock, global.pjUpdateClock].forEach((fn) => {
+            if (typeof fn === "function") {
+              try { fn(); } catch (_) {}
+            }
+          });
         });
       }
     });
   }
 
   function pickOverrideForDate(data, dateKey, tz) {
+    const customBn = readCustomBanglaOverride(dateKey);
     const overrides = data?.daily_overrides;
-    if (!overrides || typeof overrides !== "object") return null;
+    let baseRule = null;
 
-    const rule = overrides[dateKey];
-    if (!rule) return null;
-
-    if (rule.cutoff_time_24h && rule.before_cutoff && rule.after_cutoff) {
-      const [hStr, mStr] = String(rule.cutoff_time_24h).split(":");
-      const cHour = Number(hStr);
-      const cMin = Number(mStr);
-      if (!Number.isNaN(cHour) && !Number.isNaN(cMin)) {
-        const currentMins = getMinutesInTimezone(tz);
-        const cutoffMins = cHour * 60 + cMin;
-        return currentMins < cutoffMins ? rule.before_cutoff : rule.after_cutoff;
+    if (overrides && typeof overrides === "object" && overrides[dateKey]) {
+      const rule = overrides[dateKey];
+      if (rule.cutoff_time_24h && rule.before_cutoff && rule.after_cutoff) {
+        const [hStr, mStr] = String(rule.cutoff_time_24h).split(":");
+        const cHour = Number(hStr);
+        const cMin = Number(mStr);
+        if (!Number.isNaN(cHour) && !Number.isNaN(cMin)) {
+          const currentMins = getMinutesInTimezone(tz);
+          const cutoffMins = cHour * 60 + cMin;
+          baseRule = currentMins < cutoffMins ? rule.before_cutoff : rule.after_cutoff;
+        } else {
+          baseRule = rule;
+        }
+      } else {
+        baseRule = rule;
       }
     }
 
-    return rule;
+    if (!baseRule && !customBn) return null;
+    return {
+      ...(baseRule || {}),
+      ...(customBn?.tithi_name ? { tithi_name: customBn.tithi_name } : {}),
+      ...(customBn?.vrat_text ? { vrat_text: customBn.vrat_text } : {}),
+      ...(customBn?.paran_time ? { paran_time: customBn.paran_time } : {}),
+      ...(customBn?.tithi_schedule ? { tithi_schedule: customBn.tithi_schedule } : {}),
+      ...(customBn?.nakshatra_schedule ? { nakshatra_schedule: customBn.nakshatra_schedule } : {}),
+      ...(customBn?.bani_text ? { bani_text: customBn.bani_text } : {})
+    };
   }
 
   function fillPlaceholders(data) {
@@ -519,6 +580,10 @@
       try { global.applyExternalFeedPayload(data, dateKey, activeRule); } catch (_) {}
     }
 
+    try {
+      global.dispatchEvent(new CustomEvent("panjika:synced", { detail: { data, dateKey, tz } }));
+    } catch (_) {}
+
     if (meta.schema_version) {
       document.documentElement.dataset.panjikaSchema = meta.schema_version;
     }
@@ -527,6 +592,8 @@
   function updateSyncStatusBadge(htmlText) {
     const el = document.getElementById("external-sync-status");
     if (el) el.innerHTML = htmlText;
+    const pjEl = document.getElementById("pj-sync-status");
+    if (pjEl) pjEl.textContent = htmlText.replace(/<[^>]+>/g, "");
   }
 
   async function syncFromSources(force = false) {
@@ -646,7 +713,7 @@
     syncFromSources(true);
   });
 
-  global.panjikaAutoSync = {
+  const api = {
     syncNow: () => syncFromSources(true),
     applyData: (data) => {
       if (data && typeof data === "object") {
@@ -658,6 +725,7 @@
       const latest = readCache()?.data || null;
       applyAllDataToDom(latest);
     },
+    getCached: () => readCache(),
     getStatus: () => {
       const cached = readCache();
       const tz = getActiveTimezone(cached?.data);
@@ -673,4 +741,7 @@
       };
     }
   };
+
+  global.panjikaAutoSync = api;
+  global.PanjikaAutoSync = api;
 })(window);
