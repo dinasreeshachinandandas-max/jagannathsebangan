@@ -825,6 +825,7 @@ footer.site-footer {
     <a href="panjika.html" target="_self" class="nav-pill">📖 বৈষ্ণবীয় পঞ্জিকা</a>
   </nav>
 </header>
+
 <script>
 (function () {
   "use strict";
@@ -987,6 +988,7 @@ footer.site-footer {
   }
 })();
 </script>
+
 <div class="max-w-6xl mx-auto px-4 pt-4 text-center">
   <div class="mb-3">
     <a href="#booking-calendar-section" class="bg-amber-900 text-white px-6 py-2.5 rounded-full font-bold text-sm sm:text-base border-2 border-amber-400 shadow-md inline-block hover:bg-amber-950 transition">
@@ -3308,7 +3310,7 @@ function renderCommittee71(filterText = "") {
 
 function selectCommitteeTab(tabName, btnEl) {
   activeCommitteeTab = tabName;
-  document.querySelectorAll(".comm-tab-btn").forEach((b) => b.classList.remove("active"));
+  document.querySelectorAll(".comm-tab-btn[data-comm-tab]").forEach((b) => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
   const headingEl = document.getElementById("committeeDirectoryHeading");
   if (headingEl && COMMITTEE_HEADING_MAP[tabName]) {
@@ -3377,11 +3379,10 @@ function renderFestivalAccountTabs() {
 
   const festList = Array.isArray(templeAccountsStore.festivals) ? templeAccountsStore.festivals : [];
   const allBtnHtml = `<button type="button" class="comm-tab-btn ${activeFestivalTab === "__ALL__" ? "active" : ""}" data-fest-tab="__ALL__" onclick="selectFestivalAccountTab('__ALL__', this)">🏛️ সর্বমোট মন্দির (সব খাত)</button>`;
-  const festBtnsHtml = festList.map((f) => {
+  const festBtnsHtml = festList.map((f, idx) => {
     const fName = f.festival || "সাধারণ তহবিল";
     const isAct = activeFestivalTab === fName ? "active" : "";
-    const safeName = fName.replace(/'/g, "\\'");
-    return `<button type="button" class="comm-tab-btn ${isAct}" data-fest-tab="${fName}" onclick="selectFestivalAccountTab('${safeName}', this)">🪔 ${fName}</button>`;
+    return `<button type="button" class="comm-tab-btn ${isAct}" data-fest-index="${idx}" onclick="selectFestivalAccountTabByIndex(${idx}, this)">🪔 ${fName}</button>`;
   }).join("");
 
   tabsEl.innerHTML = allBtnHtml + festBtnsHtml;
@@ -3392,6 +3393,12 @@ function selectFestivalAccountTab(festKey, btnEl) {
   document.querySelectorAll("#festivalAccountTabs .comm-tab-btn").forEach((b) => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
   renderTempleAccounts();
+}
+
+function selectFestivalAccountTabByIndex(idx, btnEl) {
+  const festObj = (templeAccountsStore.festivals || [])[idx];
+  const festName = festObj ? (festObj.festival || "সাধারণ তহবিল") : "__ALL__";
+  selectFestivalAccountTab(festName, btnEl);
 }
 
 function renderTempleAccounts() {
@@ -3482,6 +3489,113 @@ async function fetchTempleAccountsFromSheet() {
     if (statusEl) {
       statusEl.textContent = "📊 আয়-ব্যয় শিট সংযোগ অপেক্ষমাণ";
     }
+  }
+}
+
+document.getElementById("donationForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const donorName = document.getElementById("donorName").value.trim();
+  const donorPhone = document.getElementById("donorPhone").value.trim();
+  const purpose = document.getElementById("donationPurpose").value.trim();
+  const amount = document.getElementById("donationAmount").value.trim();
+  const method = document.getElementById("paymentMethod").value.trim();
+  const trxId = document.getElementById("transactionId").value.trim();
+  const address = document.getElementById("donorAddress").value.trim() || "উল্লেখ নেই";
+
+  const now = new Date();
+  const receiptId = `DON-${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}-${Math.floor(100 + Math.random() * 900)}`;
+
+  const donationPayload = {
+    action: "createDonation",
+    receiptId,
+    name: donorName,
+    phone: donorPhone,
+    purpose,
+    amount,
+    method,
+    transactionId: trxId,
+    address,
+    portalUrl: PORTAL_URL
+  };
+
+  const btn = document.getElementById("submitDonationBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ অনুদান তথ্য সংরক্ষিত হচ্ছে...";
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(donationPayload)
+    });
+
+    const verifyUrl = getReceiptVerifyUrl(receiptId);
+    const receiptText = [
+      "🌸🚩 ॐ 🚩🌸",
+      "🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+      `🌐 পোর্টাল: ${PORTAL_URL}`,
+      `🔍 ভেরিফিকেশন লিংক: ${verifyUrl}`,
+      "━━━━━━━━━━━━━━━━━━━━",
+      `🧾 অনুদান রসিদ নম্বর: ${receiptId}`,
+      `👤 দাতার নাম: ${donorName}`,
+      `📞 মোবাইল: ${donorPhone}`,
+      `🏛️ অনুদানের খাত: ${purpose}`,
+      `💰 পরিমাণ: ${amount} টাকা`,
+      `💳 মাধ্যম ও TrxID: ${method} (${trxId})`,
+      `📍 ঠিকানা: ${address}`,
+      "━━━━━━━━━━━━━━━━━━━━",
+      "🙏 আপনার উদার অনুদানের জন্য শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পক্ষ থেকে আন্তরিক কৃতজ্ঞতা।"
+    ].join("\n");
+
+    document.getElementById("donationReceiptId").textContent = receiptId;
+    updateDonationReceiptQr(receiptId);
+    document.getElementById("donationReceiptPreview").textContent = receiptText;
+    document.getElementById("donationWaBtn").href = buildWhatsappUrl(donorPhone, receiptText);
+    document.getElementById("donationSlip").classList.add("show");
+    e.target.reset();
+    setTimeout(fetchTempleAccountsFromSheet, 2000);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "💝 অনুদান তথ্য জমা দিন";
+  }
+});
+
+async function verifyReceiptFromUrlQuery() {
+  const params = new URLSearchParams(window.location.search);
+  const verifyId = params.get("verify");
+  if (!verifyId || !SCRIPT_URL) return;
+
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=verify&id=${encodeURIComponent(verifyId)}`);
+    const info = await res.json();
+    if (info && info.valid) {
+      alert(
+        `✅ রসিদ / টিকিট যাচাইকৃত\nআইডি: ${info.id}\nনাম: ${info.name}\nস্ট্যাটাস: ${info.status}`
+      );
+    } else {
+      alert(`❌ এই আইডি (${verifyId}) দিয়ে কোনো বৈধ রেকর্ড পাওয়া যায়নি।`);
+    }
+  } catch (_) {}
+}
+
+function renderQRCode(elementId, text) {
+  const container = document.getElementById(elementId);
+  if (!container) return;
+  const encodedText = encodeURIComponent(text);
+  const fallbackImg = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodedText}" alt="QR Code" class="w-20 h-20" />`;
+
+  try {
+    if (typeof qrcode !== "undefined") {
+      const qr = qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      container.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1 });
+    } else {
+      container.innerHTML = fallbackImg;
+    }
+  } catch (e) {
+    container.innerHTML = fallbackImg;
   }
 }
 
