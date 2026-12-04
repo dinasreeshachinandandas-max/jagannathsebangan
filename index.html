@@ -815,6 +815,7 @@ footer.site-footer {
     <a href="#temple-history-section" class="nav-pill">🛕 মন্দিরের বিবরণ ও সেবা সংকল্প</a>
     <a href="#gurudev-donors-section" class="nav-pill">🙏 গুরুদেব ও ভূমি দাতা</a>
     <a href="#committee-71-section" class="nav-pill">👥 ১০৩ সদস্য ডিরেক্টরি</a>
+    <a href="#festival-accounts-section" class="nav-pill">📊 উৎসব ও আয়-ব্যয় হিসাব</a>
     <a href="#donation-section" class="nav-pill">💝 অনলাইন ডোনেশন</a>
     <a href="#certificates-section" class="nav-pill">📜 প্রশংসা পত্র ও সার্টিফিকেট</a>
     <a href="#chief-advisor" class="nav-pill">👑 প্রধান উপদেষ্টা</a>
@@ -1795,6 +1796,111 @@ footer.site-footer {
     </div>
   </section>
 
+  <section id="festival-accounts-section" class="section-block">
+    <div class="section-banner">
+      <h2>📊 উৎসবভিত্তিক ও সর্বমোট খাত ভিত্তিক আয়-ব্যয় হিসাব</h2>
+      <span>গুগল শিট লাইভ হিসাব • বাৎসরিক ও উৎসব অনুযায়ী খাত ভিত্তিক স্বচ্ছতা</span>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3 class="card-title" style="margin-bottom:2px;">🪔 মন্দিরের আয়-ব্যয় সারসংক্ষেপ ও খাত ভিত্তিক বিশ্লেষণ</h3>
+          <p class="card-desc" style="margin-bottom:0;">
+            উৎসব বা তহবিল নির্বাচন করে সেই উৎসবের খাত ভিত্তিক আয়-ব্যয় দেখুন অথবা <strong>সর্বমোট মন্দির</strong> ট্যাবে মন্দিরের যাবতীয় খাত ভিত্তিক আয়-ব্যয়ের হিসাব দেখুন।
+          </p>
+        </div>
+        <button type="button" class="sync-btn" onclick="fetchTempleAccountsFromSheet()">
+          ↻ হিসাব সিংক করুন
+        </button>
+      </div>
+
+      <div class="three-col-grid" style="margin-bottom:16px;">
+        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:14px; padding:14px;">
+          <div style="font-size:0.84rem; font-weight:700; color:#15803d;">📈 মোট আয় (Income)</div>
+          <div id="accTotalIncome" style="font-size:1.45rem; font-weight:800; color:#14532d; margin-top:4px;">৳০</div>
+        </div>
+        <div style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:14px; padding:14px;">
+          <div style="font-size:0.84rem; font-weight:700; color:#b91c1c;">📉 মোট ব্যয় (Expense)</div>
+          <div id="accTotalExpense" style="font-size:1.45rem; font-weight:800; color:#7f1d1d; margin-top:4px;">৳০</div>
+        </div>
+        <div style="background:#fffbeb; border:1.5px solid #fcd34d; border-radius:14px; padding:14px;">
+          <div style="font-size:0.84rem; font-weight:700; color:#92400e;">💰 নিট উদ্বৃত্ত / ব্যালেন্স</div>
+          <div id="accNetBalance" style="font-size:1.45rem; font-weight:800; color:#5d190b; margin-top:4px;">৳০</div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <div id="festivalAccountTabs" style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="comm-tab-btn active" data-fest-tab="__ALL__" onclick="selectFestivalAccountTab('__ALL__', this)">
+            🏛️ সর্বমোট মন্দির (সব খাত)
+          </button>
+        </div>
+        <span id="accountsSheetSyncStatus" style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">
+          🔄 আয়-ব্যয় শিট সিংক হচ্ছে...
+        </span>
+      </div>
+
+      <div class="container" style="margin-bottom:18px;">
+        <div class="card" style="box-shadow:none; background:#fffaf0;">
+          <h4 class="card-title" id="incomeCategoryHeading" style="font-size:1.05rem;">💚 আয়ের খাত ভিত্তিক হিসাব (Income by Category)</h4>
+          <div class="table-wrap" style="max-height:280px;">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>আয়ের খাত</th>
+                  <th style="text-align:right;">টাকার পরিমাণ</th>
+                  <th style="text-align:right;">শতকরা হার</th>
+                </tr>
+              </thead>
+              <tbody id="incomeCategoryBody">
+                <tr><td colspan="3" style="text-align:center; padding:14px;">ডাটা লোড হচ্ছে...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="box-shadow:none; background:#fffaf0;">
+          <h4 class="card-title" id="expenseCategoryHeading" style="font-size:1.05rem;">❤️ ব্যয়ের খাত ভিত্তিক হিসাব (Expense by Category)</h4>
+          <div class="table-wrap" style="max-height:280px;">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>ব্যয়ের খাত</th>
+                  <th style="text-align:right;">টাকার পরিমাণ</th>
+                  <th style="text-align:right;">শতকরা হার</th>
+                </tr>
+              </thead>
+              <tbody id="expenseCategoryBody">
+                <tr><td colspan="3" style="text-align:center; padding:14px;">ডাটা লোড হচ্ছে...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="card-title" style="font-size:1.05rem; margin-bottom:8px;">📒 বিস্তারিত আয়-ব্যয় লেজার এন্ট্রি</h4>
+      <div class="table-wrap" style="max-height:320px;">
+        <table class="portal-table">
+          <thead>
+            <tr>
+              <th>তারিখ</th>
+              <th>উৎসব / তহবিল</th>
+              <th>ধরণ</th>
+              <th>খাত</th>
+              <th>বিবরণ</th>
+              <th>ভাউচার</th>
+              <th style="text-align:right;">পরিমাণ (৳)</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerEntriesBody">
+            <tr><td colspan="7" style="text-align:center; padding:14px;">লেজার ডাটা লোড হচ্ছে...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section id="donation-section" class="section-block">
     <div class="section-banner">
       <h2>💝 অনলাইন ডোনেশন ফর্ম ও গুগল শিট সিংক</h2>
@@ -2183,6 +2289,9 @@ const SCRIPT_URL =
 
 const COMMITTEE_DIRECTORY_API_URL =
   "https://script.google.com/macros/s/AKfycbzkXX_VvtzYAu7O8oIiXS1PlmT0i3Qrbg_iKn3Qj6-6XGWfZSP43snIDH07HPXFM1o/exec";
+
+const TEMPLE_ACCOUNTS_API_URL =
+  "https://script.google.com/macros/s/AKfycbwgbHqtNNAciU0SbHkCY63zPAnCaPwg5CLsQy0u-EhoelOOLqviNRteC-WRkYWRmYa9Sg/exec";
 
 const BN_MONTHS = [
   "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
@@ -3249,109 +3358,130 @@ document.getElementById("committeeSearchInput").addEventListener("input", (e) =>
   renderCommittee71(e.target.value);
 });
 
-document.getElementById("donationForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const donorName = document.getElementById("donorName").value.trim();
-  const donorPhone = document.getElementById("donorPhone").value.trim();
-  const purpose = document.getElementById("donationPurpose").value.trim();
-  const amount = document.getElementById("donationAmount").value.trim();
-  const method = document.getElementById("paymentMethod").value.trim();
-  const trxId = document.getElementById("transactionId").value.trim();
-  const address = document.getElementById("donorAddress").value.trim() || "উল্লেখ নেই";
+let templeAccountsStore = {
+  overview: { totalIncome: 0, totalExpense: 0, netBalance: 0 },
+  overallCategories: { income: [], expense: [] },
+  festivals: [],
+  entries: []
+};
+let activeFestivalTab = "__ALL__";
 
-  const now = new Date();
-  const receiptId = `DON-${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}-${Math.floor(100 + Math.random() * 900)}`;
-
-  const donationPayload = {
-    action: "createDonation",
-    receiptId,
-    name: donorName,
-    phone: donorPhone,
-    purpose,
-    amount,
-    method,
-    transactionId: trxId,
-    address,
-    portalUrl: PORTAL_URL
-  };
-
-  const btn = document.getElementById("submitDonationBtn");
-  btn.disabled = true;
-  btn.textContent = "⏳ অনুদান তথ্য সংরক্ষিত হচ্ছে...";
-
-  try {
-    await fetch(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(donationPayload)
-    });
-
-    const verifyUrl = getReceiptVerifyUrl(receiptId);
-    const receiptText = [
-      "🌸🚩 ॐ 🚩🌸",
-      "🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
-      `🌐 পোর্টাল: ${PORTAL_URL}`,
-      `🔍 ভেরিফিকেশন লিংক: ${verifyUrl}`,
-      "━━━━━━━━━━━━━━━━━━━━",
-      `🧾 অনুদান রসিদ নম্বর: ${receiptId}`,
-      `👤 দাতার নাম: ${donorName}`,
-      `📞 মোবাইল: ${donorPhone}`,
-      `🏛️ অনুদানের খাত: ${purpose}`,
-      `💰 পরিমাণ: ${amount} টাকা`,
-      `💳 মাধ্যম ও TrxID: ${method} (${trxId})`,
-      `📍 ঠিকানা: ${address}`,
-      "━━━━━━━━━━━━━━━━━━━━",
-      "🙏 আপনার উদার অনুদানের জন্য শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পক্ষ থেকে আন্তরিক কৃতজ্ঞতা।"
-    ].join("\n");
-
-    document.getElementById("donationReceiptId").textContent = receiptId;
-    updateDonationReceiptQr(receiptId);
-    document.getElementById("donationReceiptPreview").textContent = receiptText;
-    document.getElementById("donationWaBtn").href = buildWhatsappUrl(donorPhone, receiptText);
-    document.getElementById("donationSlip").classList.add("show");
-    e.target.reset();
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "💝 অনুদান তথ্য জমা দিন";
-  }
-});
-
-async function verifyReceiptFromUrlQuery() {
-  const params = new URLSearchParams(window.location.search);
-  const verifyId = params.get("verify");
-  if (!verifyId || !SCRIPT_URL) return;
-
-  try {
-    const res = await fetch(`${SCRIPT_URL}?action=verify&id=${encodeURIComponent(verifyId)}`);
-    const info = await res.json();
-    if (info && info.valid) {
-      alert(
-        `✅ রসিদ / টিকিট যাচাইকৃত\nআইডি: ${info.id}\nনাম: ${info.name}\nস্ট্যাটাস: ${info.status}`
-      );
-    } else {
-      alert(`❌ এই আইডি (${verifyId}) দিয়ে কোনো বৈধ রেকর্ড পাওয়া যায়নি।`);
-    }
-  } catch (_) {}
+function formatTkAmount(num) {
+  const val = Number(num) || 0;
+  return "৳" + toBnNumber(val.toLocaleString("en-US"));
 }
 
-function renderQRCode(elementId, text) {
-  const container = document.getElementById(elementId);
-  if (!container) return;
-  const encodedText = encodeURIComponent(text);
-  const fallbackImg = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodedText}" alt="QR Code" class="w-20 h-20" />`;
+function renderFestivalAccountTabs() {
+  const tabsEl = document.getElementById("festivalAccountTabs");
+  if (!tabsEl) return;
+
+  const festList = Array.isArray(templeAccountsStore.festivals) ? templeAccountsStore.festivals : [];
+  const allBtnHtml = `<button type="button" class="comm-tab-btn ${activeFestivalTab === "__ALL__" ? "active" : ""}" data-fest-tab="__ALL__" onclick="selectFestivalAccountTab('__ALL__', this)">🏛️ সর্বমোট মন্দির (সব খাত)</button>`;
+  const festBtnsHtml = festList.map((f) => {
+    const fName = f.festival || "সাধারণ তহবিল";
+    const isAct = activeFestivalTab === fName ? "active" : "";
+    const safeName = fName.replace(/'/g, "\\'");
+    return `<button type="button" class="comm-tab-btn ${isAct}" data-fest-tab="${fName}" onclick="selectFestivalAccountTab('${safeName}', this)">🪔 ${fName}</button>`;
+  }).join("");
+
+  tabsEl.innerHTML = allBtnHtml + festBtnsHtml;
+}
+
+function selectFestivalAccountTab(festKey, btnEl) {
+  activeFestivalTab = festKey;
+  document.querySelectorAll("#festivalAccountTabs .comm-tab-btn").forEach((b) => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  renderTempleAccounts();
+}
+
+function renderTempleAccounts() {
+  const incBody = document.getElementById("incomeCategoryBody");
+  const expBody = document.getElementById("expenseCategoryBody");
+  const ledgerBody = document.getElementById("ledgerEntriesBody");
+  const incHeading = document.getElementById("incomeCategoryHeading");
+  const expHeading = document.getElementById("expenseCategoryHeading");
+
+  let incomeTotal = 0;
+  let expenseTotal = 0;
+  let incomeCats = [];
+  let expenseCats = [];
+  let filteredEntries = Array.isArray(templeAccountsStore.entries) ? templeAccountsStore.entries : [];
+
+  if (activeFestivalTab === "__ALL__") {
+    incomeTotal = templeAccountsStore.overview.totalIncome || 0;
+    expenseTotal = templeAccountsStore.overview.totalExpense || 0;
+    incomeCats = templeAccountsStore.overallCategories.income || [];
+    expenseCats = templeAccountsStore.overallCategories.expense || [];
+    if (incHeading) incHeading.textContent = "💚 সর্বমোট আয়ের খাত ভিত্তিক হিসাব";
+    if (expHeading) expHeading.textContent = "❤️ সর্বমোট ব্যয়ের খাত ভিত্তিক হিসাব";
+  } else {
+    const festObj = (templeAccountsStore.festivals || []).find((f) => f.festival === activeFestivalTab) || {};
+    incomeTotal = festObj.income || 0;
+    expenseTotal = festObj.expense || 0;
+    const fCats = Array.isArray(festObj.categories) ? festObj.categories : [];
+    incomeCats = fCats.filter((c) => c.type === "আয়");
+    expenseCats = fCats.filter((c) => c.type === "ব্যয়");
+    filteredEntries = filteredEntries.filter((e) => (e.festival || "সাধারণ তহবিল") === activeFestivalTab);
+    if (incHeading) incHeading.textContent = `💚 ${activeFestivalTab} — আয়ের খাত ভিত্তিক হিসাব`;
+    if (expHeading) expHeading.textContent = `❤️ ${activeFestivalTab} — ব্যয়ের খাত ভিত্তিক হিসাব`;
+  }
+
+  const netBal = incomeTotal - expenseTotal;
+  const incEl = document.getElementById("accTotalIncome");
+  const expEl = document.getElementById("accTotalExpense");
+  const balEl = document.getElementById("accNetBalance");
+  if (incEl) incEl.textContent = formatTkAmount(incomeTotal);
+  if (expEl) expEl.textContent = formatTkAmount(expenseTotal);
+  if (balEl) balEl.textContent = formatTkAmount(netBal);
+
+  if (incBody) {
+    incBody.innerHTML = incomeCats.length
+      ? incomeCats.map((c) => `<tr><td><strong>${c.category}</strong></td><td style="text-align:right; font-weight:700; color:#15803d;">${formatTkAmount(c.amount)}</td><td style="text-align:right;">${toBnNumber(c.sharePercent || "0.0%")}</td></tr>`).join("")
+      : `<tr><td colspan="3" style="text-align:center; padding:14px; color:#6b5349;">এই নির্বাচনে কোনো আয়ের খাত পাওয়া যায়নি।</td></tr>`;
+  }
+
+  if (expBody) {
+    expBody.innerHTML = expenseCats.length
+      ? expenseCats.map((c) => `<tr><td><strong>${c.category}</strong></td><td style="text-align:right; font-weight:700; color:#b91c1c;">${formatTkAmount(c.amount)}</td><td style="text-align:right;">${toBnNumber(c.sharePercent || "0.0%")}</td></tr>`).join("")
+      : `<tr><td colspan="3" style="text-align:center; padding:14px; color:#6b5349;">এই নির্বাচনে কোনো ব্যয়ের খাত পাওয়া যায়নি।</td></tr>`;
+  }
+
+  if (ledgerBody) {
+    ledgerBody.innerHTML = filteredEntries.length
+      ? filteredEntries.map((row) => {
+          const isInc = row.type === "আয়";
+          const badgeColor = isInc ? "#15803d" : "#b91c1c";
+          return `<tr><td>${row.date || "-"}</td><td><strong>${row.festival || "-"}</strong></td><td><span style="color:${badgeColor}; font-weight:700;">${row.type || "-"}</span></td><td>${row.category || "-"}</td><td>${row.description || "-"}</td><td>${row.voucherNo || "-"}</td><td style="text-align:right; font-weight:700; color:${badgeColor};">${formatTkAmount(row.amount)}</td></tr>`;
+        }).join("")
+      : `<tr><td colspan="7" style="text-align:center; padding:14px; color:#6b5349;">কোনো লেনদেনের এন্ট্রি নেই।</td></tr>`;
+  }
+}
+
+async function fetchTempleAccountsFromSheet() {
+  const statusEl = document.getElementById("accountsSheetSyncStatus");
+  if (!TEMPLE_ACCOUNTS_API_URL) return;
 
   try {
-    if (typeof qrcode !== "undefined") {
-      const qr = qrcode(0, "M");
-      qr.addData(text);
-      qr.make();
-      container.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1 });
-    } else {
-      container.innerHTML = fallbackImg;
+    const res = await fetch(`${TEMPLE_ACCOUNTS_API_URL}?_t=${Date.now()}`, { method: "GET" });
+    const data = await res.json();
+    if (data && data.status === "success") {
+      templeAccountsStore = {
+        overview: data.overview || { totalIncome: 0, totalExpense: 0, netBalance: 0 },
+        overallCategories: data.overallCategories || { income: [], expense: [] },
+        festivals: Array.isArray(data.festivals) ? data.festivals : [],
+        entries: Array.isArray(data.entries) ? data.entries : []
+      };
+      renderFestivalAccountTabs();
+      renderTempleAccounts();
+      if (statusEl) {
+        const nowStr = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        statusEl.textContent = `✅ আয়-ব্যয় শিট লাইভ সিংক সক্রিয় (${nowStr})`;
+      }
     }
-  } catch (e) {
-    container.innerHTML = fallbackImg;
+  } catch (_) {
+    if (statusEl) {
+      statusEl.textContent = "📊 আয়-ব্যয় শিট সংযোগ অপেক্ষমাণ";
+    }
   }
 }
 
@@ -3359,6 +3489,7 @@ function initPortalWidgets() {
   renderCalendar();
   renderCommittee71();
   fetchCommitteeDirectoryFromSheet();
+  fetchTempleAccountsFromSheet();
   filterMediaGallery("all");
   renderVisitorComments();
   fetchBookedEvents();
@@ -3367,6 +3498,7 @@ function initPortalWidgets() {
   setInterval(fetchBookedEvents, 30000);
   setInterval(syncGoogleCalendarPrograms, 120000);
   setInterval(fetchCommitteeDirectoryFromSheet, 60000);
+  setInterval(fetchTempleAccountsFromSheet, 60000);
 
   renderQRCode("qrcode-website", "https://jagannathsebangan.blogspot.com/?m=1");
   renderQRCode("qrcode-map", "https://maps.app.goo.gl/eU7NkVTmxmCYjmuL8");
