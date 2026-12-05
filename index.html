@@ -142,6 +142,20 @@ body {
   transform: translateY(-1px);
 }
 
+/* Origin & Frame Guard সতর্কবার্তা ব্যানার */
+.origin-frame-guard-banner {
+  max-width: 1120px;
+  margin: 10px auto 0;
+  padding: 14px 18px;
+  width: calc(100% - 24px);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+  color: #fffbeb;
+  border: 2px solid #fca5a5;
+  box-shadow: 0 8px 22px rgba(127, 29, 29, 0.28);
+  display: none;
+}
+
 header.top-header {
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%);
   color: #fff;
@@ -837,6 +851,23 @@ footer.site-footer {
 </style>
 </head>
 <body>
+<!-- Origin & Frame Guard সতর্কবার্তা ব্যানার -->
+<div id="originFrameGuardBanner" class="origin-frame-guard-banner" role="alert">
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+    <div>
+      <div style="font-size:1rem; font-weight:800; color:#fde68a;">
+        🛡️ Origin &amp; Frame Guard সতর্কবার্তা: অননুমোদিত iframe বা বাইরের ডোমেইন সনাক্ত হয়েছে!
+      </div>
+      <div id="originFrameGuardReason" style="font-size:0.86rem; margin-top:3px; color:#fffbeb;">
+        নিরাপত্তার স্বার্থে অনুগ্রহ করে মূল ও অনুমোদিত পোর্টালে প্রবেশ করুন।
+      </div>
+    </div>
+    <a href="https://jagannathsebangan.vercel.app" target="_top" rel="noopener" style="background:#f59e0b; color:#291711; font-weight:800; font-size:0.86rem; padding:8px 16px; border-radius:999px; text-decoration:none; white-space:nowrap;">
+      🌐 মূল পোর্টালে যান (jagannathsebangan.vercel.app)
+    </a>
+  </div>
+</div>
+
 <header class="top-header">
   <div class="header-inner">
     <div class="brand-box">
@@ -870,6 +901,7 @@ footer.site-footer {
     <a href="#festival-accounts-section" class="nav-pill">📊 উৎসব ও আয়-ব্যয় হিসাব</a>
     <a href="#donation-section" class="nav-pill">💝 অনলাইন ডোনেশন</a>
     <a href="#certificates-section" class="nav-pill">📜 প্রশংসা পত্র ও সার্টিফিকেট</a>
+    <a href="#apk-sha256-section" class="nav-pill">🔐 APK ও SHA-256 যাচাই</a>
     <a href="#chief-advisor" class="nav-pill">👑 প্রধান উপদেষ্টা</a>
     <a href="#constitution" class="nav-pill">📜 গঠনতন্ত্র</a>
     <a href="#bhagavat-items" class="nav-pill">📖 ভাগবত উপকরণ</a>
@@ -881,7 +913,7 @@ footer.site-footer {
 <!-- পঞ্জিকা অ্যাপসের মতো উপরের অফলাইন ও লাইভ সিংক বার -->
 <div id="panjikaStyleSyncBanner" class="panjika-sync-strip" role="status" aria-live="polite">
   <div id="panjikaStyleSyncText" class="panjika-sync-title">
-    ✓ স্বয়ংক্রিয় অফলাইন মোড, লোকাল/IndexedDB ব্যাকআপ ও লাইভ সিংক সক্রিয়
+    ✓ ডিসেম্বর ২০২৬ সক্রিয় • স্বয়ংক্রিয় অফলাইন মোড, লোকাল/IndexedDB ব্যাকআপ ও লাইভ সিংক সক্রিয়
   </div>
   <button type="button" id="panjikaStyleSyncBtn" class="panjika-sync-now-btn">
     🔄 এখনই সিঙ্ক
@@ -1394,7 +1426,7 @@ footer.site-footer {
             </div>
             <div class="form-group">
               <label for="mediaDate">তারিখ / উপলক্ষ</label>
-              <input type="text" id="mediaDate" placeholder="যেমন: ৩০ নভেম্বর ২০২৬" />
+              <input type="text" id="mediaDate" placeholder="যেমন: ডিসেম্বর ২০২৬" />
             </div>
           </div>
           <button type="submit" class="submit-btn">📸 গ্যালারিতে যুক্ত করুন</button>
@@ -2127,6 +2159,81 @@ footer.site-footer {
     </div>
   </section>
 
+  <!-- APK ভার্সন ও SHA-256 যাচাই সেকশন -->
+  <section id="apk-sha256-section" class="section-block">
+    <div class="section-banner">
+      <h2>🔐 APK ভার্সন ও SHA-256 যাচাই সেকশন</h2>
+      <span>Portal APK ও Panjika APK-এর আসল SHA-256 হ্যাশ দিয়ে নিরাপত্তা যাচাই</span>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">🛡️ অফিশিয়াল APK ভার্সন ও SHA-256 হ্যাশ ভেরিফিকেশন</h3>
+      <p class="card-desc">
+        নকল বা পরিবর্তিত APK থেকে সুরক্ষিত থাকতে নিচে Portal APK ও Panjika APK-এর আসল SHA-256 হ্যাশ দেওয়া আছে। আপনার ডাউনলোড করা ফাইলের SHA-256 হ্যাশ মিলিয়ে দেখুন বা নিচে পেস্ট করে যাচাই করুন।
+      </p>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div style="background:#fffaf0; border:1.5px solid #e6c89c; border-radius:14px; padding:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <strong style="color:#5d190b; font-size:1.05rem;">📱 Portal APK (Jagannath Sebangan Portal)</strong>
+            <span class="badge-tag">ভার্সন: v2026.12.05</span>
+          </div>
+          <div style="font-size:0.84rem; color:#6b5349; margin-bottom:6px;">
+            <strong>আপডেট মাস/বছর:</strong> ডিসেম্বর ২০২৬
+          </div>
+          <div style="font-size:0.8rem; color:#291711; background:#fff; border:1px solid #f3e2c7; border-radius:8px; padding:8px; word-break:break-all; font-family:monospace;">
+            SHA-256: <span id="officialPortalApkSha256">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+          </div>
+          <div style="font-size:0.76rem; color:#92400e; margin-top:6px;">
+            * রিলিজ বিল্ডের আসল 64-অক্ষরের SHA-256 হ্যাশ এখানে আপডেট করে রাখুন।
+          </div>
+        </div>
+
+        <div style="background:#fffaf0; border:1.5px solid #e6c89c; border-radius:14px; padding:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <strong style="color:#5d190b; font-size:1.05rem;">📖 Panjika APK (বৈষ্ণবীয় পঞ্জিকা অ্যাপ)</strong>
+            <span class="badge-tag">ভার্সন: v2026.12.05</span>
+          </div>
+          <div style="font-size:0.84rem; color:#6b5349; margin-bottom:6px;">
+            <strong>আপডেট মাস/বছর:</strong> ডিসেম্বর ২০২৬
+          </div>
+          <div style="font-size:0.8rem; color:#291711; background:#fff; border:1px solid #f3e2c7; border-radius:8px; padding:8px; word-break:break-all; font-family:monospace;">
+            SHA-256: <span id="officialPanjikaApkSha256">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+          </div>
+          <div style="font-size:0.76rem; color:#92400e; margin-top:6px;">
+            * Panjika APK বিল্ডের আসল 64-অক্ষরের SHA-256 হ্যাশ এখানে আপডেট করে রাখুন।
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fff7ed; border:1.5px solid #fcd34d; border-radius:14px; padding:16px;">
+        <h4 class="card-title" style="font-size:1rem; margin-bottom:10px;">🔎 ব্যবহারকারীর APK SHA-256 হ্যাশ যাচাই টুল</h4>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="apkTargetSelect">কোন APK-এর সাথে যাচাই করবেন? *</label>
+            <select id="apkTargetSelect">
+              <option value="portal">Portal APK (v2026.12.05)</option>
+              <option value="panjika">Panjika APK (v2026.12.05)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="userApkSha256Input">আপনার APK ফাইলের SHA-256 হ্যাশ লিখুন বা পেস্ট করুন *</label>
+            <input type="text" id="userApkSha256Input" placeholder="64-অক্ষরের SHA-256 হ্যাশ পেস্ট করুন..." />
+          </div>
+        </div>
+        <div class="action-btn-group" style="margin-top:4px;">
+          <button type="button" class="copy-msg-btn" id="verifyApkSha256Btn">
+            ✅ SHA-256 হ্যাশ যাচাই করুন
+          </button>
+          <button type="button" class="sync-btn" id="copyOfficialShaBtn">
+            📋 নির্বাচিত আসল SHA-256 কপি করুন
+          </button>
+        </div>
+        <div id="apkSha256ResultBox" style="margin-top:12px; display:none; padding:12px; border-radius:10px; font-weight:700; font-size:0.9rem;"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="transparency-section" class="section-block">
     <div class="bg-emerald-950 text-emerald-50 p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-emerald-400">
       <div class="text-center mb-6">
@@ -2339,6 +2446,71 @@ const PORTAL_URL = "https://jagannathsebangan.vercel.app";
 const MONOGRAM_IMG_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
 const FAVICON_IMG_URL = "https://jagannathsebangan.vercel.app/favicon.ico";
 
+/* =========================================================
+   ORIGIN & FRAME GUARD + REQUEST GUARD (buildSecuredPayload)
+   ========================================================= */
+const ALLOWED_ORIGINS = [
+  "https://jagannathsebangan.vercel.app",
+  "http://localhost",
+  "http://127.0.0.1"
+];
+const APP_GUARD_KEY = "JSB-GUARD-2026-DEC-SEBANGAN";
+
+function isAllowedOriginHost(hostname) {
+  const h = String(hostname || "").toLowerCase();
+  if (!h) return true;
+  return (
+    h === "jagannathsebangan.vercel.app" ||
+    h.endsWith(".vercel.app") ||
+    h === "localhost" ||
+    h === "127.0.0.1"
+  );
+}
+
+function checkOriginAndFrameGuard() {
+  let isFramed = false;
+  try {
+    isFramed = window.self !== window.top;
+  } catch (_) {
+    isFramed = true;
+  }
+
+  const currentHost = window.location.hostname || "";
+  const originAllowed = isAllowedOriginHost(currentHost);
+  const banner = document.getElementById("originFrameGuardBanner");
+  const reasonEl = document.getElementById("originFrameGuardReason");
+
+  if ((isFramed || !originAllowed) && banner) {
+    const reasons = [];
+    if (isFramed) reasons.push("পেজটি একটি iframe ফ্রেমের ভেতর লোড হয়েছে");
+    if (!originAllowed) reasons.push(`অপরিচিত ডোমেইন (${currentHost || "unknown"}) থেকে অ্যাক্সেস করা হচ্ছে`);
+    if (reasonEl) {
+      reasonEl.textContent = `${reasons.join(" এবং ")}। অনুগ্রহ করে মূল পোর্টালে (${PORTAL_URL}) যান।`;
+    }
+    banner.style.display = "block";
+  }
+
+  return {
+    isFramed,
+    originAllowed,
+    originHost: currentHost || "jagannathsebangan.vercel.app",
+    allowedOrigins: ALLOWED_ORIGINS
+  };
+}
+
+function buildSecuredPayload(rawPayload) {
+  const guardState = checkOriginAndFrameGuard();
+  return {
+    ...(rawPayload || {}),
+    appGuardKey: APP_GUARD_KEY,
+    originHost: guardState.originHost,
+    guardFrameDetected: guardState.isFramed,
+    guardOriginAllowed: guardState.originAllowed,
+    activePeriod: "2026-12",
+    guardedAt: new Date().toISOString()
+  };
+}
+
 const SEBANGAN_CALENDAR_ID =
   "a772e069b143169840148bfc3647160b489ef652b142e1fbbe40a01d36eb0cae@group.calendar.google.com";
 
@@ -2449,10 +2621,10 @@ function updateNetworkStatusBadge() {
   if (!banner || !textEl) return;
   if (navigator.onLine) {
     banner.classList.remove("offline-mode");
-    textEl.textContent = "✓ স্বয়ংক্রিয় অফলাইন মোড, লোকাল/IndexedDB ব্যাকআপ ও লাইভ সিংক সক্রিয়";
+    textEl.textContent = "✓ ডিসেম্বর ২০২৬ সক্রিয় • স্বয়ংক্রিয় অফলাইন মোড, লোকাল/IndexedDB ব্যাকআপ ও লাইভ সিংক সক্রিয়";
   } else {
     banner.classList.add("offline-mode");
-    textEl.textContent = "📴 অফলাইন মোড • লোকাল/IndexedDB ব্যাকআপ ও সংরক্ষিত ডেটা সক্রিয়";
+    textEl.textContent = "📴 ডিসেম্বর ২০২৬ অফলাইন মোড • লোকাল/IndexedDB ব্যাকআপ ও সংরক্ষিত ডেটা সক্রিয়";
   }
 }
 
@@ -2481,9 +2653,11 @@ function registerSebanganServiceWorker() {
   }
 }
 
-const todayNow = new Date();
-let currentYear = todayNow.getFullYear();
-let currentMonth = todayNow.getMonth();
+/* বর্তমান মাস/বছর: ডিসেম্বর ২০২৬ */
+const ACTIVE_DEFAULT_YEAR = 2026;
+const ACTIVE_DEFAULT_MONTH = 11; // 0-indexed: 11 = ডিসেম্বর
+let currentYear = ACTIVE_DEFAULT_YEAR;
+let currentMonth = ACTIVE_DEFAULT_MONTH;
 let bookedEventsMap = {};
 let calendarRedMarkMap = {};
 let selectedDateStr = "";
@@ -2517,7 +2691,7 @@ function generateTicketId(dateStr) {
   const now = new Date();
   const dateCompact =
     (dateStr || "").replace(/-/g, "") ||
-    `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}`;
+    `${ACTIVE_DEFAULT_YEAR}${pad2(ACTIVE_DEFAULT_MONTH + 1)}${pad2(now.getDate())}`;
   const timeCompact = `${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
   const rand = Math.floor(100 + Math.random() * 900);
   return `JSB-${dateCompact}-${timeCompact}-${rand}`;
@@ -2823,7 +2997,7 @@ async function fetchBookedEvents() {
   const cachedList = await loadOfflineData("bookedEventsList");
   if (Array.isArray(cachedList) && cachedList.length > 0 && Object.keys(bookedEventsMap).length === 0) {
     applyBookedEventsList(cachedList);
-    syncStatusTextEl.textContent = "📴 অফলাইন ব্যাকআপ ক্যালেন্ডার লোড হয়েছে";
+    syncStatusTextEl.textContent = "📴 অফলাইন ব্যাকআপ ক্যালেন্ডার লোড হয়েছে (ডিসেম্বর ২০২৬)";
   }
 
   try {
@@ -2976,7 +3150,7 @@ async function approveProgramViaTelegram(index) {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
+      body: JSON.stringify(buildSecuredPayload({
         action: "approveAndNotifyWhatsapp",
         channel: "telegram_bot_to_whatsapp",
         title: prog.title || "প্রোগ্রাম",
@@ -2987,7 +3161,7 @@ async function approveProgramViaTelegram(index) {
         whatsappPhone: targetPhone,
         message: confirmMsg,
         portalUrl: PORTAL_URL
-      })
+      }))
     });
   } catch (_) {}
 
@@ -3225,7 +3399,7 @@ document.getElementById("addMediaForm")?.addEventListener("submit", async (e) =>
   const title = document.getElementById("mediaTitle").value.trim();
   const type = document.getElementById("mediaType").value;
   const url = document.getElementById("mediaUrl").value.trim();
-  const date = document.getElementById("mediaDate").value.trim() || "সাম্প্রতিক অনুষ্ঠান";
+  const date = document.getElementById("mediaDate").value.trim() || "ডিসেম্বর ২০২৬";
 
   templeMediaItems.unshift({
     id: "m_" + Date.now(),
@@ -3246,7 +3420,7 @@ let visitorComments = [
     name: "শ্রীবাস চন্দ্র বৈষ্ণব",
     address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
     text: "জয় শ্রী রাধে রাধে! শ্রী শ্রী জগন্নাথ সেবাঙ্গনের সকল ভক্তি ও সেবামূলক কার্যক্রম উত্তরোত্তর সমৃদ্ধ হোক।",
-    time: "৩০ নভেম্বর ২০২৬"
+    time: "ডিসেম্বর ২০২৬"
   }
 ];
 
@@ -3278,11 +3452,11 @@ document.getElementById("visitorCommentForm")?.addEventListener("submit", async 
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
+      body: JSON.stringify(buildSecuredPayload({
         action: "addComment",
         ...newComment,
         portalUrl: PORTAL_URL
-      })
+      }))
     });
   } catch (_) {}
 
@@ -3352,7 +3526,7 @@ bookingFormEl.addEventListener("submit", async (e) => {
   const notes = document.getElementById("specialNotes").value.trim();
   const ticketId = generateTicketId(date);
 
-  const payload = {
+  const payload = buildSecuredPayload({
     action: "createBooking",
     ticketId,
     pnr: ticketId,
@@ -3369,7 +3543,7 @@ bookingFormEl.addEventListener("submit", async (e) => {
     monogramUrl: MONOGRAM_IMG_URL,
     faviconUrl: FAVICON_IMG_URL,
     status: navigator.onLine ? "Pending" : "Offline Saved"
-  };
+  });
 
   submitBookingBtnEl.disabled = true;
   submitBookingBtnEl.textContent = "⏳ সাবমিট ও সংরক্ষণ হচ্ছে...";
@@ -3745,9 +3919,9 @@ document.getElementById("donationForm").addEventListener("submit", async (e) => 
   const address = document.getElementById("donorAddress").value.trim() || "উল্লেখ নেই";
 
   const now = new Date();
-  const receiptId = `DON-${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}-${Math.floor(100 + Math.random() * 900)}`;
+  const receiptId = `DON-${ACTIVE_DEFAULT_YEAR}${pad2(ACTIVE_DEFAULT_MONTH + 1)}${pad2(now.getDate())}-${Math.floor(100 + Math.random() * 900)}`;
 
-  const donationPayload = {
+  const donationPayload = buildSecuredPayload({
     action: "createDonation",
     receiptId,
     name: donorName,
@@ -3758,7 +3932,7 @@ document.getElementById("donationForm").addEventListener("submit", async (e) => 
     transactionId: trxId,
     address,
     portalUrl: PORTAL_URL
-  };
+  });
 
   const btn = document.getElementById("submitDonationBtn");
   btn.disabled = true;
@@ -3809,6 +3983,62 @@ document.getElementById("donationForm").addEventListener("submit", async (e) => 
     btn.disabled = false;
     btn.textContent = "💝 অনুদান তথ্য জমা দিন";
   }
+});
+
+/* =========================================================
+   APK SHA-256 VERIFICATION HANDLERS
+   ========================================================= */
+function getOfficialApkSha256ByTarget(targetKey) {
+  if (targetKey === "panjika") {
+    return String(document.getElementById("officialPanjikaApkSha256")?.textContent || "").trim().toLowerCase();
+  }
+  return String(document.getElementById("officialPortalApkSha256")?.textContent || "").trim().toLowerCase();
+}
+
+document.getElementById("verifyApkSha256Btn")?.addEventListener("click", () => {
+  const targetKey = document.getElementById("apkTargetSelect")?.value || "portal";
+  const userHash = String(document.getElementById("userApkSha256Input")?.value || "").trim().toLowerCase();
+  const officialHash = getOfficialApkSha256ByTarget(targetKey);
+  const resultBox = document.getElementById("apkSha256ResultBox");
+  if (!resultBox) return;
+
+  resultBox.style.display = "block";
+  if (!userHash) {
+    resultBox.style.background = "#fef2f2";
+    resultBox.style.border = "1.5px solid #fca5a5";
+    resultBox.style.color = "#991b1b";
+    resultBox.textContent = "⚠️ অনুগ্রহ করে যাচাই করার জন্য আপনার APK ফাইলের SHA-256 হ্যাশ লিখুন বা পেস্ট করুন।";
+    return;
+  }
+
+  if (userHash === officialHash) {
+    resultBox.style.background = "#f0fdf4";
+    resultBox.style.border = "1.5px solid #86efac";
+    resultBox.style.color = "#14532d";
+    resultBox.textContent = "✅ সফলভাবে যাচাইকৃত! আপনার APK-এর SHA-256 হ্যাশ অফিশিয়াল রেকর্ডের সাথে সম্পূর্ণ মিলেছে।";
+  } else {
+    resultBox.style.background = "#fef2f2";
+    resultBox.style.border = "1.5px solid #fca5a5";
+    resultBox.style.color = "#991b1b";
+    resultBox.textContent = "❌ সতর্কতা! আপনার দেওয়া SHA-256 হ্যাশ বর্তমান তালিকাভুক্ত হ্যাশের সাথে মেলেনি। অনুগ্রহ করে মূল পোর্টাল থেকে আসল ফাইল ও হ্যাশ যাচাই করুন।";
+  }
+});
+
+document.getElementById("copyOfficialShaBtn")?.addEventListener("click", async () => {
+  const targetKey = document.getElementById("apkTargetSelect")?.value || "portal";
+  const officialHash = getOfficialApkSha256ByTarget(targetKey);
+  if (!officialHash) return;
+  try {
+    await navigator.clipboard.writeText(officialHash);
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = officialHash;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  alert("📋 আসল SHA-256 হ্যাশ কপি করা হয়েছে!");
 });
 
 async function verifyReceiptFromUrlQuery() {
@@ -3865,6 +4095,7 @@ async function restoreCachedPortalCollections() {
 }
 
 async function initPortalWidgets() {
+  checkOriginAndFrameGuard();
   registerSebanganServiceWorker();
   updateNetworkStatusBadge();
   window.addEventListener("online", () => {
