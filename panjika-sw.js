@@ -1,8 +1,8 @@
-const CACHE_NAME = "vaishnava-panjika-offline-v1433.3.2";
+const CACHE_NAME = "vaishnava-panjika-offline-v1433.3.3";
 const OFFLINE_URLS = [
   "./",
+  "./index.html",
   "./panjika.html",
-  "./panjika-auto-sync.js",
   "./manifest-panjika.json",
   "./panjika-data.json",
   "./Tample_logo_192.png",
@@ -62,13 +62,22 @@ self.addEventListener("fetch", (event) => {
         return networkResponse;
       })
       .catch(async () => {
-        const cached = await caches.match(event.request);
+        const cached = await caches.match(event.request, { ignoreSearch: true });
         if (cached) return cached;
 
         if (event.request.mode === "navigate") {
-          return (await caches.match("./panjika.html")) || (await caches.match("./"));
+          return (
+            (await caches.match("./panjika.html")) ||
+            (await caches.match("./index.html")) ||
+            (await caches.match("./"))
+          );
         }
-        return Response.error();
+
+        return new Response("অফলাইন কন্টেন্ট পাওয়া যায়নি।", {
+          status: 503,
+          statusText: "Service Unavailable",
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
       })
   );
 });
