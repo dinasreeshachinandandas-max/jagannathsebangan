@@ -144,6 +144,62 @@ body {
   transform: translateY(-1px);
 }
 
+/* ক্লাউড ইউজার আইডি সিঙ্ক বার */
+.user-cloud-sync-bar {
+  max-width: 1120px;
+  margin: 10px auto 0;
+  padding: 12px 16px;
+  width: calc(100% - 24px);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffaf0 0%, #fef3c7 100%);
+  border: 1.5px solid #d97706;
+  color: #291711;
+  box-shadow: 0 4px 14px rgba(93, 25, 11, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.user-cloud-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-cloud-input {
+  width: 220px !important;
+  padding: 7px 11px !important;
+  font-size: 0.85rem !important;
+  border-radius: 9px !important;
+  border: 1.5px solid #d97706 !important;
+  background: #fff !important;
+}
+
+.user-cloud-btn {
+  background: #5d190b;
+  color: #fffbeb;
+  border: none;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.user-cloud-btn.secondary {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.user-cloud-btn.outline {
+  background: #ffffff;
+  color: #5d190b;
+  border: 1.5px solid #5d190b;
+}
+
 /* Origin & Frame Guard সতর্কবার্তা ব্যানার */
 .origin-frame-guard-banner {
   max-width: 1120px;
@@ -944,6 +1000,36 @@ footer.site-footer {
   <button type="button" id="panjikaStyleSyncBtn" class="panjika-sync-now-btn">
     🔄 এখনই সিঙ্ক
   </button>
+</div>
+
+<!-- নতুন ডিভাইসে ইউজার আইডি দিয়ে তাৎক্ষণিক ক্লাউড সিঙ্ক ও সেটিংস রিস্টোর বার -->
+<div id="userCloudSyncBar" class="user-cloud-sync-bar" aria-label="ক্লাউড ইউজার আইডি সিঙ্ক">
+  <div>
+    <div style="font-size:0.9rem; font-weight:800; color:#5d190b;">
+      ☁️ ক্লাউড ইউজার আইডি সিঙ্ক (নতুন ডিভাইসে খুললেই সব সেটিংস ও ডেটা চালু হবে)
+    </div>
+    <div id="userCloudSyncStatus" style="font-size:0.8rem; color:#6b5349; margin-top:2px;">
+      ইউজার আইডি: <strong>dinasree_shachinandan_das</strong> • লোকাল ক্যাশ থেকে তাৎক্ষণিক লোড ও Google Sheet সিঙ্ক সক্রিয়
+    </div>
+  </div>
+  <div class="user-cloud-controls">
+    <input
+      type="text"
+      id="cloudUserIdInput"
+      class="user-cloud-input"
+      placeholder="ইউজার আইডি বা ইমেইল লিখুন"
+      value="dinasree_shachinandan_das"
+    />
+    <button type="button" id="loadCloudUserBtn" class="user-cloud-btn">
+      📥 লোড ও সিঙ্ক
+    </button>
+    <button type="button" id="saveCloudUserBtn" class="user-cloud-btn secondary">
+      💾 ক্লাউডে সেভ
+    </button>
+    <button type="button" id="copyCloudUidLinkBtn" class="user-cloud-btn outline">
+      🔗 আইডি লিংক কপি
+    </button>
+  </div>
 </div>
 
 <!-- অফিশিয়াল ডোমেইন ও পঞ্জিকা লিংক ঘোষণা ব্যানার -->
@@ -2494,6 +2580,11 @@ const PANJIKA_URL = "https://jagannathsebangan.vercel.app/panjika.html";
 const MONOGRAM_IMG_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
 const FAVICON_IMG_URL = "https://jagannathsebangan.vercel.app/favicon.ico";
 
+/* ইউজার আইডি ভিত্তিক ক্লাউড সিঙ্ক Web App URL */
+const USER_CLOUD_SYNC_URL =
+  "https://script.google.com/macros/s/AKfycbwuM1ZuEyClk0EABO5WKv1C5_TSm5vrbXdR0LFgio_xBJ3PlynGS4nJcVSMlUYScYQF/exec";
+const DEFAULT_CLOUD_USER_ID = "dinasree_shachinandan_das";
+
 /* আসল APK রিলিজ SHA-256 হ্যাশ কনফিগারেশন (রিলিজের পর আসল ৬৪ অক্ষরের হ্যাশ এখানে বসান) */
 const OFFICIAL_APK_RELEASES = {
   portal: {
@@ -2720,6 +2811,147 @@ async function loadOfflineData(key) {
   return null;
 }
 
+/* =========================================================
+   USER ID CLOUD SYNC & INSTANT NEW-DEVICE RESTORE SYSTEM
+   ========================================================= */
+let activeCloudUserId = DEFAULT_CLOUD_USER_ID;
+
+function resolveInitialCloudUserId() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const uidParam = sanitizePlainText(params.get("uid") || "", 100);
+    if (uidParam) return uidParam;
+    const savedUid = sanitizePlainText(localStorage.getItem("sebangan_active_uid") || "", 100);
+    if (savedUid) return savedUid;
+  } catch (_) {}
+  return DEFAULT_CLOUD_USER_ID;
+}
+
+function updateUserCloudSyncUi(statusMessage, uid = activeCloudUserId) {
+  const statusEl = document.getElementById("userCloudSyncStatus");
+  const inputEl = document.getElementById("cloudUserIdInput");
+  if (inputEl && inputEl.value !== uid) {
+    inputEl.value = uid;
+  }
+  if (statusEl) {
+    statusEl.innerHTML = `ইউজার আইডি: <strong>${uid}</strong> • ${statusMessage}`;
+  }
+}
+
+function gatherPortalUserSettingsSnapshot(uid = activeCloudUserId) {
+  return {
+    userId: uid,
+    currentYear,
+    currentMonth,
+    selectedDateStr,
+    activeCommitteeTab,
+    activeFestivalTab,
+    visitorComments,
+    templeMediaItems,
+    savedAt: new Date().toISOString()
+  };
+}
+
+async function applyPortalUserSettingsSnapshot(snapshot, uid = activeCloudUserId) {
+  if (!snapshot || typeof snapshot !== "object") return;
+
+  if (typeof snapshot.currentYear === "number" && !isNaN(snapshot.currentYear)) {
+    currentYear = snapshot.currentYear;
+  }
+  if (typeof snapshot.currentMonth === "number" && snapshot.currentMonth >= 0 && snapshot.currentMonth <= 11) {
+    currentMonth = snapshot.currentMonth;
+  }
+  if (typeof snapshot.selectedDateStr === "string") {
+    selectedDateStr = snapshot.selectedDateStr;
+  }
+  if (Array.isArray(snapshot.visitorComments) && snapshot.visitorComments.length > 0) {
+    visitorComments = snapshot.visitorComments;
+    await saveOfflineData("visitorComments", visitorComments);
+    renderVisitorComments();
+  }
+  if (Array.isArray(snapshot.templeMediaItems) && snapshot.templeMediaItems.length > 0) {
+    templeMediaItems = snapshot.templeMediaItems;
+    await saveOfflineData("templeMediaItems", templeMediaItems);
+    filterMediaGallery("all");
+  }
+
+  await saveOfflineData(`userSnapshot_${uid}`, snapshot);
+  renderCalendar();
+}
+
+async function pushUserSettingsToCloud(uid = activeCloudUserId, showAlert = false) {
+  const cleanUid = sanitizePlainText(uid || activeCloudUserId, 100) || DEFAULT_CLOUD_USER_ID;
+  activeCloudUserId = cleanUid;
+  try {
+    localStorage.setItem("sebangan_active_uid", cleanUid);
+  } catch (_) {}
+
+  const snapshot = gatherPortalUserSettingsSnapshot(cleanUid);
+  await saveOfflineData(`userSnapshot_${cleanUid}`, snapshot);
+
+  if (!USER_CLOUD_SYNC_URL || !navigator.onLine) {
+    updateUserCloudSyncUi("লোকাল/IndexedDB ব্যাকআপে সেভ হয়েছে", cleanUid);
+    if (showAlert) alert(`💾 লোকাল ব্যাকআপে সেভ হয়েছে (ইউজার আইডি: ${cleanUid})`);
+    return;
+  }
+
+  updateUserCloudSyncUi("ক্লাউডে সেভ হচ্ছে...", cleanUid);
+  try {
+    await fetch(USER_CLOUD_SYNC_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(buildSecuredPayload({
+        userId: cleanUid,
+        settings: snapshot
+      }))
+    });
+    const nowBn = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+    updateUserCloudSyncUi(`ক্লাউডে সেভ ও সিঙ্ক সম্পন্ন (${nowBn})`, cleanUid);
+    if (showAlert) alert(`✅ ইউজার আইডি (${cleanUid})-এর সব সেটিংস ক্লাউডে সেভ হয়েছে!`);
+  } catch (_) {
+    updateUserCloudSyncUi("লোকাল ব্যাকআপ সক্রিয় (ক্লাউড পুনরায় চেষ্টা হবে)", cleanUid);
+  }
+}
+
+async function initUserCloudSyncSystem(targetUid = null, forcePushIfEmpty = true) {
+  const uid = sanitizePlainText(targetUid || resolveInitialCloudUserId(), 100) || DEFAULT_CLOUD_USER_ID;
+  activeCloudUserId = uid;
+  try {
+    localStorage.setItem("sebangan_active_uid", uid);
+  } catch (_) {}
+
+  // ১. তাৎক্ষণিক লোড: লোকাল/IndexedDB থেকে সাথে সাথে সেটিংস চালু করুন
+  const localSnap = await loadOfflineData(`userSnapshot_${uid}`);
+  if (localSnap && typeof localSnap === "object") {
+    await applyPortalUserSettingsSnapshot(localSnap, uid);
+    updateUserCloudSyncUi("লোকাল ব্যাকআপ থেকে তাৎক্ষণিক লোড হয়েছে", uid);
+  } else {
+    updateUserCloudSyncUi("তাৎক্ষণিক ডিফল্ট সেটিংস লোড হয়েছে", uid);
+  }
+
+  if (!USER_CLOUD_SYNC_URL || !navigator.onLine) {
+    return;
+  }
+
+  // ২. ব্যাকগ্রাউন্ড ক্লাউড সিঙ্ক: নতুন ডিভাইসে খুললেই ক্লাউড থেকে সব সেটিংস টেনে আনুন
+  try {
+    const res = await fetch(`${USER_CLOUD_SYNC_URL}?userId=${encodeURIComponent(uid)}&_t=${Date.now()}`, {
+      method: "GET"
+    });
+    const data = await res.json();
+    if (data && data.ok && data.settings && typeof data.settings === "object") {
+      await applyPortalUserSettingsSnapshot(data.settings, uid);
+      const timeBn = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+      updateUserCloudSyncUi(`ক্লাউড থেকে সেটিংস লোড ও সিঙ্ক হয়েছে (${timeBn})`, uid);
+    } else if (forcePushIfEmpty) {
+      await pushUserSettingsToCloud(uid, false);
+    }
+  } catch (_) {
+    updateUserCloudSyncUi("লোকাল সেটিংস সক্রিয়", uid);
+  }
+}
+
 function updateNetworkStatusBadge() {
   const banner = document.getElementById("panjikaStyleSyncBanner");
   const textEl = document.getElementById("panjikaStyleSyncText");
@@ -2737,9 +2969,10 @@ function runAllPortalSyncNow() {
   const btn = document.getElementById("panjikaStyleSyncBtn");
   const textEl = document.getElementById("panjikaStyleSyncText");
   if (btn) btn.textContent = "⏳ সিঙ্ক হচ্ছে...";
-  if (textEl) textEl.textContent = "🔄 লাইভ ডেটা ও অফলাইন ব্যাকআপ সিঙ্ক করা হচ্ছে...";
+  if (textEl) textEl.textContent = "🔄 লাইভ ডেটা, ক্লাউড সেটিংস ও অফলাইন ব্যাকআপ সিঙ্ক করা হচ্ছে...";
 
   Promise.allSettled([
+    initUserCloudSyncSystem(activeCloudUserId, false),
     fetchBookedEvents(),
     syncGoogleCalendarPrograms(),
     fetchCommitteeDirectoryFromSheet(),
@@ -3533,8 +3766,9 @@ document.getElementById("addMediaForm")?.addEventListener("submit", async (e) =>
 
   await saveOfflineData("templeMediaItems", templeMediaItems);
   filterMediaGallery("all");
+  await pushUserSettingsToCloud(activeCloudUserId, false);
   e.target.reset();
-  alert("✅ নতুন ছবি/ভিডিও গ্যালারিতে ও অফলাইন স্টোরেজে যুক্ত করা হয়েছে!");
+  alert("✅ নতুন ছবি/ভিডিও গ্যালারিতে ও ক্লাউড/অফলাইন স্টোরেজে যুক্ত করা হয়েছে!");
 });
 
 let visitorComments = [
@@ -3579,6 +3813,7 @@ document.getElementById("visitorCommentForm")?.addEventListener("submit", async 
   visitorComments.unshift(newComment);
   await saveOfflineData("visitorComments", visitorComments);
   renderVisitorComments();
+  await pushUserSettingsToCloud(activeCloudUserId, false);
 
   try {
     await fetch(SCRIPT_URL, {
@@ -3594,7 +3829,33 @@ document.getElementById("visitorCommentForm")?.addEventListener("submit", async 
   } catch (_) {}
 
   e.target.reset();
-  alert("💬 আপনার মন্তব্য সফলভাবে প্রকাশ ও অফলাইনে সংরক্ষিত হয়েছে!");
+  alert("💬 আপনার মন্তব্য সফলভাবে প্রকাশ ও ক্লাউড/অফলাইনে সংরক্ষিত হয়েছে!");
+});
+
+document.getElementById("loadCloudUserBtn")?.addEventListener("click", async () => {
+  const inputVal = sanitizePlainText(document.getElementById("cloudUserIdInput")?.value || "", 100) || DEFAULT_CLOUD_USER_ID;
+  await initUserCloudSyncSystem(inputVal, true);
+});
+
+document.getElementById("saveCloudUserBtn")?.addEventListener("click", async () => {
+  const inputVal = sanitizePlainText(document.getElementById("cloudUserIdInput")?.value || "", 100) || DEFAULT_CLOUD_USER_ID;
+  await pushUserSettingsToCloud(inputVal, true);
+});
+
+document.getElementById("copyCloudUidLinkBtn")?.addEventListener("click", async () => {
+  const inputVal = sanitizePlainText(document.getElementById("cloudUserIdInput")?.value || "", 100) || activeCloudUserId;
+  const shareUrl = `${PORTAL_URL}/?uid=${encodeURIComponent(inputVal)}`;
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = shareUrl;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  alert(`🔗 নতুন ডিভাইসে খোলার লিংক কপি হয়েছে:\n${shareUrl}`);
 });
 
 document.getElementById("enableAlarmBtn")?.addEventListener("click", async () => {
@@ -3620,6 +3881,7 @@ document.getElementById("prevMonthBtn").addEventListener("click", () => {
     currentYear--;
   }
   renderCalendar();
+  pushUserSettingsToCloud(activeCloudUserId, false);
 });
 
 document.getElementById("nextMonthBtn").addEventListener("click", () => {
@@ -3629,12 +3891,14 @@ document.getElementById("nextMonthBtn").addEventListener("click", () => {
     currentYear++;
   }
   renderCalendar();
+  pushUserSettingsToCloud(activeCloudUserId, false);
 });
 
 document.getElementById("refreshNowBtn").addEventListener("click", () => {
   syncStatusTextEl.textContent = "🔄 এখনই আপডেট হচ্ছে...";
   fetchBookedEvents();
   syncGoogleCalendarPrograms();
+  initUserCloudSyncSystem(activeCloudUserId, false);
 });
 
 document.getElementById("panjikaStyleSyncBtn")?.addEventListener("click", () => {
@@ -4275,6 +4539,7 @@ async function initPortalWidgets() {
   updateNetworkStatusBadge();
   window.addEventListener("online", () => {
     updateNetworkStatusBadge();
+    initUserCloudSyncSystem(activeCloudUserId, false);
     fetchBookedEvents();
     syncGoogleCalendarPrograms();
     fetchCommitteeDirectoryFromSheet();
@@ -4285,6 +4550,7 @@ async function initPortalWidgets() {
   });
 
   await restoreCachedPortalCollections();
+  await initUserCloudSyncSystem(resolveInitialCloudUserId(), true);
 
   renderCalendar();
   renderCommittee71();
