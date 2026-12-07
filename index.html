@@ -3662,7 +3662,7 @@ function renderInternationalBdtRates() {
       .join("");
   }
   if (headerSummary) {
-    headerSummary.innerHTML = `<strong>🌐 Global Donor &amp; BDT Rate Reference:</strong> 1 USD ≈ ৳${Number(INTERNATIONAL_BDT_RATES.USD.rateToBdt).toFixed(2)} • 1 INR ≈ ৳${Number(INTERNATIONAL_BDT_RATES.INR.rateToBdt).toFixed(2)} • 1 GBP ≈ ৳${Number(INTERNATIONAL_BDT_RATES.GBP.rateToBdt).toFixed(2)} • 1 AED ≈ ৳${Number(INTERNATIONAL_BDT_RATES.AED.rateToBdt).toFixed(2)} • 1 SGD ≈ ৳${Number(INTERNATIONAL_BDT_RATES.SGD.rateToBdt).toFixed(2)}`;
+    headerSummary.innerHTML = `<strong>🌐 Global Donor &amp; BDT Rate Reference:</strong> 1 USD ≈ ৳${Number(INTERNATIONAL_BDT_RATES.USD.rateToBdt).toFixed(2)} • 1 INR ≈ ৳${Number(INTERNATIONAL_BDT_RATES.INR.rateToBdt).toFixed(2)} • 1 GBP ≈ ৳${Number(INTERNATIONAL_BDT_RATES.GBP.rateToBdt).toFixed(2)} • 1 EUR ≈ ৳${Number(INTERNATIONAL_BDT_RATES.EUR.rateToBdt).toFixed(2)} • 1 AED ≈ ৳${Number(INTERNATIONAL_BDT_RATES.AED.rateToBdt).toFixed(2)} • 1 SGD ≈ ৳${Number(INTERNATIONAL_BDT_RATES.SGD.rateToBdt).toFixed(2)} • Daily Auto-Sync Active`;
   }
   if (badge) {
     badge.textContent = `📊 দৈনিক অটো-আপডেট (${lastDailyFxSyncLabel})`;
@@ -4324,9 +4324,9 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function isSafeHttpsUrl(url) {
+function isSafeHttpsUrl(rawUrl) {
   try {
-    const parsed = new URL(String(url).trim());
+    const parsed = new URL(String(rawUrl || "").trim());
     return parsed.protocol === "https:";
   } catch (_) {
     return false;
@@ -4336,7 +4336,10 @@ function isSafeHttpsUrl(url) {
 function enforceOriginAndFrameGuard() {
   const banner = document.getElementById("originFrameGuardBanner");
   const reasonEl = document.getElementById("originFrameGuardReason");
-  const reasons = [];
+  const host = (window.location.hostname || "").toLowerCase();
+  const origin = (window.location.origin || "").toLowerCase();
+  const isLocalHost = host === "localhost" || host === "127.0.0.1" || host === "";
+  const isOfficialOrigin = OFFICIAL_DOMAINS.some((d) => origin.startsWith(d.toLowerCase()));
 
   let isFramed = false;
   try {
@@ -4345,1690 +4348,95 @@ function enforceOriginAndFrameGuard() {
     isFramed = true;
   }
 
-  let ancestorViolation = false;
-  try {
-    const ancestors = window.location?.ancestorOrigins;
-    if (ancestors && ancestors.length > 0) {
-      for (let i = 0; i < ancestors.length; i++) {
-        const anc = String(ancestors[i] || "");
-        if (anc && !anc.includes("jagannathsebangan.vercel.app") && !anc.includes("localhost") && !anc.includes("127.0.0.1")) {
-          ancestorViolation = true;
-          break;
-        }
-      }
+  let topOriginTrusted = true;
+  if (isFramed) {
+    try {
+      const topHref = window.top.location.href || "";
+      topOriginTrusted = OFFICIAL_DOMAINS.some((d) => topHref.toLowerCase().startsWith(d.toLowerCase()));
+    } catch (_) {
+      topOriginTrusted = false;
     }
-  } catch (_) {}
-
-  const currentOrigin = String(window.location?.origin || "");
-  const isLocalDev =
-    window.location?.protocol === "file:" ||
-    currentOrigin.includes("localhost") ||
-    currentOrigin.includes("127.0.0.1");
-  const isOfficialOrigin = OFFICIAL_DOMAINS.some((d) => currentOrigin.startsWith(d));
-
-  if (isFramed || ancestorViolation) {
-    reasons.push("এই পৃষ্ঠাটি একটি iframe-এর ভেতরে লোড হয়েছে।");
   }
-  if (!isLocalDev && currentOrigin && !isOfficialOrigin) {
-    reasons.push(`বর্তমান ডোমেইন (${escapeHtml(currentOrigin)}) অফিশিয়াল ডোমেইন নয়।`);
+
+  const reasons = [];
+  if (!isLocalHost && !isOfficialOrigin) {
+    reasons.push(`বর্তমান ডোমেইন (${origin || host}) অফিশিয়াল তালিকায় নেই`);
+  }
+  if (isFramed && !topOriginTrusted) {
+    reasons.push("অননুমোদিত iframe-এর ভেতরে পোর্টাল খোলা হয়েছে");
   }
 
   if (reasons.length > 0 && banner) {
+    banner.style.display = "block";
     if (reasonEl) {
-      reasonEl.textContent = reasons.join(" ") + " অনুগ্রহ করে মূল ওয়েবসাইট (https://jagannathsebangan.vercel.app) থেকে প্রবেশ করুন।";
-    }
-    banner.style.display = "block";
-  } else if (banner) {
-    banner.style.display = "none";
-  }
-}
-
-function renderApkSha256Section() {
-  const portalBadge = document.getElementById("portalApkVersionBadge");
-  const panjikaBadge = document.getElementById("panjikaApkVersionBadge");
-  const portalShaEl = document.getElementById("officialPortalApkSha256");
-  const panjikaShaEl = document.getElementById("officialPanjikaApkSha256");
-
-  if (portalBadge) portalBadge.textContent = `ভার্সন: ${OFFICIAL_APK_RELEASES.portal.version}`;
-  if (panjikaBadge) panjikaBadge.textContent = `ভার্সন: ${OFFICIAL_APK_RELEASES.panjika.version}`;
-  if (portalShaEl) portalShaEl.textContent = OFFICIAL_APK_RELEASES.portal.sha256;
-  if (panjikaShaEl) panjikaShaEl.textContent = OFFICIAL_APK_RELEASES.panjika.sha256;
-
-  document.getElementById("verifyApkSha256Btn")?.addEventListener("click", () => {
-    const targetKey = document.getElementById("apkTargetSelect")?.value === "panjika" ? "panjika" : "portal";
-    const expectedHash = String(OFFICIAL_APK_RELEASES[targetKey].sha256 || "").trim().toLowerCase();
-    const userInput = sanitizePlainText(document.getElementById("userApkSha256Input")?.value || "", 128).toLowerCase();
-    const resultBox = document.getElementById("apkSha256ResultBox");
-    if (!resultBox) return;
-
-    resultBox.style.display = "block";
-    if (!/^[a-f0-9]{64}$/.test(userInput)) {
-      resultBox.style.background = "#fef2f2";
-      resultBox.style.border = "1.5px solid #dc2626";
-      resultBox.style.color = "#991b1b";
-      resultBox.textContent = "⚠️ অনুগ্রহ করে বৈধ ৬৪-অক্ষরের হেক্সাডেসিমেল (0-9, a-f) SHA-256 হ্যাশ লিখুন বা পেস্ট করুন।";
-      return;
-    }
-
-    if (userInput === expectedHash) {
-      resultBox.style.background = "#f0fdf4";
-      resultBox.style.border = "1.5px solid #15803d";
-      resultBox.style.color = "#14532d";
-      resultBox.textContent = `✅ সঠিক ও নিরাপদ! আপনার APK ফাইলের SHA-256 হ্যাশ অফিশিয়াল ${OFFICIAL_APK_RELEASES[targetKey].version} রিলিজের সাথে হুবহু মিলে গেছে।`;
-    } else {
-      resultBox.style.background = "#fef2f2";
-      resultBox.style.border = "1.5px solid #dc2626";
-      resultBox.style.color = "#991b1b";
-      resultBox.textContent = "❌ সতর্কতা! আপনার APK-এর SHA-256 হ্যাশ অফিশিয়াল রিলিজের সাথে মিলছে না। অফিশিয়াল সোর্স ছাড়া ফাইল ইনস্টল করবেন না।";
-    }
-  });
-
-  document.getElementById("copyOfficialShaBtn")?.addEventListener("click", async () => {
-    const targetKey = document.getElementById("apkTargetSelect")?.value === "panjika" ? "panjika" : "portal";
-    const hashToCopy = OFFICIAL_APK_RELEASES[targetKey].sha256;
-    try {
-      await navigator.clipboard.writeText(hashToCopy);
-    } catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = hashToCopy;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    alert("📋 অফিশিয়াল SHA-256 হ্যাশ কপি হয়েছে!");
-  });
-}
-
-function buildVerifyUrl(refId, category = "receipt") {
-  const safeRef = encodeURIComponent(sanitizePlainText(refId, 80));
-  const safeCat = encodeURIComponent(sanitizePlainText(category, 30));
-  return `${PORTAL_URL}/?verify=${safeCat}&ref=${safeRef}`;
-}
-
-function renderQrMatrixIntoElement(containerId, qrPayload, sizePx = 78) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  el.innerHTML = "";
-
-  try {
-    if (typeof qrcode === "function") {
-      const qr = qrcode(0, "M");
-      qr.addData(String(qrPayload).slice(0, 350));
-      qr.make();
-      const moduleCount = qr.getModuleCount();
-      const cellSize = Math.max(2, Math.floor(sizePx / moduleCount));
-      const actualSize = moduleCount * cellSize;
-
-      const svgNs = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNs, "svg");
-      svg.setAttribute("width", String(actualSize));
-      svg.setAttribute("height", String(actualSize));
-      svg.setAttribute("viewBox", `0 0 ${actualSize} ${actualSize}`);
-      svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", "QR Code");
-
-      const bgRect = document.createElementNS(svgNs, "rect");
-      bgRect.setAttribute("width", String(actualSize));
-      bgRect.setAttribute("height", String(actualSize));
-      bgRect.setAttribute("fill", "#ffffff");
-      svg.appendChild(bgRect);
-
-      for (let r = 0; r < moduleCount; r++) {
-        for (let c = 0; c < moduleCount; c++) {
-          if (qr.isDark(r, c)) {
-            const rect = document.createElementNS(svgNs, "rect");
-            rect.setAttribute("x", String(c * cellSize));
-            rect.setAttribute("y", String(r * cellSize));
-            rect.setAttribute("width", String(cellSize));
-            rect.setAttribute("height", String(cellSize));
-            rect.setAttribute("fill", "#291711");
-            svg.appendChild(rect);
-          }
-        }
-      }
-      el.appendChild(svg);
-      return;
-    }
-  } catch (_) {}
-
-  el.innerHTML = `<span style="font-size:0.72rem; font-weight:700; color:#5d190b; text-align:center;">QR Ref:<br/>${escapeHtml(String(qrPayload).slice(0, 28))}</span>`;
-}
-
-function renderVerifiedSealBox(elementId, refId, labelText) {
-  const sealEl = document.getElementById(elementId);
-  if (!sealEl) return;
-  const verifyUrl = buildVerifyUrl(refId, "seal");
-  const ts = new Date().toLocaleString("bn-BD");
-  sealEl.innerHTML = `
-    <div><strong>🛡️ Digital Integrity &amp; Provenance Seal (${escapeHtml(labelText)}):</strong></div>
-    <div>রেফারেন্স আইডি: <strong>${escapeHtml(refId)}</strong> • ইস্যু সময়: ${escapeHtml(ts)}</div>
-    <div>যাচাই লিংক: <a href="${escapeHtml(verifyUrl)}" target="_blank" rel="noopener" style="color:#15803d; font-weight:700; word-break:break-all;">${escapeHtml(verifyUrl)}</a></div>
-  `;
-}
-
-const DB_NAME = "JagannathSebanganOfflineDB";
-const DB_VERSION = 1;
-const STORE_NAME = "portal_cache";
-
-function openOfflineDB() {
-  return new Promise((resolve) => {
-    if (!("indexedDB" in window)) {
-      resolve(null);
-      return;
-    }
-    try {
-      const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(STORE_NAME)) {
-          db.createObjectStore(STORE_NAME, { keyPath: "key" });
-        }
-      };
-      req.onsuccess = (e) => resolve(e.target.result);
-      req.onerror = () => resolve(null);
-    } catch (_) {
-      resolve(null);
-    }
-  });
-}
-
-async function saveOfflineData(key, value) {
-  const serialized = JSON.stringify({
-    updatedAt: Date.now(),
-    data: value
-  });
-  try {
-    localStorage.setItem(key, serialized);
-  } catch (_) {}
-
-  const db = await openOfflineDB();
-  if (!db) return;
-  try {
-    await new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).put({ key, raw: serialized });
-      tx.oncomplete = () => resolve(true);
-      tx.onerror = () => resolve(false);
-    });
-  } catch (_) {}
-}
-
-async function loadOfflineData(key) {
-  try {
-    const lsRaw = localStorage.getItem(key);
-    if (lsRaw) {
-      const parsed = JSON.parse(lsRaw);
-      if (parsed && Object.prototype.hasOwnProperty.call(parsed, "data")) {
-        return parsed.data;
-      }
-    }
-  } catch (_) {}
-
-  const db = await openOfflineDB();
-  if (!db) return null;
-  try {
-    const record = await new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, "readonly");
-      const req = tx.objectStore(STORE_NAME).get(key);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => resolve(null);
-    });
-    if (record && record.raw) {
-      const parsed = JSON.parse(record.raw);
-      return parsed && Object.prototype.hasOwnProperty.call(parsed, "data") ? parsed.data : null;
-    }
-  } catch (_) {}
-  return null;
-}
-
-function getActiveCloudUserId() {
-  const input = document.getElementById("cloudUserIdInput");
-  const raw = sanitizePlainText(input?.value || "", 80)
-    .toLowerCase()
-    .replace(/[^a-z0-9_@.-]/g, "_");
-  return raw || DEFAULT_CLOUD_USER_ID;
-}
-
-function updateCloudStatusText(msg, isError = false) {
-  const statusEl = document.getElementById("userCloudSyncStatus");
-  if (!statusEl) return;
-  statusEl.style.color = isError ? "#b91c1c" : "#5d190b";
-  statusEl.innerHTML = msg;
-}
-
-function collectCurrentPortalUserState() {
-  const uid = getActiveCloudUserId();
-  return {
-    userId: uid,
-    savedAt: new Date().toISOString(),
-    bookings: bookedDates,
-    comments: visitorCommentsData,
-    media: mediaGalleryData,
-    livePosts: temple5250Posts,
-    committeeCustom: customCommitteeMembers,
-    liveUrl: sanitizePlainText(document.getElementById("temple5250-live-url")?.value || "", 400),
-    fxRates: {
-      USD: INTERNATIONAL_BDT_RATES.USD.rateToBdt,
-      INR: INTERNATIONAL_BDT_RATES.INR.rateToBdt,
-      GBP: INTERNATIONAL_BDT_RATES.GBP.rateToBdt,
-      EUR: INTERNATIONAL_BDT_RATES.EUR.rateToBdt,
-      AED: INTERNATIONAL_BDT_RATES.AED.rateToBdt,
-      SGD: INTERNATIONAL_BDT_RATES.SGD.rateToBdt
-    }
-  };
-}
-
-async function applyPortalUserState(state) {
-  if (!state || typeof state !== "object") return;
-
-  if (state.bookings && typeof state.bookings === "object") {
-    bookedDates = { ...bookedDates, ...state.bookings };
-    await saveOfflineData("sebangan_bookings_cache_v1", bookedDates);
-    renderCalendar();
-  }
-  if (Array.isArray(state.comments) && state.comments.length > 0) {
-    visitorCommentsData = state.comments;
-    await saveOfflineData("sebangan_comments_v1", visitorCommentsData);
-    renderCommentsFeed();
-  }
-  if (Array.isArray(state.media) && state.media.length > 0) {
-    mediaGalleryData = state.media;
-    await saveOfflineData("sebangan_media_gallery_v1", mediaGalleryData);
-    renderMediaGallery(currentMediaFilter);
-  }
-  if (Array.isArray(state.livePosts) && state.livePosts.length > 0) {
-    temple5250Posts = state.livePosts;
-    await saveOfflineData("temple5250_posts_v1", temple5250Posts);
-    temple5250RenderPosts();
-  }
-  if (state.committeeCustom && typeof state.committeeCustom === "object") {
-    customCommitteeMembers = {
-      Executive: Array.isArray(state.committeeCustom.Executive) ? state.committeeCustom.Executive : [],
-      Advisory: Array.isArray(state.committeeCustom.Advisory) ? state.committeeCustom.Advisory : [],
-      Patron: Array.isArray(state.committeeCustom.Patron) ? state.committeeCustom.Patron : []
-    };
-    await saveOfflineData("sebangan_committee_custom_v1", customCommitteeMembers);
-    renderCommitteeDirectory();
-  }
-  if (state.fxRates && typeof state.fxRates === "object") {
-    Object.keys(INTERNATIONAL_BDT_RATES).forEach((k) => {
-      if (Number(state.fxRates[k]) > 0) {
-        INTERNATIONAL_BDT_RATES[k].rateToBdt = Number(state.fxRates[k]);
-      }
-    });
-    renderInternationalBdtRates();
-  }
-  if (typeof state.liveUrl === "string" && state.liveUrl.trim()) {
-    const liveInp = document.getElementById("temple5250-live-url");
-    if (liveInp && !liveInp.value.trim()) {
-      liveInp.value = state.liveUrl.trim();
+      reasonEl.textContent = `কারণ: ${reasons.join(" • ")}। অনুগ্রহ করে মূল পোর্টাল https://jagannathsebangan.vercel.app ব্যবহার করুন।`;
     }
   }
 }
 
-async function saveUserStateToCloud(silent = false) {
-  const uid = getActiveCloudUserId();
-  const payloadObj = collectCurrentPortalUserState();
-  await saveOfflineData(`sebangan_cloud_user_${uid}`, payloadObj);
-
-  if (!navigator.onLine) {
-    updateCloudStatusText(`📦 অফলাইন মোডে লোকাল ক্যাশে সেভ হয়েছে (ইউজার: <strong>${escapeHtml(uid)}</strong>)`);
-    if (!silent) alert("অফলাইন মোডে আছেন; তথ্য ডিভাইসের লোকাল ক্যাশে সেভ হয়েছে। অনলাইন হলে ক্লাউডে সিঙ্ক হবে।");
-    return;
-  }
-
-  try {
-    const formData = new URLSearchParams();
-    formData.append("action", "saveUserState");
-    formData.append("userId", uid);
-    formData.append("stateJson", JSON.stringify(payloadObj));
-
-    await fetchWithTimeout(
-      USER_CLOUD_SYNC_URL,
-      {
-        method: "POST",
-        mode: "no-cors",
-        body: formData
-      },
-      10000
-    );
-
-    updateCloudStatusText(`☁️ ক্লাউড ও লোকাল ক্যাশে সেভ হয়েছে • ইউজার আইডি: <strong>${escapeHtml(uid)}</strong>`);
-    if (!silent) {
-      alert(`✅ ইউজার আইডি "${uid}"-এর সব সেটিংস ও ডেটা ক্লাউডে সেভ হয়েছে!`);
-    }
-  } catch (_) {
-    updateCloudStatusText(`💾 লোকাল ক্যাশে সেভ হয়েছে • ইউজার আইডি: <strong>${escapeHtml(uid)}</strong>`);
-    if (!silent) {
-      alert("তথ্য লোকাল ক্যাশে সংরক্ষিত হয়েছে।");
-    }
-  }
-}
-
-async function loadUserStateFromCloud(silent = false) {
-  const uid = getActiveCloudUserId();
-  const localUserData = await loadOfflineData(`sebangan_cloud_user_${uid}`);
-  if (localUserData) {
-    await applyPortalUserState(localUserData);
-    updateCloudStatusText(`⚡ লোকাল ক্যাশ থেকে লোড হয়েছে • ইউজার আইডি: <strong>${escapeHtml(uid)}</strong>`);
-  }
-
-  if (!navigator.onLine) {
-    if (!silent) alert(`📦 অফলাইন মোড: "${uid}"-এর লোকাল ক্যাশ ডেটা সক্রিয় আছে।`);
-    return;
-  }
-
-  try {
-    const url = `${USER_CLOUD_SYNC_URL}?action=getUserState&userId=${encodeURIComponent(uid)}&t=${Date.now()}`;
-    const res = await fetchWithTimeout(url, { cache: "no-store" }, 9000);
-    if (res.ok) {
-      const data = await res.json();
-      const remoteState = data?.state || data?.data || (data?.bookings || data?.comments ? data : null);
-      if (remoteState && typeof remoteState === "object") {
-        await applyPortalUserState(remoteState);
-        await saveOfflineData(`sebangan_cloud_user_${uid}`, remoteState);
-        updateCloudStatusText(`☁️ ক্লাউড থেকে সিঙ্ক সম্পন্ন • ইউজার আইডি: <strong>${escapeHtml(uid)}</strong>`);
-        if (!silent) alert(`✅ ইউজার আইডি "${uid}"-এর ক্লাউড ডেটা লোড ও সিঙ্ক হয়েছে!`);
-        return;
-      }
-    }
-  } catch (_) {}
-
-  updateCloudStatusText(`✓ ইউজার আইডি সক্রিয়: <strong>${escapeHtml(uid)}</strong> • লোকাল ক্যাশ ও লাইভ শিট সংযুক্ত`);
-  if (!silent) {
-    alert(`✓ ইউজার আইডি "${uid}" সক্রিয় করা হয়েছে।`);
-  }
-}
-
-function initUserCloudSyncControls() {
-  const params = new URLSearchParams(window.location.search);
-  const urlUid = params.get("uid") || params.get("user");
-  const input = document.getElementById("cloudUserIdInput");
-  if (urlUid && input) {
-    input.value = sanitizePlainText(urlUid, 80);
-  }
-
-  document.getElementById("loadCloudUserBtn")?.addEventListener("click", () => loadUserStateFromCloud(false));
-  document.getElementById("saveCloudUserBtn")?.addEventListener("click", () => saveUserStateToCloud(false));
-  document.getElementById("copyCloudUidLinkBtn")?.addEventListener("click", async () => {
-    const uid = getActiveCloudUserId();
-    const shareLink = `${PORTAL_URL}/?uid=${encodeURIComponent(uid)}`;
-    try {
-      await navigator.clipboard.writeText(shareLink);
-    } catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = shareLink;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    alert(`🔗 ইউজার আইডি লিংক কপি হয়েছে:\n${shareLink}`);
-  });
-
-  loadUserStateFromCloud(true);
-}
-
-const PANJIKA_BANNER_MONTHS = [
-  "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
-  "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
-];
-
-function toBnNumber(num) {
-  const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-  return String(num).replace(/\d/g, (d) => bnDigits[Number(d)]);
-}
-
-function getActiveMonthYearBnLabel() {
-  const now = new Date();
-  return `${PANJIKA_BANNER_MONTHS[now.getMonth()]} ${toBnNumber(now.getFullYear())}`;
-}
-
-function updatePanjikaStyleSyncBanner(customStatusMessage = "") {
-  const banner = document.getElementById("panjikaStyleSyncBanner");
-  const textEl = document.getElementById("panjikaStyleSyncText");
-  if (!banner || !textEl) return;
-
-  const isOnline = navigator.onLine;
-  const activeMonthYear = getActiveMonthYearBnLabel();
-
-  if (customStatusMessage) {
-    banner.classList.toggle("offline-mode", !isOnline);
-    textEl.textContent = customStatusMessage;
-    return;
-  }
-
-  if (isOnline) {
-    banner.classList.remove("offline-mode");
-    textEl.textContent = `✓ ${activeMonthYear} সক্রিয় • স্বয়ংক্রিয় অফলাইন মোড, লোকাল/IndexedDB ব্যাকআপ ও লাইভ সিংক সক্রিয়`;
-  } else {
-    banner.classList.add("offline-mode");
-    textEl.textContent = `📦 অফলাইন মোড সক্রিয় (${activeMonthYear}) • লোকাল/IndexedDB ব্যাকআপ থেকে তথ্য দেখানো হচ্ছে (ইন্টারনেট এলে অটো-সিংক হবে)`;
-  }
-}
-
-async function triggerFullPortalSync(isManual = false) {
-  updatePanjikaStyleSyncBanner("🔄 পোর্টাল, ক্যালেন্ডার, সদস্য, হিসাব ও অফলাইন ব্যাকআপ সিঙ্ক হচ্ছে...");
-  try {
-    await Promise.allSettled([
-      fetchBookingsFromSheet(),
-      fetchGoogleCalendarEvents(),
-      fetchCommitteeDirectoryFromSheet(),
-      fetchTempleAccountsFromSheet(),
-      fetchDailyMarketFxRates(false)
-    ]);
-    await saveOfflineData("sebangan_last_full_sync_v1", {
-      syncedAt: new Date().toISOString(),
-      online: navigator.onLine
-    });
-    updatePanjikaStyleSyncBanner(
-      isManual
-        ? `✓ ${getActiveMonthYearBnLabel()} সক্রিয় • এখনই সিঙ্ক সম্পন্ন হয়েছে • অফলাইন ব্যাকআপ আপডেটেড`
-        : ""
-    );
-    if (!isManual) {
-      updatePanjikaStyleSyncBanner("");
-    }
-  } catch (_) {
-    updatePanjikaStyleSyncBanner("");
-  }
-}
-
-function initPanjikaStyleSyncSystem() {
-  updatePanjikaStyleSyncBanner("");
-  document.getElementById("panjikaStyleSyncBtn")?.addEventListener("click", () => {
-    triggerFullPortalSync(true);
-  });
-  window.addEventListener("online", () => {
-    updatePanjikaStyleSyncBanner("🌐 ইন্টারনেট সংযোগ ফিরে এসেছে • স্বয়ংক্রিয় সিঙ্ক শুরু হচ্ছে...");
-    triggerFullPortalSync(false);
-  });
-  window.addEventListener("offline", () => {
-    updatePanjikaStyleSyncBanner("");
-  });
-}
-
-let temple5250Posts = [];
-const TEMPLE5250_DEFAULT_POSTS = [
-  {
-    id: "post-default-1",
-    category: "নিত্য সেবা",
-    title: "দৈনিক নিত্য আরতি, অর্চন, পাঠ ও কীর্তন সেবা",
-    text: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জে প্রতিদিন ভোর থেকে সন্ধ্যা পর্যন্ত নিত্য আরতি, শ্রীবিগ্রহ অর্চন, শ্রীমদ্ভাগবত/গীতা পাঠ ও হরিনাম কীর্তন অনুষ্ঠিত হয়। ভক্তবৃন্দকে সাদর আমন্ত্রণ।",
-    image: "",
-    audio: "",
-    video: "",
-    time: "প্রতিদিন • লাইভ কেন্দ্র"
-  }
-];
-
-function temple5250ExtractYouTubeId(url) {
-  const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  return m ? m[1] : null;
-}
-
-function temple5250StartLive() {
-  const input = document.getElementById("temple5250-live-url");
-  const player = document.getElementById("temple5250-live-player");
-  if (!input || !player) return;
-
-  const rawUrl = sanitizePlainText(input.value, 500);
-  if (!rawUrl) {
-    player.innerHTML = `<span style="color:#fca5a5;">⚠️ অনুগ্রহ করে একটি লাইভ লিংক পেস্ট করুন।</span>`;
-    return;
-  }
-
-  if (!isSafeHttpsUrl(rawUrl)) {
-    player.innerHTML = `<span style="color:#fca5a5;">⚠️ নিরাপত্তার স্বার্থে কেবল বৈধ <strong>https://</strong> লিংক ব্যবহার করুন।</span>`;
-    return;
-  }
-
-  const ytId = temple5250ExtractYouTubeId(rawUrl);
-  if (ytId) {
-    player.innerHTML = `<iframe width="100%" height="340" src="https://www.youtube.com/embed/${escapeHtml(ytId)}?autoplay=1" title="Temple Live Stream" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:10px;"></iframe>`;
-    return;
-  }
-
-  if (rawUrl.includes("facebook.com") || rawUrl.includes("fb.watch")) {
-    const encodedFb = encodeURIComponent(rawUrl);
-    player.innerHTML = `<iframe src="https://www.facebook.com/plugins/video.php?href=${encodedFb}&show_text=false&width=560" width="100%" height="340" style="border:none;overflow:hidden;border-radius:10px;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
-    return;
-  }
-
-  player.innerHTML = `<video src="${escapeHtml(rawUrl)}" controls autoplay playsinline style="width:100%;max-height:360px;border-radius:10px;background:#000;"></video>`;
-}
-
-function temple5250ReadFileAsDataURL(file) {
-  return new Promise((resolve) => {
-    if (!file) {
-      resolve("");
-      return;
-    }
-    if (file.size > 4 * 1024 * 1024) {
-      alert("ফাইলটির আকার ৪ MB-এর বেশি; অনুগ্রহ করে ছোট সাইজের ছবি/অডিও/ভিডিও যুক্ত করুন।");
-      resolve("");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () => resolve("");
-    reader.readAsDataURL(file);
-  });
-}
-
-async function temple5250LoadPosts() {
-  const saved = await loadOfflineData("temple5250_posts_v1");
-  if (Array.isArray(saved) && saved.length > 0) {
-    temple5250Posts = saved;
-  } else {
-    temple5250Posts = [...TEMPLE5250_DEFAULT_POSTS];
-  }
-  temple5250RenderPosts();
-}
-
-async function temple5250SavePosts() {
-  await saveOfflineData("temple5250_posts_v1", temple5250Posts);
-  saveUserStateToCloud(true);
-}
-
-function temple5250RenderPosts() {
-  const feed = document.getElementById("temple5250-feed");
-  if (!feed) return;
-
-  if (!temple5250Posts.length) {
-    feed.innerHTML = `<div style="padding:14px;background:#fffaf0;border:1px solid #ead7c3;border-radius:12px;text-align:center;color:#6b5349;">এখনও কোনো নিত্য সেবা বা অনুষ্ঠানের পোস্ট যুক্ত করা হয়নি।</div>`;
-    return;
-  }
-
-  feed.innerHTML = temple5250Posts
-    .map((post) => {
-      const safeCat = escapeHtml(post.category || "নিত্য সেবা");
-      const safeTitle = escapeHtml(post.title || "");
-      const safeText = escapeHtml(post.text || "").replace(/\n/g, "<br>");
-      const safeTime = escapeHtml(post.time || "");
-      const safePostId = escapeHtml(post.id || "");
-      const hasImg = post.image && (String(post.image).startsWith("data:image/") || isSafeHttpsUrl(post.image));
-      const hasAud = post.audio && (String(post.audio).startsWith("data:audio/") || isSafeHttpsUrl(post.audio));
-      const hasVid = post.video && (String(post.video).startsWith("data:video/") || isSafeHttpsUrl(post.video));
-
-      return `
-        <article style="background:#ffffff;border:1px solid #ead7c3;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(93,25,11,0.07);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <span class="badge-tag">${safeCat}</span>
-            <span style="font-size:0.78rem;color:#6b5349;">${safeTime}</span>
-          </div>
-          <h4 style="font-size:1.08rem;font-weight:700;color:#3e0f06;margin-bottom:6px;">${safeTitle}</h4>
-          ${safeText ? `<p style="font-size:0.92rem;color:#291711;line-height:1.65;margin-bottom:10px;">${safeText}</p>` : ""}
-          ${hasImg ? `<div style="margin-bottom:10px;"><img src="${post.image}" alt="${safeTitle}" style="max-width:100%;max-height:360px;border-radius:10px;object-fit:contain;border:1px solid #f1e4d6;" /></div>` : ""}
-          ${hasAud ? `<div style="margin-bottom:10px;"><audio controls src="${post.audio}" style="width:100%;"></audio></div>` : ""}
-          ${hasVid ? `<div style="margin-bottom:10px;"><video controls src="${post.video}" style="width:100%;max-height:360px;border-radius:10px;background:#000;"></video></div>` : ""}
-          <div style="display:flex;justify-content:flex-end;">
-            <button type="button" onclick="temple5250DeletePost('${safePostId}')" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:5px 11px;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer;">
-              🗑️ মুছুন
-            </button>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-}
-
-function temple5250DeletePost(id) {
-  if (!isAdminUnlocked) {
-    alert("🔒 শুধুমাত্র অ্যাডমিন পোস্ট মুছে ফেলতে পারবেন! (পিন: JSB-ADMIN-2026)");
-    return;
-  }
-  temple5250Posts = temple5250Posts.filter((p) => p.id !== id);
-  temple5250SavePosts();
-  temple5250RenderPosts();
-}
-
-function initTemple5250Hub() {
-  document.getElementById("temple5250StartLiveBtn")?.addEventListener("click", temple5250StartLive);
-  document.getElementById("temple5250AddPostBtn")?.addEventListener("click", async () => {
-    if (!isAdminUnlocked) {
-      alert("🔒 শুধুমাত্র অ্যাডমিন নতুন নিত্য সেবা বা অনুষ্ঠানের পোস্ট যুক্ত করতে পারবেন! (পিন: JSB-ADMIN-2026)");
-      return;
-    }
-    const category = sanitizePlainText(document.getElementById("temple5250-category")?.value || "নিত্য সেবা", 60);
-    const title = sanitizePlainText(document.getElementById("temple5250-title")?.value || "", 180);
-    const text = sanitizePlainText(document.getElementById("temple5250-text")?.value || "", 4000);
-    const imgInput = document.getElementById("temple5250-image");
-    const audInput = document.getElementById("temple5250-audio");
-    const vidInput = document.getElementById("temple5250-video");
-
-    if (!title && !text && !imgInput?.files?.[0] && !audInput?.files?.[0] && !vidInput?.files?.[0]) {
-      alert("অনুগ্রহ করে শিরোনাম, টেক্সট বার্তা অথবা ছবি/অডিও/ভিডিও যুক্ত করুন।");
-      return;
-    }
-
-    const [imageData, audioData, videoData] = await Promise.all([
-      temple5250ReadFileAsDataURL(imgInput?.files?.[0]),
-      temple5250ReadFileAsDataURL(audInput?.files?.[0]),
-      temple5250ReadFileAsDataURL(vidInput?.files?.[0])
-    ]);
-
-    temple5250Posts.unshift({
-      id: "post-" + Date.now(),
-      category,
-      title: title || `${category} বার্তা`,
-      text,
-      image: imageData,
-      audio: audioData,
-      video: videoData,
-      time: new Date().toLocaleString("bn-BD")
-    });
-
-    await temple5250SavePosts();
-    temple5250RenderPosts();
-
-    if (document.getElementById("temple5250-title")) document.getElementById("temple5250-title").value = "";
-    if (document.getElementById("temple5250-text")) document.getElementById("temple5250-text").value = "";
-    if (imgInput) imgInput.value = "";
-    if (audInput) audInput.value = "";
-    if (vidInput) vidInput.value = "";
-  });
-
-  temple5250LoadPosts();
-}
-
-const MONTH_NAMES_BN = [
-  "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
-  "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
-];
-
-let currentYear = 2026;
-let currentMonth = 11;
-let selectedDateStr = null;
-
-let bookedDates = {
-  "2026-12-15": {
-    ticketId: "JSB-261215-101",
-    name: "শ্রীবাস চন্দ্র বৈষ্ণব",
-    phone: "01711369035",
-    address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
-    date: "2026-12-15",
-    timeSlot: "দুপুরে রাজভোগ ও প্রসাদ বিতরণ",
-    occasion: "বিশেষ শ্রীবিগ্রহ সেবা ও ভোগ নিবেদন",
-    serviceType: "পূর্ণাঙ্গ প্রসাদ সেবা",
-    guests: "50",
-    notes: "খিচুড়ি, লুচি, সবজি ও পায়েস প্রসাদ বিতরণ",
-    status: "Approved"
-  }
-};
-
-let latestGeneratedMessage = "";
-let latestGeneratedPhone = "";
-let latestGeneratedTicketId = "";
-
-const pad2 = (n) => String(n).padStart(2, "0");
-const formatDateStr = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
-
-function generateTicketId(dateStr) {
-  const cleanDate = (dateStr || "").replace(/-/g, "").slice(2) || "261201";
-  const rand = Math.floor(100 + Math.random() * 900);
-  return `JSB-${cleanDate}-${rand}`;
-}
-
-function buildBookingMessage(data) {
-  const verifyUrl = buildVerifyUrl(data.ticketId, "booking");
-  return [
-    "🕉️ *শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ*",
-    "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী | স্থাপিত: ১৩৮০ বঙ্গাব্দ",
-    "--------------------------------------------------",
-    "🎟️ *অনুষ্ঠান ও প্রসাদ বুকিং ডিজিটাল রসিদ*",
-    `🎫 *PNR / টিকিট নম্বর:* ${data.ticketId}`,
-    `📌 *স্ট্যাটাস:* ${data.status || "Pending / Submitted"}`,
-    `👤 *ভক্তের নাম:* ${data.name}`,
-    `📞 *মোবাইল:* ${data.phone}`,
-    `🏠 *ঠিকানা:* ${data.address}`,
-    `📅 *তারিখ:* ${data.date}`,
-    `⏰ *সময় / বেলা:* ${data.timeSlot}`,
-    `🎉 *উপলক্ষ:* ${data.occasion}`,
-    `🍛 *সেবার ধরন:* ${data.serviceType}`,
-    `👥 *ভক্ত / প্রসাদ সংখ্যা:* ${data.guests} জন`,
-    `📝 *বিশেষ বিবরণ:* ${data.notes || "প্রযোজ্য নয়"}`,
-    "--------------------------------------------------",
-    `🌐 *অফিশিয়াল পোর্টাল:* ${PORTAL_URL}`,
-    `🔍 *রসিদ যাচাই লিংক:* ${verifyUrl}`,
-    "হরে কৃষ্ণ! রাধে রাধে।"
-  ].join("\n");
-}
-
-function renderCalendar() {
-  const grid = document.getElementById("calendarGrid");
-  const label = document.getElementById("monthLabel");
-  if (!grid || !label) return;
-
-  label.textContent = `${MONTH_NAMES_BN[currentMonth]} ${toBnNumber(currentYear)}`;
-  grid.innerHTML = "";
-
-  const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
-  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-
-  for (let i = 0; i < firstDayOfMonth; i++) {
-    const emptyCell = document.createElement("div");
-    emptyCell.className = "day-cell empty";
-    grid.appendChild(emptyCell);
-  }
-
-  for (let day = 1; day <= daysInMonth; day++) {
-    const dateStr = formatDateStr(currentYear, currentMonth, day);
-    const cell = document.createElement("div");
-    const isBooked = Object.prototype.hasOwnProperty.call(bookedDates, dateStr);
-
-    cell.className = `day-cell ${isBooked ? "booked" : "free"}`;
-    if (selectedDateStr === dateStr) {
-      cell.classList.add("selected");
-    }
-
-    const numEl = document.createElement("div");
-    numEl.className = "day-num";
-    numEl.textContent = toBnNumber(day);
-
-    const tagEl = document.createElement("div");
-    tagEl.className = "day-tag";
-    tagEl.textContent = isBooked ? "🔴 বুকড" : "খালি";
-
-    cell.appendChild(numEl);
-    cell.appendChild(tagEl);
-
-    cell.addEventListener("click", () => {
-      selectedDateStr = dateStr;
-      const dateInput = document.getElementById("bookingDate");
-      if (dateInput) dateInput.value = dateStr;
-      renderCalendar();
-
-      if (isBooked) {
-        showBookedDetails(dateStr, bookedDates[dateStr]);
-      } else {
-        hideBookedDetails();
-      }
-    });
-
-    grid.appendChild(cell);
-  }
-}
-
-function showBookedDetails(dateStr, info) {
-  const box = document.getElementById("bookedDetailBox");
-  const heading = document.getElementById("detailHeading");
-  const content = document.getElementById("sebaDetailContent");
-  if (!box || !heading || !content) return;
-
-  heading.textContent = `🔴 রেড মার্ক অনুষ্ঠানের বিবরণ (${escapeHtml(dateStr)})`;
-  content.innerHTML = `
-    <div class="seba-banner">
-      <img src="${MONOGRAM_IMG_URL}" alt="মন্দির মনোগ্রাম" onerror="this.src='${FAVICON_IMG_URL}';" />
-      <div>
-        <div style="font-weight:700; color:#5d190b;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন — বুকিং তথ্য</div>
-        <div style="font-size:0.8rem; color:#6b5349;">PNR / টিকিট: <strong>${escapeHtml(info.ticketId || "N/A")}</strong></div>
-      </div>
-    </div>
-    <div class="seba-row"><strong>👤 ভক্তের নাম:</strong> ${escapeHtml(info.name || "—")}</div>
-    <div class="seba-row"><strong>📞 মোবাইল:</strong> ${escapeHtml(info.phone || "—")}</div>
-    <div class="seba-row"><strong>🏠 ঠিকানা:</strong> ${escapeHtml(info.address || "—")}</div>
-    <div class="seba-row"><strong>⏰ সময় / বেলা:</strong> ${escapeHtml(info.timeSlot || "—")}</div>
-    <div class="seba-row"><strong>🎉 উপলক্ষ:</strong> ${escapeHtml(info.occasion || "—")}</div>
-    <div class="seba-row"><strong>🍛 সেবার ধরন:</strong> ${escapeHtml(info.serviceType || "—")}</div>
-    <div class="seba-row"><strong>👥 ভক্ত / প্রসাদ সংখ্যা:</strong> ${escapeHtml(info.guests || "—")} জন</div>
-    <div class="seba-row"><strong>📝 বিশেষ বিবরণ:</strong> ${escapeHtml(info.notes || "—")}</div>
-  `;
-  box.classList.add("active");
-}
-
-function hideBookedDetails() {
-  const box = document.getElementById("bookedDetailBox");
-  if (box) box.classList.remove("active");
-}
-
-function normalizeBookingsPayload(data) {
-  const map = {};
-  if (!data) return map;
-
-  const addItem = (item) => {
-    if (!item || typeof item !== "object") return;
-    const rawDate = item.date || item.bookingDate || item.Date || "";
-    const dateKey = String(rawDate).slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
-
-    const statusVal = String(item.status || item.Status || "Approved").toLowerCase();
-    if (statusVal === "rejected" || statusVal === "cancelled") return;
-
-    map[dateKey] = {
-      ticketId: item.ticketId || item.ticket_id || item.pnr || generateTicketId(dateKey),
-      name: item.name || item.applicantName || item.Name || "ভক্তবৃন্দ",
-      phone: item.phone || item.applicantPhone || item.Phone || "",
-      address: item.address || item.applicantAddress || item.Address || "",
-      date: dateKey,
-      timeSlot: item.timeSlot || item.time_slot || item.TimeSlot || "",
-      occasion: item.occasion || item.Occasion || "বিশেষ সেবা",
-      serviceType: item.serviceType || item.service_type || item.ServiceType || "",
-      guests: item.guests || item.guestCount || item.Guests || "",
-      notes: item.notes || item.specialNotes || item.Notes || "",
-      status: item.status || "Approved"
-    };
-  };
-
-  if (data.bookings && typeof data.bookings === "object" && !Array.isArray(data.bookings)) {
-    Object.entries(data.bookings).forEach(([k, v]) => {
-      if (v && typeof v === "object") {
-        addItem({ date: k, ...v });
-      }
-    });
-  }
-
-  const listCandidates = [data.rows, data.data, data.items, data.schedule, data.list];
-  listCandidates.forEach((arr) => {
-    if (Array.isArray(arr)) arr.forEach(addItem);
-  });
-
-  if (Array.isArray(data)) {
-    data.forEach(addItem);
-  }
-
-  return map;
-}
-
-async function fetchBookingsFromSheet() {
-  const statusEl = document.getElementById("syncStatusText");
-  const cached = await loadOfflineData("sebangan_bookings_cache_v1");
-  if (cached && typeof cached === "object" && Object.keys(cached).length > 0) {
-    bookedDates = { ...bookedDates, ...cached };
-    renderCalendar();
-  }
-
-  if (!navigator.onLine) {
-    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড • লোকাল ক্যাশ থেকে বুকিং ক্যালেন্ডার দেখানো হচ্ছে";
-    return;
-  }
-
-  try {
-    const url = `${BOOKING_SCRIPT_URL}?action=getBookings&t=${Date.now()}`;
-    const res = await fetchWithTimeout(url, { cache: "no-store" }, 9000);
-    if (res.ok) {
-      const data = await res.json();
-      const parsed = normalizeBookingsPayload(data);
-      if (Object.keys(parsed).length > 0) {
-        bookedDates = { ...bookedDates, ...parsed };
-        await saveOfflineData("sebangan_bookings_cache_v1", bookedDates);
-        renderCalendar();
-        if (statusEl) {
-          statusEl.textContent = `✓ বুকিং শিট সিঙ্ক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")})`;
-        }
-        return;
-      }
-    }
-  } catch (_) {}
-
-  if (statusEl) {
-    statusEl.textContent = "✓ বুকিং ক্যালেন্ডার সক্রিয় • লোকাল/শিট সিংক প্রস্তুত";
-  }
-}
-
-function showTicketReceipt(data) {
-  const slip = document.getElementById("ticketSlip");
-  const ticketBadge = document.getElementById("slipTicketId");
-  const summary = document.getElementById("slipSummary");
-  const preview = document.getElementById("fullDigitalMessagePreview");
-  const verifyLinkEl = document.getElementById("bookingVerifyLinkText");
-  const waBtn = document.getElementById("slipWhatsappBtn");
-  const smsBtn = document.getElementById("slipSmsBtn");
-
-  if (!slip) return;
-
-  latestGeneratedTicketId = data.ticketId;
-  latestGeneratedPhone = String(data.phone || "").replace(/[^\d+]/g, "");
-  latestGeneratedMessage = buildBookingMessage(data);
-
-  const verifyUrl = buildVerifyUrl(data.ticketId, "booking");
-
-  if (ticketBadge) ticketBadge.textContent = data.ticketId;
-  if (verifyLinkEl) verifyLinkEl.textContent = `যাচাই লিংক: ${verifyUrl}`;
-  if (summary) {
-    summary.innerHTML = `
-      <div class="seba-row"><strong>👤 ভক্তের নাম:</strong> ${escapeHtml(data.name)}</div>
-      <div class="seba-row"><strong>📞 মোবাইল:</strong> ${escapeHtml(data.phone)}</div>
-      <div class="seba-row"><strong>🏠 ঠিকানা:</strong> ${escapeHtml(data.address)}</div>
-      <div class="seba-row"><strong>📅 তারিখ:</strong> ${escapeHtml(data.date)} (${escapeHtml(data.timeSlot)})</div>
-      <div class="seba-row"><strong>🎉 উপলক্ষ ও সেবা:</strong> ${escapeHtml(data.occasion)} — ${escapeHtml(data.serviceType)}</div>
-      <div class="seba-row"><strong>👥 ভক্ত / প্রসাদ সংখ্যা:</strong> ${escapeHtml(data.guests)} জন</div>
-    `;
-  }
-  if (preview) preview.textContent = latestGeneratedMessage;
-
-  renderQrMatrixIntoElement("bookingReceiptQr", verifyUrl, 78);
-  renderVerifiedSealBox("bookingVerifiedSealBox", data.ticketId, "বুকিং রসিদ");
-
-  const encodedMsg = encodeURIComponent(latestGeneratedMessage);
-  const waNumber = latestGeneratedPhone.replace(/^\+/, "");
-  if (waBtn) {
-    waBtn.href = waNumber
-      ? `https://wa.me/${waNumber}?text=${encodedMsg}`
-      : `https://wa.me/?text=${encodedMsg}`;
-  }
-  if (smsBtn) {
-    smsBtn.href = `sms:${latestGeneratedPhone}?body=${encodedMsg}`;
-  }
-
-  slip.classList.add("show");
-  slip.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function initBookingModule() {
-  document.getElementById("prevMonthBtn")?.addEventListener("click", () => {
-    currentMonth--;
-    if (currentMonth < 0) {
-      currentMonth = 11;
-      currentYear--;
-    }
-    renderCalendar();
-  });
-
-  document.getElementById("nextMonthBtn")?.addEventListener("click", () => {
-    currentMonth++;
-    if (currentMonth > 11) {
-      currentMonth = 0;
-      currentYear++;
-    }
-    renderCalendar();
-  });
-
-  document.getElementById("closeDetailBtn")?.addEventListener("click", hideBookedDetails);
-  document.getElementById("refreshNowBtn")?.addEventListener("click", fetchBookingsFromSheet);
-
-  document.getElementById("copyFullMessageBtn")?.addEventListener("click", async () => {
-    if (!latestGeneratedMessage) return;
-    try {
-      await navigator.clipboard.writeText(latestGeneratedMessage);
-    } catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = latestGeneratedMessage;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    alert("📋 পূর্ণাঙ্গ ডিজিটাল বুকিং মেসেজ কপি হয়েছে!");
-  });
-
-  const form = document.getElementById("bookingForm");
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const submitBtn = document.getElementById("submitBookingBtn");
-    if (submitBtn) submitBtn.disabled = true;
-
-    const payload = {
-      action: "createBooking",
-      ticketId: generateTicketId(document.getElementById("bookingDate")?.value),
-      name: sanitizePlainText(document.getElementById("applicantName")?.value, 120),
-      phone: sanitizePlainText(document.getElementById("applicantPhone")?.value, 40),
-      address: sanitizePlainText(document.getElementById("applicantAddress")?.value, 220),
-      date: sanitizePlainText(document.getElementById("bookingDate")?.value, 20),
-      timeSlot: sanitizePlainText(document.getElementById("timeSlot")?.value, 100),
-      occasion: sanitizePlainText(document.getElementById("occasion")?.value, 140),
-      serviceType: sanitizePlainText(document.getElementById("serviceType")?.value, 100),
-      guests: sanitizePlainText(document.getElementById("guestCount")?.value, 20),
-      notes: sanitizePlainText(document.getElementById("specialNotes")?.value, 600),
-      status: "Submitted"
-    };
-
-    bookedDates[payload.date] = payload;
-    await saveOfflineData("sebangan_bookings_cache_v1", bookedDates);
-    renderCalendar();
-    showTicketReceipt(payload);
-    saveUserStateToCloud(true);
-
-    if (navigator.onLine) {
-      try {
-        const params = new URLSearchParams();
-        Object.entries(payload).forEach(([k, v]) => params.append(k, String(v)));
-        await fetchWithTimeout(
-          BOOKING_SCRIPT_URL,
-          {
-            method: "POST",
-            mode: "no-cors",
-            body: params
-          },
-          10000
-        );
-      } catch (_) {}
-    }
-
-    if (submitBtn) submitBtn.disabled = false;
-  });
-
-  renderCalendar();
-  fetchBookingsFromSheet();
-  setInterval(fetchBookingsFromSheet, 30000);
-}
-
-const GCAL_FEED_URL =
-  "https://calendar.google.com/calendar/ical/a772e069b143169840148bfc3647160b489ef652b142e1fbbe40a01d36eb0cae%40group.calendar.google.com/public/basic.ics";
-
-let gcalEventsCache = [];
-let approvedProgramIds = {};
-let triggeredAlarmKeys = {};
-
-function unfoldIcsLines(icsText) {
-  return String(icsText || "").replace(/\r\n[ \t]/g, "").replace(/\n[ \t]/g, "");
-}
-
-function decodeIcsText(val) {
-  return String(val || "")
-    .replace(/\\n/gi, "\n")
-    .replace(/\\,/g, ",")
-    .replace(/\\;/g, ";")
-    .replace(/\\\\/g, "\\")
-    .trim();
-}
-
-function parseIcsDateValue(rawVal) {
-  const clean = String(rawVal || "").trim();
-  const m = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/);
-  if (!m) return new Date();
-  const year = Number(m[1]);
-  const month = Number(m[2]) - 1;
-  const day = Number(m[3]);
-  const hour = Number(m[4] || 0);
-  const min = Number(m[5] || 0);
-  const sec = Number(m[6] || 0);
-  const isUtc = Boolean(m[7]);
-  return isUtc
-    ? new Date(Date.UTC(year, month, day, hour, min, sec))
-    : new Date(year, month, day, hour, min, sec);
-}
-
-function parseGoogleCalendarIcs(icsText) {
-  const unfolded = unfoldIcsLines(icsText);
-  const blocks = unfolded.split("BEGIN:VEVENT");
-  const events = [];
-
-  for (let i = 1; i < blocks.length; i++) {
-    const block = blocks[i].split("END:VEVENT")[0] || "";
-    const getField = (fieldName) => {
-      const re = new RegExp(`^${fieldName}(?:;[^:\\r\\n]+)?:(.*)$`, "mi");
-      const match = block.match(re);
-      return match ? decodeIcsText(match[1]) : "";
-    };
-
-    const uid = getField("UID") || `ev-${i}`;
-    const summary = getField("SUMMARY") || "মন্দির প্রোগ্রাম / নিমন্ত্রণ";
-    const description = getField("DESCRIPTION") || "";
-    const location = getField("LOCATION") || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী";
-    const dtStartRaw = getField("DTSTART");
-    const dtEndRaw = getField("DTEND");
-    if (!dtStartRaw) continue;
-
-    const startDate = parseIcsDateValue(dtStartRaw);
-    const endDate = dtEndRaw ? parseIcsDateValue(dtEndRaw) : startDate;
-    const dateKey = `${startDate.getFullYear()}-${pad2(startDate.getMonth() + 1)}-${pad2(startDate.getDate())}`;
-
-    events.push({
-      id: `${uid}-${dateKey}`,
-      title: summary,
-      description,
-      location,
-      dateKey,
-      startDate,
-      endDate,
-      startMs: startDate.getTime()
-    });
-  }
-
-  events.sort((a, b) => a.startMs - b.startMs);
-  return events;
-}
-
-function extractPhoneFromText(text) {
-  const m = String(text || "").match(/(?:\+?88)?01[3-9]\d{8}/);
-  return m ? m[0].replace(/[^\d]/g, "") : "";
-}
-
-function buildProgramApprovalMessage(ev) {
-  const dateBn = ev.startDate.toLocaleDateString("bn-BD", { dateStyle: "full" });
-  const timeBn = ev.startDate.toLocaleTimeString("bn-BD", { timeStyle: "short" });
-  return [
-    "🕉️ *শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ*",
-    "✅ *প্রোগ্রাম / নিমন্ত্রণ অনুমোদন নিশ্চিতকরণ*",
-    `📌 *অনুষ্ঠান:* ${ev.title}`,
-    `📅 *তারিখ:* ${dateBn} (${ev.dateKey})`,
-    `⏰ *সময়:* ${timeBn}`,
-    `📍 *স্থান:* ${ev.location}`,
-    ev.description ? `📝 *বিবরণ:* ${ev.description}` : "",
-    `🌐 *পোর্টাল:* ${PORTAL_URL}`,
-    "হরে কৃষ্ণ! রাধে রাধে।"
-  ]
-    .filter(Boolean)
-    .join("\n");
-}
-
-function openGcalProgramModal(eventId) {
-  const ev = gcalEventsCache.find((e) => e.id === eventId);
-  const modal = document.getElementById("gcalProgramDetailModal");
-  const body = document.getElementById("gcalProgramDetailBody");
-  const actions = document.getElementById("gcalProgramActions");
-  if (!ev || !modal || !body || !actions) return;
-
-  const isApproved = Boolean(approvedProgramIds[ev.id]);
-  const phone = extractPhoneFromText(`${ev.title} ${ev.description}`);
-  const msg = buildProgramApprovalMessage(ev);
-  const waHref = phone
-    ? `https://wa.me/${phone.startsWith("88") ? phone : "88" + phone}?text=${encodeURIComponent(msg)}`
-    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-
-  body.innerHTML = `
-    <div><strong>📌 প্রোগ্রাম:</strong> ${escapeHtml(ev.title)}</div>
-    <div><strong>📅 তারিখ ও সময়:</strong> ${escapeHtml(ev.startDate.toLocaleString("bn-BD"))} (${escapeHtml(ev.dateKey)})</div>
-    <div><strong>📍 স্থান:</strong> ${escapeHtml(ev.location)}</div>
-    <div><strong>📝 বিস্তারিত:</strong> ${escapeHtml(ev.description || "বিস্তারিত তথ্য ক্যালেন্ডারে সংযুক্ত আছে।")}</div>
-    <div><strong>✅ অনুমোদন অবস্থা:</strong> ${isApproved ? '<span style="color:#15803d;font-weight:700;">টেলিগ্রাম অ্যাপ্রুভ সম্পন্ন</span>' : '<span style="color:#b91c1c;font-weight:700;">অপেক্ষমান</span>'}</div>
-  `;
-
-  actions.innerHTML = `
-    <button type="button" class="tg-approve-btn" onclick="approveProgramViaTelegram('${escapeHtml(ev.id)}')">
-      ✈️ টেলিগ্রাম অ্যাপ্রুভ ও WhatsApp প্রস্তুত
-    </button>
-    <a href="${waHref}" target="_blank" rel="noopener" class="wa-send-btn">
-      💬 WhatsApp কনফার্মেশন পাঠান
-    </a>
-    <button type="button" class="copy-msg-btn" onclick="copyProgramConfirmationText('${escapeHtml(ev.id)}')">
-      📋 মেসেজ কপি করুন
-    </button>
-  `;
-
-  modal.style.display = "block";
-  modal.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function copyProgramConfirmationText(eventId) {
-  const ev = gcalEventsCache.find((e) => e.id === eventId);
-  if (!ev) return;
-  const msg = buildProgramApprovalMessage(ev);
-  navigator.clipboard?.writeText(msg).catch(() => {});
-  alert("📋 প্রোগ্রাম কনফার্মেশন মেসেজ কপি হয়েছে!");
-}
-
-async function approveProgramViaTelegram(eventId) {
-  if (!isAdminUnlocked) {
-    alert("🔒 শুধুমাত্র অ্যাডমিন টেলিগ্রাম অ্যাপ্রুভ করতে পারবেন! (পিন: JSB-ADMIN-2026)");
-    return;
-  }
-  const ev = gcalEventsCache.find((e) => e.id === eventId);
-  if (!ev) return;
-
-  approvedProgramIds[ev.id] = true;
-  await saveOfflineData("sebangan_approved_programs_v1", approvedProgramIds);
-  renderGoogleCalendarPrograms(gcalEventsCache);
-  openGcalProgramModal(ev.id);
-
-  const msg = buildProgramApprovalMessage(ev);
-  if (navigator.onLine) {
-    try {
-      const params = new URLSearchParams();
-      params.append("action", "approveProgramTelegram");
-      params.append("eventId", ev.id);
-      params.append("title", ev.title);
-      params.append("date", ev.dateKey);
-      params.append("message", msg);
-      await fetchWithTimeout(
-        BOOKING_SCRIPT_URL,
-        {
-          method: "POST",
-          mode: "no-cors",
-          body: params
-        },
-        8000
-      );
-    } catch (_) {}
-  }
-
-  alert("✅ প্রোগ্রামটি অ্যাপ্রুভ করা হয়েছে! এখন WhatsApp কনফার্মেশন পাঠাতে বা মেসেজ কপি করতে পারবেন।");
-}
-
-function renderGoogleCalendarPrograms(events) {
-  const redDatesContainer = document.getElementById("gcalRedMarkDates");
-  const listContainer = document.getElementById("upcomingProgramsList");
-  if (!redDatesContainer || !listContainer) return;
-
-  if (!events || events.length === 0) {
-    redDatesContainer.innerHTML = `<span style="font-size:0.82rem;color:#6b5349;">বর্তমানে ক্যালেন্ডারে কোনো ইভেন্ট পাওয়া যায়নি।</span>`;
-    listContainer.innerHTML = `<div style="padding:12px;border-radius:12px;background:#fffaf0;border:1px solid #f3e2c7;font-size:0.9rem;">ক্যালেন্ডারে নতুন নিমন্ত্রণ, ভাগবত পাঠ বা মিটিং যুক্ত হলে এখানে দেখা যাবে।</div>`;
-    return;
-  }
-
-  const recentOrUpcoming = events.slice(-18).reverse();
-
-  redDatesContainer.innerHTML = recentOrUpcoming
-    .map(
-      (ev) => `
-        <button type="button" onclick="openGcalProgramModal('${escapeHtml(ev.id)}')" style="background:#fef2f2;color:#b91c1c;border:1.5px solid #dc2626;border-radius:999px;padding:5px 11px;font-size:0.78rem;font-weight:700;cursor:pointer;">
-          🔴 ${escapeHtml(ev.dateKey)} • ${escapeHtml(ev.title.slice(0, 22))}
-        </button>
-      `
-    )
-    .join("");
-
-  listContainer.innerHTML = recentOrUpcoming
-    .map((ev) => {
-      const isApproved = Boolean(approvedProgramIds[ev.id]);
-      const phone = extractPhoneFromText(`${ev.title} ${ev.description}`);
-      const msg = buildProgramApprovalMessage(ev);
-      const waHref = phone
-        ? `https://wa.me/${phone.startsWith("88") ? phone : "88" + phone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-
-      return `
-        <div onclick="openGcalProgramModal('${escapeHtml(ev.id)}')" style="cursor:pointer;background:#fffaf0;border:1.5px solid ${isApproved ? "#86efac" : "#fca5a5"};border-radius:12px;padding:12px;transition:transform 0.12s ease;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <strong style="color:#5d190b;font-size:0.98rem;">🔴 ${escapeHtml(ev.title)}</strong>
-            <span style="font-size:0.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:${isApproved ? "#dcfce7" : "#fee2e2"};color:${isApproved ? "#15803d" : "#b91c1c"};">
-              ${isApproved ? "✓ অ্যাপ্রুভড" : "🔴 রেড মার্ক • " + escapeHtml(ev.dateKey)}
-            </span>
-          </div>
-          <div style="font-size:0.82rem;color:#6b5349;margin-top:4px;">
-            📅 ${escapeHtml(ev.startDate.toLocaleString("bn-BD"))} • 📍 ${escapeHtml(ev.location)}
-          </div>
-          ${ev.description ? `<div style="font-size:0.84rem;color:#291711;margin-top:6px;">${escapeHtml(ev.description)}</div>` : ""}
-          <div class="action-btn-group" style="margin-top:10px;" onclick="event.stopPropagation();">
-            <button type="button" class="tg-approve-btn" style="padding:6px 11px;font-size:0.78rem;" onclick="approveProgramViaTelegram('${escapeHtml(ev.id)}')">
-              ✈️ টেলিগ্রাম অ্যাপ্রুভ
-            </button>
-            <a href="${waHref}" target="_blank" rel="noopener" class="wa-send-btn" style="padding:6px 11px;font-size:0.78rem;">
-              💬 WhatsApp
-            </a>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
-}
-
-function triggerProgramAlarm(ev) {
-  const alarmKey = `${ev.id}-${ev.dateKey}`;
-  if (triggeredAlarmKeys[alarmKey]) return;
-  triggeredAlarmKeys[alarmKey] = true;
-
-  const banner = document.getElementById("programAlarmBanner");
-  const textEl = document.getElementById("programAlarmText");
-  if (banner && textEl) {
-    textEl.textContent = `${ev.title} (${ev.dateKey}) — ${ev.location}`;
-    banner.style.display = "block";
-  }
-
-  try {
-    if ("Notification" in window && Notification.permission === "granted") {
-      new Notification("🔔 মন্দির প্রোগ্রাম এলার্ম", {
-        body: `${ev.title} (${ev.dateKey}) - ${ev.location}`
-      });
-    }
-  } catch (_) {}
-
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx) {
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(740, ctx.currentTime);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.6);
-    }
-  } catch (_) {}
-}
-
-function checkProgramAlarms() {
-  const nowMs = Date.now();
-  gcalEventsCache.forEach((ev) => {
-    const diffMs = ev.startMs - nowMs;
-    if (diffMs >= -5 * 60 * 1000 && diffMs <= 15 * 60 * 1000) {
-      triggerProgramAlarm(ev);
-    }
-  });
-}
-
-async function fetchGoogleCalendarEvents() {
-  const statusEl = document.getElementById("gcalAutoSyncStatus");
-  const savedApproved = await loadOfflineData("sebangan_approved_programs_v1");
-  if (savedApproved && typeof savedApproved === "object") {
-    approvedProgramIds = savedApproved;
-  }
-
-  const cachedEvents = await loadOfflineData("sebangan_gcal_events_v1");
-  if (Array.isArray(cachedEvents) && cachedEvents.length > 0) {
-    gcalEventsCache = cachedEvents.map((e) => ({
-      ...e,
-      startDate: new Date(e.startDate || e.startMs),
-      endDate: new Date(e.endDate || e.startMs)
-    }));
-    renderGoogleCalendarPrograms(gcalEventsCache);
-  }
-
-  if (!navigator.onLine) {
-    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড • লোকাল ক্যাশ থেকে ক্যালেন্ডার প্রোগ্রাম দেখানো হচ্ছে";
-    return;
-  }
-
-  try {
-    const res = await fetchWithTimeout(`${GCAL_FEED_URL}?t=${Date.now()}`, { cache: "no-store" }, 9000);
-    if (res.ok) {
-      const icsText = await res.text();
-      const parsed = parseGoogleCalendarIcs(icsText);
-      if (parsed.length > 0) {
-        gcalEventsCache = parsed;
-        await saveOfflineData("sebangan_gcal_events_v1", parsed);
-        renderGoogleCalendarPrograms(gcalEventsCache);
-        checkProgramAlarms();
-        if (statusEl) {
-          statusEl.textContent = `✓ গুগল ক্যালেন্ডার সিঙ্ক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")})`;
-        }
-        return;
-      }
-    }
-  } catch (_) {}
-
-  if (statusEl) {
-    statusEl.textContent = "✓ গুগল ক্যালেন্ডার লাইভ ভিউ ও অফলাইন ব্যাকআপ সক্রিয়";
-  }
-}
-
-function initPersonalProgramCalendar() {
-  document.getElementById("refreshGcalBtn")?.addEventListener("click", fetchGoogleCalendarEvents);
-  document.getElementById("enableAlarmBtn")?.addEventListener("click", async () => {
-    if (!("Notification" in window)) {
-      alert("পর্দায় প্রোগ্রাম এলার্ম ব্যানার সক্রিয় রয়েছে।");
-      return;
-    }
-    const perm = await Notification.requestPermission();
-    alert(perm === "granted" ? "🔔 ব্রাউজার নোটিফিকেশন ও পর্দা এলার্ম চালু হয়েছে!" : "পর্দায় প্রোগ্রাম এলার্ম ব্যানার সক্রিয় রয়েছে।");
-  });
-
-  fetchGoogleCalendarEvents();
-  setInterval(fetchGoogleCalendarEvents, 60000);
-  setInterval(checkProgramAlarms, 30000);
-}
-
-let mediaGalleryData = [
-  {
-    id: "m-1",
-    type: "photo",
-    title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — পবিত্র সেবাঙ্গন ও মহোৎসব",
-    date: "স্থাপিত: ১৩৮০ বঙ্গাব্দ",
-    url: MONOGRAM_IMG_URL
-  },
-  {
-    id: "m-2",
-    type: "photo",
-    title: "নিত্যধামগতস্য ভূমিদাতা স্মৃতি",
-    date: "উত্তর সাহাপুর, সেনবাগ",
-    url: "images/uploads/1000076810.jpg"
-  },
-  {
-    id: "m-3",
-    type: "video",
-    title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন অফিশিয়াল ইউটিউব চ্যানেল",
-    date: "কীর্তন ও অনুষ্ঠান ভিডিও",
-    url: "https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared"
-  }
-];
-
-let currentMediaFilter = "all";
-
-function renderMediaGallery(filterType = "all") {
-  currentMediaFilter = filterType;
-  const grid = document.getElementById("mediaGalleryGrid");
-  if (!grid) return;
-
-  const list = mediaGalleryData.filter((item) => filterType === "all" || item.type === filterType);
-  if (!list.length) {
-    grid.innerHTML = `<div style="padding:16px;text-align:center;color:#6b5349;">এই বিভাগে কোনো ছবি বা ভিডিও নেই।</div>`;
-    return;
-  }
-
-  grid.innerHTML = list
-    .map((item) => {
-      const safeTitle = escapeHtml(item.title);
-      const safeDate = escapeHtml(item.date || "");
-      const safeUrl = isSafeHttpsUrl(item.url) ? item.url : MONOGRAM_IMG_URL;
-      const ytId = temple5250ExtractYouTubeId(safeUrl);
-
-      let mediaHtml = "";
-      if (item.type === "video") {
-        if (ytId) {
-          mediaHtml = `<iframe width="100%" height="190" src="https://www.youtube.com/embed/${escapeHtml(ytId)}" title="${safeTitle}" frameborder="0" allowfullscreen style="border-radius:10px;"></iframe>`;
-        } else if (safeUrl.endsWith(".mp4")) {
-          mediaHtml = `<video controls src="${escapeHtml(safeUrl)}" style="width:100%;height:190px;border-radius:10px;background:#000;"></video>`;
-        } else {
-          mediaHtml = `<div style="height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff7ed;border-radius:10px;padding:12px;text-align:center;">
-            <div style="font-size:2rem;margin-bottom:6px;">🎥</div>
-            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener" class="nav-btn" style="text-decoration:none;">ভিডিও লিংক খুলুন ↗</a>
-          </div>`;
-        }
-      } else {
-        mediaHtml = `<img src="${escapeHtml(safeUrl)}" alt="${safeTitle}" onerror="this.src='${MONOGRAM_IMG_URL}';" style="width:100%;height:190px;object-fit:cover;border-radius:10px;" />`;
-      }
-
-      return `
-        <div class="cert-card">
-          <div>
-            ${mediaHtml}
-            <div class="cert-title" style="margin-top:10px;">${safeTitle}</div>
-            <div class="cert-meta">${safeDate}</div>
-          </div>
-          <span class="badge-tag">${item.type === "video" ? "🎥 ভিডিও" : "📸 ছবি"}</span>
-        </div>
-      `;
-    })
-    .join("");
-}
-
-async function initMediaGallery() {
-  const saved = await loadOfflineData("sebangan_media_gallery_v1");
-  if (Array.isArray(saved) && saved.length > 0) {
-    mediaGalleryData = saved;
-  }
-  renderMediaGallery("all");
-
-  document.getElementById("addMediaForm")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!isAdminUnlocked) {
-      alert("🔒 শুধুমাত্র অ্যাডমিন গ্যালারিতে নতুন ছবি বা ভিডিও যুক্ত করতে পারবেন! (পিন: JSB-ADMIN-2026)");
-      return;
-    }
-    const title = sanitizePlainText(document.getElementById("mediaTitle")?.value, 160);
-    const type = document.getElementById("mediaType")?.value === "video" ? "video" : "photo";
-    const url = sanitizePlainText(document.getElementById("mediaUrl")?.value, 500);
-    const date = sanitizePlainText(document.getElementById("mediaDate")?.value || "ডিসেম্বর ২০২৬", 80);
-
-    if (!title || !isSafeHttpsUrl(url)) {
-      alert("অনুগ্রহ করে শিরোনাম এবং বৈধ https:// লিংক দিন।");
-      return;
-    }
-
-    mediaGalleryData.unshift({
-      id: "media-" + Date.now(),
-      type,
-      title,
-      url,
-      date
-    });
-    await saveOfflineData("sebangan_media_gallery_v1", mediaGalleryData);
-    renderMediaGallery(currentMediaFilter);
-    saveUserStateToCloud(true);
-    e.target.reset();
-    alert("📸 গ্যালারিতে সফলভাবে যুক্ত হয়েছে!");
-  });
-}
-
-function filterMediaGallery(type) {
-  renderMediaGallery(type);
-}
-
-let visitorCommentsData = [
-  {
-    id: "c-1",
-    name: "ভক্তবৃন্দ",
-    address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
-    text: "শ্রী শ্রী জগন্নাথ সেবাঙ্গনের নিত্য সেবা, মহাপ্রসাদ ও মানবকল্যাণমূলক উদ্যোগের সর্বাঙ্গীণ সাফল্য কামনা করি। হরে কৃষ্ণ!",
-    time: "স্থায়ী ভক্তিবার্তা"
-  }
-];
-
-function renderCommentsFeed() {
-  const list = document.getElementById("commentsFeedList");
-  if (!list) return;
-
-  if (!visitorCommentsData.length) {
-    list.innerHTML = `<div style="padding:12px;text-align:center;color:#6b5349;">এখনও কোনো মন্তব্য প্রকাশিত হয়নি।</div>`;
-    return;
-  }
-
-  list.innerHTML = visitorCommentsData
-    .map(
-      (c) => `
-        <div style="background:#fffaf0;border:1px solid #ead7c3;border-radius:12px;padding:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="color:#5d190b;font-size:0.95rem;">🙏 ${escapeHtml(c.name)}</strong>
-            <span style="font-size:0.75rem;color:#6b5349;">${escapeHtml(c.address || "")} • ${escapeHtml(c.time || "")}</span>
-          </div>
-          <p style="margin-top:6px;font-size:0.9rem;color:#291711;line-height:1.55;">${escapeHtml(c.text)}</p>
-        </div>
-      `
-    )
-    .join("");
-}
-
-async function initVisitorComments() {
-  const saved = await loadOfflineData("sebangan_comments_v1");
-  if (Array.isArray(saved) && saved.length > 0) {
-    visitorCommentsData = saved;
-  }
-  renderCommentsFeed();
-
-  document.getElementById("visitorCommentForm")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const name = sanitizePlainText(document.getElementById("commenterName")?.value, 100);
-    const address = sanitizePlainText(document.getElementById("commenterAddress")?.value, 120);
-    const text = sanitizePlainText(document.getElementById("commentText")?.value, 1000);
-
-    if (!name || !text) {
-      alert("অনুগ্রহ করে আপনার নাম এবং মন্তব্য লিখুন।");
-      return;
-    }
-
-    visitorCommentsData.unshift({
-      id: "c-" + Date.now(),
-      name,
-      address,
-      text,
-      time: new Date().toLocaleString("bn-BD")
-    });
-    await saveOfflineData("sebangan_comments_v1", visitorCommentsData);
-    renderCommentsFeed();
-    saveUserStateToCloud(true);
-    e.target.reset();
-    alert("💬 আপনার মন্তব্য প্রকাশ করা হয়েছে!");
-  });
-}
-
-let activeCommitteeGroup = "Executive";
-let customCommitteeMembers = { Executive: [], Advisory: [], Patron: [] };
-
-const COMMITTEE_GROUP_META = {
-  Executive: {
-    heading: "📋 ৭১ সদস্য বিশিষ্ট পরিচালনা পর্ষদের সম্পূর্ণ তালিকা",
-    sheetKeys: ["executive", "committee", "managing", "members71", "executive71", "পরিচালনা পর্ষদ"]
-  },
-  Advisory: {
-    heading: "🙏 ২১ সদস্য বিশিষ্ট উপদেষ্টা মন্ডলীর তালিকা",
-    sheetKeys: ["advisory", "advisors", "members21", "advisory21", "উপদেষ্টা মন্ডলী"]
-  },
-  Patron: {
-    heading: "🌸 ১১ সদস্য বিশিষ্ট পৃষ্ঠপোষক মন্ডলীর তালিকা",
-    sheetKeys: ["patron", "patrons", "members11", "patron11", "পৃষ্ঠপোষক মন্ডলী"]
-  }
-};
-
-const DEFAULT_COMMITTEE_DATA = {
-  Executive: [
-    { serial: "০১", name: "শ্রীযুক্ত বাবু কৃষ্ণ গোপাল সাহা", role: "সভাপতি (President)", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801717300520", whatsapp: "8801717300520" },
-    { serial: "০২", name: "শ্রীযুক্ত বাবু শংকর মজুমদার", role: "সাধারণ সম্পাদক (General Secretary)", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801836188118", whatsapp: "8801836188118" },
-    { serial: "০৩", name: "শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা", role: "কার্যনির্বাহী সদস্য", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" },
-    { serial: "০৪", name: "শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা", role: "কার্যনির্বাহী সদস্য", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" },
-    { serial: "০৫", name: "দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস", role: "ডিজিটাল ও সেবা সমন্বয়ক", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" }
-  ],
-  Advisory: [
-    { serial: "০১", name: "মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ", role: "প্রধান উপদেষ্টা (কেশীঘাট, শ্রীধাম বৃন্দাবন)", address: "শ্রীধাম বৃন্দাবন", phone: "+8801711369035", whatsapp: "8801711369035" },
-    { serial: "০২", name: "শ্রীমৎ ভক্তিসাধক বৈষ্ণব দাস বাবাজি মহারাজ", role: "বৈষ্ণব উপদেষ্টা", address: "বাংলাদেশ / বৃন্দাবন", phone: "+8801717300520", whatsapp: "8801717300520" },
-    { serial: "০৩", name: "পণ্ডিত শ্রী রামকৃষ্ণ শাস্ত্রী জী", role: "ধর্মীয় ও শাস্ত্রীয় উপদেষ্টা", address: "সেনবাগ, নোয়াখালী", phone: "+8801836188118", whatsapp: "8801836188118" }
-  ],
-  Patron: [
-    { serial: "০১", name: "নিত্যধামগতস্য শ্রীযুক্ত ননী গোপাল সাহা পরিবার", role: "সম্মানিত ভূমিদাতা ও পৃষ্ঠপোষক", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" },
-    { serial: "০২", name: "নিত্যধামগতস্য শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা পরিবার", role: "সম্মানিত ভূমিদাতা ও পৃষ্ঠপোষক", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801717300520", whatsapp: "8801717300520" }
-  ]
-};
-
-let sheetCommitteeData = { Executive: [], Advisory: [], Patron: [] };
-
-function updateAdminModeUi() {
+function updateAdminControlUI() {
   const badge = document.getElementById("adminModeStatusBadge");
   const drawer = document.getElementById("adminMemberEditorDrawer");
   const unlockBtn = document.getElementById("unlockAdminModeBtn");
   const lockBtn = document.getElementById("lockAdminModeBtn");
+  const pinInput = document.getElementById("adminAccessPinInput");
 
   if (badge) {
     if (isAdminUnlocked) {
       badge.className = "admin-badge-pill admin-badge-unlocked";
-      badge.textContent = "🔓 অ্যাডমিন মোড সক্রিয় (সদস্য তথ্য যুক্ত/পরিবর্তন অনুমোদিত)";
+      badge.textContent = "🔓 অ্যাডমিন মোড সক্রিয় (পরিবর্তন ও সংযোজন অনুমোদিত)";
     } else {
       badge.className = "admin-badge-pill admin-badge-locked";
       badge.textContent = "🔒 অ্যাডমিন লক সক্রিয় (শুধু অ্যাডমিন পরিবর্তন করতে পারবেন)";
     }
   }
-  if (drawer) {
-    drawer.style.display = isAdminUnlocked ? "block" : "none";
-  }
-  if (unlockBtn) {
-    unlockBtn.style.display = isAdminUnlocked ? "none" : "inline-flex";
-  }
-  if (lockBtn) {
-    lockBtn.style.display = isAdminUnlocked ? "inline-flex" : "none";
-  }
+
+  if (drawer) drawer.style.display = isAdminUnlocked ? "block" : "none";
+  if (unlockBtn) unlockBtn.style.display = isAdminUnlocked ? "none" : "inline-flex";
+  if (lockBtn) lockBtn.style.display = isAdminUnlocked ? "inline-flex" : "none";
+  if (pinInput && isAdminUnlocked) pinInput.value = "";
 }
 
-function initAdminSecurityControl() {
+function initAdminControlPanel() {
   try {
-    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "1") {
-      isAdminUnlocked = true;
-    }
-  } catch (_) {}
-  updateAdminModeUi();
+    isAdminUnlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+  } catch (_) {
+    isAdminUnlocked = false;
+  }
+  updateAdminControlUI();
 
-  document.getElementById("unlockAdminModeBtn")?.addEventListener("click", () => {
-    const pinInput = document.getElementById("adminAccessPinInput");
-    const enteredPin = sanitizePlainText(pinInput?.value || "", 60);
+  const unlockBtn = document.getElementById("unlockAdminModeBtn");
+  const lockBtn = document.getElementById("lockAdminModeBtn");
+  const pinInput = document.getElementById("adminAccessPinInput");
+
+  function tryUnlock() {
+    const enteredPin = (pinInput?.value || "").trim();
     if (enteredPin === ADMIN_CONTROL_PIN) {
       isAdminUnlocked = true;
-      try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (_) {}
-      if (pinInput) pinInput.value = "";
-      updateAdminModeUi();
-      renderCommitteeDirectory();
-      alert("🔓 অ্যাডমিন মোড আনলক হয়েছে! এখন সদস্য তথ্য, রেট বা পোস্ট সম্পাদনা করতে পারবেন।");
+      try {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+      } catch (_) {}
+      updateAdminControlUI();
+      alert("✅ অ্যাডমিন মোড আনলক হয়েছে। এখন সদস্য, মিডিয়া বা রেট সম্পাদনা করতে পারবেন।");
     } else {
-      alert("❌ ভুল অ্যাডমিন পিন! সঠিক অ্যাডমিন পিন দিন।");
+      alert("❌ ভুল অ্যাডমিন পিন! সঠিক অ্যাডমিন পিন লিখুন (ডিফল্ট: JSB-ADMIN-2026)।");
+    }
+  }
+
+  unlockBtn?.addEventListener("click", tryUnlock);
+  pinInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      tryUnlock();
     }
   });
 
-  document.getElementById("lockAdminModeBtn")?.addEventListener("click", () => {
+  lockBtn?.addEventListener("click", () => {
     isAdminUnlocked = false;
-    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
-    updateAdminModeUi();
-    renderCommitteeDirectory();
+    try {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch (_) {}
+    updateAdminControlUI();
     alert("🔒 অ্যাডমিন মোড লক করা হয়েছে।");
   });
 
@@ -6041,168 +4449,1054 @@ function initAdminSecurityControl() {
 
   document.getElementById("adminSaveMemberBtn")?.addEventListener("click", async () => {
     if (!isAdminUnlocked) {
-      alert("🔒 শুধুমাত্র অ্যাডমিন সদস্য তথ্য সংরক্ষণ করতে পারবেন!");
-      return;
-    }
-    const grp = document.getElementById("adminEditGroup")?.value || "Executive";
-    const serial = sanitizePlainText(document.getElementById("adminEditSerial")?.value || "", 20);
-    const name = sanitizePlainText(document.getElementById("adminEditName")?.value || "", 140);
-    const role = sanitizePlainText(document.getElementById("adminEditRole")?.value || "", 140);
-    const phone = sanitizePlainText(document.getElementById("adminEditPhone")?.value || "", 40);
-    const whatsapp = sanitizePlainText(document.getElementById("adminEditWhatsapp")?.value || phone, 40);
-    const address = sanitizePlainText(document.getElementById("adminEditAddress")?.value || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", 180);
-
-    if (!name || !role || !phone) {
-      alert("অনুগ্রহ করে সদস্যের নাম, পদবি ও মোবাইল নম্বর দিন।");
+      alert("🔒 শুধুমাত্র অ্যাডমিন সদস্য তথ্য সংরক্ষণ বা পরিবর্তন করতে পারবেন!");
       return;
     }
 
-    if (!Array.isArray(customCommitteeMembers[grp])) {
-      customCommitteeMembers[grp] = [];
+    const groupKey = document.getElementById("adminEditGroup")?.value || "Executive";
+    const serial = sanitizePlainText(document.getElementById("adminEditSerial")?.value || "", 20) || toBnNumber((COMMITTEE_GROUPS[groupKey]?.length || 0) + 1);
+    const name = sanitizePlainText(document.getElementById("adminEditName")?.value || "", 120);
+    const role = sanitizePlainText(document.getElementById("adminEditRole")?.value || "", 120);
+    const phoneRaw = sanitizePlainText(document.getElementById("adminEditPhone")?.value || "", 30);
+    const whatsappRaw = sanitizePlainText(document.getElementById("adminEditWhatsapp")?.value || "", 30);
+    const address = sanitizePlainText(document.getElementById("adminEditAddress")?.value || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", 160);
+
+    if (!name || !role || !phoneRaw) {
+      alert("⚠️ সদস্যের নাম, পদবি এবং মোবাইল নম্বর পূরণ করুন।");
+      return;
     }
 
-    const existingIdx = customCommitteeMembers[grp].findIndex(
-      (m) => m.name.toLowerCase() === name.toLowerCase() || (serial && m.serial === serial)
+    const normalizedPhone = phoneRaw.startsWith("+") ? phoneRaw : (phoneRaw.replace(/\D/g, "").startsWith("880") ? "+" + phoneRaw.replace(/\D/g, "") : "+88" + phoneRaw.replace(/\D/g, ""));
+    const normalizedWa = (whatsappRaw || phoneRaw).replace(/\D/g, "").replace(/^0/, "880");
+
+    if (!Array.isArray(COMMITTEE_GROUPS[groupKey])) {
+      COMMITTEE_GROUPS[groupKey] = [];
+    }
+
+    const existingIdx = COMMITTEE_GROUPS[groupKey].findIndex(
+      (m) => m.name === name || m.serial === serial
     );
+
     const memberObj = {
-      serial: serial || toBnNumber(String(customCommitteeMembers[grp].length + 1).padStart(2, "0")),
+      serial,
       name,
       role,
       address,
-      phone,
-      whatsapp
+      phone: normalizedPhone,
+      whatsapp: normalizedWa
     };
 
     if (existingIdx >= 0) {
-      customCommitteeMembers[grp][existingIdx] = memberObj;
+      COMMITTEE_GROUPS[groupKey][existingIdx] = memberObj;
     } else {
-      customCommitteeMembers[grp].push(memberObj);
+      COMMITTEE_GROUPS[groupKey].push(memberObj);
     }
 
-    await saveOfflineData("sebangan_committee_custom_v1", customCommitteeMembers);
-    activeCommitteeGroup = grp;
-    document.querySelectorAll("[data-comm-tab]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-comm-tab") === grp);
-    });
-    renderCommitteeDirectory();
-    saveUserStateToCloud(true);
-    alert("✅ অ্যাডমিন স্বীকৃত সদস্য তথ্য সংরক্ষণ করা হয়েছে!");
+    await saveOfflineData("sebangan_committee_groups_v1", COMMITTEE_GROUPS);
+    if (activeCommitteeGroup === groupKey) {
+      renderCommittee71(document.getElementById("committeeSearchInput")?.value || "");
+    }
+
+    if (navigator.onLine && COMMITTEE_SCRIPT_URL) {
+      try {
+        await fetch(COMMITTEE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "upsertCommitteeMember",
+            adminVerified: true,
+            group: groupKey,
+            member: memberObj
+          })
+        });
+      } catch (_) {}
+    }
+
+    alert(`✅ অ্যাডমিন স্বীকৃতভাবে "${name}"-এর তথ্য সংরক্ষণ করা হয়েছে!`);
   });
 }
 
-function getMergedCommitteeList(groupKey) {
-  const fromSheet = Array.isArray(sheetCommitteeData[groupKey]) ? sheetCommitteeData[groupKey] : [];
-  const fromCustom = Array.isArray(customCommitteeMembers[groupKey]) ? customCommitteeMembers[groupKey] : [];
-  const baseList = fromSheet.length > 0 ? fromSheet : DEFAULT_COMMITTEE_DATA[groupKey] || [];
-
-  const merged = [...baseList];
-  fromCustom.forEach((cm) => {
-    const idx = merged.findIndex(
-      (m) => String(m.name || "").trim().toLowerCase() === String(cm.name || "").trim().toLowerCase()
-    );
-    if (idx >= 0) {
-      merged[idx] = { ...merged[idx], ...cm };
-    } else {
-      merged.push(cm);
-    }
-  });
-  return merged;
+const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+function toBnNumber(num) {
+  return String(num).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
 }
 
-function normalizeMemberRow(item, indexFallback) {
-  if (!item || typeof item !== "object") return null;
-  const serial = sanitizePlainText(
-    item.serial || item.Serial || item.sl || item.SL || item.id || toBnNumber(indexFallback + 1),
-    20
-  );
-  const name = sanitizePlainText(item.name || item.Name || item.memberName || item.সদস্য || "", 140);
-  const role = sanitizePlainText(item.role || item.Role || item.designation || item.Designation || item.পদবি || "সদস্য", 140);
-  const address = sanitizePlainText(item.address || item.Address || item.ঠিকানা || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", 180);
-  const phone = sanitizePlainText(item.phone || item.Phone || item.mobile || item.Mobile || item.মোবাইল || "", 40);
-  const whatsapp = sanitizePlainText(item.whatsapp || item.WhatsApp || item.wa || phone, 40);
-  if (!name) return null;
-  return { serial, name, role, address, phone, whatsapp };
+function createQrCodeElement(text, size = 84) {
+  const wrap = document.createElement("div");
+  wrap.style.display = "inline-flex";
+  wrap.style.alignItems = "center";
+  wrap.style.justifyContent = "center";
+
+  if (typeof qrcode === "function") {
+    try {
+      const qr = qrcode(0, "M");
+      qr.addData(String(text));
+      qr.make();
+      wrap.innerHTML = qr.createSvgTag({ cellSize: 2, margin: 1 });
+      const svg = wrap.querySelector("svg");
+      if (svg) {
+        svg.setAttribute("width", String(size));
+        svg.setAttribute("height", String(size));
+        svg.style.width = size + "px";
+        svg.style.height = size + "px";
+        svg.style.display = "block";
+      }
+      return wrap;
+    } catch (_) {}
+  }
+
+  const fallbackImg = document.createElement("img");
+  fallbackImg.src = `https://quickchart.io/qr?text=${encodeURIComponent(String(text))}&size=${size}`;
+  fallbackImg.alt = "QR Code";
+  fallbackImg.width = size;
+  fallbackImg.height = size;
+  fallbackImg.style.width = size + "px";
+  fallbackImg.style.height = size + "px";
+  fallbackImg.style.borderRadius = "4px";
+  wrap.appendChild(fallbackImg);
+  return wrap;
 }
 
-function normalizeCommitteeResponse(data) {
-  const result = { Executive: [], Advisory: [], Patron: [] };
-  if (!data || typeof data !== "object") return result;
+const BN_MONTHS = [
+  "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+  "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+];
 
-  const extractArrayForGroup = (groupKey) => {
-    const keys = COMMITTEE_GROUP_META[groupKey].sheetKeys;
-    for (const k of keys) {
-      if (Array.isArray(data[k])) return data[k];
-      if (data.data && Array.isArray(data.data[k])) return data.data[k];
+let currentViewDate = new Date(2026, 11, 1);
+let selectedDateKey = null;
+let bookedDatesMap = {};
+
+function formatDateKey(year, monthIndex, day) {
+  const m = String(monthIndex + 1).padStart(2, "0");
+  const d = String(day).padStart(2, "0");
+  return `${year}-${m}-${d}`;
+}
+
+function formatBnFullDate(dateKey) {
+  const parts = dateKey.split("-");
+  if (parts.length !== 3) return dateKey;
+  const y = Number(parts[0]);
+  const m = Number(parts[1]) - 1;
+  const d = Number(parts[2]);
+  return `${toBnNumber(d)} ${BN_MONTHS[m] || ""} ${toBnNumber(y)}`;
+}
+
+function renderCalendar() {
+  const year = currentViewDate.getFullYear();
+  const month = currentViewDate.getMonth();
+  const monthLabelEl = document.getElementById("monthLabel");
+  const gridEl = document.getElementById("calendarGrid");
+
+  if (monthLabelEl) {
+    monthLabelEl.textContent = `${BN_MONTHS[month]} ${toBnNumber(year)}`;
+  }
+
+  const firstDayOfWeek = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  gridEl.innerHTML = "";
+
+  for (let i = 0; i < firstDayOfWeek; i++) {
+    const emptyCell = document.createElement("div");
+    emptyCell.className = "day-cell empty";
+    gridEl.appendChild(emptyCell);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateKey = formatDateKey(year, month, day);
+    const cell = document.createElement("div");
+    const isBooked = Boolean(bookedDatesMap[dateKey]);
+
+    cell.className = `day-cell ${isBooked ? "booked" : "free"}`;
+    if (selectedDateKey === dateKey) {
+      cell.classList.add("selected");
     }
-    return [];
-  };
 
-  result.Executive = extractArrayForGroup("Executive").map(normalizeMemberRow).filter(Boolean);
-  result.Advisory = extractArrayForGroup("Advisory").map(normalizeMemberRow).filter(Boolean);
-  result.Patron = extractArrayForGroup("Patron").map(normalizeMemberRow).filter(Boolean);
+    const numSpan = document.createElement("span");
+    numSpan.className = "day-num";
+    numSpan.textContent = toBnNumber(day);
 
-  const flatRows = Array.isArray(data.rows) ? data.rows : Array.isArray(data.members) ? data.members : [];
-  if (result.Executive.length === 0 && flatRows.length > 0) {
-    flatRows.forEach((r, idx) => {
-      const grpRaw = String(r.group || r.Group || r.wing || r.Wing || r.category || "Executive").toLowerCase();
-      const member = normalizeMemberRow(r, idx);
-      if (!member) return;
-      if (grpRaw.includes("advis") || grpRaw.includes("উপদেষ্টা")) {
-        result.Advisory.push(member);
-      } else if (grpRaw.includes("patron") || grpRaw.includes("পৃষ্ঠপোষক")) {
-        result.Patron.push(member);
+    const tagSpan = document.createElement("span");
+    tagSpan.className = "day-tag";
+    tagSpan.textContent = isBooked ? "🔴 রেড মার্ক" : "খালি";
+
+    cell.appendChild(numSpan);
+    cell.appendChild(tagSpan);
+
+    cell.addEventListener("click", () => {
+      selectedDateKey = dateKey;
+      const bookingDateInput = document.getElementById("bookingDate");
+      if (bookingDateInput) bookingDateInput.value = dateKey;
+      renderCalendar();
+      if (isBooked) {
+        showBookedDateDetails(dateKey, bookedDatesMap[dateKey]);
       } else {
-        result.Executive.push(member);
+        document.getElementById("bookedDetailBox")?.classList.remove("active");
+      }
+    });
+
+    gridEl.appendChild(cell);
+  }
+}
+
+function showBookedDateDetails(dateKey, info) {
+  const box = document.getElementById("bookedDetailBox");
+  const heading = document.getElementById("detailHeading");
+  const content = document.getElementById("sebaDetailContent");
+  if (!box || !heading || !content) return;
+
+  heading.textContent = `🔴 রেড মার্ক তারিখ: ${formatBnFullDate(dateKey)}`;
+  content.innerHTML = `
+    <div class="seba-banner">
+      <img src="${MONOGRAM_IMG_URL}" alt="মনোগ্রাম" onerror="this.src='${FAVICON_IMG_URL}';" />
+      <div>
+        <div style="font-weight:700; color:var(--primary-dark);">শ্রী শ্রী জগন্নাথ সেবাঙ্গন</div>
+        <div style="font-size:0.82rem; color:var(--text-muted);">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</div>
+      </div>
+    </div>
+    <div class="seba-row"><strong>📌 অনুষ্ঠান / উপলক্ষ:</strong> ${escapeHtml(info.occasion || "অনুষ্ঠান বুকিং")}</div>
+    <div class="seba-row"><strong>🙏 ভক্ত / আয়োজক:</strong> ${escapeHtml(info.name || "সংরক্ষিত")}</div>
+    <div class="seba-row"><strong>🕒 সময় / বেলা:</strong> ${escapeHtml(info.timeSlot || "নির্ধারিত সময়")}</div>
+    <div class="seba-row"><strong>🍛 সেবার ধরন:</strong> ${escapeHtml(info.serviceType || "প্রসাদ সেবা")}</div>
+    <div class="seba-row"><strong>👥 ভক্ত / প্রসাদ সংখ্যা:</strong> ${escapeHtml(info.guests || "-")}</div>
+    <div class="seba-row"><strong>🎟️ টিকিট / PNR নম্বর:</strong> ${escapeHtml(info.ticketId || "-")}</div>
+    <div class="seba-row"><strong>📝 বিবরণ:</strong> ${escapeHtml(info.notes || "বিস্তারিত সিডিউল অনুযায়ী")}</div>
+  `;
+  box.classList.add("active");
+}
+
+function applyBookedRecordsToCalendar(records) {
+  const nextMap = {};
+  if (Array.isArray(records)) {
+    records.forEach((rec) => {
+      const status = String(rec.status || rec.approval || "").toLowerCase();
+      const isApproved =
+        !status ||
+        status.includes("approved") ||
+        status.includes("confirm") ||
+        status.includes("অনুমোদিত") ||
+        status.includes("ok");
+      const dateKey = String(rec.date || rec.bookingDate || "").slice(0, 10);
+      if (isApproved && /^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
+        nextMap[dateKey] = {
+          date: dateKey,
+          name: rec.name || rec.applicantName || "ভক্তবৃন্দ",
+          phone: rec.phone || "",
+          address: rec.address || "",
+          timeSlot: rec.timeSlot || rec.slot || "",
+          occasion: rec.occasion || rec.event || "বিশেষ অনুষ্ঠান",
+          serviceType: rec.serviceType || rec.service || "প্রসাদ সেবা",
+          guests: rec.guests || rec.guestCount || "",
+          notes: rec.notes || "",
+          ticketId: rec.ticketId || rec.pnr || ""
+        };
       }
     });
   }
-
-  return result;
+  bookedDatesMap = nextMap;
+  renderCalendar();
 }
 
-function renderCommitteeDirectory() {
-  const tbody = document.getElementById("committee71Body");
-  const heading = document.getElementById("committeeDirectoryHeading");
-  const searchVal = String(document.getElementById("committeeSearchInput")?.value || "").trim().toLowerCase();
-  if (!tbody) return;
+async function fetchBookedDatesFromSheet(isManual = false) {
+  const statusEl = document.getElementById("syncStatusText");
+  if (statusEl) statusEl.textContent = "🔄 গুগল শিট থেকে সিডিউল সিংক হচ্ছে...";
 
-  if (heading && COMMITTEE_GROUP_META[activeCommitteeGroup]) {
-    heading.textContent = COMMITTEE_GROUP_META[activeCommitteeGroup].heading;
-  }
-
-  const list = getMergedCommitteeList(activeCommitteeGroup).filter((m) => {
-    if (!searchVal) return true;
-    return (
-      String(m.name || "").toLowerCase().includes(searchVal) ||
-      String(m.role || "").toLowerCase().includes(searchVal) ||
-      String(m.address || "").toLowerCase().includes(searchVal) ||
-      String(m.phone || "").toLowerCase().includes(searchVal) ||
-      String(m.serial || "").toLowerCase().includes(searchVal)
-    );
-  });
-
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:16px;color:#6b5349;">কোনো সদস্যের তথ্য পাওয়া যায়নি।</td></tr>`;
+  if (!BOOKING_SCRIPT_URL || BOOKING_SCRIPT_URL.includes("PASTE_YOUR_")) {
+    const cached = await loadOfflineData("sebangan_booked_dates_cache_v1");
+    if (cached) applyBookedRecordsToCalendar(cached);
+    if (statusEl) {
+      statusEl.textContent = cached
+        ? "📦 অফলাইন ক্যাশ থেকে সিডিউল লোড হয়েছে"
+        : "ℹ️ স্ক্রিপ্ট URL যুক্ত করলে লাইভ বুকিং ও রেড মার্ক সিংক হবে";
+    }
     return;
   }
 
-  tbody.innerHTML = list
-    .map((m, idx) => {
-      const cleanPhone = String(m.phone || "").replace(/[^\d+]/g, "");
-      const waDigits = String(m.whatsapp || m.phone || "").replace(/[^\d]/g, "");
-      const waHrefDigits = waDigits.startsWith("88") ? waDigits : waDigits ? "88" + waDigits : "8801711369035";
-      const displayPhone = m.phone ? escapeHtml(m.phone) : "০১৭১১-৩৬৯০৩৫";
+  try {
+    const res = await fetchWithTimeout(`${BOOKING_SCRIPT_URL}?action=getBookings`, { cache: "no-store" }, 10000);
+    if (!res.ok) throw new Error("Network response not ok");
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.bookings || data.records || data.data || []);
+    applyBookedRecordsToCalendar(list);
+    await saveOfflineData("sebangan_booked_dates_cache_v1", list);
+    if (statusEl) {
+      const nowBn = new Date().toLocaleTimeString("bn-BD");
+      statusEl.textContent = `✓ লাইভ সিংক সম্পন্ন (${nowBn})`;
+    }
+    if (isManual) alert("✓ ক্যালেন্ডার সিডিউল আপডেট করা হয়েছে!");
+  } catch (_) {
+    const cached = await loadOfflineData("sebangan_booked_dates_cache_v1");
+    if (cached) applyBookedRecordsToCalendar(cached);
+    if (statusEl) {
+      statusEl.textContent = "📦 অফলাইন মোড: সংরক্ষিত ক্যালেন্ডার সিডিউল সক্রিয়";
+    }
+  }
+}
+
+function generateTicketId(dateStr) {
+  const cleanDate = (dateStr || "").replace(/-/g, "").slice(2);
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `JSB-${cleanDate || "261207"}-${rand}`;
+}
+
+function buildFullDigitalMessage(payload) {
+  const verifyLink = `${PORTAL_URL}/?ticket=${encodeURIComponent(payload.ticketId)}&date=${encodeURIComponent(payload.date)}`;
+  return [
+    "🕉️ *শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ*",
+    "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
+    "----------------------------------------",
+    `🎟️ *বুকিং / PNR নম্বর:* ${payload.ticketId}`,
+    `📅 *অনুষ্ঠানের তারিখ:* ${formatBnFullDate(payload.date)} (${payload.date})`,
+    `🕒 *সময় / বেলা:* ${payload.timeSlot}`,
+    `📌 *উপলক্ষ:* ${payload.occasion}`,
+    `🍛 *সেবার ধরন:* ${payload.serviceType}`,
+    `👥 *ভক্ত / প্রসাদ সংখ্যা:* ${payload.guests}`,
+    `🙏 *আবেদনকারী:* ${payload.name}`,
+    `📞 *মোবাইল:* ${payload.phone}`,
+    `🏠 *ঠিকানা:* ${payload.address}`,
+    payload.notes ? `📝 *বিশেষ বিবরণ:* ${payload.notes}` : "",
+    "----------------------------------------",
+    "🔐 *ডিজিটাল যাচাই ও সিগনেচার:*",
+    `• অফিশিয়াল পোর্টাল: ${PORTAL_URL}`,
+    `• ভেরিফিকেশন লিংক: ${verifyLink}`,
+    `• অথরাইজড ডিজিটাল সিল: শ্রী শ্রী জগন্নাথ সেবাঙ্গন (স্থাপিত: ১৩৮০ বঙ্গাব্দ)`,
+    "হরে কৃষ্ণ! রাধে রাধে।"
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function normalizePhoneForWa(rawPhone) {
+  let digits = String(rawPhone || "").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("01") && digits.length === 11) {
+    digits = "88" + digits;
+  }
+  return digits;
+}
+
+document.getElementById("prevMonthBtn")?.addEventListener("click", () => {
+  currentViewDate = new Date(currentViewDate.getFullYear(), currentViewDate.getMonth() - 1, 1);
+  renderCalendar();
+});
+
+document.getElementById("nextMonthBtn")?.addEventListener("click", () => {
+  currentViewDate = new Date(currentViewDate.getFullYear(), currentViewDate.getMonth() + 1, 1);
+  renderCalendar();
+});
+
+document.getElementById("refreshNowBtn")?.addEventListener("click", () => fetchBookedDatesFromSheet(true));
+document.getElementById("closeDetailBtn")?.addEventListener("click", () => {
+  document.getElementById("bookedDetailBox")?.classList.remove("active");
+});
+
+document.getElementById("bookingForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const submitBtn = document.getElementById("submitBookingBtn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "⏳ আবেদন সাবমিট হচ্ছে...";
+
+  const name = sanitizePlainText(document.getElementById("applicantName").value, 120);
+  const phone = sanitizePlainText(document.getElementById("applicantPhone").value, 30);
+  const address = sanitizePlainText(document.getElementById("applicantAddress").value, 200);
+  const date = sanitizePlainText(document.getElementById("bookingDate").value, 20);
+  const timeSlot = sanitizePlainText(document.getElementById("timeSlot").value, 100);
+  const occasion = sanitizePlainText(document.getElementById("occasion").value, 150);
+  const serviceType = sanitizePlainText(document.getElementById("serviceType").value, 100);
+  const guests = sanitizePlainText(document.getElementById("guestCount").value, 20);
+  const notes = sanitizePlainText(document.getElementById("specialNotes").value, 500);
+
+  if (!name || !phone || !address || !date || !timeSlot || !occasion || !serviceType || !guests) {
+    alert("⚠️ অনুগ্রহ করে সব তারকা (*) চিহ্নিত ঘর সঠিকভাবে পূরণ করুন।");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "🎟️ অনুষ্ঠান বুকিং আবেদন সাবমিট করুন";
+    return;
+  }
+
+  const ticketId = generateTicketId(date);
+  const payload = {
+    action: "createBooking",
+    ticketId,
+    name,
+    phone,
+    address,
+    date,
+    timeSlot,
+    occasion,
+    serviceType,
+    guests,
+    notes,
+    portalUrl: PORTAL_URL,
+    submittedAt: new Date().toISOString()
+  };
+
+  const existingQueue = (await loadOfflineData("sebangan_pending_bookings_v1")) || [];
+  existingQueue.unshift(payload);
+  await saveOfflineData("sebangan_pending_bookings_v1", existingQueue);
+
+  let sentToServer = false;
+  if (navigator.onLine && BOOKING_SCRIPT_URL && !BOOKING_SCRIPT_URL.includes("PASTE_YOUR_")) {
+    try {
+      await fetch(BOOKING_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      sentToServer = true;
+    } catch (_) {
+      sentToServer = false;
+    }
+  }
+
+  const fullMsg = buildFullDigitalMessage(payload);
+  const verifyLink = `${PORTAL_URL}/?ticket=${encodeURIComponent(ticketId)}&date=${encodeURIComponent(date)}`;
+  document.getElementById("slipTicketId").textContent = ticketId;
+  document.getElementById("bookingVerifyLinkText").textContent = `যাচাই লিংক: ${verifyLink}`;
+
+  const qrContainer = document.getElementById("bookingReceiptQr");
+  if (qrContainer) {
+    qrContainer.innerHTML = "";
+    qrContainer.appendChild(createQrCodeElement(verifyLink, 80));
+  }
+
+  document.getElementById("slipSummary").innerHTML = `
+    <div><strong>ভক্ত / আবেদনকারী:</strong> ${escapeHtml(name)} (${escapeHtml(phone)})</div>
+    <div><strong>তারিখ ও সময়:</strong> ${escapeHtml(formatBnFullDate(date))} • ${escapeHtml(timeSlot)}</div>
+    <div><strong>উপলক্ষ ও সেবা:</strong> ${escapeHtml(occasion)} • ${escapeHtml(serviceType)} (${escapeHtml(guests)} জন)</div>
+    <div style="margin-top:6px; font-size:0.84rem; color:${sentToServer ? "var(--success)" : "#b45309"}; font-weight:700;">
+      ${sentToServer
+        ? "✓ বুকিং আবেদন গুগল শিট ও টেলিগ্রাম অনুমোদন বটে পাঠানো হয়েছে।"
+        : "📦 অফলাইন/লোকাল ব্যাকআপে সংরক্ষিত হয়েছে; ইন্টারনেট সংযোগ পেলে স্বয়ংক্রিয়ভাবে সিংক হবে।"}
+    </div>
+  `;
+
+  const sealBox = document.getElementById("bookingVerifiedSealBox");
+  if (sealBox) {
+    sealBox.innerHTML = `
+      <div><strong>🛡️ ভেরিফিকেশন সিল ও ডিজিটাল সিগনেচার:</strong></div>
+      <div>• ডকুমেন্ট আইডি: <code>${escapeHtml(ticketId)}</code> • পোর্টাল: <a href="${PORTAL_URL}" target="_blank" rel="noopener">${PORTAL_URL}</a></div>
+      <div>• অনুমোদন কর্তৃপক্ষ: <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন পরিচালনা পর্ষদ</strong> (উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ)</div>
+    `;
+  }
+
+  document.getElementById("fullDigitalMessagePreview").textContent = fullMsg;
+
+  const waPhone = normalizePhoneForWa(phone);
+  const waHref = waPhone
+    ? `https://wa.me/${waPhone}?text=${encodeURIComponent(fullMsg)}`
+    : `https://wa.me/?text=${encodeURIComponent(fullMsg)}`;
+  document.getElementById("slipWhatsappBtn").href = waHref;
+
+  const smsPhone = phone.replace(/[^\d+]/g, "");
+  document.getElementById("slipSmsBtn").href = `sms:${smsPhone}?body=${encodeURIComponent(fullMsg)}`;
+
+  document.getElementById("ticketSlip").classList.add("show");
+  document.getElementById("ticketSlip").scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "🎟️ অনুষ্ঠান বুকিং আবেদন সাবমিট করুন";
+});
+
+document.getElementById("copyFullMessageBtn")?.addEventListener("click", async () => {
+  const text = document.getElementById("fullDigitalMessagePreview")?.textContent || "";
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("✓ পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করা হয়েছে!");
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    alert("✓ পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করা হয়েছে!");
+  }
+});
+
+const CALENDAR_EVENTS_API_URL = "";
+const CALENDAR_ICS_URL =
+  "https://calendar.google.com/calendar/ical/a772e069b143169840148bfc3647160b489ef652b142e1fbbe40a01d36eb0cae%40group.calendar.google.com/public/basic.ics";
+const DEFAULT_REMINDER_PHONE = "+8801711369035";
+
+let loadedCalendarPrograms = [];
+let triggeredAlarmIds = new Set();
+
+function parseIcsDate(rawVal) {
+  if (!rawVal) return null;
+  const cleaned = String(rawVal).trim();
+  const m = cleaned.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+  if (!m) {
+    const d = new Date(cleaned);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  const year = Number(m[1]);
+  const month = Number(m[2]) - 1;
+  const day = Number(m[3]);
+  const hour = Number(m[4] || "0");
+  const minute = Number(m[5] || "0");
+  const second = Number(m[6] || "0");
+  if (m[7] === "Z") {
+    return new Date(Date.UTC(year, month, day, hour, minute, second));
+  }
+  return new Date(year, month, day, hour, minute, second);
+}
+
+function unescapeIcsText(txt) {
+  return String(txt || "")
+    .replace(/\\n/gi, "\n")
+    .replace(/\\,/g, ",")
+    .replace(/\\;/g, ";")
+    .replace(/\\\\/g, "\\");
+}
+
+function parseIcsFeed(icsText) {
+  const unfolded = String(icsText || "").replace(/\r?\n[ \t]/g, "");
+  const blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
+  const events = [];
+
+  blocks.forEach((block, idx) => {
+    const endIdx = block.search(/END:VEVENT/i);
+    const body = endIdx >= 0 ? block.slice(0, endIdx) : block;
+
+    const getField = (propName) => {
+      const re = new RegExp(`^${propName}(?:;[^:\\r\\n]+)?:(.*)$`, "im");
+      const match = body.match(re);
+      return match ? unescapeIcsText(match[1].trim()) : "";
+    };
+
+    const summary = getField("SUMMARY") || "নির্ধারিত ধর্মীয়/সাংগঠনিক প্রোগ্রাম";
+    const description = getField("DESCRIPTION") || "";
+    const location = getField("LOCATION") || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী";
+    const dtStartRaw = getField("DTSTART");
+    const uid = getField("UID") || `gcal-ev-${idx}-${summary.slice(0, 12)}`;
+    const startDate = parseIcsDate(dtStartRaw);
+
+    if (startDate && !isNaN(startDate.getTime())) {
+      const y = startDate.getFullYear();
+      const m = String(startDate.getMonth() + 1).padStart(2, "0");
+      const d = String(startDate.getDate()).padStart(2, "0");
+      const dateKey = `${y}-${m}-${d}`;
+      const timeLabel = startDate.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+
+      const phoneMatch = description.match(/(?:\+?88)?01[3-9]\d{8}/);
+      const guestPhone = phoneMatch ? phoneMatch[0] : DEFAULT_REMINDER_PHONE;
+
+      events.push({
+        id: uid,
+        title: summary,
+        description,
+        location,
+        dateKey,
+        startDateIso: startDate.toISOString(),
+        timeLabel,
+        guestPhone
+      });
+    }
+  });
+
+  events.sort((a, b) => new Date(a.startDateIso) - new Date(b.startDateIso));
+  return events;
+}
+
+function buildProgramConfirmMessage(prog, approvedByTelegram = true) {
+  return [
+    "🕉️ *শ্রী শ্রী জগন্নাথ সেবাঙ্গন — প্রোগ্রাম কনফার্মেশন বার্তা*",
+    approvedByTelegram ? "✅ *স্ট্যাটাস:* টেলিগ্রাম বট থেকে অনুমোদিত" : "📌 *স্ট্যাটাস:* প্রোগ্রাম তথ্য",
+    `📌 *প্রোগ্রাম:* ${prog.title}`,
+    `📅 *তারিখ:* ${formatBnFullDate(prog.dateKey)} (${prog.dateKey})`,
+    `🕒 *সময়:* ${prog.timeLabel || "নির্ধারিত সময়"}`,
+    `📍 *স্থান:* ${prog.location || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন"}`,
+    prog.description ? `📝 *বিবরণ:* ${prog.description}` : "",
+    `🌐 পোর্টাল: ${PORTAL_URL}`,
+    "হরে কৃষ্ণ! রাধে রাধে।"
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function openProgramDetailModal(programId, approvedByTelegram = false) {
+  const prog = loadedCalendarPrograms.find((p) => p.id === programId);
+  if (!prog) return;
+
+  const modal = document.getElementById("gcalProgramDetailModal");
+  const body = document.getElementById("gcalProgramDetailBody");
+  const actions = document.getElementById("gcalProgramActions");
+  if (!modal || !body || !actions) return;
+
+  const confirmMsg = buildProgramConfirmMessage(prog, approvedByTelegram);
+  const waNum = normalizePhoneForWa(prog.guestPhone || DEFAULT_REMINDER_PHONE);
+  const waUrl = waNum
+    ? `https://wa.me/${waNum}?text=${encodeURIComponent(confirmMsg)}`
+    : `https://wa.me/?text=${encodeURIComponent(confirmMsg)}`;
+
+  body.innerHTML = `
+    <div style="margin-bottom:6px;"><strong style="color:#5d190b; font-size:1.05rem;">${escapeHtml(prog.title)}</strong></div>
+    <div><strong>📅 তারিখ:</strong> <span style="color:#b91c1c; font-weight:700;">${escapeHtml(formatBnFullDate(prog.dateKey))} (${escapeHtml(prog.dateKey)})</span></div>
+    <div><strong>🕒 সময়:</strong> ${escapeHtml(prog.timeLabel || "নির্ধারিত সময়")}</div>
+    <div><strong>📍 স্থান:</strong> ${escapeHtml(prog.location || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন")}</div>
+    ${prog.description ? `<div style="margin-top:6px; background:#fffaf0; padding:8px 10px; border-radius:8px; border:1px solid #f3e2c7;"><strong>📝 বিস্তারিত:</strong><br/>${escapeHtml(prog.description).replace(/\n/g, "<br/>")}</div>` : ""}
+    ${approvedByTelegram ? `<div style="margin-top:8px; color:#15803d; font-weight:700;">✓ টেলিগ্রাম অ্যাপ্রুভ চিহ্নিত হয়েছে — নিচের হোয়াটসঅ্যাপ বোতামে ক্লিক করে কনফার্মেশন মেসেজ পাঠান।</div>` : ""}
+  `;
+
+  actions.innerHTML = `
+    <button type="button" class="tg-approve-btn" onclick="openProgramDetailModal('${escapeHtml(prog.id)}', true)">
+      ✈️ টেলিগ্রাম অ্যাপ্রুভ ও WhatsApp কনফার্ম
+    </button>
+    <a href="${waUrl}" target="_blank" rel="noopener" class="wa-send-btn">
+      💬 WhatsApp কনফার্মেশন পাঠান
+    </a>
+  `;
+
+  modal.style.display = "block";
+  modal.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderCalendarProgramsUI(events) {
+  loadedCalendarPrograms = Array.isArray(events) ? events : [];
+  const redDatesWrap = document.getElementById("gcalRedMarkDates");
+  const listWrap = document.getElementById("upcomingProgramsList");
+
+  if (!loadedCalendarPrograms.length) {
+    if (redDatesWrap) {
+      redDatesWrap.innerHTML = `<span style="font-size:0.82rem; color:#7f1d1d;">বর্তমানে কোনো রেড মার্ক প্রোগ্রাম পাওয়া যায়নি।</span>`;
+    }
+    if (listWrap) {
+      listWrap.innerHTML = `<div style="padding:12px; border-radius:12px; background:#fffaf0; border:1px solid #f3e2c7; font-size:0.9rem;">গুগল ক্যালেন্ডারে কোনো প্রোগ্রাম তালিকাভুক্ত নেই।</div>`;
+    }
+    return;
+  }
+
+  const uniqueByDate = [];
+  const seenDates = new Set();
+  loadedCalendarPrograms.forEach((ev) => {
+    if (!seenDates.has(ev.dateKey)) {
+      seenDates.add(ev.dateKey);
+      uniqueByDate.push(ev);
+    }
+  });
+
+  if (redDatesWrap) {
+    redDatesWrap.innerHTML = uniqueByDate
+      .slice(0, 18)
+      .map(
+        (ev) => `
+          <button
+            type="button"
+            onclick="openProgramDetailModal('${escapeHtml(ev.id)}', false)"
+            style="background:#dc2626; color:#ffffff; border:none; border-radius:999px; padding:5px 12px; font-size:0.8rem; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(220,38,38,0.25);"
+          >
+            🔴 ${escapeHtml(formatBnFullDate(ev.dateKey))}
+          </button>
+        `
+      )
+      .join("");
+  }
+
+  if (listWrap) {
+    listWrap.innerHTML = loadedCalendarPrograms
+      .slice(0, 20)
+      .map((ev) => {
+        const confirmMsg = buildProgramConfirmMessage(ev, true);
+        const waNum = normalizePhoneForWa(ev.guestPhone || DEFAULT_REMINDER_PHONE);
+        const waHref = waNum
+          ? `https://wa.me/${waNum}?text=${encodeURIComponent(confirmMsg)}`
+          : `https://wa.me/?text=${encodeURIComponent(confirmMsg)}`;
+
+        return `
+          <div style="border:1.5px solid #fecaca; background:#fffaf0; border-radius:14px; padding:14px; cursor:pointer;" onclick="openProgramDetailModal('${escapeHtml(ev.id)}', false)">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div>
+                <span style="background:#dc2626; color:#fff; font-size:0.75rem; font-weight:700; padding:2px 9px; border-radius:999px;">
+                  🔴 ${escapeHtml(formatBnFullDate(ev.dateKey))} • ${escapeHtml(ev.timeLabel || "")}
+                </span>
+                <div style="font-size:1rem; font-weight:700; color:#5d190b; margin-top:6px;">
+                  ${escapeHtml(ev.title)}
+                </div>
+              </div>
+            </div>
+            ${ev.description ? `<div style="font-size:0.86rem; color:#4b3832; margin-top:6px;">${escapeHtml(ev.description).slice(0, 180)}${ev.description.length > 180 ? "..." : ""}</div>` : ""}
+            <div class="action-btn-group" onclick="event.stopPropagation();">
+              <button type="button" class="tg-approve-btn" onclick="openProgramDetailModal('${escapeHtml(ev.id)}', true)">
+                ✈️ টেলিগ্রাম অ্যাপ্রুভ
+              </button>
+              <a href="${waHref}" target="_blank" rel="noopener" class="wa-send-btn">
+                💬 WhatsApp কনফার্ম
+              </a>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+}
+
+function triggerProgramAlarm(prog) {
+  if (!prog || triggeredAlarmIds.has(prog.id)) return;
+  triggeredAlarmIds.add(prog.id);
+
+  const banner = document.getElementById("programAlarmBanner");
+  const textEl = document.getElementById("programAlarmText");
+  const alarmMsg = `আজকের নির্ধারিত প্রোগ্রাম: "${prog.title}" (${formatBnFullDate(prog.dateKey)} • ${prog.timeLabel || ""}) — ${prog.location || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন"}`;
+
+  if (textEl) textEl.textContent = alarmMsg;
+  if (banner) banner.style.display = "block";
+
+  if ("Notification" in window && Notification.permission === "granted") {
+    try {
+      new Notification("🔔 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — প্রোগ্রাম এলার্ম", {
+        body: alarmMsg,
+        icon: MONOGRAM_IMG_URL
+      });
+    } catch (_) {}
+  }
+
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.45);
+    }
+  } catch (_) {}
+}
+
+function checkDueProgramAlarms() {
+  if (!Array.isArray(loadedCalendarPrograms) || !loadedCalendarPrograms.length) return;
+  const now = new Date();
+  const todayKey = formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+
+  loadedCalendarPrograms.forEach((prog) => {
+    const start = new Date(prog.startDateIso);
+    if (isNaN(start.getTime())) return;
+    const diffMinutes = (start.getTime() - now.getTime()) / 60000;
+    if (prog.dateKey === todayKey && diffMinutes <= 30 && diffMinutes >= -180) {
+      triggerProgramAlarm(prog);
+    }
+  });
+}
+
+async function fetchGoogleCalendarPrograms(isManual = false) {
+  const syncStatus = document.getElementById("gcalAutoSyncStatus");
+  if (syncStatus) syncStatus.textContent = "🔄 গুগল ক্যালেন্ডার সিংক হচ্ছে...";
+
+  try {
+    let events = [];
+    if (CALENDAR_EVENTS_API_URL) {
+      const apiRes = await fetchWithTimeout(CALENDAR_EVENTS_API_URL, { cache: "no-store" }, 10000);
+      if (apiRes.ok) {
+        const apiData = await apiRes.json();
+        const rawItems = Array.isArray(apiData) ? apiData : (apiData.events || apiData.items || []);
+        events = rawItems
+          .map((it, idx) => {
+            const st = new Date(it.start || it.startDate || it.date);
+            if (isNaN(st.getTime())) return null;
+            return {
+              id: it.id || `api-ev-${idx}`,
+              title: it.title || it.summary || "নির্ধারিত প্রোগ্রাম",
+              description: it.description || "",
+              location: it.location || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন",
+              dateKey: formatDateKey(st.getFullYear(), st.getMonth(), st.getDate()),
+              startDateIso: st.toISOString(),
+              timeLabel: st.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }),
+              guestPhone: it.phone || DEFAULT_REMINDER_PHONE
+            };
+          })
+          .filter(Boolean);
+      }
+    }
+
+    if (!events.length && CALENDAR_ICS_URL) {
+      const icsRes = await fetchWithTimeout(CALENDAR_ICS_URL, { cache: "no-store" }, 10000);
+      if (icsRes.ok) {
+        const icsText = await icsRes.text();
+        events = parseIcsFeed(icsText);
+      }
+    }
+
+    if (events.length) {
+      renderCalendarProgramsUI(events);
+      await saveOfflineData("sebangan_gcal_events_cache_v1", events);
+      checkDueProgramAlarms();
+      if (syncStatus) {
+        syncStatus.textContent = `✓ গুগল ক্যালেন্ডার সিংক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")})`;
+      }
+      if (isManual) alert("✓ গুগল ক্যালেন্ডারের প্রোগ্রাম ও রেড মার্ক তারিখ আপডেট হয়েছে!");
+      return;
+    }
+
+    throw new Error("Empty calendar events");
+  } catch (_) {
+    const cachedEvents = await loadOfflineData("sebangan_gcal_events_cache_v1");
+    if (Array.isArray(cachedEvents) && cachedEvents.length) {
+      renderCalendarProgramsUI(cachedEvents);
+      checkDueProgramAlarms();
+      if (syncStatus) {
+        syncStatus.textContent = "📦 অফলাইন ব্যাকআপ থেকে গুগল ক্যালেন্ডার প্রোগ্রাম লোড হয়েছে";
+      }
+    } else if (syncStatus) {
+      syncStatus.textContent = "ℹ️ গুগল ক্যালেন্ডার লাইভ ভিউ সক্রিয় (ICS/API সিংক অপেক্ষমাণ)";
+    }
+  }
+}
+
+document.getElementById("enableAlarmBtn")?.addEventListener("click", async () => {
+  if ("Notification" in window && Notification.permission === "default") {
+    try {
+      await Notification.requestPermission();
+    } catch (_) {}
+  }
+  checkDueProgramAlarms();
+  alert("🔔 প্রোগ্রাম এলার্ম সিস্টেম সক্রিয় করা হয়েছে!");
+});
+
+document.getElementById("refreshGcalBtn")?.addEventListener("click", () => fetchGoogleCalendarPrograms(true));
+
+const DEFAULT_MEDIA_GALLERY = [
+  {
+    id: "m-1",
+    type: "photo",
+    title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — পবিত্র সেবাঙ্গন ও মনোগ্রাম",
+    url: MONOGRAM_IMG_URL,
+    date: "স্থাপিত: ১৩৮০ বঙ্গাব্দ"
+  },
+  {
+    id: "m-2",
+    type: "photo",
+    title: "শ্রীমদ্ভাগবত পাঠ, পারায়ণ ও ভক্ত সমাবেশ",
+    url: "https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=800&q=70",
+    date: "মহোৎসব ও সেবা"
+  },
+  {
+    id: "m-3",
+    type: "video",
+    title: "মন্দিরের ভক্তি কীর্তন ও অনুষ্ঠান ভিডিও সংকলন",
+    url: "https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared",
+    date: "অফিশিয়াল ইউটিউব চ্যানেল"
+  }
+];
+
+let mediaGalleryItems = [...DEFAULT_MEDIA_GALLERY];
+let currentMediaFilter = "all";
+
+function temple5250ExtractYouTubeId(url) {
+  if (!url) return "";
+  const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return match ? match[1] : "";
+}
+
+function renderMediaGallery() {
+  const grid = document.getElementById("mediaGalleryGrid");
+  if (!grid) return;
+
+  const filtered = mediaGalleryItems.filter((item) =>
+    currentMediaFilter === "all" ? true : item.type === currentMediaFilter
+  );
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;">এই বিভাগে কোনো ছবি বা ভিডিও নেই।</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((item) => {
+      const safeUrl = isSafeHttpsUrl(item.url) ? item.url : MONOGRAM_IMG_URL;
+      const ytId = item.type === "video" ? temple5250ExtractYouTubeId(safeUrl) : "";
+      let mediaHtml = "";
+
+      if (item.type === "video") {
+        if (ytId) {
+          mediaHtml = `<iframe src="https://www.youtube.com/embed/${ytId}" title="${escapeHtml(item.title)}" style="width:100%; height:190px; border:0; border-radius:10px;" allowfullscreen loading="lazy"></iframe>`;
+        } else if (safeUrl.toLowerCase().endsWith(".mp4")) {
+          mediaHtml = `<video src="${safeUrl}" controls style="width:100%; height:190px; border-radius:10px; background:#000;"></video>`;
+        } else {
+          mediaHtml = `
+            <div style="height:190px; background:#fff7ed; border:1px dashed #d97706; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; text-align:center;">
+              <div style="font-size:2rem;">🎥</div>
+              <div style="font-size:0.86rem; font-weight:700; color:#5d190b; margin:6px 0;">ভিডিও লিংক</div>
+              <a href="${safeUrl}" target="_blank" rel="noopener" class="nav-btn" style="text-decoration:none; font-size:0.82rem;">▶ ভিডিও দেখুন</a>
+            </div>
+          `;
+        }
+      } else {
+        mediaHtml = `<img src="${safeUrl}" alt="${escapeHtml(item.title)}" onerror="this.src='${MONOGRAM_IMG_URL}';" style="width:100%; height:190px; object-fit:cover; border-radius:10px;" loading="lazy" />`;
+      }
 
       return `
+        <div class="cert-card">
+          <div>
+            ${mediaHtml}
+            <div class="cert-title" style="margin-top:10px;">${escapeHtml(item.title)}</div>
+            <div class="cert-meta" style="margin-top:4px;">📅 ${escapeHtml(item.date || "মন্দির গ্যালারি")}</div>
+          </div>
+          <span class="badge-tag">${item.type === "video" ? "🎥 ভিডিও" : "📸 ছবি"}</span>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function filterMediaGallery(type) {
+  currentMediaFilter = type;
+  renderMediaGallery();
+}
+
+document.getElementById("addMediaForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!isAdminUnlocked) {
+    alert("🔒 শুধুমাত্র অ্যাডমিন গ্যালারিতে নতুন ছবি বা ভিডিও যুক্ত করতে পারবেন! (পিন: JSB-ADMIN-2026)");
+    return;
+  }
+  const title = sanitizePlainText(document.getElementById("mediaTitle").value, 150);
+  const type = document.getElementById("mediaType").value === "video" ? "video" : "photo";
+  const url = sanitizePlainText(document.getElementById("mediaUrl").value, 500);
+  const date = sanitizePlainText(document.getElementById("mediaDate").value || "মন্দির অনুষ্ঠান", 80);
+
+  if (!title || !isSafeHttpsUrl(url)) {
+    alert("⚠️ অনুগ্রহ করে শিরোনাম এবং বৈধ https:// লিংক দিন।");
+    return;
+  }
+
+  mediaGalleryItems.unshift({
+    id: "m-" + Date.now(),
+    type,
+    title,
+    url,
+    date
+  });
+  await saveOfflineData("sebangan_media_gallery_v1", mediaGalleryItems);
+  renderMediaGallery();
+  e.target.reset();
+  alert("✓ নতুন ছবি/ভিডিও গ্যালারিতে যুক্ত হয়েছে!");
+});
+
+const DEFAULT_COMMENTS = [
+  {
+    id: "c-1",
+    name: "ভক্তবৃন্দ",
+    address: "সেনবাগ, নোয়াখালী",
+    text: "হরে কৃষ্ণ! শ্রী শ্রী জগন্নাথ সেবাঙ্গনের নিত্য সেবা ও ভক্তিমূলক উদ্যোগ সর্বদা কল্যাণময় হোক।",
+    time: "১৩৮০ বঙ্গাব্দ থেকে"
+  }
+];
+
+let visitorComments = [...DEFAULT_COMMENTS];
+
+function renderCommentsFeed() {
+  const listEl = document.getElementById("commentsFeedList");
+  if (!listEl) return;
+
+  if (!visitorComments.length) {
+    listEl.innerHTML = `<div style="padding:12px; background:#fffaf0; border-radius:10px;">এখনো কোনো মন্তব্য নেই।</div>`;
+    return;
+  }
+
+  listEl.innerHTML = visitorComments
+    .map(
+      (c) => `
+        <div style="background:#fffaf0; border:1px solid #ead7c3; border-radius:12px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <strong style="color:#5d190b;">🙏 ${escapeHtml(c.name)}</strong>
+            <span style="font-size:0.78rem; color:#6b5349;">${escapeHtml(c.address || "")} • ${escapeHtml(c.time || "")}</span>
+          </div>
+          <div style="font-size:0.92rem; color:#291711;">${escapeHtml(c.text)}</div>
+        </div>
+      `
+    )
+    .join("");
+}
+
+document.getElementById("visitorCommentForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = sanitizePlainText(document.getElementById("commenterName").value, 100);
+  const address = sanitizePlainText(document.getElementById("commenterAddress").value, 120);
+  const text = sanitizePlainText(document.getElementById("commentText").value, 600);
+
+  if (!name || !text) {
+    alert("⚠️ অনুগ্রহ করে আপনার নাম ও মন্তব্য লিখুন।");
+    return;
+  }
+
+  visitorComments.unshift({
+    id: "c-" + Date.now(),
+    name,
+    address: address || "ভক্ত সমাজ",
+    text,
+    time: new Date().toLocaleDateString("bn-BD")
+  });
+  await saveOfflineData("sebangan_comments_v1", visitorComments);
+  renderCommentsFeed();
+  e.target.reset();
+  alert("✓ আপনার মন্তব্য প্রকাশ করা হয়েছে!");
+});
+
+const COMMITTEE_GROUPS = {
+  Executive: [
+    { serial: "০১", name: "শ্রীযুক্ত বাবু কৃষ্ণ গোপাল সাহা", role: "সভাপতি", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801717300520", whatsapp: "8801717300520" },
+    { serial: "০২", name: "শ্রীযুক্ত বাবু শংকর মজুমদার", role: "সাধারণ সম্পাদক", address: "সেনবাগ, নোয়াখালী", phone: "+8801836188118", whatsapp: "8801836188118" },
+    { serial: "০৩", name: "দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস", role: "ডিজিটাল ও তথ্য সমন্বয়ক", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" },
+    { serial: "০৪", name: "পরিচালনা পর্ষদ সদস্য (তালিকা সিংক হবে)", role: "কার্যনির্বাহী সদস্য", address: "সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" },
+    { serial: "০৫", name: "পরিচালনা পর্ষদ সদস্য (৭১ সদস্য শিট সিংক)", role: "কার্যনির্বাহী সদস্য", address: "নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" }
+  ],
+  Advisory: [
+    { serial: "০১", name: "মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ", role: "প্রধান উপদেষ্টা", address: "কেশীঘাট, শ্রীধাম বৃন্দাবন", phone: "+8801711369035", whatsapp: "8801711369035" },
+    { serial: "০২", name: "উপদেষ্টা মন্ডলী সদস্য (২১ সদস্য শিট সিংক)", role: "সম্মানিত উপদেষ্টা", address: "নোয়াখালী ও চট্টগ্রাম", phone: "+8801711369035", whatsapp: "8801711369035" }
+  ],
+  Patron: [
+    { serial: "০১", name: "নিত্যধামগতস্য শ্রীযুক্ত ননী গোপাল সাহা (স্মৃতিতে)", role: "ভূমিদাতা ও পৃষ্ঠপোষক", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" },
+    { serial: "০২", name: "নিত্যধামগতস্য শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা (স্মৃতিতে)", role: "ভূমিদাতা ও পৃষ্ঠপোষক", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" },
+    { serial: "০৩", name: "শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা", role: "ভূমিদাতা ও পৃষ্ঠপোষক", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" },
+    { serial: "০৪", name: "শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা", role: "ভূমিদাতা ও পৃষ্ঠপোষক", address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", phone: "+8801711369035", whatsapp: "8801711369035" }
+  ]
+};
+
+let activeCommitteeGroup = "Executive";
+
+function renderCommittee71(filterText = "") {
+  const tbody = document.getElementById("committee71Body");
+  if (!tbody) return;
+
+  const q = String(filterText || "").trim().toLowerCase();
+  const rows = COMMITTEE_GROUPS[activeCommitteeGroup] || [];
+
+  const filtered = rows.filter((m) => {
+    if (!q) return true;
+    return (
+      String(m.serial || "").toLowerCase().includes(q) ||
+      String(m.name || "").toLowerCase().includes(q) ||
+      String(m.role || "").toLowerCase().includes(q) ||
+      String(m.address || "").toLowerCase().includes(q) ||
+      String(m.phone || "").toLowerCase().includes(q)
+    );
+  });
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:16px;">কোনো সদস্য খুঁজে পাওয়া যায়নি।</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered
+    .map((m) => {
+      const cleanPhone = String(m.phone || "+8801711369035").trim();
+      const waDigits = normalizePhoneForWa(m.whatsapp || cleanPhone) || "8801711369035";
+      return `
         <tr>
-          <td><strong>${escapeHtml(m.serial || toBnNumber(idx + 1))}</strong></td>
-          <td><strong>${escapeHtml(m.name)}</strong></td>
-          <td>${escapeHtml(m.role)}</td>
+          <td><strong>${escapeHtml(m.serial || "-")}</strong></td>
+          <td><strong>${escapeHtml(m.name || "")}</strong></td>
+          <td>${escapeHtml(m.role || "সদস্য")}</td>
           <td>${escapeHtml(m.address || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী")}</td>
           <td style="text-align:center;">
-            <span class="member-phone-display">📱 ${displayPhone}</span>
-            <a href="tel:${escapeHtml(cleanPhone || "+8801711369035")}" class="member-contact-btn member-call-btn">📞 কল</a>
-            <a href="https://wa.me/${escapeHtml(waHrefDigits)}" target="_blank" rel="noopener" class="member-contact-btn member-wa-btn">💬 WA</a>
+            <span class="member-phone-display">📱 ${escapeHtml(cleanPhone)}</span>
+            <a href="tel:${escapeHtml(cleanPhone)}" class="member-contact-btn member-call-btn">📞 কল</a>
+            <a href="https://wa.me/${waDigits}" target="_blank" rel="noopener" class="member-contact-btn member-wa-btn">💬 WhatsApp</a>
           </td>
         </tr>
       `;
@@ -6211,221 +5505,142 @@ function renderCommitteeDirectory() {
 }
 
 function selectCommitteeTab(groupKey, btnEl) {
-  if (!COMMITTEE_GROUP_META[groupKey]) return;
   activeCommitteeGroup = groupKey;
   document.querySelectorAll("[data-comm-tab]").forEach((b) => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
-  renderCommitteeDirectory();
+
+  const heading = document.getElementById("committeeDirectoryHeading");
+  if (heading) {
+    if (groupKey === "Executive") {
+      heading.textContent = "📋 ৭১ সদস্য বিশিষ্ট পরিচালনা পর্ষদের সম্পূর্ণ তালিকা";
+    } else if (groupKey === "Advisory") {
+      heading.textContent = "🙏 ২১ সদস্য বিশিষ্ট উপদেষ্টা মন্ডলীর তালিকা";
+    } else {
+      heading.textContent = "🌸 ১১ সদস্য বিশিষ্ট পৃষ্ঠপোষক মন্ডলীর তালিকা";
+    }
+  }
+
+  renderCommittee71(document.getElementById("committeeSearchInput")?.value || "");
 }
 
 async function fetchCommitteeDirectoryFromSheet() {
   const statusEl = document.getElementById("committeeSheetSyncStatus");
+  if (statusEl) statusEl.textContent = "🔄 সদস্য শিট সিংক হচ্ছে...";
 
-  const savedCustom = await loadOfflineData("sebangan_committee_custom_v1");
-  if (savedCustom && typeof savedCustom === "object") {
-    customCommitteeMembers = {
-      Executive: Array.isArray(savedCustom.Executive) ? savedCustom.Executive : [],
-      Advisory: Array.isArray(savedCustom.Advisory) ? savedCustom.Advisory : [],
-      Patron: Array.isArray(savedCustom.Patron) ? savedCustom.Patron : []
-    };
+  const cached = await loadOfflineData("sebangan_committee_groups_v1");
+  if (cached && typeof cached === "object") {
+    Object.keys(COMMITTEE_GROUPS).forEach((k) => {
+      if (Array.isArray(cached[k]) && cached[k].length) {
+        COMMITTEE_GROUPS[k] = cached[k];
+      }
+    });
+    renderCommittee71(document.getElementById("committeeSearchInput")?.value || "");
   }
 
-  const cachedSheet = await loadOfflineData("sebangan_committee_sheet_v1");
-  if (cachedSheet && typeof cachedSheet === "object") {
-    sheetCommitteeData = {
-      Executive: Array.isArray(cachedSheet.Executive) ? cachedSheet.Executive : [],
-      Advisory: Array.isArray(cachedSheet.Advisory) ? cachedSheet.Advisory : [],
-      Patron: Array.isArray(cachedSheet.Patron) ? cachedSheet.Patron : []
-    };
-    renderCommitteeDirectory();
-  }
-
-  if (!navigator.onLine) {
-    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড • লোকাল ক্যাশ থেকে সদস্য তালিকা দেখানো হচ্ছে";
-    renderCommitteeDirectory();
+  if (!COMMITTEE_SCRIPT_URL || !navigator.onLine) {
+    if (statusEl) statusEl.textContent = "📦 লোকাল/ক্যাশ সদস্য ডিরেক্টরি সক্রিয়";
     return;
   }
 
   try {
-    const url = `${COMMITTEE_SCRIPT_URL}?action=getCommittee&t=${Date.now()}`;
-    const res = await fetchWithTimeout(url, { cache: "no-store" }, 9000);
-    if (res.ok) {
-      const data = await res.json();
-      const normalized = normalizeCommitteeResponse(data);
-      const totalFetched =
-        normalized.Executive.length + normalized.Advisory.length + normalized.Patron.length;
-      if (totalFetched > 0) {
-        sheetCommitteeData = normalized;
-        await saveOfflineData("sebangan_committee_sheet_v1", normalized);
-        renderCommitteeDirectory();
-        if (statusEl) {
-          statusEl.textContent = `✓ গুগল শিট সিঙ্ক সম্পন্ন (${toBnNumber(totalFetched)} সদস্য • ${new Date().toLocaleTimeString("bn-BD")})`;
-        }
-        return;
-      }
+    const res = await fetchWithTimeout(`${COMMITTEE_SCRIPT_URL}?action=getCommittee`, { cache: "no-store" }, 10000);
+    if (!res.ok) throw new Error("Committee fetch failed");
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.members || data.records || data.data || []);
+
+    if (Array.isArray(list) && list.length) {
+      const grouped = { Executive: [], Advisory: [], Patron: [] };
+      list.forEach((item, idx) => {
+        const gRaw = String(item.group || item.wing || item.category || "Executive").toLowerCase();
+        const targetGroup = gRaw.includes("advis") || gRaw.includes("উপদেষ্টা")
+          ? "Advisory"
+          : (gRaw.includes("patron") || gRaw.includes("পৃষ্ঠপোষক") ? "Patron" : "Executive");
+
+        grouped[targetGroup].push({
+          serial: item.serial || item.sl || toBnNumber(grouped[targetGroup].length + 1),
+          name: item.name || item.memberName || `সদস্য ${idx + 1}`,
+          role: item.role || item.designation || "সদস্য",
+          address: item.address || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
+          phone: item.phone || item.mobile || "+8801711369035",
+          whatsapp: item.whatsapp || item.phone || "8801711369035"
+        });
+      });
+
+      Object.keys(COMMITTEE_GROUPS).forEach((k) => {
+        if (grouped[k].length) COMMITTEE_GROUPS[k] = grouped[k];
+      });
+      await saveOfflineData("sebangan_committee_groups_v1", COMMITTEE_GROUPS);
+      renderCommittee71(document.getElementById("committeeSearchInput")?.value || "");
     }
-  } catch (_) {}
 
-  renderCommitteeDirectory();
-  if (statusEl) {
-    statusEl.textContent = "✓ সদস্য ডিরেক্টরি সক্রিয় • ১০৩ সদস্য কাঠামো প্রস্তুত";
+    if (statusEl) {
+      statusEl.textContent = `✓ সদস্য শিট সিংক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")})`;
+    }
+  } catch (_) {
+    if (statusEl) {
+      statusEl.textContent = "📦 সংরক্ষিত সদস্য ডিরেক্টরি সক্রিয়";
+    }
   }
 }
 
-function initCommitteeModule() {
-  initAdminSecurityControl();
-  document.getElementById("committeeSearchInput")?.addEventListener("input", renderCommitteeDirectory);
-  fetchCommitteeDirectoryFromSheet();
+document.getElementById("committeeSearchInput")?.addEventListener("input", (e) => {
+  renderCommittee71(e.target.value);
+});
+
+let allAccountEntries = [];
+let activeFestivalTab = "__ALL__";
+
+function parseAmountNum(val) {
+  const cleaned = String(val ?? "").replace(/[^\d.-]/g, "");
+  const num = parseFloat(cleaned);
+  return isNaN(num) ? 0 : num;
 }
 
-let activeFestivalAccountTab = "__ALL__";
-let templeAccountEntries = [
-  {
-    date: "2026-12-01",
-    year: "2026",
-    festival: "নিত্য সেবা তহবিল",
-    type: "Income",
-    category: "নিত্য ভোগ ও প্রসাদ অনুদান",
-    description: "দৈনিক ভোগ ও সেবা অনুদান",
-    voucher: "VCH-101",
-    amount: 25000
-  },
-  {
-    date: "2026-12-02",
-    year: "2026",
-    festival: "নিত্য সেবা তহবিল",
-    type: "Expense",
-    category: "ভোগ সামগ্রী ও পূজা উপকরণ",
-    description: "চাল, ডাল, ফল, ফুল ও পূজা সামগ্রী ক্রয়",
-    voucher: "VCH-102",
-    amount: 14500
-  }
-];
-
-function formatMoneyBdt(num) {
-  const n = Number(num) || 0;
-  return `৳${toBnNumber(n.toLocaleString("en-IN"))}`;
-}
-
-function normalizeAccountEntry(item) {
-  if (!item || typeof item !== "object") return null;
-  const date = sanitizePlainText(item.date || item.Date || item.তারিখ || "", 30);
-  const year = sanitizePlainText(item.year || item.Year || item.বছর || date.slice(0, 4) || "2026", 12);
-  const festival = sanitizePlainText(item.festival || item.Festival || item.fund || item.Fund || item.উৎসব || "সাধারণ মন্দির তহবিল", 120);
-  const rawType = String(item.type || item.Type || item.ধরণ || "").toLowerCase();
-  const isExpense =
-    rawType.includes("exp") ||
-    rawType.includes("ব্যয়") ||
-    rawType.includes("debit") ||
-    rawType.includes("খরচ");
-  const type = isExpense ? "Expense" : "Income";
-  const category = sanitizePlainText(item.category || item.Category || item.খাত || (type === "Income" ? "সাধারণ অনুদান" : "সাধারণ ব্যয়"), 120);
-  const description = sanitizePlainText(item.description || item.Description || item.particulars || item.বিবরণ || "", 240);
-  const voucher = sanitizePlainText(item.voucher || item.Voucher || item.receipt || item.ভাউচার || "", 60);
-  const rawAmt = String(item.amount ?? item.Amount ?? item.পরিমাণ ?? item.টাকা ?? "0").replace(/[^0-9.-]/g, "");
-  const amount = Math.abs(parseFloat(rawAmt) || 0);
-  if (!amount && !description && !category) return null;
-  return { date, year, festival, type, category, description, voucher, amount };
-}
-
-function normalizeAccountsResponse(data) {
-  const list = [];
-  if (!data) return list;
-
-  const candidates = Array.isArray(data)
-    ? data
-    : Array.isArray(data.entries)
-    ? data.entries
-    : Array.isArray(data.rows)
-    ? data.rows
-    : Array.isArray(data.accounts)
-    ? data.accounts
-    : Array.isArray(data.data)
-    ? data.data
-    : [];
-
-  candidates.forEach((item) => {
-    const norm = normalizeAccountEntry(item);
-    if (norm) list.push(norm);
-  });
-
-  return list;
-}
-
-function renderTempleAccounts() {
-  const tabsWrap = document.getElementById("festivalAccountTabs");
-  const incHeading = document.getElementById("incomeCategoryHeading");
-  const expHeading = document.getElementById("expenseCategoryHeading");
-  const incBody = document.getElementById("incomeCategoryBody");
-  const expBody = document.getElementById("expenseCategoryBody");
-  const ledgerBody = document.getElementById("ledgerEntriesBody");
-  const totIncEl = document.getElementById("accTotalIncome");
-  const totExpEl = document.getElementById("accTotalExpense");
-  const netBalEl = document.getElementById("accNetBalance");
-
-  if (!incBody || !expBody || !ledgerBody) return;
-
-  const festivals = Array.from(new Set(templeAccountEntries.map((e) => e.festival).filter(Boolean)));
-  if (activeFestivalAccountTab !== "__ALL__" && !festivals.includes(activeFestivalAccountTab)) {
-    activeFestivalAccountTab = "__ALL__";
-  }
-
-  if (tabsWrap) {
-    const allBtnHtml = `<button type="button" class="comm-tab-btn ${activeFestivalAccountTab === "__ALL__" ? "active" : ""}" data-fest-tab="__ALL__" onclick="selectFestivalAccountTab('__ALL__', this)">🏛️ সর্বমোট মন্দির (সব খাত)</button>`;
-    const festBtnsHtml = festivals
-      .map(
-        (f) =>
-          `<button type="button" class="comm-tab-btn ${activeFestivalAccountTab === f ? "active" : ""}" data-fest-tab="${escapeHtml(f)}" onclick="selectFestivalAccountTab('${escapeHtml(f)}', this)">🪔 ${escapeHtml(f)}</button>`
-      )
-      .join("");
-    tabsWrap.innerHTML = allBtnHtml + festBtnsHtml;
-  }
-
-  const filtered =
-    activeFestivalAccountTab === "__ALL__"
-      ? templeAccountEntries
-      : templeAccountEntries.filter((e) => e.festival === activeFestivalAccountTab);
-
-  const scopeLabel = activeFestivalAccountTab === "__ALL__" ? "সর্বমোট মন্দির" : activeFestivalAccountTab;
-  if (incHeading) incHeading.textContent = `💚 আয়ের খাত ভিত্তিক হিসাব (${scopeLabel})`;
-  if (expHeading) expHeading.textContent = `❤️ ব্যয়ের খাত ভিত্তিক হিসাব (${scopeLabel})`;
+function renderAccountsDashboard() {
+  const filteredEntries =
+    activeFestivalTab === "__ALL__"
+      ? allAccountEntries
+      : allAccountEntries.filter((e) => e.festival === activeFestivalTab);
 
   let totalIncome = 0;
   let totalExpense = 0;
-  const incomeMap = {};
-  const expenseMap = {};
+  const incomeByCat = {};
+  const expenseByCat = {};
 
-  filtered.forEach((row) => {
-    const amt = Number(row.amount) || 0;
-    if (row.type === "Expense") {
+  filteredEntries.forEach((entry) => {
+    const amt = Math.abs(parseAmountNum(entry.amount));
+    const cat = entry.category || "সাধারণ খাত";
+    const t = String(entry.type || "").toLowerCase();
+
+    if (t.includes("expense") || t.includes("ব্যয়") || t.includes("খরচ") || t.includes("debit")) {
       totalExpense += amt;
-      expenseMap[row.category] = (expenseMap[row.category] || 0) + amt;
+      expenseByCat[cat] = (expenseByCat[cat] || 0) + amt;
     } else {
       totalIncome += amt;
-      incomeMap[row.category] = (incomeMap[row.category] || 0) + amt;
+      incomeByCat[cat] = (incomeByCat[cat] || 0) + amt;
     }
   });
 
-  const netBalance = totalIncome - totalExpense;
-  if (totIncEl) totIncEl.textContent = formatMoneyBdt(totalIncome);
-  if (totExpEl) totExpEl.textContent = formatMoneyBdt(totalExpense);
-  if (netBalEl) {
-    netBalEl.textContent = `${netBalance < 0 ? "-" : ""}${formatMoneyBdt(Math.abs(netBalance))}`;
-    netBalEl.style.color = netBalance < 0 ? "#b91c1c" : "#15803d";
-  }
+  const netBal = totalIncome - totalExpense;
+  document.getElementById("accTotalIncome").textContent = `৳${toBnNumber(totalIncome.toLocaleString("en-IN"))}`;
+  document.getElementById("accTotalExpense").textContent = `৳${toBnNumber(totalExpense.toLocaleString("en-IN"))}`;
+  document.getElementById("accNetBalance").textContent = `৳${toBnNumber(netBal.toLocaleString("en-IN"))}`;
 
-  const buildCatRows = (catObj, totalSum, emptyText) => {
-    const entries = Object.entries(catObj).sort((a, b) => b[1] - a[1]);
+  const renderCatTable = (bodyId, mapObj, totalVal, emptyText) => {
+    const bodyEl = document.getElementById(bodyId);
+    if (!bodyEl) return;
+    const entries = Object.entries(mapObj).sort((a, b) => b[1] - a[1]);
     if (!entries.length) {
-      return `<tr><td colspan="3" style="text-align:center;padding:14px;color:#6b5349;">${emptyText}</td></tr>`;
+      bodyEl.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:14px;">${emptyText}</td></tr>`;
+      return;
     }
-    return entries
-      .map(([catName, amt]) => {
-        const pct = totalSum > 0 ? ((amt / totalSum) * 100).toFixed(1) : "0.0";
+    bodyEl.innerHTML = entries
+      .map(([cat, val]) => {
+        const pct = totalVal > 0 ? ((val / totalVal) * 100).toFixed(1) : "0.0";
         return `
           <tr>
-            <td><strong>${escapeHtml(catName)}</strong></td>
-            <td style="text-align:right;font-weight:700;">${formatMoneyBdt(amt)}</td>
+            <td><strong>${escapeHtml(cat)}</strong></td>
+            <td style="text-align:right;">৳${toBnNumber(val.toLocaleString("en-IN"))}</td>
             <td style="text-align:right;">${toBnNumber(pct)}%</td>
           </tr>
         `;
@@ -6433,195 +5648,281 @@ function renderTempleAccounts() {
       .join("");
   };
 
-  incBody.innerHTML = buildCatRows(incomeMap, totalIncome, "এই খাতে কোনো আয়ের এন্ট্রি নেই।");
-  expBody.innerHTML = buildCatRows(expenseMap, totalExpense, "এই খাতে কোনো ব্যয়ের এন্ট্রি নেই।");
+  renderCatTable("incomeCategoryBody", incomeByCat, totalIncome, "কোনো আয়ের খাত পাওয়া যায়নি");
+  renderCatTable("expenseCategoryBody", expenseByCat, totalExpense, "কোনো ব্যয়ের খাত পাওয়া যায়নি");
 
-  if (!filtered.length) {
-    ledgerBody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:14px;color:#6b5349;">কোনো লেজার এন্ট্রি পাওয়া যায়নি।</td></tr>`;
-  } else {
-    ledgerBody.innerHTML = filtered
-      .map((r) => {
-        const isExp = r.type === "Expense";
-        return `
-          <tr>
-            <td>${escapeHtml(r.date || "—")}</td>
-            <td>${escapeHtml(r.festival || "—")}</td>
-            <td><span style="font-weight:700;color:${isExp ? "#b91c1c" : "#15803d"};">${isExp ? "ব্যয়" : "আয়"}</span></td>
-            <td><strong>${escapeHtml(r.category || "—")}</strong></td>
-            <td>${escapeHtml(r.description || "—")}</td>
-            <td>${escapeHtml(r.voucher || "—")}</td>
-            <td style="text-align:right;font-weight:700;color:${isExp ? "#b91c1c" : "#15803d"};">${formatMoneyBdt(r.amount)}</td>
-          </tr>
-        `;
-      })
-      .join("");
+  const ledgerBody = document.getElementById("ledgerEntriesBody");
+  if (ledgerBody) {
+    if (!filteredEntries.length) {
+      ledgerBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:14px;">এই ফিল্টারে কোনো লেজার এন্ট্রি নেই।</td></tr>`;
+    } else {
+      ledgerBody.innerHTML = filteredEntries
+        .slice(0, 100)
+        .map((en) => {
+          const amt = parseAmountNum(en.amount);
+          return `
+            <tr>
+              <td>${escapeHtml(en.date || "-")}</td>
+              <td>${escapeHtml(en.festival || "সাধারণ তহবিল")}</td>
+              <td>${escapeHtml(en.type || "আয়")}</td>
+              <td>${escapeHtml(en.category || "-")}</td>
+              <td>${escapeHtml(en.description || "-")}</td>
+              <td>${escapeHtml(en.voucher || "-")}</td>
+              <td style="text-align:right; font-weight:700;">৳${toBnNumber(amt.toLocaleString("en-IN"))}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
   }
 }
 
-function selectFestivalAccountTab(tabKey, btnEl) {
-  activeFestivalAccountTab = tabKey;
+function buildFestivalAccountTabs() {
+  const tabsWrap = document.getElementById("festivalAccountTabs");
+  if (!tabsWrap) return;
+
+  const festivals = Array.from(
+    new Set(allAccountEntries.map((e) => e.festival).filter(Boolean))
+  );
+
+  tabsWrap.innerHTML =
+    `<button type="button" class="comm-tab-btn ${activeFestivalTab === "__ALL__" ? "active" : ""}" data-fest-tab="__ALL__" onclick="selectFestivalAccountTab('__ALL__', this)">🏛️ সর্বমোট মন্দির (সব খাত)</button>` +
+    festivals
+      .map(
+        (f) =>
+          `<button type="button" class="comm-tab-btn ${activeFestivalTab === f ? "active" : ""}" data-fest-tab="${escapeHtml(f)}" onclick="selectFestivalAccountTab('${escapeHtml(f)}', this)">🪔 ${escapeHtml(f)}</button>`
+      )
+      .join("");
+}
+
+function selectFestivalAccountTab(festKey, btnEl) {
+  activeFestivalTab = festKey;
   document.querySelectorAll("[data-fest-tab]").forEach((b) => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
-  renderTempleAccounts();
+  renderAccountsDashboard();
 }
 
 async function fetchTempleAccountsFromSheet() {
   const statusEl = document.getElementById("accountsSheetSyncStatus");
-  const cached = await loadOfflineData("sebangan_accounts_v1");
-  if (Array.isArray(cached) && cached.length > 0) {
-    templeAccountEntries = cached;
-    renderTempleAccounts();
+  if (statusEl) statusEl.textContent = "🔄 আয়-ব্যয় শিট সিংক হচ্ছে...";
+
+  const cached = await loadOfflineData("sebangan_accounts_cache_v1");
+  if (Array.isArray(cached) && cached.length) {
+    allAccountEntries = cached;
+    buildFestivalAccountTabs();
+    renderAccountsDashboard();
   }
 
-  if (!navigator.onLine) {
-    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড • লোকাল ক্যাশ থেকে আয়-ব্যয় হিসাব দেখানো হচ্ছে";
-    renderTempleAccounts();
+  if (!ACCOUNTS_SCRIPT_URL || !navigator.onLine) {
+    if (statusEl) statusEl.textContent = "📦 সংরক্ষিত আয়-ব্যয় হিসাব সক্রিয়";
+    renderAccountsDashboard();
     return;
   }
 
   try {
-    const url = `${ACCOUNTS_SCRIPT_URL}?action=getAccounts&t=${Date.now()}`;
-    const res = await fetchWithTimeout(url, { cache: "no-store" }, 9000);
-    if (res.ok) {
-      const data = await res.json();
-      const parsed = normalizeAccountsResponse(data);
-      if (parsed.length > 0) {
-        templeAccountEntries = parsed;
-        await saveOfflineData("sebangan_accounts_v1", parsed);
-        renderTempleAccounts();
-        if (statusEl) {
-          statusEl.textContent = `✓ আয়-ব্যয় শিট সিঙ্ক সম্পন্ন (${toBnNumber(parsed.length)} এন্ট্রি • ${new Date().toLocaleTimeString("bn-BD")})`;
-        }
-        return;
-      }
-    }
-  } catch (_) {}
+    const res = await fetchWithTimeout(`${ACCOUNTS_SCRIPT_URL}?action=getAccounts`, { cache: "no-store" }, 10000);
+    if (!res.ok) throw new Error("Accounts fetch failed");
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.entries || data.records || data.data || []);
 
-  renderTempleAccounts();
-  if (statusEl) {
-    statusEl.textContent = "✓ আয়-ব্যয় হিসাব সক্রিয় • খাত ভিত্তিক লেজার প্রস্তুত";
+    if (Array.isArray(list) && list.length) {
+      allAccountEntries = list.map((row) => ({
+        date: row.date || row.entryDate || "-",
+        festival: row.festival || row.event || row.fund || "সাধারণ তহবিল",
+        type: row.type || row.flow || "Income",
+        category: row.category || row.head || "সাধারণ খাত",
+        description: row.description || row.note || row.particulars || "",
+        voucher: row.voucher || row.ref || "",
+        amount: row.amount || 0
+      }));
+      await saveOfflineData("sebangan_accounts_cache_v1", allAccountEntries);
+      buildFestivalAccountTabs();
+      renderAccountsDashboard();
+    } else {
+      renderAccountsDashboard();
+    }
+
+    if (statusEl) {
+      statusEl.textContent = `✓ আয়-ব্যয় শিট সিংক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")})`;
+    }
+  } catch (_) {
+    renderAccountsDashboard();
+    if (statusEl) {
+      statusEl.textContent = "📦 অফলাইন/সংরক্ষিত আয়-ব্যয় হিসাব সক্রিয়";
+    }
   }
 }
 
-function initTempleAccountsModule() {
-  renderTempleAccounts();
-  fetchTempleAccountsFromSheet();
+function renderBanglaQrDigitalRef() {
+  const container = document.getElementById("banglaQrDigitalRefContainer");
+  if (!container) return;
+  container.innerHTML = "";
+  const refPayload = `BANGLA QR | Merchant: ${BANGLA_QR_INFO.merchantName} | Mobile: ${BANGLA_QR_INFO.mobile} | Portal: ${PORTAL_URL}`;
+  container.appendChild(createQrCodeElement(refPayload, 84));
 }
 
-function buildDonationReceiptMessage(don) {
-  const verifyUrl = buildVerifyUrl(don.receiptId, "donation");
-  return [
-    "🕉️ *শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ*",
-    "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী | স্থাপিত: ১৩৮০ বঙ্গাব্দ",
-    "--------------------------------------------------",
-    "🧾 *ডিজিটাল অনুদান রসিদ (Donation Receipt)*",
-    `🆔 *রসিদ নম্বর:* ${don.receiptId}`,
-    `👤 *দাতার নাম:* ${don.donorName}`,
-    `📞 *মোবাইল:* ${don.donorPhone}`,
-    `🎯 *অনুদানের খাত:* ${don.purpose}`,
-    `💰 *পরিমাণ:* ৳${don.amount} BDT`,
-    `💳 *পেমেন্ট মাধ্যম:* ${don.paymentMethod}`,
-    `🔢 *ট্রানজেকশন আইডি (TrxID):* ${don.transactionId}`,
-    don.address ? `🏠 *ঠিকানা / মন্তব্য:* ${don.address}` : "",
-    "--------------------------------------------------",
-    `🌐 *অফিশিয়াল পোর্টাল:* ${PORTAL_URL}`,
-    `🔍 *রসিদ যাচাই লিংক:* ${verifyUrl}`,
-    "আপনার মহৎ দানের জন্য অশেষ ধন্যবাদ ও আশীর্বাদ। হরে কৃষ্ণ!"
+document.getElementById("donationForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById("submitDonationBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ অনুদান তথ্য পাঠানো হচ্ছে...";
+
+  const donorName = sanitizePlainText(document.getElementById("donorName").value, 120);
+  const donorPhone = sanitizePlainText(document.getElementById("donorPhone").value, 30);
+  const purpose = sanitizePlainText(document.getElementById("donationPurpose").value, 120);
+  const amount = sanitizePlainText(document.getElementById("donationAmount").value, 20);
+  const paymentMethod = sanitizePlainText(document.getElementById("paymentMethod").value, 100);
+  const trxId = sanitizePlainText(document.getElementById("transactionId").value, 80);
+  const address = sanitizePlainText(document.getElementById("donorAddress").value, 180);
+
+  if (!donorName || !donorPhone || !purpose || !amount || !paymentMethod || !trxId) {
+    alert("⚠️ অনুগ্রহ করে সব প্রয়োজনীয় ঘর পূরণ করুন।");
+    btn.disabled = false;
+    btn.textContent = "💝 অনুদান তথ্য জমা দিন";
+    return;
+  }
+
+  const receiptId = `DON-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`;
+  const payload = {
+    action: "createDonation",
+    receiptId,
+    donorName,
+    donorPhone,
+    purpose,
+    amount,
+    paymentMethod,
+    trxId,
+    address,
+    banglaQrMerchant: BANGLA_QR_INFO.merchantName,
+    banglaQrMobile: BANGLA_QR_INFO.mobile,
+    portalUrl: PORTAL_URL,
+    submittedAt: new Date().toISOString()
+  };
+
+  const pendingDonations = (await loadOfflineData("sebangan_pending_donations_v1")) || [];
+  pendingDonations.unshift(payload);
+  await saveOfflineData("sebangan_pending_donations_v1", pendingDonations);
+
+  if (navigator.onLine && DONATION_INVOICE_SCRIPT_URL) {
+    try {
+      await fetch(DONATION_INVOICE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    } catch (_) {}
+  }
+
+  const verifyUrl = `${PORTAL_URL}/?receipt=${encodeURIComponent(receiptId)}&trx=${encodeURIComponent(trxId)}`;
+  const receiptText = [
+    "🕉️ *শ্রী শ্রী জগন্নাথ সেবাঙ্গন — ডিজিটাল অনুদান রসিদ*",
+    `🧾 *রসিদ নম্বর:* ${receiptId}`,
+    `🙏 *দাতার নাম:* ${donorName}`,
+    `📞 *মোবাইল:* ${donorPhone}`,
+    `🎯 *অনুদানের খাত:* ${purpose}`,
+    `💰 *পরিমাণ:* ৳${amount}`,
+    `💳 *মাধ্যম:* ${paymentMethod}`,
+    `🔢 *TrxID:* ${trxId}`,
+    address ? `🏠 *ঠিকানা / মন্তব্য:* ${address}` : "",
+    `📲 Bangla QR Merchant: ${BANGLA_QR_INFO.merchantName} (${BANGLA_QR_INFO.mobile})`,
+    `🔍 যাচাই লিংক: ${verifyUrl}`,
+    `🌐 পোর্টাল: ${PORTAL_URL}`,
+    "হরে কৃষ্ণ! রাধে রাধে।"
   ]
     .filter(Boolean)
     .join("\n");
-}
 
-function initDonationModule() {
-  const qrRefPayload = `BANGLA QR | Merchant: ${BANGLA_QR_INFO.merchantName} | Mobile: ${BANGLA_QR_INFO.mobile} | Portal: ${PORTAL_URL}`;
-  renderQrMatrixIntoElement("banglaQrDigitalRefContainer", qrRefPayload, 84);
+  document.getElementById("donationReceiptId").textContent = receiptId;
+  document.getElementById("donationVerifyLinkText").textContent = `যাচাই লিংক: ${verifyUrl}`;
+  const donQrBox = document.getElementById("donationReceiptQr");
+  if (donQrBox) {
+    donQrBox.innerHTML = "";
+    donQrBox.appendChild(createQrCodeElement(verifyUrl, 80));
+  }
 
-  const form = document.getElementById("donationForm");
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const submitBtn = document.getElementById("submitDonationBtn");
-    if (submitBtn) submitBtn.disabled = true;
+  const donSeal = document.getElementById("donationVerifiedSealBox");
+  if (donSeal) {
+    donSeal.innerHTML = `
+      <div><strong>🛡️ ডিজিটাল রসিদ সিল ও অনুদান স্বচ্ছতা প্রমাণ:</strong></div>
+      <div>• রসিদ আইডি: <code>${escapeHtml(receiptId)}</code> • TrxID: <code>${escapeHtml(trxId)}</code></div>
+      <div>• যাচাই পোর্টাল: <a href="${PORTAL_URL}" target="_blank" rel="noopener">${PORTAL_URL}</a> • শ্রী শ্রী জগন্নাথ সেবাঙ্গন (স্থাপিত: ১৩৮০ বঙ্গাব্দ)</div>
+    `;
+  }
 
-    const receiptId = "DON-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 900);
-    const donData = {
-      action: "recordDonation",
-      receiptId,
-      donorName: sanitizePlainText(document.getElementById("donorName")?.value, 120),
-      donorPhone: sanitizePlainText(document.getElementById("donorPhone")?.value, 40),
-      purpose: sanitizePlainText(document.getElementById("donationPurpose")?.value, 120),
-      amount: sanitizePlainText(document.getElementById("donationAmount")?.value, 30),
-      paymentMethod: sanitizePlainText(document.getElementById("paymentMethod")?.value, 100),
-      transactionId: sanitizePlainText(document.getElementById("transactionId")?.value, 100),
-      address: sanitizePlainText(document.getElementById("donorAddress")?.value, 240)
-    };
+  document.getElementById("donationReceiptPreview").textContent = receiptText;
 
-    const receiptText = buildDonationReceiptMessage(donData);
-    const verifyUrl = buildVerifyUrl(receiptId, "donation");
+  const waNum = normalizePhoneForWa(donorPhone);
+  document.getElementById("donationWaBtn").href = waNum
+    ? `https://wa.me/${waNum}?text=${encodeURIComponent(receiptText)}`
+    : `https://wa.me/?text=${encodeURIComponent(receiptText)}`;
 
-    const slip = document.getElementById("donationSlip");
-    const idBadge = document.getElementById("donationReceiptId");
-    const preview = document.getElementById("donationReceiptPreview");
-    const verifyLinkEl = document.getElementById("donationVerifyLinkText");
-    const waBtn = document.getElementById("donationWaBtn");
+  document.getElementById("donationSlip").classList.add("show");
+  document.getElementById("donationSlip").scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-    if (idBadge) idBadge.textContent = receiptId;
-    if (verifyLinkEl) verifyLinkEl.textContent = `যাচাই লিংক: ${verifyUrl}`;
-    if (preview) preview.textContent = receiptText;
+  btn.disabled = false;
+  btn.textContent = "💝 অনুদান তথ্য জমা দিন";
+});
 
-    renderQrMatrixIntoElement("donationReceiptQr", verifyUrl, 78);
-    renderVerifiedSealBox("donationVerifiedSealBox", receiptId, "অনুদান রসিদ");
+function initApkSha256Section() {
+  const portalBadge = document.getElementById("portalApkVersionBadge");
+  const panjikaBadge = document.getElementById("panjikaApkVersionBadge");
+  const portalShaEl = document.getElementById("officialPortalApkSha256");
+  const panjikaShaEl = document.getElementById("officialPanjikaApkSha256");
 
-    const cleanPhone = donData.donorPhone.replace(/[^\d]/g, "");
-    const waTarget = cleanPhone ? (cleanPhone.startsWith("88") ? cleanPhone : "88" + cleanPhone) : "";
-    if (waBtn) {
-      waBtn.href = waTarget
-        ? `https://wa.me/${waTarget}?text=${encodeURIComponent(receiptText)}`
-        : `https://wa.me/?text=${encodeURIComponent(receiptText)}`;
+  if (portalBadge) portalBadge.textContent = `ভার্সন: ${OFFICIAL_APK_RELEASES.portal.version}`;
+  if (panjikaBadge) panjikaBadge.textContent = `ভার্সন: ${OFFICIAL_APK_RELEASES.panjika.version}`;
+  if (portalShaEl) portalShaEl.textContent = OFFICIAL_APK_RELEASES.portal.sha256;
+  if (panjikaShaEl) panjikaShaEl.textContent = OFFICIAL_APK_RELEASES.panjika.sha256;
+
+  document.getElementById("verifyApkSha256Btn")?.addEventListener("click", () => {
+    const target = document.getElementById("apkTargetSelect")?.value === "panjika" ? "panjika" : "portal";
+    const userHash = (document.getElementById("userApkSha256Input")?.value || "").trim().toLowerCase();
+    const expectedHash = (OFFICIAL_APK_RELEASES[target]?.sha256 || "").trim().toLowerCase();
+    const resultBox = document.getElementById("apkSha256ResultBox");
+    if (!resultBox) return;
+
+    resultBox.style.display = "block";
+    if (!userHash) {
+      resultBox.style.background = "#fffbeb";
+      resultBox.style.border = "1px solid #f59e0b";
+      resultBox.style.color = "#92400e";
+      resultBox.textContent = "⚠️ অনুগ্রহ করে আপনার APK ফাইলের SHA-256 হ্যাশ লিখুন বা পেস্ট করুন।";
+      return;
     }
 
-    if (slip) {
-      slip.classList.add("show");
-      slip.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (userHash === expectedHash) {
+      resultBox.style.background = "#f0fdf4";
+      resultBox.style.border = "1.5px solid #16a34a";
+      resultBox.style.color = "#14532d";
+      resultBox.textContent = `✅ মিলে গেছে! আপনার ${target.toUpperCase()} APK-এর SHA-256 হ্যাশ অফিশিয়াল রিলিজের সাথে সম্পূর্ণ সঠিক ও নিরাপদ।`;
+    } else {
+      resultBox.style.background = "#fef2f2";
+      resultBox.style.border = "1.5px solid #dc2626";
+      resultBox.style.color = "#991b1b";
+      resultBox.textContent = "❌ সতর্কতা: আপনার দেওয়া SHA-256 হ্যাশ অফিশিয়াল রিলিজের সাথে মিলছে না! অচেনা সোর্সের APK ইনস্টল করবেন না।";
     }
+  });
 
-    const numericAmount = parseFloat(String(donData.amount).replace(/[^0-9.]/g, "")) || 0;
-    if (numericAmount > 0) {
-      templeAccountEntries.unshift({
-        date: new Date().toISOString().slice(0, 10),
-        year: String(new Date().getFullYear()),
-        festival: "অনলাইন ও QR অনুদান তহবিল",
-        type: "Income",
-        category: donData.purpose || "অনলাইন অনুদান",
-        description: `${donData.donorName} (${donData.paymentMethod}) • TrxID: ${donData.transactionId}`,
-        voucher: receiptId,
-        amount: numericAmount
-      });
-      await saveOfflineData("sebangan_accounts_v1", templeAccountEntries);
-      renderTempleAccounts();
+  document.getElementById("copyOfficialShaBtn")?.addEventListener("click", async () => {
+    const target = document.getElementById("apkTargetSelect")?.value === "panjika" ? "panjika" : "portal";
+    const shaVal = OFFICIAL_APK_RELEASES[target]?.sha256 || "";
+    try {
+      await navigator.clipboard.writeText(shaVal);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = shaVal;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
     }
-
-    if (navigator.onLine) {
-      try {
-        const params = new URLSearchParams();
-        Object.entries(donData).forEach(([k, v]) => params.append(k, String(v)));
-        await fetchWithTimeout(
-          DONATION_INVOICE_SCRIPT_URL,
-          {
-            method: "POST",
-            mode: "no-cors",
-            body: params
-          },
-          10000
-        );
-      } catch (_) {}
-    }
-
-    if (submitBtn) submitBtn.disabled = false;
+    alert(`✓ ${target.toUpperCase()} APK-এর আসল SHA-256 হ্যাশ কপি করা হয়েছে!`);
   });
 }
 
-function initContactQrHub() {
-  const qrTargets = [
+function renderContactQrHub() {
+  const qrMap = [
     ["qrcode-website", "https://jagannathsebangan.blogspot.com/?m=1"],
     ["qrcode-map", "https://maps.app.goo.gl/eU7NkVTmxmCYjmuL8"],
     ["qrcode-youtube", "https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared"],
@@ -6633,64 +5934,519 @@ function initContactQrHub() {
     ["qrcode-donation-form", DONATION_FORM_URL]
   ];
 
-  qrTargets.forEach(([elId, url]) => {
-    renderQrMatrixIntoElement(elId, url, 84);
+  qrMap.forEach(([elId, url]) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = "";
+    el.appendChild(createQrCodeElement(url, 88));
   });
 }
 
-function initFloatingQuickDock() {
-  const toggleBtn = document.getElementById("floatingQuickToggle");
-  const menu = document.getElementById("floatingQuickMenu");
-  if (!toggleBtn || !menu) return;
+const TEMPLE_5250_STORAGE_KEY = "temple5250_posts_v1";
+const TEMPLE_5250_LIVE_KEY = "temple5250_live_url_v1";
+let temple5250Posts = [];
 
-  toggleBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    menu.classList.toggle("open");
+function temple5250ReadFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function temple5250RenderLivePlayer(rawUrl) {
+  const player = document.getElementById("temple5250-live-player");
+  if (!player) return;
+  const cleanUrl = sanitizePlainText(rawUrl, 500);
+  if (!cleanUrl || !isSafeHttpsUrl(cleanUrl)) {
+    player.innerHTML = `<span>লাইভ লিংক বসিয়ে "সরাসরি লাইভ চালু করুন" চাপুন</span>`;
+    return;
+  }
+
+  const ytId = temple5250ExtractYouTubeId(cleanUrl);
+  if (ytId) {
+    player.innerHTML = `<iframe width="100%" height="340" src="https://www.youtube.com/embed/${ytId}?autoplay=0" title="Live Darshan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:10px;"></iframe>`;
+  } else if (cleanUrl.includes("facebook.com")) {
+    player.innerHTML = `<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(cleanUrl)}&show_text=false&width=560" width="100%" height="340" style="border:none;overflow:hidden;border-radius:10px;" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>`;
+  } else if (cleanUrl.toLowerCase().endsWith(".mp4") || cleanUrl.toLowerCase().endsWith(".webm")) {
+    player.innerHTML = `<video src="${cleanUrl}" controls autoplay style="width:100%;max-height:360px;border-radius:10px;"></video>`;
+  } else {
+    player.innerHTML = `<div style="padding:16px;"><p style="margin-bottom:10px;">সরাসরি লাইভ লিংক প্রস্তুত:</p><a href="${cleanUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#dc2626;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold;">🔴 লাইভ স্ট্রিম খুলুন</a></div>`;
+  }
+}
+
+function temple5250RenderFeed() {
+  const feed = document.getElementById("temple5250-feed");
+  if (!feed) return;
+  if (!temple5250Posts.length) {
+    feed.innerHTML = `<div style="padding:14px;background:#fffaf0;border:1px dashed #d97706;border-radius:10px;text-align:center;color:#6b5349;">এখনো কোনো নিত্য সেবা বা অনুষ্ঠানের পোস্ট যুক্ত করা হয়নি। উপরের ফর্ম থেকে সরাসরি লিখে বা কপি-পেস্ট করে প্রকাশ করুন।</div>`;
+    return;
+  }
+
+  feed.innerHTML = temple5250Posts
+    .map((post) => {
+      const safeImg = post.image && (post.image.startsWith("data:image/") || isSafeHttpsUrl(post.image)) ? post.image : "";
+      const safeAudio = post.audio && (post.audio.startsWith("data:audio/") || isSafeHttpsUrl(post.audio)) ? post.audio : "";
+      const safeVideo = post.video && (post.video.startsWith("data:video/") || isSafeHttpsUrl(post.video)) ? post.video : "";
+
+      const imgHtml = safeImg
+        ? `<div style="margin:10px 0;"><img src="${safeImg}" alt="${escapeHtml(post.title)}" style="max-width:100%;max-height:360px;border-radius:10px;object-fit:contain;border:1px solid #ead7c3;" /></div>`
+        : "";
+      const audioHtml = safeAudio
+        ? `<div style="margin:10px 0;"><audio controls src="${safeAudio}" style="width:100%;"></audio></div>`
+        : "";
+      const videoHtml = safeVideo
+        ? `<div style="margin:10px 0;"><video controls src="${safeVideo}" style="width:100%;max-height:360px;border-radius:10px;background:#000;"></video></div>`
+        : "";
+
+      return `
+        <article style="background:#ffffff;border:1px solid #ead7c3;border-radius:12px;padding:16px;box-shadow:0 4px 12px rgba(93,25,11,0.06);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="badge-tag">${escapeHtml(post.category || "নিত্য সেবা")}</span>
+            <span style="font-size:0.78rem;color:#6b5349;">🕒 ${escapeHtml(post.time || "")}</span>
+          </div>
+          <h4 style="margin:6px 0;font-size:1.1rem;color:#5d190b;font-weight:700;">${escapeHtml(post.title || "")}</h4>
+          ${post.text ? `<div style="white-space:pre-wrap;line-height:1.65;color:#291711;margin:8px 0;">${escapeHtml(post.text)}</div>` : ""}
+          ${imgHtml}
+          ${audioHtml}
+          ${videoHtml}
+        </article>
+      `;
+    })
+    .join("");
+}
+
+async function initTemple5250Hub() {
+  const savedPosts = await loadOfflineData(TEMPLE_5250_STORAGE_KEY);
+  if (Array.isArray(savedPosts)) temple5250Posts = savedPosts;
+  temple5250RenderFeed();
+
+  const savedLive = await loadOfflineData(TEMPLE_5250_LIVE_KEY);
+  const liveInput = document.getElementById("temple5250-live-url");
+  if (savedLive && liveInput) {
+    liveInput.value = savedLive;
+    temple5250RenderLivePlayer(savedLive);
+  }
+
+  document.getElementById("temple5250StartLiveBtn")?.addEventListener("click", async () => {
+    const urlVal = sanitizePlainText(liveInput?.value || "", 500);
+    if (!urlVal) {
+      alert("অনুগ্রহ করে সরাসরি লাইভ লিংক পেস্ট করুন।");
+      return;
+    }
+    if (!isSafeHttpsUrl(urlVal)) {
+      alert("⚠️ নিরাপত্তার স্বার্থে কেবল বৈধ https:// লিংক দিন।");
+      return;
+    }
+    await saveOfflineData(TEMPLE_5250_LIVE_KEY, urlVal);
+    temple5250RenderLivePlayer(urlVal);
   });
 
-  document.addEventListener("click", () => {
-    menu.classList.remove("open");
+  document.getElementById("temple5250AddPostBtn")?.addEventListener("click", async () => {
+    if (!isAdminUnlocked) {
+      alert("🔒 শুধুমাত্র অ্যাডমিন নতুন নিত্য সেবা বা লাইভ পোস্ট প্রকাশ করতে পারবেন! (পিন: JSB-ADMIN-2026)");
+      return;
+    }
+    const category = document.getElementById("temple5250-category")?.value || "নিত্য সেবা";
+    const title = sanitizePlainText(document.getElementById("temple5250-title")?.value || "", 150);
+    const text = sanitizePlainText(document.getElementById("temple5250-text")?.value || "", 3000);
+    const imgFile = document.getElementById("temple5250-image")?.files?.[0] || null;
+    const audioFile = document.getElementById("temple5250-audio")?.files?.[0] || null;
+    const videoFile = document.getElementById("temple5250-video")?.files?.[0] || null;
+
+    if (!title && !text && !imgFile && !audioFile && !videoFile) {
+      alert("অনুগ্রহ করে শিরোনাম, টেক্সট বার্তা অথবা ছবি/অডিও/ভিডিও যুক্ত করুন।");
+      return;
+    }
+
+    const [imageData, audioData, videoData] = await Promise.all([
+      temple5250ReadFileAsDataUrl(imgFile),
+      temple5250ReadFileAsDataUrl(audioFile),
+      temple5250ReadFileAsDataUrl(videoFile)
+    ]);
+
+    temple5250Posts.unshift({
+      id: "p5250_" + Date.now(),
+      category,
+      title: title || category,
+      text,
+      image: imageData,
+      audio: audioData,
+      video: videoData,
+      time: new Date().toLocaleString("bn-BD")
+    });
+
+    await saveOfflineData(TEMPLE_5250_STORAGE_KEY, temple5250Posts);
+    temple5250RenderFeed();
+
+    if (document.getElementById("temple5250-title")) document.getElementById("temple5250-title").value = "";
+    if (document.getElementById("temple5250-text")) document.getElementById("temple5250-text").value = "";
+    if (document.getElementById("temple5250-image")) document.getElementById("temple5250-image").value = "";
+    if (document.getElementById("temple5250-audio")) document.getElementById("temple5250-audio").value = "";
+    if (document.getElementById("temple5250-video")) document.getElementById("temple5250-video").value = "";
+  });
+}
+
+function getActiveCloudUserId() {
+  const input = document.getElementById("cloudUserIdInput");
+  const raw = sanitizePlainText(input?.value || DEFAULT_CLOUD_USER_ID, 80);
+  const cleaned = raw.replace(/[^a-zA-Z0-9_@.-]/g, "_") || DEFAULT_CLOUD_USER_ID;
+  if (input) input.value = cleaned;
+  return cleaned;
+}
+
+function updateUserCloudSyncStatus(msg) {
+  const el = document.getElementById("userCloudSyncStatus");
+  if (el) el.innerHTML = msg;
+}
+
+async function collectUserCloudSnapshot() {
+  return {
+    userId: getActiveCloudUserId(),
+    updatedAt: new Date().toISOString(),
+    temple5250Posts,
+    temple5250LiveUrl: sanitizePlainText(document.getElementById("temple5250-live-url")?.value || "", 500),
+    mediaGalleryItems,
+    visitorComments,
+    selectedDateKey
+  };
+}
+
+async function applyUserCloudSnapshot(snap) {
+  if (!snap || typeof snap !== "object") return;
+  if (Array.isArray(snap.temple5250Posts)) {
+    temple5250Posts = snap.temple5250Posts;
+    await saveOfflineData(TEMPLE_5250_STORAGE_KEY, temple5250Posts);
+    temple5250RenderFeed();
+  }
+  if (typeof snap.temple5250LiveUrl === "string" && snap.temple5250LiveUrl) {
+    const liveInp = document.getElementById("temple5250-live-url");
+    if (liveInp) liveInp.value = snap.temple5250LiveUrl;
+    await saveOfflineData(TEMPLE_5250_LIVE_KEY, snap.temple5250LiveUrl);
+    temple5250RenderLivePlayer(snap.temple5250LiveUrl);
+  }
+  if (Array.isArray(snap.mediaGalleryItems) && snap.mediaGalleryItems.length) {
+    mediaGalleryItems = snap.mediaGalleryItems;
+    await saveOfflineData("sebangan_media_gallery_v1", mediaGalleryItems);
+    renderMediaGallery();
+  }
+  if (Array.isArray(snap.visitorComments) && snap.visitorComments.length) {
+    visitorComments = snap.visitorComments;
+    await saveOfflineData("sebangan_comments_v1", visitorComments);
+    renderCommentsFeed();
+  }
+}
+
+async function saveUserCloudState(isManual = false) {
+  const uid = getActiveCloudUserId();
+  const snap = await collectUserCloudSnapshot();
+  await saveOfflineData(`sebangan_user_cloud_${uid}`, snap);
+
+  if (navigator.onLine && USER_CLOUD_SYNC_URL) {
+    try {
+      await fetch(USER_CLOUD_SYNC_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "saveUserState",
+          userId: uid,
+          state: snap
+        })
+      });
+      updateUserCloudSyncStatus(`✓ ইউজার আইডি <strong>${escapeHtml(uid)}</strong>-এর ডেটা ক্লাউড ও লোকাল ক্যাশে সংরক্ষিত হয়েছে (${new Date().toLocaleTimeString("bn-BD")})`);
+      if (isManual) alert(`✓ ক্লাউডে ইউজার আইডি "${uid}"-এর ডেটা সেভ করা হয়েছে!`);
+      return;
+    } catch (_) {}
+  }
+
+  updateUserCloudSyncStatus(`📦 ইউজার আইডি <strong>${escapeHtml(uid)}</strong>-এর ডেটা লোকাল/অফলাইন ক্যাশে সেভ হয়েছে`);
+  if (isManual) alert(`📦 অফলাইন/লোকাল ক্যাশে ইউজার আইডি "${uid}"-এর ডেটা সেভ করা হয়েছে!`);
+}
+
+async function loadUserCloudState(isManual = false) {
+  const uid = getActiveCloudUserId();
+  const localSnap = await loadOfflineData(`sebangan_user_cloud_${uid}`);
+  if (localSnap) {
+    await applyUserCloudSnapshot(localSnap);
+  }
+
+  if (navigator.onLine && USER_CLOUD_SYNC_URL) {
+    try {
+      const res = await fetchWithTimeout(`${USER_CLOUD_SYNC_URL}?action=getUserState&userId=${encodeURIComponent(uid)}`, { cache: "no-store" }, 9000);
+      if (res.ok) {
+        const data = await res.json();
+        const remoteSnap = data?.state || data?.data || (data?.userId ? data : null);
+        if (remoteSnap && typeof remoteSnap === "object") {
+          await applyUserCloudSnapshot(remoteSnap);
+          await saveOfflineData(`sebangan_user_cloud_${uid}`, remoteSnap);
+        }
+      }
+    } catch (_) {}
+  }
+
+  updateUserCloudSyncStatus(`✓ ইউজার আইডি <strong>${escapeHtml(uid)}</strong> লোড ও সিংক সক্রিয়`);
+  if (isManual) alert(`📥 ইউজার আইডি "${uid}"-এর ডেটা লোড ও সিংক করা হয়েছে!`);
+}
+
+function initUserCloudSyncBar() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const uidParam = params.get("uid") || params.get("user");
+    if (uidParam) {
+      const inp = document.getElementById("cloudUserIdInput");
+      if (inp) inp.value = sanitizePlainText(uidParam, 80);
+    }
+  } catch (_) {}
+
+  document.getElementById("loadCloudUserBtn")?.addEventListener("click", () => loadUserCloudState(true));
+  document.getElementById("saveCloudUserBtn")?.addEventListener("click", () => saveUserCloudState(true));
+  document.getElementById("copyCloudUidLinkBtn")?.addEventListener("click", async () => {
+    const uid = getActiveCloudUserId();
+    const shareUrl = `${PORTAL_URL}/?uid=${encodeURIComponent(uid)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = shareUrl;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    alert(`🔗 ইউজার আইডি লিংক কপি হয়েছে:\n${shareUrl}`);
   });
 }
 
 function googleTranslateElementInit() {
-  try {
-    if (window.google && window.google.translate && window.google.translate.TranslateElement) {
-      new window.google.translate.TranslateElement(
-        { pageLanguage: "bn", layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE },
-        "google_translate_element"
-      );
-    }
-  } catch (_) {}
+  if (typeof google !== "undefined" && google.translate && google.translate.TranslateElement) {
+    new google.translate.TranslateElement(
+      {
+        pageLanguage: "bn",
+        includedLanguages: "bn,en,hi,ar,fr,de,es,ja,ko,zh-CN,ta,te,ml,mr,gu",
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      },
+      "google_translate_element"
+    );
+  }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+const PANJIKA_DB_NAME = "SebanganPanjikaOfflineDB_v1";
+const PANJIKA_STORE_NAME = "keyval_store";
+const PANJIKA_AUTO_SYNC_MS = 30 * 60 * 1000;
+let panjikaAutoSyncTimer = null;
+
+function openPanjikaIdb() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("IndexedDB unavailable"));
+    const req = indexedDB.open(PANJIKA_DB_NAME, 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(PANJIKA_STORE_NAME)) {
+        db.createObjectStore(PANJIKA_STORE_NAME);
+      }
+    };
+    req.onsuccess = (e) => resolve(e.target.result);
+    req.onerror = (e) => reject(e.target.error || new Error("IDB open failed"));
+  });
+}
+
+async function idbSetItem(key, value) {
+  try {
+    const db = await openPanjikaIdb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(PANJIKA_STORE_NAME, "readwrite");
+      const store = tx.objectStore(PANJIKA_STORE_NAME);
+      const r = store.put(value, key);
+      r.onsuccess = () => resolve(true);
+      r.onerror = () => reject(r.error);
+    });
+  } catch (_) {
+    return false;
+  }
+}
+
+async function idbGetItem(key) {
+  try {
+    const db = await openPanjikaIdb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(PANJIKA_STORE_NAME, "readonly");
+      const store = tx.objectStore(PANJIKA_STORE_NAME);
+      const r = store.get(key);
+      r.onsuccess = () => resolve(r.result !== undefined ? r.result : null);
+      r.onerror = () => reject(r.error);
+    });
+  } catch (_) {
+    return null;
+  }
+}
+
+async function saveOfflineData(key, value) {
+  const serialized = JSON.stringify(value);
+  try {
+    localStorage.setItem(key, serialized);
+  } catch (_) {}
+  await idbSetItem(key, serialized);
+}
+
+async function loadOfflineData(key) {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(key);
+  } catch (_) {}
+  if (!raw) {
+    raw = await idbGetItem(key);
+  }
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch (_) {
+    return raw;
+  }
+}
+
+function updatePanjikaSyncBannerUI(statusText, isOfflineMode = false) {
+  const banner = document.getElementById("panjikaStyleSyncBanner");
+  const textEl = document.getElementById("panjikaStyleSyncText");
+  if (banner) {
+    banner.classList.toggle("offline-mode", Boolean(isOfflineMode));
+  }
+  if (textEl && statusText) {
+    textEl.textContent = statusText;
+  }
+}
+
+async function syncAllPortalAndPanjikaData(isManual = false) {
+  const nowBn = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+  const isOnline = navigator.onLine;
+
+  if (!isOnline) {
+    updatePanjikaSyncBannerUI(
+      `⚠️ অফলাইন মোড সক্রিয় • লোকাল/IndexedDB ব্যাকআপ থেকে তথ্য দেখানো হচ্ছে (${nowBn})`,
+      true
+    );
+  } else {
+    updatePanjikaSyncBannerUI(
+      `🔄 ডিসেম্বর ২০২৬ সিংক চলছে • লোকাল/IndexedDB ব্যাকআপ ও লাইভ সিংক সক্রিয় (${nowBn})`,
+      false
+    );
+  }
+
+  await Promise.allSettled([
+    fetchBookedDatesFromSheet(false),
+    fetchGoogleCalendarPrograms(false),
+    fetchCommitteeDirectoryFromSheet(),
+    fetchTempleAccountsFromSheet(),
+    fetchDailyMarketFxRates(false)
+  ]);
+
+  const timeAfter = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+  if (!navigator.onLine) {
+    updatePanjikaSyncBannerUI(
+      `⚠️ অফলাইন মোড সক্রিয় • লোকাল/IndexedDB ব্যাকআপ সুরক্ষিত আছে (${timeAfter})`,
+      true
+    );
+  } else {
+    updatePanjikaSyncBannerUI(
+      `✓ ডিসেম্বর ২০২৬ সিংক সম্পন্ন (${timeAfter}) • স্বয়ংক্রিয় অফলাইন মোড, লোকাল/IndexedDB ব্যাকআপ ও লাইভ সিংক সক্রিয়`,
+      false
+    );
+  }
+
+  if (isManual) {
+    alert(`✓ সিংক সম্পন্ন হয়েছে (${timeAfter})!`);
+  }
+}
+
+function initPanjikaStyleOfflineAndSync() {
+  const syncBtn = document.getElementById("panjikaStyleSyncBtn");
+  if (syncBtn) {
+    syncBtn.addEventListener("click", () => syncAllPortalAndPanjikaData(true));
+  }
+
+  window.addEventListener("online", () => {
+    syncAllPortalAndPanjikaData(false);
+  });
+
+  window.addEventListener("offline", () => {
+    const nowBn = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+    updatePanjikaSyncBannerUI(
+      `⚠️ অফলাইন মোড সক্রিয় • লোকাল/IndexedDB ব্যাকআপ থেকে তথ্য দেখানো হচ্ছে (${nowBn})`,
+      true
+    );
+  });
+
+  if (panjikaAutoSyncTimer) clearInterval(panjikaAutoSyncTimer);
+  panjikaAutoSyncTimer = setInterval(() => {
+    syncAllPortalAndPanjikaData(false);
+  }, PANJIKA_AUTO_SYNC_MS);
+}
+
+window.addEventListener("DOMContentLoaded", async () => {
   enforceOriginAndFrameGuard();
-  renderApkSha256Section();
-  initPanjikaStyleSyncSystem();
-  initUserCloudSyncControls();
+  initAdminControlPanel();
+  initInternationalBdtCalculator();
+
   renderWorldClocks();
   setInterval(renderWorldClocks, 1000);
+
   initDonationAudioMessage();
-  initInternationalBdtCalculator();
-  fetchDailyMarketFxRates(false);
   initBanglaQrTutorialSystem();
   renderPortalQuickSearch("");
-  document.getElementById("portalSectionSearchInput")?.addEventListener("input", (e) => {
+
+  const searchInput = document.getElementById("portalSectionSearchInput");
+  searchInput?.addEventListener("input", (e) => {
     renderPortalQuickSearch(e.target.value);
   });
-  initTemple5250Hub();
-  initBookingModule();
-  initPersonalProgramCalendar();
-  initMediaGallery();
-  initVisitorComments();
-  initCommitteeModule();
-  initTempleAccountsModule();
-  initDonationModule();
-  initContactQrHub();
-  initFloatingQuickDock();
+
+  const dockToggle = document.getElementById("floatingQuickToggle");
+  const dockMenu = document.getElementById("floatingQuickMenu");
+  dockToggle?.addEventListener("click", () => {
+    dockMenu?.classList.toggle("open");
+  });
+  document.addEventListener("click", (ev) => {
+    if (dockMenu && dockToggle && !dockToggle.contains(ev.target) && !dockMenu.contains(ev.target)) {
+      dockMenu.classList.remove("open");
+    }
+  });
+
+  const savedMedia = await loadOfflineData("sebangan_media_gallery_v1");
+  if (Array.isArray(savedMedia) && savedMedia.length) {
+    mediaGalleryItems = savedMedia;
+  }
+  renderMediaGallery();
+
+  const savedComments = await loadOfflineData("sebangan_comments_v1");
+  if (Array.isArray(savedComments) && savedComments.length) {
+    visitorComments = savedComments;
+  }
+  renderCommentsFeed();
+
+  renderCalendar();
+  renderCommittee71("");
+  renderAccountsDashboard();
+  renderBanglaQrDigitalRef();
+  initApkSha256Section();
+  renderContactQrHub();
+  await initTemple5250Hub();
+  initUserCloudSyncBar();
+  initPanjikaStyleOfflineAndSync();
+
+  await syncAllPortalAndPanjikaData(false);
+  await loadUserCloudState(false);
+
+  setInterval(() => {
+    if (navigator.onLine) {
+      fetchBookedDatesFromSheet(false);
+      fetchGoogleCalendarPrograms(false);
+      checkDueProgramAlarms();
+    }
+  }, 30000);
 });
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
