@@ -76,6 +76,7 @@ body {
   color: var(--text-main);
   line-height: 1.65;
   min-height: 100vh;
+  padding-bottom: 72px;
 }
 
 .hero-pattern {
@@ -142,6 +143,24 @@ body {
 .panjika-sync-now-btn:hover {
   background: #fbbf24;
   transform: translateY(-1px);
+}
+
+/* অ্যাডমিন এক্সেস লক বার */
+.admin-lock-strip {
+  max-width: 1120px;
+  margin: 10px auto 0;
+  padding: 12px 16px;
+  width: calc(100% - 24px);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #291711 0%, #4a150b 100%);
+  color: #fffbeb;
+  border: 1.5px solid #d97706;
+  box-shadow: 0 6px 16px rgba(41, 23, 17, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 /* ক্লাউড ইউজার আইডি সিঙ্ক বার */
@@ -394,7 +413,9 @@ body {
   border-radius: 14px;
   padding: 10px;
   box-shadow: 0 12px 28px rgba(41, 23, 17, 0.22);
-  min-width: 195px;
+  min-width: 205px;
+  max-height: 70vh;
+  overflow-y: auto;
 }
 
 .floating-quick-menu.open {
@@ -1167,6 +1188,7 @@ footer.site-footer {
   </div>
 
   <nav class="portal-nav" aria-label="মন্দির পোর্টাল বিভাগসমূহ">
+    <a href="#tutorial-audio-video-guide" class="nav-pill">🎬 টিউটোরিয়াল অডিও-ভিডিও গাইড</a>
     <a href="#daily-seba-live-hub" class="nav-pill">📡 নিত্য সেবা, মিডিয়া ও লাইভ</a>
     <a href="#world-clock-bar" class="nav-pill">🌍 ওয়ার্ল্ড ঘড়ি</a>
     <a href="#quick-links-strip" class="nav-pill">🔗 দ্রুত লিংক</a>
@@ -1190,6 +1212,36 @@ footer.site-footer {
     <a href="panjika.html" target="_self" class="nav-pill">📖 বৈষ্ণবীয় পঞ্জিকা</a>
   </nav>
 </header>
+
+<!-- অ্যাডমিন-অনলি পরিবর্তন নিয়ন্ত্রণ প্যানেল (শুধুমাত্র অ্যাডমিন পিন দিয়ে পোস্ট/মিডিয়া/মন্তব্য যুক্ত ও পরিবর্তন করা যাবে) -->
+<div id="adminAccessControlBar" class="admin-lock-strip" aria-label="অ্যাডমিন নিরাপত্তা ও পরিবর্তন নিয়ন্ত্রণ">
+  <div>
+    <div style="font-size:0.92rem; font-weight:800; color:#fde68a;">
+      🔐 অ্যাডমিন সুরক্ষা লক (Admin-Only Edit &amp; Publish Guard)
+    </div>
+    <div id="adminAccessStatusText" style="font-size:0.78rem; color:#fed7aa; margin-top:2px;">
+      🔒 লকড মোড: সাধারণ দর্শনার্থী শুধু দেখতে পারবেন; পোস্ট, মিডিয়া বা মন্তব্য যুক্ত/পরিবর্তন করতে অ্যাডমিন পিন প্রয়োজন।
+    </div>
+  </div>
+  <div class="user-cloud-controls">
+    <input
+      type="password"
+      id="adminPinInput"
+      class="user-cloud-input"
+      placeholder="অ্যাডমিন পিন দিন (ডিফল্ট: 5250)"
+      style="width:190px !important;"
+    />
+    <button type="button" id="unlockAdminBtn" class="user-cloud-btn secondary">
+      🔓 অ্যাডমিন আনলক
+    </button>
+    <button type="button" id="lockAdminBtn" class="user-cloud-btn outline" style="background:#fffbeb;">
+      🔒 লক করুন
+    </button>
+    <button type="button" id="changeAdminPinBtn" class="user-cloud-btn" style="background:#b45309;">
+      🔑 পিন পরিবর্তন
+    </button>
+  </div>
+</div>
 
 <!-- পঞ্জিকা অ্যাপসের মতো উপরের অফলাইন ও লাইভ সিংক বার -->
 <div id="panjikaStyleSyncBanner" class="panjika-sync-strip" role="status" aria-live="polite">
@@ -1251,6 +1303,7 @@ footer.site-footer {
 
 <!-- 🔗 দ্রুত লিংক বার -->
 <div id="quick-links-strip" class="quick-links-strip" aria-label="দ্রুত লিংক বার">
+  <a href="#tutorial-audio-video-guide" class="portal-jump-chip">🎬 অডিও-ভিডিও গাইড</a>
   <a href="#daily-seba-live-hub" class="portal-jump-chip">📡 নিত্য সেবা ও লাইভ</a>
   <a href="#world-clock-bar" class="portal-jump-chip">🌍 ওয়ার্ল্ড ঘড়ি</a>
   <a href="#temple-donation-audio-card" class="portal-jump-chip">🔊 অডিও বার্তা</a>
@@ -1523,6 +1576,9 @@ footer.site-footer {
 
 <div class="max-w-6xl mx-auto px-4 pt-3 text-center">
   <div class="flex flex-wrap justify-center gap-2">
+    <a href="#tutorial-audio-video-guide" class="bg-purple-800 text-white px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm border-2 border-amber-300 shadow-md inline-block hover:bg-purple-900 transition">
+      🎬 টিউটোরিয়াল অডিও-ভিডিও গাইড
+    </a>
     <a href="#daily-seba-live-hub" class="bg-red-700 text-white px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm border-2 border-amber-300 shadow-md inline-block hover:bg-red-800 transition">
       📡 নিত্য সেবা, মিডিয়া ও সরাসরি লাইভ
     </a>
@@ -1553,7 +1609,7 @@ footer.site-footer {
       <img src="Tample_logo_192.png" alt="মনোগ্রাম" onerror="this.src='https://jagannathsebangan.vercel.app/Tample_logo_192.png';" class="w-full h-full object-cover" />
     </div>
     <div class="inline-block bg-amber-800 text-amber-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-3 shadow-sm">
-      🌟 International Sanatan Spiritual & Humanitarian Hub
+      🌟 International Sanatan Spiritual &amp; Humanitarian Hub
     </div>
     <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-amber-950 mb-3 leading-tight">
       শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ
@@ -1568,6 +1624,7 @@ footer.site-footer {
     </div>
 
     <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
+      <a href="#tutorial-audio-video-guide" class="bg-purple-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-purple-900 transition">🎬 টিউটোরিয়াল গাইড</a>
       <a href="#daily-seba-live-hub" class="bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-red-800 transition">📡 নিত্য সেবা ও লাইভ</a>
       <a href="#chief-advisor" class="bg-amber-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-amber-950 transition">👑 প্রধান উপদেষ্টা</a>
       <a href="#guru-tribute" class="bg-rose-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow hover:bg-rose-900 transition">🙏 পরম আরাধ্য গুরুদেব</a>
@@ -1589,7 +1646,7 @@ footer.site-footer {
   <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
     <div>
       <div style="font-size:0.95rem; font-weight:800; color:#5d190b;">🔎 পোর্টালে দ্রুত খুঁজুন ও সরাসরি বিভাগে যান</div>
-      <div style="font-size:0.78rem; color:#6b5349;">যেমন: নিত্য সেবা, অর্চন, পাঠ, কীর্তন, লাইভ, ওয়ার্ল্ড ঘড়ি, দ্রুত লিংক, অডিও বার্তা, বুকিং, ক্যালেন্ডার, হিসাব, সদস্য, গঠনতন্ত্র, ডোনেশন, হাব, পঞ্জিকা</div>
+      <div style="font-size:0.78rem; color:#6b5349;">যেমন: টিউটোরিয়াল, অডিও, ভিডিও, নিত্য সেবা, লাইভ, ওয়ার্ল্ড ঘড়ি, বুকিং, হিসাব, সদস্য, গঠনতন্ত্র, ডোনেশন, পঞ্জিকা</div>
     </div>
     <input
       type="search"
@@ -1602,11 +1659,82 @@ footer.site-footer {
 </div>
 
 <main class="main-stack">
-  <!-- নতুন সংযোজন: নিত্য সেবা, অর্চন, পাঠ, কীর্তন, মিডিয়া পোস্ট ও সরাসরি লাইভ কেন্দ্র -->
+  <!-- নতুন সংযোজন: টিউটোরিয়াল অডিও ও ভিডিও গাইডলাইন -->
+  <section id="tutorial-audio-video-guide" class="section-block">
+    <div class="section-banner">
+      <h2>🎬 টিউটোরিয়াল অডিও ও ভিডিও গাইডলাইন (Tutorial Audio &amp; Video Guide)</h2>
+      <span>দেশ-বিদেশের ভক্ত, দাতা ও ব্যবহারকারীদের জন্য সহজ দিকনির্দেশনা</span>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <h3 class="card-title">🎧 অডিও গাইডলাইন (বাংলা ভয়েস নির্দেশিকা)</h3>
+        <p class="card-desc">
+          পোর্টালের সেবা বুকিং, লাইভ দর্শন, পঞ্জিকা, অনুদান ও অফলাইন/ক্লাউড সিংক কীভাবে ব্যবহার করবেন তা অডিওতে শুনুন বা কপি করুন।
+        </p>
+
+        <div class="action-btn-group" style="margin-top:0; margin-bottom:12px;">
+          <button type="button" id="playTutorialAudioBtn" class="copy-msg-btn">
+            ▶️ টিউটোরিয়াল অডিও চালু করুন
+          </button>
+          <button type="button" id="stopTutorialAudioBtn" class="close-btn" style="padding:8px 14px; font-size:0.88rem;">
+            ⏹️ অডিও বন্ধ করুন
+          </button>
+          <button type="button" id="copyTutorialGuideBtn" class="tg-approve-btn">
+            📋 গাইডলাইন কপি করুন
+          </button>
+        </div>
+
+        <div id="tutorialAudioStatus" style="font-size:0.8rem; color:#15803d; font-weight:700; margin-bottom:8px;">
+          🎧 অডিও টিউটোরিয়াল প্রস্তুত
+        </div>
+
+        <div id="tutorialAudioScriptBox" class="audio-script-box" style="margin-top:0;"></div>
+
+        <ul class="seva-list" style="margin-top:14px;">
+          <li><strong>১. লাইভ ও নিত্য সেবা:</strong> সরাসরি YouTube/Facebook লিংক বসিয়ে লাইভ চালু করুন; অ্যাডমিন পিন দিয়ে নতুন নিত্য সেবা পোস্ট প্রকাশ করুন।</li>
+          <li><strong>২. ক্যালেন্ডার ও বুকিং:</strong> লাল চিহ্নিত (🔴) তারিখে ক্লিক করে বিস্তারিত দেখুন; খালি তারিখে বুকিং করলে টিকিট নম্বর ও QR তৈরি হবে।</li>
+          <li><strong>৩. আন্তর্জাতিক অনুদান ও স্বচ্ছতা:</strong> Jotform, ব্যাংক/MFS, আয়-ব্যয় খাত ও ১০৩ সদস্য ডিরেক্টরির মাধ্যমে পূর্ণ স্বচ্ছতা নিশ্চিত করা হয়।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🎥 ভিডিও গাইডলাইন প্লেয়ার</h3>
+        <p class="card-desc">
+          আমাদের অফিশিয়াল YouTube চ্যানেলের পরিচিতিমূলক/টিউটোরিয়াল ভিডিও দেখুন অথবা নিজস্ব কোনো MP4/YouTube টিউটোরিয়াল লিংক বসিয়ে প্লে করুন।
+        </p>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input
+            type="text"
+            id="tutorialVideoUrlInput"
+            placeholder="YouTube বা https:// MP4 ভিডিও লিংক দিন (ঐচ্ছিক)"
+            style="flex:1; min-width:200px;"
+          />
+          <button type="button" id="loadTutorialVideoBtn" class="nav-btn">
+            ▶️ ভিডিও লোড করুন
+          </button>
+        </div>
+
+        <div id="tutorialVideoPlayerBox" style="width:100%; min-height:240px; background:#111827; color:#fffbeb; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px; text-align:center;">
+          <div style="font-size:1.8rem; margin-bottom:6px;">🎬</div>
+          <div style="font-weight:700; font-size:0.98rem;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন — পোর্টাল ও সেবা পরিচিতি ভিডিও গাইড</div>
+          <div style="font-size:0.82rem; color:#fde68a; margin-top:4px; max-width:440px;">
+            উপরে কোনো YouTube বা MP4 লিংক দিলে সরাসরি এখানে চালু হবে, অথবা নিচের বাটন থেকে অফিশিয়াল YouTube চ্যানেলে গিয়ে ভিডিও গাইড দেখতে পারেন।
+          </div>
+          <a href="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared" target="_blank" rel="noopener" class="wa-send-btn" style="margin-top:12px;">
+            ▶️ অফিশিয়াল YouTube চ্যানেল খুলুন
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- নিত্য সেবা, অর্চন, পাঠ-কীর্তন, মিডিয়া বার্তা ও সরাসরি লাইভ কেন্দ্র -->
   <section id="daily-seba-live-hub" class="section-block">
     <div class="section-banner">
       <h2>📡 প্রতিদিনের নিত্য সেবা, অর্চন, পাঠ-কীর্তন, মিডিয়া বার্তা ও সরাসরি লাইভ</h2>
-      <span>সরাসরি লিখে বা কপি-পেস্ট করে ছবি, অডিও, ভিডিও ও টেক্সট যুক্ত করুন • Live Broadcast</span>
+      <span>অ্যাডমিন সুরক্ষিত প্রকাশনা • Live Broadcast</span>
     </div>
 
     <div class="card">
@@ -1614,7 +1742,7 @@ footer.site-footer {
         <div>
           <h3 class="card-title" style="margin-bottom:2px;">🛕 মন্দির নিত্য সেবা, অনুষ্ঠান ও সরাসরি লাইভ কেন্দ্র</h3>
           <p class="card-desc" style="margin-bottom:0;">
-            আপনার আগের কোনো তথ্য বা সেটিংস পরিবর্তন না করেই এখান থেকে সরাসরি লাইভ লিংক চালু করতে এবং নিত্য সেবা, অর্চন, পাঠ, কীর্তন বা অনুষ্ঠানের ছবি, অডিও, ভিডিও ও টেক্সট বার্তা প্রকাশ করতে পারেন।
+            সরাসরি লাইভ লিংক চালু করতে পারেন এবং অ্যাডমিন পিন আনলক করে নিত্য সেবা, অর্চন, পাঠ, কীর্তন বা অনুষ্ঠানের ছবি, অডিও, ভিডিও ও টেক্সট বার্তা প্রকাশ করতে পারেন।
           </p>
         </div>
         <span class="badge-tag">✓ কোড ৫২৫০ সক্রিয়</span>
@@ -1637,9 +1765,9 @@ footer.site-footer {
         </div>
       </div>
 
-      <!-- ২. নিত্য সেবা, অর্চন, পাঠ, কীর্তন ও অনুষ্ঠানের পোস্ট ফর্ম -->
+      <!-- ২. নিত্য সেবা, অর্চন, পাঠ, কীর্তন ও অনুষ্ঠানের পোস্ট ফর্ম (অ্যাডমিন সুরক্ষিত) -->
       <div style="padding:16px; background:#fffaf0; border:1px solid #ead7c3; border-radius:14px;">
-        <h4 class="card-title" style="font-size:1.05rem; margin-bottom:10px;">✍️ নিত্য সেবা / অর্চন / পাঠ-কীর্তন / অনুষ্ঠান যুক্ত করুন</h4>
+        <h4 class="card-title" style="font-size:1.05rem; margin-bottom:10px;">✍️ নিত্য সেবা / অর্চন / পাঠ-কীর্তন / অনুষ্ঠান যুক্ত করুন (শুধুমাত্র অ্যাডমিন)</h4>
 
         <div class="grid-2">
           <div class="form-group">
@@ -1956,7 +2084,7 @@ footer.site-footer {
         <div>
           <h3 class="card-title" style="margin-bottom:2px;">🎬 অনুষ্ঠান ছবি ও ভিডিও সংগ্রহশালা</h3>
           <p class="card-desc" style="margin-bottom:0;">
-            বিভাগ অনুযায়ী ছবি বা ভিডিও ফিল্টার করে দেখুন অথবা নতুন ছবি/ভিডিওর নিরাপদ `https://` লিংক যুক্ত করুন।
+            বিভাগ অনুযায়ী ছবি বা ভিডিও ফিল্টার করে দেখুন অথবা অ্যাডমিন পিন দিয়ে নতুন ছবি/ভিডিওর নিরাপদ `https://` লিংক যুক্ত করুন।
           </p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1969,7 +2097,7 @@ footer.site-footer {
       <div id="mediaGalleryGrid" class="three-col-grid"></div>
 
       <details style="margin-top:18px; background:#fffaf0; border:1px solid #ead7c3; border-radius:12px; padding:14px;">
-        <summary style="font-weight:700; color:#5d190b; cursor:pointer;">➕ নতুন অনুষ্ঠানের ছবি বা ভিডিও গ্যালারিতে যুক্ত করুন</summary>
+        <summary style="font-weight:700; color:#5d190b; cursor:pointer;">➕ নতুন অনুষ্ঠানের ছবি বা ভিডিও গ্যালারিতে যুক্ত করুন (শুধুমাত্র অ্যাডমিন)</summary>
         <form id="addMediaForm" style="margin-top:12px;">
           <div class="grid-2">
             <div class="form-group">
@@ -2003,14 +2131,14 @@ footer.site-footer {
   <section id="comments-section" class="section-block">
     <div class="section-banner">
       <h2>💬 সকলের মন্তব্য ও ভক্তিবার্তা</h2>
-      <span>ভক্ত, দর্শনার্থী ও শুভানুধ্যায়ীদের মতামত ও আশীর্বাদ</span>
+      <span>ভক্ত, দর্শনার্থী ও শুভানুধ্যায়ীদের মতামত ও আশীর্বাদ • অ্যাডমিন অনুমোদনসহ</span>
     </div>
 
     <div class="container">
       <div class="card">
-        <h3 class="card-title">✍️ আপনার মন্তব্য লিখুন</h3>
+        <h3 class="card-title">✍️ আপনার মন্তব্য লিখুন (অ্যাডমিন অনুমোদনে প্রকাশিত)</h3>
         <p class="card-desc">
-          মন্দিরের সেবা, অনুষ্ঠান, পঞ্জিকা বা যেকোনো বিষয়ে আপনার মতামত বা ভক্তিবার্তা লিখে জমা দিন। (HTML/স্ক্রিপ্ট ট্যাগ স্বয়ংক্রিয়ভাবে নিরাপদ করা হয়।)
+          মন্দিরের সেবা, অনুষ্ঠান, পঞ্জিকা বা যেকোনো বিষয়ে আপনার মতামত বা ভক্তিবার্তা লিখে জমা দিন। (HTML/স্ক্রিপ্ট ট্যাগ স্বয়ংক্রিয়ভাবে নিরাপদ করা হয়; সরাসরি প্রকাশ করতে অ্যাডমিন আনলক থাকতে হবে অথবা অনুমোদনের জন্য পাঠানো হবে।)
         </p>
         <form id="visitorCommentForm">
           <div class="form-group">
@@ -2025,7 +2153,7 @@ footer.site-footer {
             <label for="commentText">মন্তব্য / ভক্তিবার্তা *</label>
             <textarea id="commentText" rows="3" placeholder="আপনার মন্তব্য বা শুভেচ্ছা বার্তা লিখুন..." required></textarea>
           </div>
-          <button type="submit" class="submit-btn">💬 মন্তব্য প্রকাশ করুন</button>
+          <button type="submit" class="submit-btn">💬 মন্তব্য জমা / প্রকাশ করুন</button>
         </form>
       </div>
 
@@ -2816,7 +2944,7 @@ footer.site-footer {
     <div class="bg-emerald-950 text-emerald-50 p-6 sm:p-10 rounded-3xl shadow-xl border-2 border-emerald-400">
       <div class="text-center mb-6">
         <span class="bg-emerald-800 text-emerald-100 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 inline-block">
-          🛡️ আন্তর্জাতিক স্বীকৃতি, দাতা সংস্থার আস্থা ও স্বচ্ছতা নীতি (Global Recognition & Donor Transparency)
+          🛡️ আন্তর্জাতিক স্বীকৃতি, দাতা সংস্থার আস্থা ও স্বচ্ছতা নীতি (Global Recognition &amp; Donor Transparency)
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-200">
           আন্তর্জাতিক দাতা সংস্থার স্বীকৃতি ও জবাবদিহিতা নিশ্চিতকরণ
@@ -2826,7 +2954,7 @@ footer.site-footer {
         <div class="bg-emerald-900/80 p-5 rounded-2xl border border-emerald-700">
           <h3 class="text-lg font-bold text-amber-300 mb-2">🌐 আন্তর্জাতিক গ্রহণযোগ্যতা, ট্রাস্ট রেজিস্ট্রেশন ও দাতাদের আস্থা</h3>
           <p>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ বিশ্বজুড়ে সনাতনী সংস্কৃতি, খাদ্য-নিরাপত্তা (মহাপ্রসাদ ও অন্নদান), শিক্ষা, গো-সেবা ও মানবিক সেবা বিস্তারে আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ এবং আন্তর্জাতিক দাতা সংস্থাসমূহের সাথে যৌথ উদ্যোগে পরিচালিত।</p>
-          <p class="mt-2 text-emerald-200 text-xs sm:text-sm"><strong>Global Donor Assurance:</strong> Every contribution toward Nitya Seba, Annadan, Education, Go-Seva & Humanitarian Relief is documented with unique receipt IDs, QR verification, and structured committee governance across 103 members (71 Executive, 21 Advisory, 11 Patron).</p>
+          <p class="mt-2 text-emerald-200 text-xs sm:text-sm"><strong>Global Donor Assurance:</strong> Every contribution toward Nitya Seba, Annadan, Education, Go-Seva &amp; Humanitarian Relief is documented with unique receipt IDs, QR verification, and structured committee governance across 103 members (71 Executive, 21 Advisory, 11 Patron).</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div class="bg-emerald-900/60 p-4 rounded-2xl border border-emerald-700">
@@ -2978,7 +3106,7 @@ footer.site-footer {
   <section id="contact-section" class="section-block">
     <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-md border border-amber-200">
       <h2 class="text-2xl sm:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-200 pb-3 text-center">
-        যোগাযোগের ঠিকানা, অফিশিয়াল পেজ ও কিউআর কোড হাব (Official Links & QR Hub)
+        যোগাযোগের ঠিকানা, অফিশিয়াল পেজ ও কিউআর কোড হাব (Official Links &amp; QR Hub)
       </h2>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 my-6 p-4 bg-amber-50/70 rounded-2xl border border-amber-200">
         <div class="flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-amber-200 text-center">
@@ -3034,6 +3162,7 @@ footer.site-footer {
 <!-- ফ্লোটিং কুইক অ্যাক্সেস ডক -->
 <div class="floating-quick-dock" aria-label="দ্রুত অ্যাক্সেস মেনু">
   <div id="floatingQuickMenu" class="floating-quick-menu">
+    <a href="#tutorial-audio-video-guide">🎬 অডিও-ভিডিও গাইড</a>
     <a href="#daily-seba-live-hub">📡 নিত্য সেবা ও লাইভ</a>
     <a href="#world-clock-bar">🌍 ওয়ার্ল্ড ঘড়ি</a>
     <a href="#quick-links-strip">🔗 দ্রুত লিংক</a>
@@ -3067,7 +3196,7 @@ const DONATION_FORM_URL = "https://form.jotform.com/262480864636062";
 const MONOGRAM_IMG_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
 const FAVICON_IMG_URL = "https://jagannathsebangan.vercel.app/favicon.ico";
 
-/* নতুন সংযোজন: নিরাপদ fetch টাইমআউট হেল্পার (আগের কোনো API বা আচরণ না বদলে) */
+/* নিরাপদ fetch টাইমআউট হেল্পার */
 function fetchWithTimeout(resource, options = {}, timeoutMs = 10000) {
   if (typeof AbortController === "undefined") {
     return fetch(resource, options);
@@ -3083,12 +3212,190 @@ function fetchWithTimeout(resource, options = {}, timeoutMs = 10000) {
   }).finally(() => clearTimeout(timerId));
 }
 
+/* =========================================================
+   অ্যাডমিন-অনলি পরিবর্তন নিয়ন্ত্রণ (Admin-Only Edit Lock)
+   ========================================================= */
+const ADMIN_PIN_STORAGE_KEY = "sebangan_admin_pin_v1";
+const DEFAULT_ADMIN_PIN = "5250";
+let isAdminUnlocked = false;
+
+function getConfiguredAdminPin() {
+  try {
+    const saved = localStorage.getItem(ADMIN_PIN_STORAGE_KEY);
+    if (saved && saved.trim().length >= 4) return saved.trim();
+  } catch (_) {}
+  return DEFAULT_ADMIN_PIN;
+}
+
+function updateAdminAccessUi() {
+  const statusEl = document.getElementById("adminAccessStatusText");
+  if (!statusEl) return;
+  if (isAdminUnlocked) {
+    statusEl.innerHTML = '🔓 <strong>অ্যাডমিন মোড সক্রিয়:</strong> আপনি এখন নিত্য সেবা/মিডিয়া প্রকাশ ও মন্তব্য অনুমোদন/প্রকাশ করতে পারবেন। কাজ শেষে "লক করুন" চাপুন।';
+    statusEl.style.color = "#86efac";
+  } else {
+    statusEl.innerHTML = '🔒 <strong>লকড মোড:</strong> অ্যাড ছাড়া অন্য কেউ পোস্ট, মিডিয়া বা সরাসরি মন্তব্য পরিবর্তন করতে পারবে না। পরিবর্তন করতে উপরে অ্যাডমিন পিন দিন।';
+    statusEl.style.color = "#fed7aa";
+  }
+}
+
+function requireAdminPermission(actionLabel = "এই পরিবর্তন") {
+  if (isAdminUnlocked) return true;
+  const inputPinEl = document.getElementById("adminPinInput");
+  const typedPin = String(inputPinEl?.value || "").trim();
+  if (typedPin && typedPin === getConfiguredAdminPin()) {
+    isAdminUnlocked = true;
+    updateAdminAccessUi();
+    return true;
+  }
+  const promptPin = prompt(`🔐 ${actionLabel} করার জন্য অনুগ্রহ করে অ্যাডমিন পিন লিখুন (ডিফল্ট: ${DEFAULT_ADMIN_PIN}):`);
+  if (promptPin !== null && String(promptPin).trim() === getConfiguredAdminPin()) {
+    isAdminUnlocked = true;
+    if (inputPinEl) inputPinEl.value = String(promptPin).trim();
+    updateAdminAccessUi();
+    return true;
+  }
+  alert("⛔ শুধুমাত্র অনুমোদিত অ্যাডমিন এই পরিবর্তন বা প্রকাশনা করতে পারবেন!");
+  return false;
+}
+
+function initAdminAccessControls() {
+  updateAdminAccessUi();
+
+  document.getElementById("unlockAdminBtn")?.addEventListener("click", () => {
+    const inputPinEl = document.getElementById("adminPinInput");
+    const pin = String(inputPinEl?.value || "").trim();
+    if (pin === getConfiguredAdminPin()) {
+      isAdminUnlocked = true;
+      updateAdminAccessUi();
+      alert("✅ অ্যাডমিন এক্সেস আনলক হয়েছে!");
+    } else {
+      alert("❌ ভুল অ্যাডমিন পিন! সঠিক পিন দিন।");
+    }
+  });
+
+  document.getElementById("lockAdminBtn")?.addEventListener("click", () => {
+    isAdminUnlocked = false;
+    const inputPinEl = document.getElementById("adminPinInput");
+    if (inputPinEl) inputPinEl.value = "";
+    updateAdminAccessUi();
+    alert("🔒 অ্যাডমিন মোড লক করা হয়েছে।");
+  });
+
+  document.getElementById("changeAdminPinBtn")?.addEventListener("click", () => {
+    if (!requireAdminPermission("অ্যাডমিন পিন পরিবর্তন")) return;
+    const nextPin = prompt("নতুন অ্যাডমিন পিন লিখুন (কমপক্ষে ৪ অক্ষর):");
+    if (!nextPin || String(nextPin).trim().length < 4) {
+      alert("⚠️ পিন কমপক্ষে ৪ অক্ষরের হতে হবে।");
+      return;
+    }
+    try {
+      localStorage.setItem(ADMIN_PIN_STORAGE_KEY, String(nextPin).trim());
+    } catch (_) {}
+    alert("✅ নতুন অ্যাডমিন পিন সফলভাবে সংরক্ষিত হয়েছে!");
+  });
+}
+
+/* =========================================================
+   টিউটোরিয়াল অডিও ও ভিডিও গাইডলাইন সিস্টেম
+   ========================================================= */
+const TUTORIAL_GUIDE_TEXT =
+  "হরে কৃষ্ণ! জয় শ্রী রাধে রাধে। শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জের গ্লোবাল পোর্টালে আপনাকে স্বাগতম। এই পোর্টালের মাধ্যমে দেশ ও বিদেশের ভক্ত এবং দাতা সংস্থাসমূহ সহজেই প্রতিদিনের নিত্য সেবা ও সরাসরি লাইভ সম্প্রচার দেখতে পারেন। ক্যালেন্ডার বিভাগে লাল চিহ্নিত তারিখে ক্লিক করে নির্ধারিত অনুষ্ঠানের বিস্তারিত দেখা যায় এবং খালি তারিখে নতুন অনুষ্ঠান ও প্রসাদ সেবার বুকিং আবেদন করা যায়। ডোনেশন বিভাগে অনলাইন ফর্ম, ব্যাংক ও মোবাইল ব্যাংকিংয়ের মাধ্যমে অনুদান প্রদান করে ডিজিটাল রসিদ ও কিউআর কোড পাওয়া যায়। এছাড়াও এখানে ১০৩ সদস্যের কমিটি ডিরেক্টরি, উৎসবভিত্তিক ও সর্বমোট আয়-ব্যয় হিসাব, বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা এবং অ্যাডমিন সুরক্ষা ব্যবস্থা যুক্ত রয়েছে। জয় শ্রী রাধে রাধে!";
+
+function initTutorialAudioVideoGuide() {
+  const scriptBox = document.getElementById("tutorialAudioScriptBox");
+  const playBtn = document.getElementById("playTutorialAudioBtn");
+  const stopBtn = document.getElementById("stopTutorialAudioBtn");
+  const copyBtn = document.getElementById("copyTutorialGuideBtn");
+  const statusEl = document.getElementById("tutorialAudioStatus");
+  const loadVideoBtn = document.getElementById("loadTutorialVideoBtn");
+  const videoUrlInput = document.getElementById("tutorialVideoUrlInput");
+  const videoPlayerBox = document.getElementById("tutorialVideoPlayerBox");
+
+  if (scriptBox) {
+    scriptBox.textContent = TUTORIAL_GUIDE_TEXT;
+  }
+
+  const hasSpeech = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+
+  function stopTutorialSpeech() {
+    if (hasSpeech) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    if (statusEl) {
+      statusEl.textContent = "🎧 অডিও টিউটোরিয়াল প্রস্তুত";
+      statusEl.style.color = "#15803d";
+    }
+  }
+
+  playBtn?.addEventListener("click", () => {
+    if (!hasSpeech) {
+      alert("আপনার ডিভাইসে ব্রাউজার অডিও স্পিচ সাপোর্ট না করলে নিচের বাংলা টিউটোরিয়াল গাইডলাইনটি পড়ে বা কপি করে ব্যবহার করুন।");
+      return;
+    }
+    stopTutorialSpeech();
+    try {
+      const utter = new SpeechSynthesisUtterance(TUTORIAL_GUIDE_TEXT);
+      utter.lang = "bn-BD";
+      utter.rate = 0.96;
+      utter.pitch = 1.0;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const bnVoice = voices.find((v) => String(v.lang || "").toLowerCase().startsWith("bn"));
+      if (bnVoice) utter.voice = bnVoice;
+
+      utter.onstart = () => {
+        if (statusEl) {
+          statusEl.textContent = "🔊 টিউটোরিয়াল অডিও চলছে...";
+          statusEl.style.color = "#b45309";
+        }
+      };
+      utter.onend = stopTutorialSpeech;
+      utter.onerror = stopTutorialSpeech;
+      window.speechSynthesis.speak(utter);
+    } catch (_) {
+      stopTutorialSpeech();
+    }
+  });
+
+  stopBtn?.addEventListener("click", stopTutorialSpeech);
+
+  copyBtn?.addEventListener("click", async () => {
+    const fullText = `${TUTORIAL_GUIDE_TEXT}\n\n🌐 পোর্টাল: ${PORTAL_URL}\n📖 পঞ্জিকা: ${PANJIKA_URL}\n💝 ডোনেশন: ${DONATION_FORM_URL}`;
+    try {
+      await navigator.clipboard.writeText(fullText);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = fullText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    alert("📋 টিউটোরিয়াল গাইডলাইন কপি হয়েছে!");
+  });
+
+  loadVideoBtn?.addEventListener("click", () => {
+    const rawUrl = sanitizePlainText(videoUrlInput?.value || "", 500);
+    if (!videoPlayerBox) return;
+    if (!rawUrl || !isSafeHttpsUrl(rawUrl)) {
+      alert("⚠️ অনুগ্রহ করে একটি বৈধ https:// YouTube বা ভিডিও লিংক দিন।");
+      return;
+    }
+    const ytMatch = rawUrl.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) {
+      videoPlayerBox.innerHTML = `<iframe width="100%" height="260" src="https://www.youtube.com/embed/${ytMatch[1]}" title="Tutorial Video Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    } else {
+      videoPlayerBox.innerHTML = `<video src="${rawUrl}" controls style="width:100%; max-height:260px; background:#000;"></video>`;
+    }
+  });
+}
+
 /* ইউজার আইডি ভিত্তিক ক্লাউড সিঙ্ক Web App URL */
 const USER_CLOUD_SYNC_URL =
   "https://script.google.com/macros/s/AKfycbwuM1ZuEyClk0EABO5WKv1C5_TSm5vrbXdR0LFgio_xBJ3PlynGS4nJcVSMlUYScYQF/exec";
 const DEFAULT_CLOUD_USER_ID = "dinasree_shachinandan_das";
 
-/* আসল APK রিলিজ SHA-256 হ্যাশ কনফিগারেশন (রিলিজের পর আসল ৬৪ অক্ষরের হ্যাশ এখানে বসান) */
+/* আসল APK রিলিজ SHA-256 হ্যাশ কনফিগারেশন */
 const OFFICIAL_APK_RELEASES = {
   portal: {
     version: "v2026.12.05",
@@ -3232,6 +3539,7 @@ function initDonationAudioMessage() {
 
 /* পোর্টালের দ্রুত অনুসন্ধান ও জাম্প আইটেম */
 const PORTAL_SEARCH_ITEMS = [
+  { label: "🎬 টিউটোরিয়াল অডিও-ভিডিও গাইড", href: "#tutorial-audio-video-guide", keywords: "টিউটোরিয়াল গাইড অডিও ভিডিও নির্দেশিকা প্লেয়ার" },
   { label: "📡 নিত্য সেবা, মিডিয়া ও লাইভ", href: "#daily-seba-live-hub", keywords: "নিত্য সেবা অর্চন পাঠ কীর্তন লাইভ ছবি অডিও ভিডিও টেক্সট ৫২৫০" },
   { label: "🌍 ওয়ার্ল্ড ঘড়ি (আন্তর্জাতিক সময়)", href: "#world-clock-bar", keywords: "ওয়ার্ল্ড ঘড়ি সময় আন্তর্জাতিক সময় মন্ডল লন্ডন দুবাই ঢাকা বৃন্দাবন" },
   { label: "🔗 দ্রুত লিংক বার", href: "#quick-links-strip", keywords: "দ্রুত লিংক শর্টকাট হাব গঠনতন্ত্র ডোনেশন পঞ্জিকা" },
@@ -3343,7 +3651,7 @@ function renderTemple5250Posts() {
   if (!feed) return;
 
   if (!Array.isArray(temple5250Posts) || temple5250Posts.length === 0) {
-    feed.innerHTML = `<div style="padding:14px; border-radius:12px; background:#fffaf0; border:1px solid #ead7c3; font-size:0.88rem; color:#6b5349;">এখনও কোনো নতুন নিত্য সেবা, অর্চন, পাঠ বা কীর্তন পোস্ট যুক্ত করা হয়নি। উপরের ফর্ম থেকে সরাসরি লিখুন বা কপি-পেস্ট করে যুক্ত করুন।</div>`;
+    feed.innerHTML = `<div style="padding:14px; border-radius:12px; background:#fffaf0; border:1px solid #ead7c3; font-size:0.88rem; color:#6b5349;">এখনও কোনো নতুন নিত্য সেবা, অর্চন, পাঠ বা কীর্তন পোস্ট যুক্ত করা হয়নি। অ্যাডমিন আনলক করে উপরের ফর্ম থেকে পোস্ট যুক্ত করুন।</div>`;
     return;
   }
 
@@ -3389,6 +3697,8 @@ async function initTemple5250DailySebaHub() {
 
   document.getElementById("temple5250StartLiveBtn")?.addEventListener("click", temple5250StartLive);
   document.getElementById("temple5250AddPostBtn")?.addEventListener("click", async () => {
+    if (!requireAdminPermission("নিত্য সেবা বা অনুষ্ঠান পোস্ট প্রকাশ")) return;
+
     const category = sanitizePlainText(document.getElementById("temple5250-category")?.value || "নিত্য সেবা", 80);
     const title = sanitizePlainText(document.getElementById("temple5250-title")?.value || "", 160);
     const text = sanitizePlainText(document.getElementById("temple5250-text")?.value || "", 4000);
@@ -3513,6 +3823,7 @@ function buildSecuredPayload(rawPayload) {
   return {
     ...(rawPayload || {}),
     appGuardKey: APP_GUARD_KEY,
+    adminVerified: Boolean(isAdminUnlocked),
     originHost: guardState.originHost,
     guardFrameDetected: guardState.isFramed,
     guardOriginAllowed: guardState.originAllowed,
@@ -4139,569 +4450,78 @@ function showDateRedMarkDetails(dateStr, bookings, gcalPrograms) {
   bookedDetailBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-function applyBookedEventsList(list) {
-  const nextMap = {};
-  (Array.isArray(list) ? list : []).forEach((ev) => {
-    const status = String(ev.status || "Approved").toLowerCase();
-    if (status === "rejected" || status === "cancelled") return;
-    const key = normalizeDateKey(ev.date || ev.eventDate || ev.bookingDate);
+function rebuildCalendarRedMarkMap(programs) {
+  calendarRedMarkMap = {};
+  (programs || []).forEach((prog) => {
+    const key = normalizeDateKey(prog.date || prog.start || "");
     if (!key) return;
-    if (!nextMap[key]) nextMap[key] = [];
-    nextMap[key].push({ ...ev, date: key });
+    if (!calendarRedMarkMap[key]) calendarRedMarkMap[key] = [];
+    calendarRedMarkMap[key].push(prog);
   });
-  bookedEventsMap = nextMap;
   renderCalendar();
+}
+
+function parseBookingsResponse(data) {
+  let rows = [];
+  if (Array.isArray(data)) {
+    rows = data;
+  } else if (data && Array.isArray(data.bookings)) {
+    rows = data.bookings;
+  } else if (data && Array.isArray(data.events)) {
+    rows = data.events;
+  } else if (data && Array.isArray(data.data)) {
+    rows = data.data;
+  } else if (data && data.booked && typeof data.booked === "object") {
+    Object.keys(data.booked).forEach((k) => {
+      const val = data.booked[k];
+      if (Array.isArray(val)) {
+        val.forEach((item) => rows.push({ ...item, date: item.date || k }));
+      } else if (val && typeof val === "object") {
+        rows.push({ ...val, date: val.date || k });
+      }
+    });
+  }
+
+  const map = {};
+  rows.forEach((item) => {
+    const statusStr = String(item.status || item.approval || "approved").toLowerCase();
+    const isRejected = statusStr.includes("reject") || statusStr.includes("cancel") || statusStr.includes("বাতিল");
+    if (isRejected) return;
+    const dateKey = normalizeDateKey(item.date || item.bookingDate || item.eventDate);
+    if (!dateKey) return;
+    if (!map[dateKey]) map[dateKey] = [];
+    map[dateKey].push({ ...item, date: dateKey });
+  });
+  return map;
 }
 
 async function fetchBookedEvents() {
-  const cachedList = await loadOfflineData("bookedEventsList");
-  if (Array.isArray(cachedList) && cachedList.length > 0 && Object.keys(bookedEventsMap).length === 0) {
-    applyBookedEventsList(cachedList);
-    syncStatusTextEl.textContent = "📴 অফলাইন ব্যাকআপ ক্যালেন্ডার লোড হয়েছে (ডিসেম্বর ২০২৬)";
-  }
-
   try {
-    const res = await fetchWithTimeout(`${SCRIPT_URL}?action=bookedEvents&_t=${Date.now()}`, {
+    syncStatusTextEl.textContent = "🔄 গুগল শিট থেকে অনুমোদিত বুকিং সিংক হচ্ছে...";
+    const res = await fetchWithTimeout(`${SCRIPT_URL}?action=getBookings&_t=${Date.now()}`, {
       method: "GET"
     }, 10000);
     const data = await res.json();
-    const list = Array.isArray(data)
-      ? data
-      : Array.isArray(data.events)
-      ? data.events
-      : Array.isArray(data.bookings)
-      ? data.bookings
-      : [];
+    bookedEventsMap = parseBookingsResponse(data);
+    await saveOfflineData("bookedEventsMap", bookedEventsMap);
+    renderCalendar();
+    const nowTime = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+    syncStatusTextEl.textContent = `✅ লাইভ সিংক সম্পন্ন (${nowTime}) • অনুমোদিত বুকিং লাল রঙে দেখানো হচ্ছে`;
 
-    await saveOfflineData("bookedEventsList", list);
-    applyBookedEventsList(list);
-
-    const nowTime = new Date().toLocaleTimeString("bn-BD", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit"
-    });
-    syncStatusTextEl.textContent = `✅ লাইভ সিংক ও অফলাইন সেভ সক্রিয় • আপডেট: ${nowTime}`;
-  } catch (err) {
-    if (Array.isArray(cachedList) && cachedList.length > 0) {
-      applyBookedEventsList(cachedList);
-      syncStatusTextEl.textContent = "📴 অফলাইন মোড • সর্বশেষ সংরক্ষিত ক্যালেন্ডার দেখাচ্ছে";
-    } else {
-      syncStatusTextEl.textContent = "⚠️ লাইভ সিংক পুনরায় চেষ্টা করা হচ্ছে (অফলাইন ক্যাশ প্রস্তুত)...";
+    if (selectedDateStr && (bookedEventsMap[selectedDateStr]?.length > 0 || calendarRedMarkMap[selectedDateStr]?.length > 0)) {
+      showDateRedMarkDetails(selectedDateStr, bookedEventsMap[selectedDateStr] || [], calendarRedMarkMap[selectedDateStr] || []);
     }
-  }
-}
-
-const GCAL_FEED_ENDPOINT = `${SCRIPT_URL}?action=calendarEvents&calendarId=${encodeURIComponent(SEBANGAN_CALENDAR_ID)}`;
-const triggeredAlarmKeys = new Set();
-
-function playGentleAlarmBeep() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(880, ctx.currentTime);
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.45);
-  } catch (_) {}
-}
-
-function triggerProgramAlarm(program) {
-  const alarmKey = `${program.title || ""}_${program.start || ""}`;
-  if (triggeredAlarmKeys.has(alarmKey)) return;
-  triggeredAlarmKeys.add(alarmKey);
-
-  const msg = `${program.title || "নির্ধারিত প্রোগ্রাম"} (${program.timeText || ""})${program.location ? " — স্থান: " + program.location : ""}`;
-  const banner = document.getElementById("programAlarmBanner");
-  const textEl = document.getElementById("programAlarmText");
-  if (banner && textEl) {
-    textEl.textContent = msg;
-    banner.style.display = "block";
-  }
-
-  playGentleAlarmBeep();
-
-  if ("Notification" in window && Notification.permission === "granted") {
-    try {
-      new Notification("🔔 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — প্রোগ্রাম এলার্ম", {
-        body: msg,
-        icon: MONOGRAM_IMG_URL
-      });
-    } catch (_) {}
-  }
-}
-
-function openGcalProgramDetail(index) {
-  const prog = latestCalendarPrograms[index];
-  if (!prog) return;
-
-  const modalEl = document.getElementById("gcalProgramDetailModal");
-  const bodyEl = document.getElementById("gcalProgramDetailBody");
-  const actionsEl = document.getElementById("gcalProgramActions");
-  if (!modalEl || !bodyEl || !actionsEl) return;
-
-  const phoneMatch = `${prog.description || ""} ${prog.location || ""}`.match(/(?:\+?880|0)1[3-9]\d{8}/);
-  const targetPhone = prog.phone || (phoneMatch ? phoneMatch[0] : "");
-  const eventDateKey = prog.date || normalizeDateKey(prog.start) || "-";
-
-  const confirmText = [
-    "🌸🚩 ॐ 🚩🌸",
-    "🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — কনফার্মেশন বার্তা",
-    `📌 *প্রোগ্রাম:* ${prog.title || "প্রোগ্রাম"}`,
-    `📅 *তারিখ:* ${eventDateKey}`,
-    `🕒 *সময়:* ${prog.timeText || "-"}`,
-    prog.location ? `📍 *স্থান:* ${prog.location}` : "",
-    prog.description ? `📝 *বিস্তারিত:* ${prog.description}` : "",
-    "✅ আপনার প্রোগ্রামটি অনুমোদিত (Approved) হয়েছে।",
-    `🌐 ${PORTAL_URL}`
-  ].filter(Boolean).join("\n");
-
-  bodyEl.innerHTML = `
-    <div style="margin-bottom:6px;">📌 <strong>প্রোগ্রাম / বিষয়:</strong> ${prog.title || "প্রোগ্রাম"}</div>
-    <div style="margin-bottom:6px;">📅 <strong>তারিখ:</strong> ${toBnNumber(eventDateKey)}</div>
-    <div style="margin-bottom:6px;">🕒 <strong>তারিখ ও সময়:</strong> ${prog.timeText || "-"}</div>
-    <div style="margin-bottom:6px;">📍 <strong>স্থান:</strong> ${prog.location || "উল্লেখ নেই"}</div>
-    <div style="margin-bottom:6px;">🏷️ <strong>স্ট্যাটাস:</strong> ${prog.approved ? "✅ অ্যাপ্রুভড (Approved)" : "🔴 রেড মার্ক সক্রিয়"}</div>
-    <div style="background:#fffaf0; border:1px solid #f3e2c7; border-radius:8px; padding:10px; margin-top:8px;">
-      <strong>বিস্তারিত তথ্য উপাত্ত:</strong><br/>
-      ${prog.description || "কোনো অতিরিক্ত বিবরণ নেই।"}
-    </div>
-  `;
-
-  const waHref = buildWhatsappUrl(targetPhone, confirmText.replace(/\*/g, ""));
-  actionsEl.innerHTML = `
-    <button type="button" class="tg-approve-btn" onclick="approveProgramViaTelegram(${index})">
-      ✈️ টেলিগ্রাম বটে অ্যাপ্রুভ ও হোয়াটসঅ্যাপ মেসেজ পাঠান
-    </button>
-    <a href="${waHref}" target="_blank" rel="noopener" class="wa-send-btn">
-      💬 WhatsApp কনফার্মেশন খুলুন
-    </a>
-  `;
-
-  modalEl.style.display = "block";
-  modalEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-async function approveProgramViaTelegram(index) {
-  const prog = latestCalendarPrograms[index];
-  if (!prog) return;
-
-  const phoneMatch = `${prog.description || ""} ${prog.location || ""}`.match(/(?:\+?880|0)1[3-9]\d{8}/);
-  const targetPhone = prog.phone || (phoneMatch ? phoneMatch[0] : "");
-  const confirmMsg = [
-    "🌸🚩 ॐ 🚩🌸",
-    "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — কনফার্মেশন মেসেজ",
-    `প্রোগ্রাম: ${prog.title || "প্রোগ্রাম"}`,
-    `সময়: ${prog.timeText || "-"}`,
-    prog.location ? `স্থান: ${prog.location}` : "",
-    prog.description ? `বিবরণ: ${prog.description}` : "",
-    "স্ট্যাটাস: অনুমোদিত (Approved)",
-    `পোর্টাল: ${PORTAL_URL}`
-  ].filter(Boolean).join("\n");
-
-  try {
-    await fetchWithTimeout(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(buildSecuredPayload({
-        action: "approveAndNotifyWhatsapp",
-        channel: "telegram_bot_to_whatsapp",
-        title: prog.title || "প্রোগ্রাম",
-        start: prog.start || "",
-        timeText: prog.timeText || "",
-        location: prog.location || "",
-        description: prog.description || "",
-        whatsappPhone: targetPhone,
-        message: confirmMsg,
-        portalUrl: PORTAL_URL
-      }))
-    }, 10000);
-  } catch (_) {}
-
-  prog.approved = true;
-  await saveOfflineData("gcalProgramsList", latestCalendarPrograms);
-  renderProgramsAndCheckAlarms(latestCalendarPrograms);
-  openGcalProgramDetail(index);
-
-  if (targetPhone) {
-    window.open(buildWhatsappUrl(targetPhone, confirmMsg), "_blank", "noopener");
-    alert(`✅ টেলিগ্রাম বটে অ্যাপ্রুভ পাঠানো হয়েছে এবং হোয়াটসঅ্যাপ (${targetPhone}) কনফার্মেশন মেসেজ প্রস্তুত করা হয়েছে!`);
-  } else {
-    alert("✅ টেলিগ্রাম বটে অ্যাপ্রুভ বার্তা পাঠানো হয়েছে! (ইভেন্টের বিবরণে কোনো হোয়াটসঅ্যাপ নম্বর না থাকায় সাধারণ WhatsApp শেয়ার লিংক খোলা যাবে।)");
-  }
-}
-
-function renderRedMarkDates(programs) {
-  const container = document.getElementById("gcalRedMarkDates");
-  if (!container) return;
-
-  const datedItems = programs
-    .map((p, idx) => ({
-      ...p,
-      _idx: idx,
-      _dateKey: p.date || normalizeDateKey(p.start || p.startDate || "")
-    }))
-    .filter((p) => p._dateKey);
-
-  if (datedItems.length === 0) {
-    container.innerHTML = `<span style="font-size:0.82rem; color:#7f1d1d;">বর্তমানে ক্যালেন্ডারে কোনো লাল চিহ্নিত ইভেন্ট নেই।</span>`;
-    return;
-  }
-
-  container.innerHTML = datedItems
-    .map(
-      (item) => `
-        <button type="button" onclick="openGcalProgramDetail(${item._idx})" style="background:#dc2626; color:#fff; border:none; border-radius:999px; padding:6px 12px; font-size:0.8rem; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(220,38,38,0.25);">
-          🔴 ${toBnNumber(item._dateKey)} • ${item.title || "প্রোগ্রাম"}
-        </button>
-      `
-    )
-    .join("");
-}
-
-function renderProgramsAndCheckAlarms(programs) {
-  latestCalendarPrograms = Array.isArray(programs) ? programs : [];
-
-  const nextRedMap = {};
-  latestCalendarPrograms.forEach((p) => {
-    const key = p.date || normalizeDateKey(p.start || p.startDate || "");
-    if (!key) return;
-    if (!nextRedMap[key]) nextRedMap[key] = [];
-    nextRedMap[key].push({ ...p, date: key, isRedMark: true });
-  });
-  calendarRedMarkMap = nextRedMap;
-  renderCalendar();
-  renderRedMarkDates(latestCalendarPrograms);
-
-  const listEl = document.getElementById("upcomingProgramsList");
-  const statusEl = document.getElementById("gcalAutoSyncStatus");
-  if (!listEl) return;
-
-  const now = Date.now();
-
-  if (latestCalendarPrograms.length === 0) {
-    listEl.innerHTML = `
-      <div style="padding:14px; border-radius:12px; background:#fffaf0; border:1px solid #f3e2c7; font-size:0.9rem;">
-        <strong>📌 তথ্য:</strong> বর্তমানে কোনো তালিকাভুক্ত ব্যক্তিগত নিমন্ত্রণ, ভাগবত পাঠ, পারায়ণ বা মিটিং নেই। গুগল ক্যালেন্ডারে ইভেন্ট যোগ করলে এখানে আপডেট হবে।
-      </div>
-    `;
-  } else {
-    listEl.innerHTML = latestCalendarPrograms
-      .map((p, idx) => {
-        const startMs = p.start ? new Date(p.start).getTime() : NaN;
-        const diffMinutes = !isNaN(startMs) ? Math.round((startMs - now) / 60000) : null;
-
-        if (diffMinutes !== null && diffMinutes <= 15 && diffMinutes >= -5) {
-          triggerProgramAlarm(p);
-        }
-
-        const dateLabel = p.date || normalizeDateKey(p.start || p.startDate || "");
-        const alarmBadge =
-          diffMinutes !== null && diffMinutes > 0 && diffMinutes <= 60
-            ? `<span style="background:#fef2f2; color:#dc2626; border:1px solid #fca5a5; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:700;">⏰ ${toBnNumber(diffMinutes)} মিনিট পর এলার্ম</span>`
-            : `<span style="background:#fef2f2; color:#b91c1c; border:1px solid #fca5a5; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:700;">🔴 ${p.approved ? "✅ অ্যাপ্রুভড" : (p.category || "রেড মার্ক প্রোগ্রাম")}</span>`;
-
-        return `
-          <div onclick="openGcalProgramDetail(${idx})" style="cursor:pointer; background:#fff5f5; border:1.5px solid #dc2626; border-radius:12px; padding:12px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
-              <strong style="color:#b91c1c; font-size:0.98rem;">🔴 ${p.title || "প্রোগ্রাম"}</strong>
-              ${alarmBadge}
-            </div>
-            ${dateLabel ? `<div style="font-size:0.84rem; color:#b91c1c; font-weight:700;">🔴 তারিখ: ${toBnNumber(dateLabel)}</div>` : ""}
-            <div style="font-size:0.84rem; color:#6b5349;">🕒 <strong>সময়:</strong> ${p.timeText || "-"}</div>
-            ${p.location ? `<div style="font-size:0.84rem; color:#6b5349;">📍 <strong>স্থান:</strong> ${p.location}</div>` : ""}
-            ${p.description ? `<div style="font-size:0.86rem; color:#291711; margin-top:6px; background:#fff; padding:8px 10px; border-radius:8px; border:1px solid #fecaca;">${p.description}</div>` : ""}
-            <div style="margin-top:8px; font-size:0.78rem; color:#b91c1c; font-weight:700;">
-              👆 বিস্তারিত দেখতে ও টেলিগ্রাম অ্যাপ্রুভ/হোয়াটসঅ্যাপ মেসেজ পাঠাতে ক্লিক করুন
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-  }
-
-  if (statusEl) {
-    const timeNow = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    statusEl.textContent = `✅ গুগল ক্যালেন্ডার অটো-আপডেট ও রেড মার্ক সক্রিয় • সর্বশেষ সিংক: ${timeNow}`;
-  }
-}
-
-async function syncGoogleCalendarPrograms() {
-  const cachedPrograms = await loadOfflineData("gcalProgramsList");
-  if (Array.isArray(cachedPrograms) && cachedPrograms.length > 0 && latestCalendarPrograms.length === 0) {
-    renderProgramsAndCheckAlarms(cachedPrograms);
-  }
-
-  try {
-    const res = await fetchWithTimeout(`${GCAL_FEED_ENDPOINT}&_t=${Date.now()}`, {}, 10000);
-    const data = await res.json();
-    const rawList = Array.isArray(data) ? data : Array.isArray(data.events) ? data.events : [];
-
-    const normalized = rawList.map((ev) => {
-      const startIso = ev.start || ev.startTime || ev.startDate || ev.date || "";
-      const dateKey = ev.date || ev.startDate || normalizeDateKey(startIso);
-      const dt = startIso ? new Date(startIso) : null;
-      const timeText = ev.timeText || (dt && !isNaN(dt.getTime())
-        ? dt.toLocaleString("bn-BD", { dateStyle: "medium", timeStyle: "short" })
-        : (ev.time || dateKey || ""));
-
-      return {
-        title: ev.title || ev.summary || "প্রোগ্রাম",
-        date: dateKey,
-        start: startIso,
-        timeText,
-        location: ev.location || "",
-        description: ev.description || "",
-        phone: ev.phone || "",
-        approved: Boolean(ev.approved),
-        isRedMark: true,
-        category: ev.category || "রেড মার্ক প্রোগ্রাম"
-      };
-    });
-
-    await saveOfflineData("gcalProgramsList", normalized);
-    renderProgramsAndCheckAlarms(normalized);
   } catch (_) {
-    if (Array.isArray(cachedPrograms) && cachedPrograms.length > 0) {
-      renderProgramsAndCheckAlarms(cachedPrograms);
-      const statusEl = document.getElementById("gcalAutoSyncStatus");
-      if (statusEl) {
-        statusEl.textContent = "📴 অফলাইন মোড • সংরক্ষিত ক্যালেন্ডার প্রোগ্রাম সক্রিয়";
-      }
-      return;
-    }
-
-    const statusEl = document.getElementById("gcalAutoSyncStatus");
-    if (statusEl) {
-      statusEl.textContent = "🗓️ গুগল ক্যালেন্ডার এমবেড ও অফলাইন ক্যাশ সক্রিয়";
-    }
-    const listEl = document.getElementById("upcomingProgramsList");
-    if (listEl && listEl.textContent.includes("লোড হচ্ছে")) {
-      listEl.innerHTML = `<div style="padding:12px; border-radius:12px; background:#fffaf0; border:1px solid #f3e2c7; font-size:0.88rem;">বাম পাশের গুগল ক্যালেন্ডারে আপনার নিমন্ত্রণ, ভাগবত পাঠ, পারায়ণ বা মিটিং সরাসরি দেখা যাচ্ছে। অনলাইনে সিংক হলে অফলাইনেও সংরক্ষিত প্রোগ্রাম তালিকা এখানে দেখাবে।</div>`;
-    }
-    renderRedMarkDates([]);
-  }
-}
-
-let templeMediaItems = [
-  {
-    id: "m1",
-    type: "photo",
-    title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — পবিত্র মন্দির প্রাঙ্গণ ও মনোগ্রাম",
-    date: "স্থাপিত: ১৩৮০ বঙ্গাব্দ",
-    url: MONOGRAM_IMG_URL
-  },
-  {
-    id: "m2",
-    type: "photo",
-    title: "পরমারাধ্য শ্রী গুরুদেব ও মহোৎসব স্মৃতিচিত্র",
-    date: "উত্তর সাহাপুর, সেনবাগ",
-    url: "images/uploads/IMG-20261021-WA0001.jpg"
-  },
-  {
-    id: "m3",
-    type: "video",
-    title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — অফিশিয়াল ইউটিউব চ্যানেল ও ভিডিও",
-    date: "হরিনাম, মহোৎসব ও সেবা ভিডিও",
-    url: "https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared"
-  }
-];
-
-function extractYoutubeEmbedUrl(url) {
-  if (!isSafeHttpsUrl(url)) return null;
-  const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
-  if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
-  const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
-  if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
-  return null;
-}
-
-function renderMediaGallery(items) {
-  const grid = document.getElementById("mediaGalleryGrid");
-  if (!grid) return;
-
-  if (!items || items.length === 0) {
-    grid.innerHTML = `<div class="card"><p style="font-size:0.9rem;">এই বিভাগে কোনো ছবি বা ভিডিও পাওয়া যায়নি।</p></div>`;
-    return;
-  }
-
-  grid.innerHTML = items.map((item) => {
-    const safeTitle = sanitizePlainText(item.title, 180);
-    const safeDate = sanitizePlainText(item.date || "", 80);
-    const embedUrl = extractYoutubeEmbedUrl(item.url);
-
-    let mediaVisual = "";
-    if (item.type === "video") {
-      if (embedUrl) {
-        mediaVisual = `<iframe src="${embedUrl}" style="width:100%; height:200px; border:0; border-radius:10px;" allowfullscreen loading="lazy"></iframe>`;
-      } else if (isSafeHttpsUrl(item.url) && item.url.toLowerCase().endsWith(".mp4")) {
-        mediaVisual = `<video src="${item.url}" controls style="width:100%; height:200px; border-radius:10px; background:#000;"></video>`;
-      } else if (isSafeHttpsUrl(item.url)) {
-        mediaVisual = `
-          <div style="background:#fff7ed; border:1px dashed #d97706; border-radius:10px; padding:20px; text-align:center;">
-            <div style="font-size:1.5rem; margin-bottom:6px;">🎥</div>
-            <a href="${item.url}" target="_blank" rel="noopener" style="font-weight:700; color:#5d190b; text-decoration:underline;">ভিডিও / চ্যানেল খুলুন ↗</a>
-          </div>
-        `;
-      } else {
-        mediaVisual = `<div style="background:#fef2f2; color:#b91c1c; border-radius:10px; padding:14px; font-size:0.84rem;">⚠️ অনিরাপদ লিংক ব্লক করা হয়েছে।</div>`;
-      }
+    const cached = await loadOfflineData("bookedEventsMap");
+    if (cached && typeof cached === "object") {
+      bookedEventsMap = cached;
+      renderCalendar();
+      syncStatusTextEl.textContent = "📴 অফলাইন ব্যাকআপ থেকে বুকিং ক্যালেন্ডার দেখানো হচ্ছে";
     } else {
-      const safeImgSrc = isSafeHttpsUrl(item.url) || item.url.startsWith("images/") ? item.url : MONOGRAM_IMG_URL;
-      mediaVisual = `<img src="${safeImgSrc}" alt="${safeTitle}" onerror="this.src='${MONOGRAM_IMG_URL}';" style="width:100%; height:200px; object-fit:cover; border-radius:10px; border:1px solid #ead7c3;" />`;
+      syncStatusTextEl.textContent = "⚠️ লাইভ সিংক সাময়িক বিলম্বিত — আবার চেষ্টা করা হবে";
     }
-
-    return `
-      <div class="cert-card">
-        <div>
-          <span class="badge-tag">${item.type === "video" ? "🎥 ভিডিও" : "📸 ছবি"}</span>
-          <div style="margin-top:10px;">${mediaVisual}</div>
-          <div class="cert-title" style="margin-top:10px;">${safeTitle}</div>
-        </div>
-        <div class="cert-meta">${safeDate}</div>
-      </div>
-    `;
-  }).join("");
-}
-
-function filterMediaGallery(type) {
-  if (type === "photo") {
-    renderMediaGallery(templeMediaItems.filter((i) => i.type === "photo"));
-  } else if (type === "video") {
-    renderMediaGallery(templeMediaItems.filter((i) => i.type === "video"));
-  } else {
-    renderMediaGallery(templeMediaItems);
   }
 }
-
-document.getElementById("addMediaForm")?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const title = sanitizePlainText(document.getElementById("mediaTitle").value, 180);
-  const type = document.getElementById("mediaType").value === "video" ? "video" : "photo";
-  const url = document.getElementById("mediaUrl").value.trim();
-  const date = sanitizePlainText(document.getElementById("mediaDate").value || "ডিসেম্বর ২০২৬", 80);
-
-  if (!title || !isSafeHttpsUrl(url)) {
-    alert("⚠️ অনুগ্রহ করে বৈধ শিরোনাম এবং নিরাপদ https:// লিংক দিন।");
-    return;
-  }
-
-  templeMediaItems.unshift({
-    id: "m_" + Date.now(),
-    type,
-    title,
-    url,
-    date
-  });
-  await saveOfflineData("templeMediaItems", templeMediaItems);
-  filterMediaGallery("all");
-  await pushUserSettingsToCloud(activeCloudUserId, false);
-  e.target.reset();
-  alert("✅ গ্যালারিতে নতুন মিডিয়া যুক্ত ও অফলাইনে সংরক্ষিত হয়েছে!");
-});
-
-let visitorComments = [
-  {
-    id: "c1",
-    name: "শ্রীবাস চন্দ্র বৈষ্ণব",
-    address: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
-    text: "হরে কৃষ্ণ! শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জের নিত্য সেবা ও উৎসব কার্যক্রমের সর্বাঙ্গীন সাফল্য কামনা করি।",
-    time: "১৩৮০ বঙ্গাব্দ থেকে সেবারত"
-  }
-];
-
-function renderVisitorComments() {
-  const feedEl = document.getElementById("commentsFeedList");
-  if (!feedEl) return;
-
-  feedEl.innerHTML = visitorComments.map((c) => {
-    const safeName = sanitizePlainText(c.name, 100);
-    const safeAddr = sanitizePlainText(c.address || "", 120);
-    const safeText = sanitizePlainText(c.text, 1000);
-    const safeTime = sanitizePlainText(c.time || "", 80);
-
-    return `
-      <div style="background:#fffaf0; border:1px solid #f3e2c7; border-radius:12px; padding:12px 14px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
-          <strong style="color:#5d190b; font-size:0.95rem;">🙏 ${safeName}</strong>
-          <span style="font-size:0.75rem; color:#6b5349;">${safeTime}</span>
-        </div>
-        ${safeAddr ? `<div style="font-size:0.8rem; color:#92400e; margin-bottom:6px;">📍 ${safeAddr}</div>` : ""}
-        <div style="font-size:0.9rem; color:#291711; white-space:pre-line;">${safeText}</div>
-      </div>
-    `;
-  }).join("");
-}
-
-document.getElementById("visitorCommentForm")?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const name = sanitizePlainText(document.getElementById("commenterName").value, 100);
-  const address = sanitizePlainText(document.getElementById("commenterAddress").value, 120);
-  const text = sanitizePlainText(document.getElementById("commentText").value, 1000);
-
-  if (!name || !text) {
-    alert("⚠️ অনুগ্রহ করে আপনার নাম ও মন্তব্য লিখুন।");
-    return;
-  }
-
-  const entry = {
-    id: "c_" + Date.now(),
-    name,
-    address,
-    text,
-    time: new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })
-  };
-
-  visitorComments.unshift(entry);
-  await saveOfflineData("visitorComments", visitorComments);
-  renderVisitorComments();
-  await pushUserSettingsToCloud(activeCloudUserId, false);
-
-  try {
-    await fetchWithTimeout(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(buildSecuredPayload({
-        action: "visitorComment",
-        name,
-        address,
-        comment: text,
-        portalUrl: PORTAL_URL
-      }))
-    }, 10000);
-  } catch (_) {}
-
-  e.target.reset();
-  alert("💬 আপনার মন্তব্য প্রকাশিত ও সংরক্ষিত হয়েছে। হরে কৃষ্ণ!");
-});
-
-document.getElementById("enableAlarmBtn")?.addEventListener("click", async () => {
-  playGentleAlarmBeep();
-  if ("Notification" in window && Notification.permission === "default") {
-    try {
-      const perm = await Notification.requestPermission();
-      alert(perm === "granted" ? "🔔 ব্রাউজার এলার্ম নোটিফিকেশন চালু হয়েছে!" : "🔔 পেজ এলার্ম ব্যানার ও সাউন্ড সক্রিয় রয়েছে।");
-      return;
-    } catch (_) {}
-  }
-  alert("🔔 প্রোগ্রাম এলার্ম সক্রিয় রয়েছে!");
-});
-
-document.getElementById("refreshGcalBtn")?.addEventListener("click", () => {
-  const iframe = document.getElementById("googleCalendarIframe");
-  if (iframe) {
-    iframe.src = iframe.src;
-  }
-  syncGoogleCalendarPrograms();
-});
 
 document.getElementById("prevMonthBtn").addEventListener("click", () => {
   currentMonth--;
@@ -4725,62 +4545,34 @@ document.getElementById("nextMonthBtn").addEventListener("click", () => {
   pushUserSettingsToCloud(activeCloudUserId, false);
 });
 
-document.getElementById("closeDetailBtn").addEventListener("click", () => {
-  bookedDetailBoxEl.classList.remove("active");
-});
-
 document.getElementById("refreshNowBtn").addEventListener("click", () => {
   fetchBookedEvents();
   syncGoogleCalendarPrograms();
 });
-
-function renderTicketSlip(record) {
-  const fullMsg = buildFullDigitalMessage(record);
-  const plainMsg = fullMsg.replace(/\*/g, "");
-
-  slipTicketIdEl.textContent = record.ticketId;
-  slipSummaryEl.innerHTML = `
-    <div class="seba-row">👤 <strong>ভক্তের নাম:</strong> ${record.name}</div>
-    <div class="seba-row">📞 <strong>মোবাইল / হোয়াটসঅ্যাপ:</strong> ${record.phone}</div>
-    <div class="seba-row">📍 <strong>ঠিকানা:</strong> ${record.address}</div>
-    <div class="seba-row">🎉 <strong>অনুষ্ঠানের উপলক্ষ:</strong> ${record.occasion}</div>
-    <div class="seba-row">🛕 <strong>সেবার ধরন:</strong> ${record.serviceType}</div>
-    <div class="seba-row">📅 <strong>তারিখ:</strong> ${record.date}</div>
-    <div class="seba-row">⏰ <strong>সময় / বেলা:</strong> ${record.timeSlot}</div>
-    <div class="seba-row">👥 <strong>সংখ্যা:</strong> ${record.guests}</div>
-    <div class="seba-row">📝 <strong>বিশেষ বিবরণ:</strong> ${record.notes || "নেই"}</div>
-    <div class="seba-row">⏳ <strong>স্ট্যাটাস:</strong> ${record.status || "Approved"}</div>
-  `;
-
-  updateBookingReceiptQr(record.ticketId);
-  fullDigitalMessagePreviewEl.textContent = fullMsg;
-  slipWhatsappBtnEl.href = buildWhatsappUrl(record.phone, plainMsg);
-  slipSmsBtnEl.href = buildSmsUrl(record.phone, plainMsg);
-
-  ticketSlipEl.classList.add("show");
-  ticketSlipEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
+document.getElementById("closeDetailBtn").addEventListener("click", () => {
+  bookedDetailBoxEl.classList.remove("active");
+});
 
 bookingFormEl.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const name = sanitizePlainText(document.getElementById("applicantName").value, 120);
   const phone = sanitizePlainText(document.getElementById("applicantPhone").value, 40);
-  const address = sanitizePlainText(document.getElementById("applicantAddress").value, 220);
-  const date = normalizeDateKey(document.getElementById("bookingDate").value);
+  const address = sanitizePlainText(document.getElementById("applicantAddress").value, 240);
+  const date = sanitizePlainText(document.getElementById("bookingDate").value, 30);
   const timeSlot = sanitizePlainText(document.getElementById("timeSlot").value, 100);
-  const occasion = sanitizePlainText(document.getElementById("occasion").value, 140);
+  const occasion = sanitizePlainText(document.getElementById("occasion").value, 160);
   const serviceType = sanitizePlainText(document.getElementById("serviceType").value, 120);
   const guests = sanitizePlainText(document.getElementById("guestCount").value, 20);
   const notes = sanitizePlainText(document.getElementById("specialNotes").value, 600);
 
   if (!name || !phone || !address || !date || !timeSlot || !occasion || !serviceType || !guests) {
-    alert("⚠️ অনুগ্রহ করে সব বাধ্যতামূলক (*) ঘর পূরণ করুন।");
+    alert("অনুগ্রহ করে বাধ্যতামূলক (*) সব ঘর পূরণ করুন।");
     return;
   }
 
   const ticketId = generateTicketId(date);
-  const record = {
+  const payload = {
     action: "createBooking",
     ticketId,
     pnr: ticketId,
@@ -4793,433 +4585,636 @@ bookingFormEl.addEventListener("submit", async (e) => {
     serviceType,
     guests,
     notes,
-    status: "Approved",
+    status: "Pending Telegram Approval",
     portalUrl: PORTAL_URL,
-    createdAt: new Date().toISOString()
+    hubUrl: OFFICIAL_HUB_URL,
+    constitutionUrl: CONSTITUTION_URL,
+    donationFormUrl: DONATION_FORM_URL,
+    panjikaUrl: PANJIKA_URL,
+    submittedAt: new Date().toISOString()
   };
 
   submitBookingBtnEl.disabled = true;
-  submitBookingBtnEl.textContent = "⏳ বুকিং ও টিকিট তৈরি হচ্ছে...";
-
-  if (!bookedEventsMap[date]) bookedEventsMap[date] = [];
-  bookedEventsMap[date].push(record);
-  const flatCached = Object.values(bookedEventsMap).flat();
-  await saveOfflineData("bookedEventsList", flatCached);
-  selectedDateStr = date;
-  renderCalendar();
-  renderTicketSlip(record);
+  submitBookingBtnEl.textContent = "⏳ আবেদন পাঠানো হচ্ছে...";
 
   try {
     await fetchWithTimeout(SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(buildSecuredPayload(record))
+      body: JSON.stringify(buildSecuredPayload(payload))
     }, 10000);
-  } catch (_) {}
 
-  submitBookingBtnEl.disabled = false;
-  submitBookingBtnEl.textContent = "🎟️ অনুষ্ঠান বুকিং আবেদন সাবমিট করুন";
-  bookingFormEl.reset();
-});
+    const previewData = { ...payload, status: "অনুমোদনের জন্য টেলিগ্রামে পাঠানো হয়েছে" };
+    const fullMsgWithStars = buildFullDigitalMessage(previewData);
+    const fullMsgPlain = fullMsgWithStars.replace(/\*/g, "");
 
-copyFullMessageBtnEl.addEventListener("click", async () => {
-  const textToCopy = fullDigitalMessagePreviewEl.textContent || "";
-  if (!textToCopy) return;
-  try {
-    await navigator.clipboard.writeText(textToCopy);
-    copyFullMessageBtnEl.textContent = "✅ কপি হয়েছে!";
-    setTimeout(() => {
-      copyFullMessageBtnEl.textContent = "📋 পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করুন";
-    }, 2200);
+    slipTicketIdEl.textContent = ticketId;
+    slipSummaryEl.innerHTML = `
+      <div>🎟️ <strong>টিকিট / বুকিং নম্বর:</strong> ${ticketId}</div>
+      <div>👤 <strong>ভক্তের নাম:</strong> ${name}</div>
+      <div>📞 <strong>মোবাইল / হোয়াটসঅ্যাপ:</strong> ${phone}</div>
+      <div>📅 <strong>তারিখ ও সময়:</strong> ${date} (${timeSlot})</div>
+      <div>🎉 <strong>উপলক্ষ ও সেবা:</strong> ${occasion} — ${serviceType} (${guests} জন)</div>
+    `;
+    updateBookingReceiptQr(ticketId);
+    fullDigitalMessagePreviewEl.textContent = fullMsgPlain;
+    slipWhatsappBtnEl.href = buildWhatsappUrl(phone, fullMsgPlain);
+    slipSmsBtnEl.href = buildSmsUrl(phone, fullMsgPlain);
+
+    copyFullMessageBtnEl.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(fullMsgWithStars);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = fullMsgWithStars;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      copyFullMessageBtnEl.textContent = "✅ পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি হয়েছে!";
+      setTimeout(() => {
+        copyFullMessageBtnEl.textContent = "📋 পূর্ণাঙ্গ ডিজিটাল মেসেজ কপি করুন";
+      }, 2500);
+    };
+
+    ticketSlipEl.classList.add("show");
+    ticketSlipEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    alert(`✅ আবেদন সফলভাবে জমা হয়েছে!\nআপনার টিকিট নম্বর: ${ticketId}\nঅ্যাডমিন টেলিগ্রামে অনুমোদন করলে এটি ক্যালেন্ডারে লাল চিহ্নিত হবে।`);
+    bookingFormEl.reset();
+    setTimeout(fetchBookedEvents, 2000);
   } catch (_) {
-    const ta = document.createElement("textarea");
-    ta.value = textToCopy;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-    alert("✅ ডিজিটাল মেসেজ কপি হয়েছে!");
+    alert("নেটওয়ার্ক বা সংযোগে সমস্যা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।");
+  } finally {
+    submitBookingBtnEl.disabled = false;
+    submitBookingBtnEl.textContent = "🎟️ অনুষ্ঠান বুকিং আবেদন সাবমিট করুন";
   }
 });
 
 /* =========================================================
-   ১০৩ সদস্য ডিরেক্টরি (৭১ পরিচালনা, ২১ উপদেষ্টা, ১১ পৃষ্ঠপোষক)
+   PERSONAL GOOGLE CALENDAR SYNC, RED MARK, APPROVE & ALARM
    ========================================================= */
-let committeeDirectoryRecords = [];
-let activeCommitteeTab = "Executive";
+let alarmAudioCtx = null;
+let alarmSoundInterval = null;
+const triggeredAlarmKeys = new Set();
 
-const COMMITTEE_TAB_TITLES = {
-  Executive: "📋 পরিচালনা পর্ষদ (৭১ সদস্য) — সম্পূর্ণ তালিকা",
-  Advisory: "🙏 উপদেষ্টা মন্ডলী (২১ সদস্য) — সম্পূর্ণ তালিকা",
-  Patron: "🌸 পৃষ্ঠপোষক মন্ডলী (১১ সদস্য) — সম্পূর্ণ তালিকা"
-};
+function playProgramAlarmSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!alarmAudioCtx) alarmAudioCtx = new AudioCtx();
+    if (alarmAudioCtx.state === "suspended") alarmAudioCtx.resume();
 
-function sanitizePhoneDisplay(raw) {
-  const digits = String(raw || "").replace(/\D/g, "");
-  if (!digits) return "";
-  if (digits.startsWith("880") && digits.length >= 12) return "+" + digits;
-  if (digits.startsWith("01") && digits.length === 11) return "+88" + digits;
-  return digits.length >= 10 ? "+" + digits : "";
+    let count = 0;
+    if (alarmSoundInterval) clearInterval(alarmSoundInterval);
+    alarmSoundInterval = setInterval(() => {
+      if (count >= 6) {
+        clearInterval(alarmSoundInterval);
+        alarmSoundInterval = null;
+        return;
+      }
+      const osc = alarmAudioCtx.createOscillator();
+      const gain = alarmAudioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(count % 2 === 0 ? 880 : 660, alarmAudioCtx.currentTime);
+      gain.gain.setValueAtTime(0.2, alarmAudioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(alarmAudioCtx.destination);
+      osc.start();
+      osc.stop(alarmAudioCtx.currentTime + 0.35);
+      count++;
+    }, 600);
+  } catch (_) {}
 }
 
-function renderMemberContactCell(row) {
-  const phone = sanitizePhoneDisplay(row.phone || row.mobile || "");
-  const isPermitted = row.consent !== false && row.contactAllowed !== false;
-  if (!phone) {
-    return `<span style="font-size:0.78rem; color:var(--text-muted);">তালিকাভুক্ত</span>`;
+function triggerProgramAlarm(title, detailText) {
+  const banner = document.getElementById("programAlarmBanner");
+  const textEl = document.getElementById("programAlarmText");
+  if (banner && textEl) {
+    textEl.textContent = `${title} — ${detailText}`;
+    banner.style.display = "block";
   }
-  if (!isPermitted) {
-    return `<span style="font-size:0.78rem; color:var(--text-muted);">🔒 অনুমতি সাপেক্ষ</span>`;
+  playProgramAlarmSound();
+  if ("Notification" in window && Notification.permission === "granted") {
+    try {
+      new Notification(`🔔 ${title}`, { body: detailText });
+    } catch (_) {}
   }
-  const waDigits = phone.replace(/\D/g, "");
-  return `
-    <div style="text-align:center;">
-      <a href="tel:${phone}" class="member-contact-btn member-call-btn" title="${phone}">📞 কল</a>
-      <a href="https://wa.me/${waDigits}" target="_blank" rel="noopener" class="member-contact-btn member-wa-btn" title="WhatsApp ${phone}">💬 WA</a>
-    </div>
-  `;
 }
 
-function renderCommitteeDirectoryTable() {
-  const tbody = document.getElementById("committee71Body");
-  const headingEl = document.getElementById("committeeDirectoryHeading");
-  const query = String(document.getElementById("committeeSearchInput")?.value || "").trim().toLowerCase();
-  if (!tbody) return;
-
-  if (headingEl && COMMITTEE_TAB_TITLES[activeCommitteeTab]) {
-    headingEl.textContent = COMMITTEE_TAB_TITLES[activeCommitteeTab];
+function parseIcsDateToParts(rawVal) {
+  const clean = String(rawVal || "").trim();
+  const dateOnlyMatch = clean.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (dateOnlyMatch) {
+    return {
+      isoDate: `${dateOnlyMatch[1]}-${dateOnlyMatch[2]}-${dateOnlyMatch[3]}`,
+      dateObj: new Date(Number(dateOnlyMatch[1]), Number(dateOnlyMatch[2]) - 1, Number(dateOnlyMatch[3]), 9, 0, 0),
+      timeText: "সারাদিন / নির্ধারিত সময়"
+    };
   }
+  const dtMatch = clean.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);
+  if (dtMatch) {
+    const y = Number(dtMatch[1]);
+    const m = Number(dtMatch[2]) - 1;
+    const d = Number(dtMatch[3]);
+    const hh = Number(dtMatch[4]);
+    const mm = Number(dtMatch[5]);
+    const ss = Number(dtMatch[6]);
+    const isUtc = dtMatch[7] === "Z";
+    const dt = isUtc ? new Date(Date.UTC(y, m, d, hh, mm, ss)) : new Date(y, m, d, hh, mm, ss);
+    const timeText = dt.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Dhaka",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(dt);
+    const py = parts.find((p) => p.type === "year")?.value || dtMatch[1];
+    const pm = parts.find((p) => p.type === "month")?.value || dtMatch[2];
+    const pd = parts.find((p) => p.type === "day")?.value || dtMatch[3];
+    return { isoDate: `${py}-${pm}-${pd}`, dateObj: dt, timeText };
+  }
+  const fallback = new Date(clean);
+  if (!isNaN(fallback.getTime())) {
+    return {
+      isoDate: formatIsoDate(fallback.getFullYear(), fallback.getMonth(), fallback.getDate()),
+      dateObj: fallback,
+      timeText: fallback.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
+    };
+  }
+  return { isoDate: "", dateObj: null, timeText: "" };
+}
 
-  const filtered = committeeDirectoryRecords.filter((m) => {
-    const group = String(m.group || m.wing || m.category || "Executive").toLowerCase();
-    const matchGroup =
-      activeCommitteeTab === "Executive"
-        ? (group.includes("exec") || group.includes("পরিচালনা") || group === "")
-        : activeCommitteeTab === "Advisory"
-        ? (group.includes("advis") || group.includes("উপদেষ্টা"))
-        : (group.includes("patron") || group.includes("পৃষ্ঠপোষক"));
+function unescapeIcsText(str) {
+  return String(str || "")
+    .replace(/\\n/gi, "\n")
+    .replace(/\\,/g, ",")
+    .replace(/\\;/g, ";")
+    .replace(/\\\\/g, "\\")
+    .trim();
+}
 
-    if (!matchGroup) return false;
-    if (!query) return true;
-    return (
-      String(m.name || "").toLowerCase().includes(query) ||
-      String(m.role || m.designation || "").toLowerCase().includes(query) ||
-      String(m.address || "").toLowerCase().includes(query) ||
-      String(m.serial || "").toLowerCase().includes(query)
-    );
+function parseGoogleCalendarIcs(icsText) {
+  const unfolded = String(icsText || "").replace(/\r?\n[ \t]/g, "");
+  const blocks = unfolded.split("BEGIN:VEVENT").slice(1);
+  const events = [];
+
+  blocks.forEach((block) => {
+    const summaryMatch = block.match(/SUMMARY[^:]*:([^\r\n]+)/i);
+    const dtStartMatch = block.match(/DTSTART[^:]*:([^\r\n]+)/i);
+    const dtEndMatch = block.match(/DTEND[^:]*:([^\r\n]+)/i);
+    const descMatch = block.match(/DESCRIPTION[^:]*:([^\r\n]+)/i);
+    const locMatch = block.match(/LOCATION[^:]*:([^\r\n]+)/i);
+
+    const title = unescapeIcsText(summaryMatch ? summaryMatch[1] : "প্রোগ্রাম");
+    const startInfo = parseIcsDateToParts(dtStartMatch ? dtStartMatch[1] : "");
+    const endInfo = parseIcsDateToParts(dtEndMatch ? dtEndMatch[1] : "");
+    const description = unescapeIcsText(descMatch ? descMatch[1] : "");
+    const location = unescapeIcsText(locMatch ? locMatch[1] : "");
+
+    const phoneMatch = description.match(/(?:\+?88)?01[3-9]\d{8}/);
+    const extractedPhone = phoneMatch ? phoneMatch[0] : "";
+
+    if (startInfo.isoDate) {
+      events.push({
+        title,
+        date: startInfo.isoDate,
+        start: startInfo.dateObj ? startInfo.dateObj.toISOString() : "",
+        end: endInfo.dateObj ? endInfo.dateObj.toISOString() : "",
+        timeText: endInfo.timeText && endInfo.timeText !== startInfo.timeText
+          ? `${startInfo.timeText} - ${endInfo.timeText}`
+          : startInfo.timeText,
+        description,
+        location,
+        phone: extractedPhone
+      });
+    }
   });
 
-  if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:16px;">এই বিভাগে কোনো সদস্য পাওয়া যায়নি।</td></tr>`;
+  events.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  return events;
+}
+
+function buildProgramConfirmationMessage(prog) {
+  return [
+    "🌸🚩 ॐ 🚩🌸",
+    "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+    `🌐 পোর্টাল: ${PORTAL_URL}`,
+    `🌐 অফিশিয়াল হাব: ${OFFICIAL_HUB_URL}`,
+    `📜 গঠনতন্ত্র: ${CONSTITUTION_URL}`,
+    `📖 পঞ্জিকা: ${PANJIKA_URL}`,
+    "━━━━━━━━━━━━━━━━━━━━",
+    `✅ প্রোগ্রাম কনফার্মেশন / নিমন্ত্রণ বার্তা`,
+    `📌 প্রোগ্রাম: ${prog.title}`,
+    `📅 তারিখ: ${prog.date}`,
+    `🕒 সময়: ${prog.timeText || "নির্ধারিত সময়"}`,
+    prog.location ? `📍 স্থান: ${prog.location}` : "",
+    prog.description ? `📝 বিবরণ: ${prog.description}` : "",
+    "🙏 জয় শ্রী রাধে রাধে!"
+  ].filter(Boolean).join("\n");
+}
+
+function openGcalProgramDetail(index) {
+  const prog = latestCalendarPrograms[index];
+  if (!prog) return;
+
+  const modal = document.getElementById("gcalProgramDetailModal");
+  const body = document.getElementById("gcalProgramDetailBody");
+  const actions = document.getElementById("gcalProgramActions");
+  if (!modal || !body || !actions) return;
+
+  const confirmText = buildProgramConfirmationMessage(prog);
+  const waHref = buildWhatsappUrl(prog.phone || "", confirmText);
+
+  body.innerHTML = `
+    <div><strong>📌 প্রোগ্রামের নাম:</strong> ${prog.title}</div>
+    <div><strong>📅 তারিখ:</strong> ${toBnNumber(prog.date)}</div>
+    <div><strong>🕒 সময়:</strong> ${prog.timeText || "নির্ধারিত সময়"}</div>
+    <div><strong>📍 স্থান:</strong> ${prog.location || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী"}</div>
+    <div><strong>📝 বিস্তারিত তথ্য:</strong> ${prog.description || "বিস্তারিত বিবরণ ক্যালেন্ডারে সংরক্ষিত আছে।"}</div>
+  `;
+
+  actions.innerHTML = `
+    <button type="button" class="tg-approve-btn" onclick="approveProgramViaTelegram(${index})">
+      ✈️ টেলিগ্রাম অ্যাপ্রুভ পাঠান
+    </button>
+    <a href="${waHref}" target="_blank" rel="noopener" class="wa-send-btn">
+      💬 WhatsApp কনফার্মেশন পাঠান
+    </a>
+    <button type="button" class="copy-msg-btn" onclick="copyProgramConfirmText(${index})">
+      📋 বার্তা কপি করুন
+    </button>
+  `;
+
+  modal.style.display = "block";
+  modal.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function copyProgramConfirmText(index) {
+  const prog = latestCalendarPrograms[index];
+  if (!prog) return;
+  const txt = buildProgramConfirmationMessage(prog);
+  try {
+    await navigator.clipboard.writeText(txt);
+  } catch (_) {}
+  alert("📋 প্রোগ্রাম কনফার্মেশন বার্তা কপি হয়েছে!");
+}
+
+async function approveProgramViaTelegram(index) {
+  const prog = latestCalendarPrograms[index];
+  if (!prog) return;
+  const confirmText = buildProgramConfirmationMessage(prog);
+  try {
+    await fetchWithTimeout(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(buildSecuredPayload({
+        action: "telegramApproveProgram",
+        ticketId: `PRG-${prog.date.replace(/-/g, "")}-${index + 1}`,
+        name: prog.title,
+        phone: prog.phone || "",
+        address: prog.location || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
+        date: prog.date,
+        timeSlot: prog.timeText || "নির্ধারিত সময়",
+        occasion: prog.title,
+        serviceType: "প্রোগ্রাম / নিমন্ত্রণ / পাঠ-মিটিং",
+        guests: "-",
+        notes: prog.description || confirmText,
+        status: "Approved via Telegram"
+      }))
+    }, 10000);
+    alert(`✅ টেলিগ্রামে অ্যাপ্রুভ বার্তা পাঠানো হয়েছে!\nএখন WhatsApp কনফার্মেশন বাটন থেকে ভক্ত/আয়োজককে কনফার্মেশন পাঠাতে পারেন।`);
+  } catch (_) {
+    alert("টেলিগ্রাম অ্যাপ্রুভ পাঠাতে সমস্যা হয়েছে; WhatsApp কনফার্মেশন লিংক ব্যবহার করতে পারেন।");
+  }
+}
+
+function checkDueProgramAlarms(events) {
+  const now = Date.now();
+  (events || []).forEach((ev) => {
+    if (!ev.start) return;
+    const startMs = new Date(ev.start).getTime();
+    if (isNaN(startMs)) return;
+    const diffMin = (startMs - now) / 60000;
+    const alarmKey = `${ev.date}_${ev.title}`;
+    if (diffMin <= 15 && diffMin >= -30 && !triggeredAlarmKeys.has(alarmKey)) {
+      triggeredAlarmKeys.add(alarmKey);
+      triggerProgramAlarm(ev.title, `${toBnNumber(ev.date)} (${ev.timeText || ""}) — ${ev.description || ev.location || ""}`);
+    }
+  });
+}
+
+function renderGoogleCalendarPrograms(events) {
+  latestCalendarPrograms = events || [];
+  rebuildCalendarRedMarkMap(latestCalendarPrograms);
+
+  const redDatesBox = document.getElementById("gcalRedMarkDates");
+  const listBox = document.getElementById("upcomingProgramsList");
+  if (!redDatesBox || !listBox) return;
+
+  if (!latestCalendarPrograms.length) {
+    redDatesBox.innerHTML = `<span style="font-size:0.82rem; color:#7f1d1d;">বর্তমানে কোনো রেড মার্ক প্রোগ্রাম পাওয়া যায়নি।</span>`;
+    listBox.innerHTML = `<div style="padding:12px; border-radius:12px; background:#fffaf0; border:1px solid #f3e2c7; font-size:0.9rem;">ক্যালেন্ডারে নতুন নিমন্ত্রণ, ভাগবত পাঠ বা মিটিং যুক্ত করলে এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে।</div>`;
     return;
   }
 
-  tbody.innerHTML = filtered
-    .map((m, idx) => {
-      const serialText = m.serial ? toBnNumber(m.serial) : toBnNumber(idx + 1);
-      return `
-        <tr>
-          <td><strong>${serialText}</strong></td>
-          <td><strong>${sanitizePlainText(m.name || "", 120)}</strong></td>
-          <td>${sanitizePlainText(m.role || m.designation || "সদস্য", 120)}</td>
-          <td>${sanitizePlainText(m.address || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", 160)}</td>
-          <td>${renderMemberContactCell(m)}</td>
-        </tr>
-      `;
-    })
-    .join("");
+  const uniqueDates = [...new Set(latestCalendarPrograms.map((e) => e.date).filter(Boolean))];
+  redDatesBox.innerHTML = uniqueDates.map((dKey) => {
+    const idx = latestCalendarPrograms.findIndex((p) => p.date === dKey);
+    return `<button type="button" onclick="openGcalProgramDetail(${idx})" style="background:#dc2626; color:#fff; border:none; border-radius:999px; padding:5px 12px; font-size:0.8rem; font-weight:700; cursor:pointer;">🔴 ${toBnNumber(dKey)}</button>`;
+  }).join("");
+
+  listBox.innerHTML = latestCalendarPrograms.map((ev, idx) => {
+    const confirmText = buildProgramConfirmationMessage(ev);
+    const waHref = buildWhatsappUrl(ev.phone || "", confirmText);
+    return `
+      <div style="padding:12px 14px; border-radius:12px; background:#fff5f5; border:1.5px solid #fca5a5; cursor:pointer;" onclick="openGcalProgramDetail(${idx})">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <strong style="color:#991b1b; font-size:0.98rem;">🔴 ${ev.title}</strong>
+          <span style="background:#dc2626; color:#fff; font-size:0.75rem; font-weight:700; padding:2px 9px; border-radius:999px;">${toBnNumber(ev.date)}</span>
+        </div>
+        <div style="font-size:0.82rem; color:#4b5563; margin-top:4px;">🕒 ${ev.timeText || "নির্ধারিত সময়"}${ev.location ? ` • 📍 ${ev.location}` : ""}</div>
+        ${ev.description ? `<div style="font-size:0.84rem; color:#1f2937; margin-top:6px;">${ev.description}</div>` : ""}
+        <div class="action-btn-group" style="margin-top:10px;" onclick="event.stopPropagation();">
+          <button type="button" class="tg-approve-btn" style="padding:6px 11px; font-size:0.8rem;" onclick="approveProgramViaTelegram(${idx})">✈️ টেলিগ্রাম অ্যাপ্রুভ</button>
+          <a href="${waHref}" target="_blank" rel="noopener" class="wa-send-btn" style="padding:6px 11px; font-size:0.8rem;">💬 WhatsApp কনফার্ম</a>
+          <button type="button" class="sync-btn" onclick="openGcalProgramDetail(${idx})">বিস্তারিত দেখুন</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  checkDueProgramAlarms(latestCalendarPrograms);
 }
 
-function selectCommitteeTab(tabKey, btnEl) {
-  activeCommitteeTab = tabKey;
-  document.querySelectorAll("[data-comm-tab]").forEach((b) => b.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
-  renderCommitteeDirectoryTable();
-  pushUserSettingsToCloud(activeCloudUserId, false);
-}
-
-async function fetchCommitteeDirectoryFromSheet() {
-  const statusEl = document.getElementById("committeeSheetSyncStatus");
-  const cached = await loadOfflineData("committeeDirectory103");
-  if (Array.isArray(cached) && cached.length > 0 && committeeDirectoryRecords.length === 0) {
-    committeeDirectoryRecords = cached;
-    renderCommitteeDirectoryTable();
-  }
-
-  try {
-    const res = await fetchWithTimeout(`${COMMITTEE_DIRECTORY_API_URL}?action=committee103&_t=${Date.now()}`, {}, 10000);
-    const data = await res.json();
-    const list = Array.isArray(data)
-      ? data
-      : Array.isArray(data.members)
-      ? data.members
-      : Array.isArray(data.rows)
-      ? data.rows
-      : [];
-
-    if (list.length > 0) {
-      committeeDirectoryRecords = list;
-      await saveOfflineData("committeeDirectory103", list);
-      renderCommitteeDirectoryTable();
-      if (statusEl) {
-        const t = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
-        statusEl.textContent = `✅ গুগল শিট সিংক সক্রিয় (${toBnNumber(list.length)} সদস্য • ${t})`;
-      }
-    } else if (statusEl) {
-      statusEl.textContent = "📋 গুগল শিট সংযুক্ত • সদস্য তালিকা আপডেট করা হচ্ছে";
-    }
-  } catch (_) {
-    if (statusEl) {
-      statusEl.textContent = committeeDirectoryRecords.length > 0
-        ? "📴 অফলাইন ব্যাকআপ থেকে সদস্য তালিকা দেখাচ্ছে"
-        : "📋 গুগল শিট ডিরেক্টরি সংযোগ অপেক্ষমাণ";
-    }
-  }
-}
-
-document.getElementById("committeeSearchInput")?.addEventListener("input", renderCommitteeDirectoryTable);
-
-/* =========================================================
-   উৎসবভিত্তিক ও সর্বমোট খাত ভিত্তিক আয়-ব্যয় হিসাব (গুগল শিট)
-   ========================================================= */
-let templeAccountEntries = [];
-let activeFestivalTab = "__ALL__";
-
-function formatBdtAmount(amount) {
-  const num = Number(amount) || 0;
-  return `৳${toBnNumber(num.toLocaleString("en-US"))}`;
-}
-
-function renderTempleAccountsView() {
-  const filteredEntries =
-    activeFestivalTab === "__ALL__"
-      ? templeAccountEntries
-      : templeAccountEntries.filter(
-          (e) => String(e.festival || e.event || e.fund || "সাধারণ তহবিল").trim() === activeFestivalTab
-        );
-
-  let totalIncome = 0;
-  let totalExpense = 0;
-  const incomeByCat = {};
-  const expenseByCat = {};
-
-  filteredEntries.forEach((entry) => {
-    const amt = Math.abs(Number(entry.amount) || 0);
-    const rawType = String(entry.type || entry.kind || "").toLowerCase();
-    const isExpense =
-      rawType.includes("exp") ||
-      rawType.includes("ব্যয়") ||
-      rawType.includes("খরচ") ||
-      rawType.includes("debit");
-
-    const catName = sanitizePlainText(entry.category || entry.head || (isExpense ? "বিবিধ ব্যয়" : "বিবিধ আয়"), 100);
-
-    if (isExpense) {
-      totalExpense += amt;
-      expenseByCat[catName] = (expenseByCat[catName] || 0) + amt;
-    } else {
-      totalIncome += amt;
-      incomeByCat[catName] = (incomeByCat[catName] || 0) + amt;
-    }
-  });
-
-  const netBalance = totalIncome - totalExpense;
-  const incEl = document.getElementById("accTotalIncome");
-  const expEl = document.getElementById("accTotalExpense");
-  const balEl = document.getElementById("accNetBalance");
-  if (incEl) incEl.textContent = formatBdtAmount(totalIncome);
-  if (expEl) expEl.textContent = formatBdtAmount(totalExpense);
-  if (balEl) balEl.textContent = formatBdtAmount(netBalance);
-
-  const labelSuffix = activeFestivalTab === "__ALL__" ? "সর্বমোট মন্দির" : activeFestivalTab;
-  const incHead = document.getElementById("incomeCategoryHeading");
-  const expHead = document.getElementById("expenseCategoryHeading");
-  if (incHead) incHead.textContent = `💚 আয়ের খাত ভিত্তিক হিসাব (${labelSuffix})`;
-  if (expHead) expHead.textContent = `❤️ ব্যয়ের খাত ভিত্তিক হিসাব (${labelSuffix})`;
-
-  const incBody = document.getElementById("incomeCategoryBody");
-  const expBody = document.getElementById("expenseCategoryBody");
-
-  const incRows = Object.entries(incomeByCat).sort((a, b) => b[1] - a[1]);
-  if (incBody) {
-    if (incRows.length === 0) {
-      incBody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:14px;">এই খাতে কোনো আয়ের এন্ট্রি নেই।</td></tr>`;
-    } else {
-      incBody.innerHTML = incRows
-        .map(([cat, amt]) => {
-          const pct = totalIncome > 0 ? ((amt / totalIncome) * 100).toFixed(1) : "0.0";
-          return `
-            <tr>
-              <td><strong>${cat}</strong></td>
-              <td style="text-align:right; color:#15803d; font-weight:700;">${formatBdtAmount(amt)}</td>
-              <td style="text-align:right;">${toBnNumber(pct)}%</td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-  }
-
-  const expRows = Object.entries(expenseByCat).sort((a, b) => b[1] - a[1]);
-  if (expBody) {
-    if (expRows.length === 0) {
-      expBody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:14px;">এই খাতে কোনো ব্যয়ের এন্ট্রি নেই।</td></tr>`;
-    } else {
-      expBody.innerHTML = expRows
-        .map(([cat, amt]) => {
-          const pct = totalExpense > 0 ? ((amt / totalExpense) * 100).toFixed(1) : "0.0";
-          return `
-            <tr>
-              <td><strong>${cat}</strong></td>
-              <td style="text-align:right; color:#b91c1c; font-weight:700;">${formatBdtAmount(amt)}</td>
-              <td style="text-align:right;">${toBnNumber(pct)}%</td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-  }
-
-  const ledgerBody = document.getElementById("ledgerEntriesBody");
-  if (ledgerBody) {
-    if (filteredEntries.length === 0) {
-      ledgerBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:14px;">কোনো লেজার এন্ট্রি পাওয়া যায়নি।</td></tr>`;
-    } else {
-      ledgerBody.innerHTML = filteredEntries
-        .map((e) => {
-          const amt = Math.abs(Number(e.amount) || 0);
-          const rawType = String(e.type || e.kind || "").toLowerCase();
-          const isExpense =
-            rawType.includes("exp") ||
-            rawType.includes("ব্যয়") ||
-            rawType.includes("খরচ") ||
-            rawType.includes("debit");
-
-          return `
-            <tr>
-              <td>${toBnNumber(sanitizePlainText(e.date || "-", 40))}</td>
-              <td>${sanitizePlainText(e.festival || e.event || e.fund || "সাধারণ তহবিল", 100)}</td>
-              <td><span class="badge-tag">${isExpense ? "ব্যয়" : "আয়"}</span></td>
-              <td>${sanitizePlainText(e.category || e.head || "-", 100)}</td>
-              <td>${sanitizePlainText(e.description || e.note || "-", 180)}</td>
-              <td>${sanitizePlainText(e.voucher || e.ref || "-", 60)}</td>
-              <td style="text-align:right; font-weight:700; color:${isExpense ? "#b91c1c" : "#15803d"};">${formatBdtAmount(amt)}</td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-  }
-}
-
-function buildFestivalAccountTabs() {
-  const tabsWrap = document.getElementById("festivalAccountTabs");
-  if (!tabsWrap) return;
-
-  const festivals = Array.from(
-    new Set(
-      templeAccountEntries
-        .map((e) => sanitizePlainText(e.festival || e.event || e.fund || "সাধারণ তহবিল", 100))
-        .filter(Boolean)
-    )
-  );
-
-  const buttonsHtml = [
-    `<button type="button" class="comm-tab-btn ${activeFestivalTab === "__ALL__" ? "active" : ""}" data-fest-tab="__ALL__" onclick="selectFestivalAccountTab('__ALL__', this)">🏛️ সর্বমোট মন্দির (সব খাত)</button>`,
-    ...festivals.map(
-      (fest) =>
-        `<button type="button" class="comm-tab-btn ${activeFestivalTab === fest ? "active" : ""}" data-fest-tab="${fest.replace(/"/g, "&quot;")}" onclick="selectFestivalAccountTab(this.getAttribute('data-fest-tab'), this)">🪔 ${fest}</button>`
-    )
+async function syncGoogleCalendarPrograms() {
+  const statusEl = document.getElementById("gcalAutoSyncStatus");
+  const icsUrl = `https://calendar.google.com/calendar/ical/${encodeURIComponent(SEBANGAN_CALENDAR_ID)}/public/basic.ics`;
+  const proxyUrls = [
+    icsUrl,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(icsUrl)}`
   ];
 
-  tabsWrap.innerHTML = buttonsHtml.join("");
-}
-
-function selectFestivalAccountTab(festKey, btnEl) {
-  activeFestivalTab = festKey || "__ALL__";
-  document.querySelectorAll("[data-fest-tab]").forEach((b) => b.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
-  renderTempleAccountsView();
-  pushUserSettingsToCloud(activeCloudUserId, false);
-}
-
-async function fetchTempleAccountsFromSheet() {
-  const statusEl = document.getElementById("accountsSheetSyncStatus");
-  const cached = await loadOfflineData("templeAccountsLedger");
-  if (Array.isArray(cached) && cached.length > 0 && templeAccountEntries.length === 0) {
-    templeAccountEntries = cached;
-    buildFestivalAccountTabs();
-    renderTempleAccountsView();
+  for (const url of proxyUrls) {
+    try {
+      const res = await fetchWithTimeout(url, {}, 10000);
+      if (!res.ok) continue;
+      const text = await res.text();
+      if (text && text.includes("BEGIN:VEVENT")) {
+        const parsedEvents = parseGoogleCalendarIcs(text);
+        await saveOfflineData("googleCalendarPrograms", parsedEvents);
+        renderGoogleCalendarPrograms(parsedEvents);
+        if (statusEl) {
+          const t = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+          statusEl.textContent = `✅ গুগল ক্যালেন্ডার সিংক সম্পন্ন (${t}) • লাল তারিখে ক্লিক করে বিস্তারিত দেখুন`;
+        }
+        return;
+      }
+    } catch (_) {}
   }
 
-  try {
-    const res = await fetchWithTimeout(`${TEMPLE_ACCOUNTS_API_URL}?action=accounts&_t=${Date.now()}`, {}, 10000);
-    const data = await res.json();
-    const list = Array.isArray(data)
-      ? data
-      : Array.isArray(data.entries)
-      ? data.entries
-      : Array.isArray(data.transactions)
-      ? data.transactions
-      : Array.isArray(data.rows)
-      ? data.rows
-      : [];
-
-    templeAccountEntries = list;
-    await saveOfflineData("templeAccountsLedger", list);
-    buildFestivalAccountTabs();
-    renderTempleAccountsView();
-
-    if (statusEl) {
-      const t = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
-      statusEl.textContent = `✅ আয়-ব্যয় শিট সিংক সক্রিয় (${toBnNumber(list.length)} এন্ট্রি • ${t})`;
-    }
-  } catch (_) {
-    buildFestivalAccountTabs();
-    renderTempleAccountsView();
-    if (statusEl) {
-      statusEl.textContent = templeAccountEntries.length > 0
-        ? "📴 অফলাইন ব্যাকআপ থেকে আয়-ব্যয় হিসাব দেখাচ্ছে"
-        : "📊 আয়-ব্যয় শিট সংযোগ অপেক্ষমাণ";
-    }
+  const cached = await loadOfflineData("googleCalendarPrograms");
+  if (Array.isArray(cached) && cached.length > 0) {
+    renderGoogleCalendarPrograms(cached);
+    if (statusEl) statusEl.textContent = "📴 অফলাইন ব্যাকআপ থেকে ক্যালেন্ডার প্রোগ্রাম দেখানো হচ্ছে";
+  } else if (statusEl) {
+    statusEl.textContent = "📅 গুগল ক্যালেন্ডার লাইভ ভিউ সক্রিয় (ইন্টারনেট বা প্রাইভেসি সেটিংস অনুযায়ী ইভেন্ট সিংক হয়)";
   }
 }
 
-document.getElementById("donationForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const submitBtn = document.getElementById("submitDonationBtn");
-  const donorName = sanitizePlainText(document.getElementById("donorName").value, 120);
-  const donorPhone = sanitizePlainText(document.getElementById("donorPhone").value, 40);
-  const purpose = sanitizePlainText(document.getElementById("donationPurpose").value, 120);
-  const amount = sanitizePlainText(document.getElementById("donationAmount").value, 20);
-  const method = sanitizePlainText(document.getElementById("paymentMethod").value, 80);
-  const trxId = sanitizePlainText(document.getElementById("transactionId").value, 100);
-  const address = sanitizePlainText(document.getElementById("donorAddress").value, 200);
+document.getElementById("refreshGcalBtn")?.addEventListener("click", syncGoogleCalendarPrograms);
+document.getElementById("enableAlarmBtn")?.addEventListener("click", async () => {
+  if ("Notification" in window && Notification.permission === "default") {
+    try { await Notification.requestPermission(); } catch (_) {}
+  }
+  playProgramAlarmSound();
+  alert("🔔 এলার্ম ও নোটিফিকেশন সক্রিয় করা হয়েছে! নির্ধারিত প্রোগ্রামের সময় এলার্ম বাজবে।");
+});
 
-  if (!donorName || !donorPhone || !amount || !trxId) {
-    alert("⚠️ অনুগ্রহ করে দাতার নাম, মোবাইল নম্বর, পরিমাণ ও TrxID পূরণ করুন।");
+/* =========================================================
+   MEDIA GALLERY (PHOTO & VIDEO)
+   ========================================================= */
+let templeMediaItems = [
+  {
+    id: "m1",
+    type: "photo",
+    title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — মন্দির প্রাঙ্গণ ও সেবা",
+    url: MONOGRAM_IMG_URL,
+    date: "স্থাপিত: ১৩৮০ বঙ্গাব্দ"
+  },
+  {
+    id: "m2",
+    type: "video",
+    title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — অফিশিয়াল ইউটিউব চ্যানেল",
+    url: "https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared",
+    date: "লাইভ ও মহোৎসব ভিডিও"
+  }
+];
+
+function extractYouTubeEmbedUrl(url) {
+  const m = String(url || "").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{6,})/);
+  return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+}
+
+function renderMediaGallery(items) {
+  const grid = document.getElementById("mediaGalleryGrid");
+  if (!grid) return;
+
+  if (!items || items.length === 0) {
+    grid.innerHTML = `<div class="card"><p>এই বিভাগে কোনো ছবি বা ভিডিও নেই।</p></div>`;
     return;
   }
 
-  const receiptId = `DON-${ACTIVE_DEFAULT_YEAR}${pad2(ACTIVE_DEFAULT_MONTH + 1)}-${Math.floor(1000 + Math.random() * 9000)}`;
-  const verifyUrl = getReceiptVerifyUrl(receiptId);
-  const sealCode = createDigitalSealCode(receiptId);
-  submitBtn.disabled = true;
-  submitBtn.textContent = "⏳ অনুদান তথ্য সংরক্ষণ হচ্ছে...";
+  grid.innerHTML = items.map((item) => {
+    const safeTitle = sanitizePlainText(item.title, 150);
+    const safeDate = sanitizePlainText(item.date || "", 80);
+    const safeUrl = isSafeHttpsUrl(item.url) ? item.url : MONOGRAM_IMG_URL;
+
+    if (item.type === "video") {
+      const embed = extractYouTubeEmbedUrl(safeUrl);
+      const mediaHtml = embed
+        ? `<iframe src="${embed}" style="width:100%; height:200px; border:0; border-radius:10px;" allowfullscreen loading="lazy"></iframe>`
+        : safeUrl.endsWith(".mp4")
+          ? `<video src="${safeUrl}" controls style="width:100%; height:200px; border-radius:10px; background:#000;"></video>`
+          : `<div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:18px; text-align:center;">
+               <div style="font-size:1.6rem;">🎥</div>
+               <a href="${safeUrl}" target="_blank" rel="noopener" style="font-weight:700; color:#9a3412; text-decoration:underline;">ভিডিও লিংক খুলুন ↗</a>
+             </div>`;
+
+      return `
+        <div class="cert-card">
+          <div>
+            ${mediaHtml}
+            <div class="cert-title" style="margin-top:10px;">${safeTitle}</div>
+            <div class="cert-meta">${safeDate}</div>
+          </div>
+          <span class="badge-tag">🎥 ভিডিও</span>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="cert-card">
+        <div>
+          <img src="${safeUrl}" alt="${safeTitle}" onerror="this.src='${MONOGRAM_IMG_URL}';" style="width:100%; height:200px; object-fit:cover; border-radius:10px; border:1px solid #ead7c3;" />
+          <div class="cert-title" style="margin-top:10px;">${safeTitle}</div>
+          <div class="cert-meta">${safeDate}</div>
+        </div>
+        <span class="badge-tag">📸 ছবি</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function filterMediaGallery(type) {
+  if (type === "all") {
+    renderMediaGallery(templeMediaItems);
+  } else {
+    renderMediaGallery(templeMediaItems.filter((i) => i.type === type));
+  }
+}
+
+document.getElementById("addMediaForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!requireAdminPermission("গ্যালারিতে নতুন ছবি বা ভিডিও যুক্ত করা")) return;
+
+  const title = sanitizePlainText(document.getElementById("mediaTitle").value, 150);
+  const type = document.getElementById("mediaType").value === "video" ? "video" : "photo";
+  const url = sanitizePlainText(document.getElementById("mediaUrl").value, 500);
+  const date = sanitizePlainText(document.getElementById("mediaDate").value || "ডিসেম্বর ২০২৬", 80);
+
+  if (!title || !isSafeHttpsUrl(url)) {
+    alert("অনুগ্রহ করে সঠিক শিরোনাম এবং নিরাপদ https:// লিংক দিন।");
+    return;
+  }
+
+  templeMediaItems.unshift({
+    id: "m_" + Date.now(),
+    type,
+    title,
+    url,
+    date
+  });
+  await saveOfflineData("templeMediaItems", templeMediaItems);
+  filterMediaGallery("all");
+  await pushUserSettingsToCloud(activeCloudUserId, false);
+  e.target.reset();
+  alert("✅ গ্যালারিতে নতুন আইটেম যুক্ত হয়েছে!");
+});
+
+/* =========================================================
+   VISITOR COMMENTS SECTION (ADMIN MODERATED / PROTECTED)
+   ========================================================= */
+let visitorComments = [
+  {
+    name: "ভক্তবৃন্দ • উত্তর সাহাপুর",
+    address: "সেনবাগ, নোয়াখালী",
+    text: "জয় শ্রী রাধে রাধে! শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জের নিত্য সেবা ও ভক্তি কার্যক্রম সর্বদা সমৃদ্ধ হোক।",
+    time: "১৩৮০ বঙ্গাব্দ থেকে"
+  }
+];
+
+function renderVisitorComments() {
+  const list = document.getElementById("commentsFeedList");
+  if (!list) return;
+
+  list.innerHTML = visitorComments.map((c) => {
+    const safeName = sanitizePlainText(c.name, 100);
+    const safeAddr = sanitizePlainText(c.address, 120);
+    const safeText = sanitizePlainText(c.text, 1000);
+    const safeTime = sanitizePlainText(c.time, 80);
+
+    return `
+      <div style="background:#fffaf0; border:1px solid #ead7c3; border-radius:12px; padding:12px 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="color:#5d190b; font-size:0.95rem;">🙏 ${safeName}</strong>
+          <span style="font-size:0.76rem; color:#6b5349;">${safeTime}</span>
+        </div>
+        ${safeAddr ? `<div style="font-size:0.78rem; color:#92400e; margin-top:2px;">📍 ${safeAddr}</div>` : ""}
+        <p style="font-size:0.9rem; color:#291711; margin-top:6px; white-space:pre-line;">${safeText}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+document.getElementById("visitorCommentForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!requireAdminPermission("মন্তব্য সরাসরি প্রকাশ করা")) return;
+
+  const name = sanitizePlainText(document.getElementById("commenterName").value, 100);
+  const address = sanitizePlainText(document.getElementById("commenterAddress").value, 120);
+  const text = sanitizePlainText(document.getElementById("commentText").value, 1000);
+
+  if (!name || !text) {
+    alert("অনুগ্রহ করে আপনার নাম ও মন্তব্য লিখুন।");
+    return;
+  }
+
+  visitorComments.unshift({
+    name,
+    address,
+    text,
+    time: new Date().toLocaleString("bn-BD", { dateStyle: "medium", timeStyle: "short" })
+  });
+  await saveOfflineData("visitorComments", visitorComments);
+  renderVisitorComments();
+  await pushUserSettingsToCloud(activeCloudUserId, false);
+  e.target.reset();
+  alert("✅ আপনার মন্তব্য সফলভাবে প্রকাশিত হয়েছে!");
+});
+
+/* =========================================================
+   DONATION FORM + GOOGLE SHEET SYNC + RECEIPT & QR
+   ========================================================= */
+document.getElementById("donationForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const donorName = sanitizePlainText(document.getElementById("donorName").value, 120);
+  const donorPhone = sanitizePlainText(document.getElementById("donorPhone").value, 40);
+  const purpose = sanitizePlainText(document.getElementById("donationPurpose").value, 140);
+  const amount = sanitizePlainText(document.getElementById("donationAmount").value, 20);
+  const paymentMethod = sanitizePlainText(document.getElementById("paymentMethod").value, 80);
+  const transactionId = sanitizePlainText(document.getElementById("transactionId").value, 100);
+  const donorAddress = sanitizePlainText(document.getElementById("donorAddress").value || "নেই", 220);
+
+  if (!donorName || !donorPhone || !amount || !transactionId) {
+    alert("অনুগ্রহ করে দাতার নাম, মোবাইল নম্বর, অনুদানের পরিমাণ ও TrxID দিন।");
+    return;
+  }
+
+  const receiptId = `DON-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const btn = document.getElementById("submitDonationBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ অনুদান তথ্য সিংক হচ্ছে...";
 
   const payload = {
     action: "createDonation",
     receiptId,
+    ticketId: receiptId,
+    name: donorName,
     donorName,
+    phone: donorPhone,
     donorPhone,
+    address: donorAddress,
     purpose,
+    serviceType: purpose,
+    occasion: `অনুদান (${purpose})`,
     amount,
-    method,
-    trxId,
-    address,
+    paymentMethod,
+    transactionId,
+    date: new Date().toISOString().slice(0, 10),
+    timeSlot: "অনলাইন অনুদান",
+    guests: "-",
+    notes: `মাধ্যম: ${paymentMethod}, TrxID: ${transactionId}, পরিমাণ: ${amount} টাকা, ঠিকানা: ${donorAddress}`,
     portalUrl: PORTAL_URL,
-    createdAt: new Date().toISOString()
+    hubUrl: OFFICIAL_HUB_URL,
+    constitutionUrl: CONSTITUTION_URL,
+    donationFormUrl: DONATION_FORM_URL,
+    panjikaUrl: PANJIKA_URL,
+    submittedAt: new Date().toISOString()
   };
 
   try {
@@ -5229,111 +5224,445 @@ document.getElementById("donationForm").addEventListener("submit", async (e) => 
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(buildSecuredPayload(payload))
     }, 10000);
-  } catch (_) {}
 
-  const receiptText = [
-    "🌸🚩 ॐ 🚩🌸",
-    `🔒 ভেরিফাইড সিল: ${sealCode}`,
-    `🌐 অফিশিয়াল পোর্টাল: ${PORTAL_URL}`,
-    `🌐 অফিশিয়াল হাব: ${OFFICIAL_HUB_URL}`,
-    `📜 গঠনতন্ত্র: ${CONSTITUTION_URL}`,
-    `🔍 ভেরিফিকেশন লিংক: ${verifyUrl}`,
-    "🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — অনুদান রসিদ",
-    `🧾 রসিদ নম্বর: ${receiptId}`,
-    `👤 দাতার নাম: ${donorName}`,
-    `📞 মোবাইল: ${donorPhone}`,
-    `🎯 খাত: ${purpose}`,
-    `💰 পরিমাণ: ${amount} টাকা`,
-    `💳 মাধ্যম: ${method}`,
-    `🔢 TrxID: ${trxId}`,
-    address ? `📍 ঠিকানা: ${address}` : "",
-    "🙏 আপনার পবিত্র অনুদানের জন্য আন্তরিক ধন্যবাদ ও আশীর্বাদ। জয় শ্রী রাধে রাধে!"
-  ].filter(Boolean).join("\n");
+    const verifyUrl = getReceiptVerifyUrl(receiptId);
+    const sealCode = createDigitalSealCode(receiptId);
+    const receiptText = [
+      "🌸🚩 ॐ 🚩🌸",
+      `🔒 ভেরিফাইড সিল: ${sealCode}`,
+      "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+      `🌐 পোর্টাল: ${PORTAL_URL}`,
+      `🌐 অফিশিয়াল হাব: ${OFFICIAL_HUB_URL}`,
+      `📜 গঠনতন্ত্র: ${CONSTITUTION_URL}`,
+      `💝 ডোনেশন ফর্ম: ${DONATION_FORM_URL}`,
+      `📖 পঞ্জিকা: ${PANJIKA_URL}`,
+      `🔍 ভেরিফিকেশন লিংক: ${verifyUrl}`,
+      "━━━━━━━━━━━━━━━━━━━━",
+      `🧾 রসিদ নম্বর: ${receiptId}`,
+      `🙏 দাতার নাম: ${donorName}`,
+      `📞 মোবাইল: ${donorPhone}`,
+      `📍 ঠিকানা: ${donorAddress}`,
+      `🎯 অনুদানের খাত: ${purpose}`,
+      `💰 পরিমাণ: ৳${amount}`,
+      `💳 মাধ্যম: ${paymentMethod}`,
+      `🔖 TrxID: ${transactionId}`,
+      "হরে কৃষ্ণ! আপনার সেবার জন্য অশেষ ধন্যবাদ।"
+    ].join("\n");
 
-  document.getElementById("donationReceiptId").textContent = receiptId;
-  updateDonationReceiptQr(receiptId);
-  document.getElementById("donationReceiptPreview").textContent = receiptText;
-  document.getElementById("donationWaBtn").href = buildWhatsappUrl(donorPhone, receiptText);
-  document.getElementById("donationSlip").classList.add("show");
-  document.getElementById("donationSlip").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.getElementById("donationReceiptId").textContent = receiptId;
+    updateDonationReceiptQr(receiptId);
+    document.getElementById("donationReceiptPreview").textContent = receiptText;
+    document.getElementById("donationWaBtn").href = buildWhatsappUrl(donorPhone, receiptText);
+    document.getElementById("donationSlip").classList.add("show");
+    document.getElementById("donationSlip").scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-  submitBtn.disabled = false;
-  submitBtn.textContent = "💝 অনুদান তথ্য জমা দিন";
-  e.target.reset();
+    alert(`✅ আপনার অনুদান তথ্য সংরক্ষিত ও সিংক হয়েছে!\nরসিদ নম্বর: ${receiptId}`);
+    e.target.reset();
+  } catch (_) {
+    alert("অনুদান তথ্য পাঠাতে সমস্যা হয়েছে; অনুগ্রহ করে আবার চেষ্টা করুন।");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "💝 অনুদান তথ্য জমা দিন";
+  }
 });
 
-function initApkSha256Section() {
-  const portalShaEl = document.getElementById("officialPortalApkSha256");
-  const panjikaShaEl = document.getElementById("officialPanjikaApkSha256");
-  const portalBadgeEl = document.getElementById("portalApkVersionBadge");
-  const panjikaBadgeEl = document.getElementById("panjikaApkVersionBadge");
-  const targetSelectEl = document.getElementById("apkTargetSelect");
-  const inputEl = document.getElementById("userApkSha256Input");
-  const verifyBtn = document.getElementById("verifyApkSha256Btn");
-  const copyBtn = document.getElementById("copyOfficialShaBtn");
-  const resultBox = document.getElementById("apkSha256ResultBox");
+/* =========================================================
+   103-MEMBER DIRECTORY (71 EXECUTIVE, 21 ADVISORY, 11 PATRON)
+   ========================================================= */
+let committeeDirectoryRows = [];
+let activeCommitteeTab = "Executive";
 
-  if (portalShaEl) portalShaEl.textContent = OFFICIAL_APK_RELEASES.portal.sha256;
-  if (panjikaShaEl) panjikaShaEl.textContent = OFFICIAL_APK_RELEASES.panjika.sha256;
-  if (portalBadgeEl) portalBadgeEl.textContent = `ভার্সন: ${OFFICIAL_APK_RELEASES.portal.version}`;
-  if (panjikaBadgeEl) panjikaBadgeEl.textContent = `ভার্সন: ${OFFICIAL_APK_RELEASES.panjika.version}`;
+const COMMITTEE_TAB_TITLES = {
+  Executive: "📋 পরিচালনা পর্ষদ (৭১ সদস্য) — সম্পূর্ণ তালিকা",
+  Advisory: "🙏 উপদেষ্টা মন্ডলী (২১ সদস্য) — সম্পূর্ণ তালিকা",
+  Patron: "🌸 পৃষ্ঠপোষক মন্ডলী (১১ সদস্য) — সম্পূর্ণ তালিকা"
+};
 
-  if (targetSelectEl && targetSelectEl.options.length >= 2) {
-    targetSelectEl.options[0].textContent = `Portal APK (${OFFICIAL_APK_RELEASES.portal.version})`;
-    targetSelectEl.options[1].textContent = `Panjika APK (${OFFICIAL_APK_RELEASES.panjika.version})`;
+function sanitizePhoneDigits(raw) {
+  return String(raw || "").replace(/\D/g, "");
+}
+
+function isPermittedPublicPhone(rawPhone, permissionFlag) {
+  const perm = String(permissionFlag || "").trim().toLowerCase();
+  if (["no", "false", "0", "hidden", "private", "না", "গোপন", "অনুমতি নেই"].includes(perm)) {
+    return false;
+  }
+  const digits = sanitizePhoneDigits(rawPhone);
+  return digits.length >= 10;
+}
+
+function maskPhoneDisplay(rawPhone) {
+  const digits = sanitizePhoneDigits(rawPhone);
+  if (!digits) return "অনুমতি সাপেক্ষে সংরক্ষিত";
+  if (digits.length >= 6) {
+    return `${digits.slice(0, 3)}*****${digits.slice(-2)}`;
+  }
+  return "***";
+}
+
+function normalizeCommitteeRow(item, fallbackIdx) {
+  const rawWing = String(item.wing || item.group || item.category || item.committee || "Executive").trim().toLowerCase();
+  let wing = "Executive";
+  if (rawWing.includes("advis") || rawWing.includes("উপদেষ্টা")) {
+    wing = "Advisory";
+  } else if (rawWing.includes("patron") || rawWing.includes("পৃষ্ঠপোষক")) {
+    wing = "Patron";
   }
 
-  function getSelectedRelease() {
-    const key = targetSelectEl?.value === "panjika" ? "panjika" : "portal";
-    return OFFICIAL_APK_RELEASES[key];
+  const serial = sanitizePlainText(item.serial || item.sl || item.id || (fallbackIdx + 1), 20);
+  const name = sanitizePlainText(item.name || item.memberName || "", 120);
+  const designation = sanitizePlainText(item.designation || item.role || item.post || "সদস্য", 140);
+  const address = sanitizePlainText(item.address || item.location || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", 180);
+  const rawPhone = sanitizePlainText(item.phone || item.mobile || item.whatsapp || "", 40);
+  const permission = item.permission || item.phonePermission || item.publicPhone || item.allowPhone || "yes";
+
+  return { wing, serial, name, designation, address, rawPhone, permission };
+}
+
+function renderCommitteeTable() {
+  const tbody = document.getElementById("committee71Body");
+  const headingEl = document.getElementById("committeeDirectoryHeading");
+  const query = sanitizePlainText(document.getElementById("committeeSearchInput")?.value || "", 100).toLowerCase();
+  if (!tbody) return;
+
+  if (headingEl) {
+    headingEl.textContent = COMMITTEE_TAB_TITLES[activeCommitteeTab] || COMMITTEE_TAB_TITLES.Executive;
   }
 
-  verifyBtn?.addEventListener("click", () => {
-    const cleanInput = String(inputEl?.value || "").trim().toLowerCase();
-    const rel = getSelectedRelease();
-    const expected = String(rel.sha256 || "").trim().toLowerCase();
+  const wingRows = committeeDirectoryRows.filter((r) => r.wing === activeCommitteeTab);
+  const filtered = wingRows.filter((m) =>
+    !query ||
+    String(m.serial).toLowerCase().includes(query) ||
+    m.name.toLowerCase().includes(query) ||
+    m.designation.toLowerCase().includes(query) ||
+    m.address.toLowerCase().includes(query)
+  );
 
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:16px; color:#6b5349;">এই বিভাগে কোনো সদস্যের তথ্য পাওয়া যায়নি বা গুগল শিট থেকে সিংক হচ্ছে।</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((m) => {
+    const allowed = isPermittedPublicPhone(m.rawPhone, m.permission);
+    const intlDigits = normalizePhoneForIntl(m.rawPhone);
+    const contactHtml = allowed && intlDigits
+      ? `<a href="tel:+${intlDigits}" class="member-contact-btn member-call-btn">📞 কল</a>
+         <a href="https://wa.me/${intlDigits}" target="_blank" rel="noopener" class="member-contact-btn member-wa-btn">💬 WhatsApp</a>`
+      : `<span style="font-size:0.78rem; color:#6b5349; font-weight:600;">🔒 ${maskPhoneDisplay(m.rawPhone)}</span>`;
+
+    return `
+      <tr>
+        <td>${toBnNumber(m.serial)}</td>
+        <td><strong>${m.name}</strong></td>
+        <td>${m.designation}</td>
+        <td>${m.address}</td>
+        <td style="text-align:center;">${contactHtml}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function selectCommitteeTab(wingKey, btnEl) {
+  activeCommitteeTab = wingKey;
+  document.querySelectorAll("[data-comm-tab]").forEach((b) => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  renderCommitteeTable();
+}
+
+async function fetchCommitteeDirectoryFromSheet() {
+  const statusEl = document.getElementById("committeeSheetSyncStatus");
+  if (!COMMITTEE_DIRECTORY_API_URL) {
+    if (statusEl) statusEl.textContent = "ℹ️ গুগল শিট API লিংক সংযুক্ত নয়";
+    renderCommitteeTable();
+    return;
+  }
+
+  if (statusEl) statusEl.textContent = "🔄 গুগল শিট থেকে ১০৩ সদস্য সিংক হচ্ছে...";
+  try {
+    const res = await fetchWithTimeout(`${COMMITTEE_DIRECTORY_API_URL}?action=getCommittee&_t=${Date.now()}`, {
+      method: "GET"
+    }, 10000);
+    const data = await res.json();
+    const rawList = Array.isArray(data)
+      ? data
+      : Array.isArray(data?.members)
+        ? data.members
+        : Array.isArray(data?.committee)
+          ? data.committee
+          : Array.isArray(data?.data)
+            ? data.data
+            : [];
+
+    if (rawList.length > 0) {
+      committeeDirectoryRows = rawList.map((row, idx) => normalizeCommitteeRow(row, idx));
+      await saveOfflineData("committeeDirectoryRows", committeeDirectoryRows);
+      renderCommitteeTable();
+      if (statusEl) {
+        const t = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+        statusEl.textContent = `✅ গুগল শিট সিংক সম্পন্ন (${t}) • মোট ${toBnNumber(committeeDirectoryRows.length)} জন সদস্য`;
+      }
+      return;
+    }
+    throw new Error("Empty committee rows");
+  } catch (_) {
+    const cached = await loadOfflineData("committeeDirectoryRows");
+    if (Array.isArray(cached) && cached.length > 0) {
+      committeeDirectoryRows = cached;
+      renderCommitteeTable();
+      if (statusEl) statusEl.textContent = `📴 অফলাইন ব্যাকআপ থেকে ${toBnNumber(cached.length)} জন সদস্য দেখানো হচ্ছে`;
+    } else {
+      renderCommitteeTable();
+      if (statusEl) statusEl.textContent = "⚠️ শিট ডাটা লোড করা যায়নি; আবার চেষ্টা করুন";
+    }
+  }
+}
+
+document.getElementById("committeeSearchInput")?.addEventListener("input", renderCommitteeTable);
+
+/* =========================================================
+   FESTIVAL-WISE & ALL-TIME CATEGORY INCOME/EXPENSE ACCOUNTS
+   ========================================================= */
+let templeLedgerRows = [];
+let activeFestivalTab = "__ALL__";
+
+function parseAmountNumber(raw) {
+  if (typeof raw === "number") return isNaN(raw) ? 0 : raw;
+  const cleaned = String(raw || "0").replace(/[^0-9.-]/g, "");
+  const num = parseFloat(cleaned);
+  return isNaN(num) ? 0 : num;
+}
+
+function formatBdtAmount(num) {
+  const n = Number(num || 0);
+  const sign = n < 0 ? "-" : "";
+  return `${sign}৳${toBnNumber(Math.abs(Math.round(n)).toLocaleString("en-US"))}`;
+}
+
+function normalizeLedgerEntry(row) {
+  const festival = sanitizePlainText(row.festival || row.event || row.fund || row.occasion || "সাধারণ তহবিল", 120);
+  const rawType = String(row.type || row.entryType || row.nature || "").trim().toLowerCase();
+  const isExpense =
+    rawType.includes("exp") ||
+    rawType.includes("debit") ||
+    rawType.includes("ব্যয়") ||
+    rawType.includes("খরচ");
+  const type = isExpense ? "Expense" : "Income";
+  const category = sanitizePlainText(row.category || row.head || row.sector || (isExpense ? "বিবিধ ব্যয়" : "বিবিধ আয়"), 120);
+  const description = sanitizePlainText(row.description || row.details || row.note || row.particulars || "-", 220);
+  const voucher = sanitizePlainText(row.voucher || row.voucherNo || row.ref || row.receiptId || "-", 60);
+  const date = sanitizePlainText(normalizeDateKey(row.date || row.entryDate || "") || row.date || "-", 30);
+  const amount = Math.abs(parseAmountNumber(row.amount || row.taka || row.value || 0));
+
+  return { date, festival, type, category, description, voucher, amount };
+}
+
+function renderTempleAccountsDashboard() {
+  const filteredRows = activeFestivalTab === "__ALL__"
+    ? templeLedgerRows
+    : templeLedgerRows.filter((r) => r.festival === activeFestivalTab);
+
+  let totalIncome = 0;
+  let totalExpense = 0;
+  const incomeByCat = {};
+  const expenseByCat = {};
+
+  filteredRows.forEach((r) => {
+    if (r.type === "Income") {
+      totalIncome += r.amount;
+      incomeByCat[r.category] = (incomeByCat[r.category] || 0) + r.amount;
+    } else {
+      totalExpense += r.amount;
+      expenseByCat[r.category] = (expenseByCat[r.category] || 0) + r.amount;
+    }
+  });
+
+  const netBalance = totalIncome - totalExpense;
+  document.getElementById("accTotalIncome").textContent = formatBdtAmount(totalIncome);
+  document.getElementById("accTotalExpense").textContent = formatBdtAmount(totalExpense);
+  document.getElementById("accNetBalance").textContent = formatBdtAmount(netBalance);
+
+  const scopeLabel = activeFestivalTab === "__ALL__" ? "সর্বমোট মন্দির" : activeFestivalTab;
+  document.getElementById("incomeCategoryHeading").textContent = `💚 আয়ের খাত ভিত্তিক হিসাব (${scopeLabel})`;
+  document.getElementById("expenseCategoryHeading").textContent = `❤️ ব্যয়ের খাত ভিত্তিক হিসাব (${scopeLabel})`;
+
+  const incBody = document.getElementById("incomeCategoryBody");
+  const incEntries = Object.entries(incomeByCat).sort((a, b) => b[1] - a[1]);
+  incBody.innerHTML = incEntries.length
+    ? incEntries.map(([cat, amt]) => {
+        const pct = totalIncome > 0 ? ((amt / totalIncome) * 100).toFixed(1) : "0.0";
+        return `<tr><td><strong>${cat}</strong></td><td style="text-align:right; color:#15803d; font-weight:700;">${formatBdtAmount(amt)}</td><td style="text-align:right;">${toBnNumber(pct)}%</td></tr>`;
+      }).join("")
+    : `<tr><td colspan="3" style="text-align:center; padding:12px; color:#6b5349;">এই খাতে কোনো আয়ের এন্ট্রি নেই</td></tr>`;
+
+  const expBody = document.getElementById("expenseCategoryBody");
+  const expEntries = Object.entries(expenseByCat).sort((a, b) => b[1] - a[1]);
+  expBody.innerHTML = expEntries.length
+    ? expEntries.map(([cat, amt]) => {
+        const pct = totalExpense > 0 ? ((amt / totalExpense) * 100).toFixed(1) : "0.0";
+        return `<tr><td><strong>${cat}</strong></td><td style="text-align:right; color:#b91c1c; font-weight:700;">${formatBdtAmount(amt)}</td><td style="text-align:right;">${toBnNumber(pct)}%</td></tr>`;
+      }).join("")
+    : `<tr><td colspan="3" style="text-align:center; padding:12px; color:#6b5349;">এই খাতে কোনো ব্যয়ের এন্ট্রি নেই</td></tr>`;
+
+  const ledgerBody = document.getElementById("ledgerEntriesBody");
+  ledgerBody.innerHTML = filteredRows.length
+    ? filteredRows.map((r) => {
+        const badgeStyle = r.type === "Income"
+          ? "background:#dcfce7; color:#166534;"
+          : "background:#fee2e2; color:#991b1b;";
+        const typeLabel = r.type === "Income" ? "আয়" : "ব্যয়";
+        return `
+          <tr>
+            <td>${toBnNumber(r.date)}</td>
+            <td><strong>${r.festival}</strong></td>
+            <td><span style="padding:2px 8px; border-radius:999px; font-size:0.76rem; font-weight:700; ${badgeStyle}">${typeLabel}</span></td>
+            <td>${r.category}</td>
+            <td>${r.description}</td>
+            <td>${r.voucher}</td>
+            <td style="text-align:right; font-weight:700;">${formatBdtAmount(r.amount)}</td>
+          </tr>
+        `;
+      }).join("")
+    : `<tr><td colspan="7" style="text-align:center; padding:14px; color:#6b5349;">কোনো আয়-ব্যয় লেজার এন্ট্রি পাওয়া যায়নি।</td></tr>`;
+}
+
+function rebuildFestivalAccountTabs() {
+  const tabsContainer = document.getElementById("festivalAccountTabs");
+  if (!tabsContainer) return;
+
+  const festivals = [...new Set(templeLedgerRows.map((r) => r.festival).filter(Boolean))];
+  const buttonsHtml = [
+    `<button type="button" class="comm-tab-btn ${activeFestivalTab === "__ALL__" ? "active" : ""}" data-fest-tab="__ALL__" onclick="selectFestivalAccountTab('__ALL__', this)">🏛️ সর্বমোট মন্দির (সব খাত)</button>`,
+    ...festivals.map((fest) => {
+      const isAct = activeFestivalTab === fest ? "active" : "";
+      return `<button type="button" class="comm-tab-btn ${isAct}" data-fest-tab="${fest}" onclick="selectFestivalAccountTab('${fest.replace(/'/g, "\\'")}', this)">🪔 ${fest}</button>`;
+    })
+  ];
+  tabsContainer.innerHTML = buttonsHtml.join("");
+}
+
+function selectFestivalAccountTab(festKey, btnEl) {
+  activeFestivalTab = festKey;
+  document.querySelectorAll("[data-fest-tab]").forEach((b) => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  renderTempleAccountsDashboard();
+}
+
+async function fetchTempleAccountsFromSheet() {
+  const statusEl = document.getElementById("accountsSheetSyncStatus");
+  if (!TEMPLE_ACCOUNTS_API_URL) {
+    if (statusEl) statusEl.textContent = "ℹ️ আয়-ব্যয় গুগল শিট API সংযুক্ত নয়";
+    renderTempleAccountsDashboard();
+    return;
+  }
+
+  if (statusEl) statusEl.textContent = "🔄 গুগল শিট থেকে আয়-ব্যয় হিসাব সিংক হচ্ছে...";
+  try {
+    const res = await fetchWithTimeout(`${TEMPLE_ACCOUNTS_API_URL}?action=getAccounts&_t=${Date.now()}`, {
+      method: "GET"
+    }, 10000);
+    const data = await res.json();
+    const rawRows = Array.isArray(data)
+      ? data
+      : Array.isArray(data?.entries)
+        ? data.entries
+        : Array.isArray(data?.accounts)
+          ? data.accounts
+          : Array.isArray(data?.ledger)
+            ? data.ledger
+            : Array.isArray(data?.data)
+              ? data.data
+              : [];
+
+    if (rawRows.length > 0) {
+      templeLedgerRows = rawRows.map(normalizeLedgerEntry);
+      await saveOfflineData("templeLedgerRows", templeLedgerRows);
+      rebuildFestivalAccountTabs();
+      renderTempleAccountsDashboard();
+      if (statusEl) {
+        const t = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+        statusEl.textContent = `✅ আয়-ব্যয় শিট সিংক সম্পন্ন (${t}) • মোট ${toBnNumber(templeLedgerRows.length)} টি এন্ট্রি`;
+      }
+      return;
+    }
+    throw new Error("Empty ledger");
+  } catch (_) {
+    const cached = await loadOfflineData("templeLedgerRows");
+    if (Array.isArray(cached) && cached.length > 0) {
+      templeLedgerRows = cached;
+      rebuildFestivalAccountTabs();
+      renderTempleAccountsDashboard();
+      if (statusEl) statusEl.textContent = `📴 অফলাইন ব্যাকআপ থেকে ${toBnNumber(cached.length)} টি হিসাব এন্ট্রি দেখানো হচ্ছে`;
+    } else {
+      renderTempleAccountsDashboard();
+      if (statusEl) statusEl.textContent = "⚠️ আয়-ব্যয় শিট লোড করা যায়নি; আবার চেষ্টা করুন";
+    }
+  }
+}
+
+/* =========================================================
+   APK VERSION & SHA-256 VERIFICATION
+   ========================================================= */
+function initApkSha256Verification() {
+  const portalMeta = OFFICIAL_APK_RELEASES.portal;
+  const panjikaMeta = OFFICIAL_APK_RELEASES.panjika;
+
+  document.getElementById("portalApkVersionBadge").textContent = `ভার্সন: ${portalMeta.version}`;
+  document.getElementById("panjikaApkVersionBadge").textContent = `ভার্সন: ${panjikaMeta.version}`;
+  document.getElementById("officialPortalApkSha256").textContent = portalMeta.sha256;
+  document.getElementById("officialPanjikaApkSha256").textContent = panjikaMeta.sha256;
+
+  const targetSelect = document.getElementById("apkTargetSelect");
+  if (targetSelect && targetSelect.options.length >= 2) {
+    targetSelect.options[0].text = `Portal APK (${portalMeta.version})`;
+    targetSelect.options[1].text = `Panjika APK (${panjikaMeta.version})`;
+  }
+
+  document.getElementById("verifyApkSha256Btn")?.addEventListener("click", () => {
+    const targetKey = targetSelect?.value === "panjika" ? "panjika" : "portal";
+    const expectedHash = OFFICIAL_APK_RELEASES[targetKey].sha256.trim().toLowerCase();
+    const userHash = String(document.getElementById("userApkSha256Input")?.value || "").trim().toLowerCase();
+    const resultBox = document.getElementById("apkSha256ResultBox");
     if (!resultBox) return;
-    resultBox.style.display = "block";
 
-    if (!/^[a-f0-9]{64}$/.test(cleanInput)) {
-      resultBox.style.background = "#fef2f2";
-      resultBox.style.color = "#991b1b";
-      resultBox.style.border = "1.5px solid #f87171";
-      resultBox.textContent = "⚠️ অনুগ্রহ করে একটি বৈধ ৬৪-অক্ষরের হেক্সাডেসিমেল SHA-256 হ্যাশ লিখুন বা পেস্ট করুন।";
+    if (!/^[a-f0-9]{64}$/.test(userHash)) {
+      resultBox.style.display = "block";
+      resultBox.style.background = "#fffbeb";
+      resultBox.style.color = "#92400e";
+      resultBox.style.border = "1.5px solid #f59e0b";
+      resultBox.textContent = "⚠️ অনুগ্রহ করে একটি বৈধ ৬৪-অক্ষরের হেক্সাডেসিমেল SHA-256 হ্যাশ লিখুন।";
       return;
     }
 
-    if (cleanInput === expected) {
+    if (userHash === expectedHash) {
+      resultBox.style.display = "block";
       resultBox.style.background = "#f0fdf4";
       resultBox.style.color = "#14532d";
-      resultBox.style.border = "1.5px solid #4ade80";
-      resultBox.textContent = `✅ সঠিক ও যাচাইকৃত! আপনার APK-এর SHA-256 হ্যাশ অফিশিয়াল ${rel.version} রিলিজের সাথে শতভাগ মিলেছে।`;
+      resultBox.style.border = "1.5px solid #22c55e";
+      resultBox.textContent = `✅ মিলে গেছে! এটি শ্রী শ্রী জগন্নাথ সেবাঙ্গনের আসল ও অনুমোদিত ${targetKey.toUpperCase()} APK (${OFFICIAL_APK_RELEASES[targetKey].version})।`;
     } else {
+      resultBox.style.display = "block";
       resultBox.style.background = "#fef2f2";
       resultBox.style.color = "#991b1b";
-      resultBox.style.border = "1.5px solid #f87171";
-      resultBox.textContent = `❌ সতর্কতা! আপনার APK-এর SHA-256 হ্যাশ অফিশিয়াল ${rel.version} রিলিজের সাথে মেলেনি। অনুগ্রহ করে শুধুমাত্র অফিশিয়াল উৎস (${PORTAL_URL}) থেকে ডাউনলোড করুন।`;
+      resultBox.style.border = "1.5px solid #ef4444";
+      resultBox.textContent = "❌ সতর্কতা! আপনার দেওয়া SHA-256 হ্যাশ অফিশিয়াল রিলিজের সাথে মিলছে না। অচেনা বা পরিবর্তিত APK ইনস্টল করবেন না।";
     }
   });
 
-  copyBtn?.addEventListener("click", async () => {
-    const rel = getSelectedRelease();
+  document.getElementById("copyOfficialShaBtn")?.addEventListener("click", async () => {
+    const targetKey = targetSelect?.value === "panjika" ? "panjika" : "portal";
+    const hashToCopy = OFFICIAL_APK_RELEASES[targetKey].sha256;
     try {
-      await navigator.clipboard.writeText(rel.sha256);
-    } catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = rel.sha256;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    alert(`📋 ${rel.version} এর আসল SHA-256 হ্যাশ কপি হয়েছে!`);
+      await navigator.clipboard.writeText(hashToCopy);
+    } catch (_) {}
+    alert(`📋 ${targetKey.toUpperCase()} APK-এর আসল SHA-256 হ্যাশ কপি হয়েছে!`);
   });
 }
 
-function generateQrCodes() {
+/* =========================================================
+   QR CODES GENERATION
+   ========================================================= */
+function generateAllQrCodes() {
   const qrTargets = [
     { id: "qrcode-website", url: "https://jagannathsebangan.blogspot.com/?m=1" },
     { id: "qrcode-map", url: "https://maps.app.goo.gl/eU7NkVTmxmCYjmuL8" },
@@ -5349,8 +5678,6 @@ function generateQrCodes() {
   qrTargets.forEach((item) => {
     const el = document.getElementById(item.id);
     if (!el) return;
-    const fallbackImg = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(item.url)}" alt="QR Code" style="width:92px;height:92px;" />`;
-
     try {
       if (typeof qrcode !== "undefined") {
         const qr = qrcode(0, "M");
@@ -5358,119 +5685,122 @@ function generateQrCodes() {
         qr.make();
         el.innerHTML = qr.createSvgTag({ cellSize: 2, margin: 1 });
       } else {
-        el.innerHTML = fallbackImg;
+        el.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(item.url)}" alt="QR" style="width:88px;height:88px;" />`;
       }
     } catch (_) {
-      el.innerHTML = fallbackImg;
+      el.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(item.url)}" alt="QR" style="width:88px;height:88px;" />`;
     }
   });
 }
 
 function googleTranslateElementInit() {
-  try {
-    if (window.google && window.google.translate && window.google.translate.TranslateElement) {
-      new window.google.translate.TranslateElement(
-        {
-          pageLanguage: "bn",
-          includedLanguages: "bn,en,hi,sa,ar,es,fr,de,zh-CN,ja",
-          layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
-        },
-        "google_translate_element"
-      );
-    }
-  } catch (_) {}
+  if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+    new window.google.translate.TranslateElement(
+      {
+        pageLanguage: "bn",
+        includedLanguages: "bn,en,hi,sa,ar,es,fr,de,zh-CN,ja",
+        layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
+      },
+      "google_translate_element"
+    );
+  }
 }
 
-window.addEventListener("online", updateNetworkStatusBadge);
-window.addEventListener("offline", updateNetworkStatusBadge);
-
-document.getElementById("panjikaStyleSyncBtn")?.addEventListener("click", runAllPortalSyncNow);
-
-document.getElementById("loadCloudUserBtn")?.addEventListener("click", () => {
-  const inputVal = document.getElementById("cloudUserIdInput")?.value || "";
-  initUserCloudSyncSystem(inputVal, false);
+document.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
 });
 
-document.getElementById("saveCloudUserBtn")?.addEventListener("click", () => {
-  const inputVal = document.getElementById("cloudUserIdInput")?.value || "";
-  pushUserSettingsToCloud(inputVal, true);
-});
-
-document.getElementById("copyCloudUidLinkBtn")?.addEventListener("click", async () => {
-  const uid = sanitizePlainText(document.getElementById("cloudUserIdInput")?.value || activeCloudUserId, 100) || DEFAULT_CLOUD_USER_ID;
-  const shareUrl = `${PORTAL_URL}/?uid=${encodeURIComponent(uid)}`;
-  try {
-    await navigator.clipboard.writeText(shareUrl);
-  } catch (_) {
-    const ta = document.createElement("textarea");
-    ta.value = shareUrl;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-  }
-  alert(`🔗 ইউজার আইডি সিঙ্ক লিংক কপি হয়েছে:\n${shareUrl}`);
-});
-
-document.getElementById("portalSectionSearchInput")?.addEventListener("input", (e) => {
-  renderPortalQuickSearch(e.target.value);
-});
-
-document.getElementById("floatingQuickToggle")?.addEventListener("click", () => {
-  const menu = document.getElementById("floatingQuickMenu");
-  if (menu) menu.classList.toggle("open");
-});
-
-document.addEventListener("click", (e) => {
-  const dock = document.querySelector(".floating-quick-dock");
-  const menu = document.getElementById("floatingQuickMenu");
-  if (dock && menu && !dock.contains(e.target)) {
-    menu.classList.remove("open");
+document.addEventListener("keydown", (e) => {
+  if (
+    e.key === "F12" ||
+    (e.ctrlKey && e.shiftKey && ["I", "J", "C", "i", "j", "c"].includes(e.key)) ||
+    (e.ctrlKey && ["U", "u", "S", "s"].includes(e.key))
+  ) {
+    e.preventDefault();
   }
 });
 
+/* Initial Boot */
 (async function initPortal() {
+  initAdminAccessControls();
   checkOriginAndFrameGuard();
   registerSebanganServiceWorker();
   updateNetworkStatusBadge();
+
   renderWorldClocks();
   setInterval(renderWorldClocks, 1000);
   initDonationAudioMessage();
+  initTutorialAudioVideoGuide();
   renderPortalQuickSearch("");
-  initApkSha256Section();
 
-  const [savedComments, savedMedia] = await Promise.all([
-    loadOfflineData("visitorComments"),
-    loadOfflineData("templeMediaItems")
-  ]);
-  if (Array.isArray(savedComments) && savedComments.length > 0) {
-    visitorComments = savedComments;
+  document.getElementById("portalSectionSearchInput")?.addEventListener("input", (e) => {
+    renderPortalQuickSearch(e.target.value);
+  });
+
+  const dockMenu = document.getElementById("floatingQuickMenu");
+  document.getElementById("floatingQuickToggle")?.addEventListener("click", () => {
+    dockMenu?.classList.toggle("open");
+  });
+  dockMenu?.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => dockMenu.classList.remove("open"));
+  });
+
+  window.addEventListener("online", () => {
+    updateNetworkStatusBadge();
+    runAllPortalSyncNow();
+  });
+  window.addEventListener("offline", updateNetworkStatusBadge);
+  document.getElementById("panjikaStyleSyncBtn")?.addEventListener("click", runAllPortalSyncNow);
+
+  document.getElementById("loadCloudUserBtn")?.addEventListener("click", async () => {
+    const uidVal = sanitizePlainText(document.getElementById("cloudUserIdInput")?.value || "", 100) || DEFAULT_CLOUD_USER_ID;
+    await initUserCloudSyncSystem(uidVal, false);
+    alert(`📥 ইউজার আইডি (${uidVal}) লোড ও সিঙ্ক হয়েছে!`);
+  });
+
+  document.getElementById("saveCloudUserBtn")?.addEventListener("click", async () => {
+    const uidVal = sanitizePlainText(document.getElementById("cloudUserIdInput")?.value || "", 100) || DEFAULT_CLOUD_USER_ID;
+    await pushUserSettingsToCloud(uidVal, true);
+  });
+
+  document.getElementById("copyCloudUidLinkBtn")?.addEventListener("click", async () => {
+    const uidVal = sanitizePlainText(document.getElementById("cloudUserIdInput")?.value || activeCloudUserId, 100) || DEFAULT_CLOUD_USER_ID;
+    const shareUrl = `${PORTAL_URL}/?uid=${encodeURIComponent(uidVal)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch (_) {}
+    alert(`🔗 নতুন ডিভাইসে খোলার লিংক কপি হয়েছে:\n${shareUrl}`);
+  });
+
+  const cachedComments = await loadOfflineData("visitorComments");
+  if (Array.isArray(cachedComments) && cachedComments.length > 0) {
+    visitorComments = cachedComments;
   }
-  if (Array.isArray(savedMedia) && savedMedia.length > 0) {
-    templeMediaItems = savedMedia;
+  const cachedMedia = await loadOfflineData("templeMediaItems");
+  if (Array.isArray(cachedMedia) && cachedMedia.length > 0) {
+    templeMediaItems = cachedMedia;
   }
 
-  renderVisitorComments();
-  filterMediaGallery("all");
   await initTemple5250DailySebaHub();
   renderCalendar();
-  generateQrCodes();
+  renderVisitorComments();
+  filterMediaGallery("all");
+  initApkSha256Verification();
+  generateAllQrCodes();
 
-  await initUserCloudSyncSystem(null, true);
+  await initUserCloudSyncSystem(resolveInitialCloudUserId(), true);
 
   fetchBookedEvents();
   syncGoogleCalendarPrograms();
   fetchCommitteeDirectoryFromSheet();
   fetchTempleAccountsFromSheet();
 
-  setInterval(() => {
-    fetchBookedEvents();
-    syncGoogleCalendarPrograms();
-    fetchCommitteeDirectoryFromSheet();
-    fetchTempleAccountsFromSheet();
-  }, 30000);
+  setInterval(fetchBookedEvents, 30000);
+  setInterval(syncGoogleCalendarPrograms, 60000);
+  setInterval(() => checkDueProgramAlarms(latestCalendarPrograms), 30000);
+  setInterval(() => pushUserSettingsToCloud(activeCloudUserId, false), 120000);
 })();
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
 </body>
 </html>
