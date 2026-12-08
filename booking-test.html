@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অনলাইন বুকিং — শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+  <link rel="icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
+  <style>
+    :root {
+      --primary: #8b1e1e;
+      --primary-dark: #631212;
+      --accent: #d49b27;
+      --bg: #fdf8f2;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --border: #e5d8c5;
+      --success: #1b6b3a;
+      --error: #b3261e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .brand-bar img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: #f7e3b5;
+    }
+
+    .sector-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 16px 10px;
+      background: rgba(0, 0, 0, 0.18);
+      scrollbar-width: thin;
+    }
+
+    .sector-nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease;
+    }
+
+    .sector-nav a:hover,
+    .sector-nav a.active {
+      background: var(--accent);
+      color: #1a1204;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-heading {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .page-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .req {
+      color: var(--error);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbbba6;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 30, 30, 0.12);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      background: #fff4df;
+      color: var(--primary-dark);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .verify-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .verify-row input {
+      flex: 1 1 220px;
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .status-box.success {
+      display: block;
+      background: #eaf7ee;
+      color: var(--success);
+      border: 1px solid #9fd4b2;
+    }
+
+    .status-box.error {
+      display: block;
+      background: #fdecea;
+      color: var(--error);
+      border: 1px solid #f2b8b5;
+    }
+
+    .events-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .event-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .event-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fffaf2;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .event-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-bar">
+      <img
+        src="https://jagannathsebangan.vercel.app/Temple_logo_192.png"
+        alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন লোগো"
+      />
+      <div>
+        <div class="brand-title">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাঙ্গন</div>
+        <div class="brand-sub">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</div>
+      </div>
+    </div>
+
+    <nav class="sector-nav" aria-label="সেক্টর নেভিগেশন">
+      <a href="index.html">হোম</a>
+      <a href="booking.html" class="active">অনলাইন বুকিং</a>
+      <a href="donation.html">অনলাইন ডোনেশন</a>
+      <a href="committee.html">পরিচালনা পর্ষদ</a>
+      <a href="accounts.html">আয়-ব্যয় হিসাব</a>
+      <a href="general.html">জেনারেল</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1 class="page-heading">অনলাইন বুকিং ফর্ম</h1>
+      <p class="page-desc">
+        সেবা, অনুষ্ঠান বা বুকিংয়ের জন্য নিচের তথ্যগুলো সঠিকভাবে পূরণ করুন। আপনার আবেদন সরাসরি বুকিং শিটে ও অ্যাডমিন নোটিফিকেশনে যুক্ত হবে।
+      </p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">পূর্ণ নাম <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" required placeholder="আপনার পূর্ণ নাম লিখুন" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">মোবাইল নম্বর <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" required placeholder="01XXXXXXXXX" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="address">ঠিকানা <span class="req">*</span></label>
+            <input type="text" id="address" name="address" required placeholder="গ্রাম / ইউনিয়ন / থানা / জেলা" />
+          </div>
+
+          <div class="form-group">
+            <label for="eventDate">অনুষ্ঠানের তারিখ <span class="req">*</span></label>
+            <input type="date" id="eventDate" name="eventDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="eventTime">সময় / স্লট <span class="req">*</span></label>
+            <select id="eventTime" name="eventTime" required>
+              <option value="">নির্বাচন করুন</option>
+              <option value="সকাল">সকাল</option>
+              <option value="দুপুর">দুপুর</option>
+              <option value="বিকাল">বিকাল</option>
+              <option value="সন্ধ্যা / রাত">সন্ধ্যা / রাত</option>
+              <option value="সারাদিন">সারাদিন</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="occasion">উপলক্ষ / অনুষ্ঠান</label>
+            <input type="text" id="occasion" name="occasion" placeholder="যেমন: পূজা, কীর্তন, ভোগ, ধর্মীয় সভা" />
+          </div>
+
+          <div class="form-group">
+            <label for="sevaType">সেবার ধরন <span class="req">*</span></label>
+            <select id="sevaType" name="sevaType" required>
+              <option value="">নির্বাচন করুন</option>
+              <option value="সেবাঙ্গন / হল বুকিং">সেবাঙ্গন / হল বুকিং</option>
+              <option value="প্রসাদ / ভোগ সেবা">প্রসাদ / ভোগ সেবা</option>
+              <option value="কীর্তন / ধর্মীয় আয়োজন">কীর্তন / ধর্মীয় আয়োজন</option>
+              <option value="অন্যান্য সেবা">অন্যান্য সেবা</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prasadQty">প্রসাদ / অতিথি সংখ্যা</label>
+            <input type="number" id="prasadQty" name="prasadQty" min="1" placeholder="যেমন: ৫০" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="specialNotes">বিশেষ নির্দেশনা বা মন্তব্য</label>
+            <textarea id="specialNotes" name="specialNotes" placeholder="অতিরিক্ত কোনো তথ্য বা অনুরোধ থাকলে এখানে লিখুন..."></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <button type="submit" id="submitBtn" class="btn-submit">বুকিং আবেদন জমা দিন</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="statusBox" class="status-box" role="alert"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-heading">বুকিং আইডি / টিকিট যাচাই</h2>
+      <p class="page-desc" style="margin-bottom: 12px;">
+        আপনার বুকিংয়ের আইডি (যেমন: <code>JSB-...</code>) দিয়ে বর্তমান অবস্থা যাচাই করুন।
+      </p>
+      <div class="verify-row">
+        <input type="text" id="verifyIdInput" placeholder="বুকিং বা টিকিট আইডি লিখুন" />
+        <button type="button" id="verifyBtn" class="btn-secondary">যাচাই করুন</button>
+      </div>
+      <div id="verifyResult" class="status-box" role="status"></div>
+    </section>
+
+    <section class="card">
+      <div class="events-header">
+        <h2 class="section-heading" style="margin-bottom: 0;">অনুমোদিত বুকিং ও ইভেন্ট তালিকা</h2>
+        <button type="button" id="refreshEventsBtn" class="btn-secondary">তালিকা রিফ্রেশ করুন</button>
+      </div>
+      <div id="eventsList" class="event-list">
+        <div class="event-meta">তালিকা লোড হচ্ছে...</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BOOKING_WEB_APP_URL =
+      "https://script.google.com/macros/s/AKfycbm09USa4t-GaB2yjUakdwjh45P15RKn-1pJQJaGV9rIelgZZeqaR9PP-s6_U5MiAv/exec";
+
+    const form = document.getElementById("bookingForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+    const verifyIdInput = document.getElementById("verifyIdInput");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const verifyResult = document.getElementById("verifyResult");
+    const eventsList = document.getElementById("eventsList");
+    const refreshEventsBtn = document.getElementById("refreshEventsBtn");
+
+    function showStatus(boxEl, type, message) {
+      boxEl.className = "status-box " + type;
+      boxEl.innerHTML = message;
+    }
+
+    async function loadBookedEvents() {
+      eventsList.innerHTML = '<div class="event-meta">তালিকা লোড হচ্ছে...</div>';
+      try {
+        const res = await fetch(`${BOOKING_WEB_APP_URL}?action=bookedEvents`);
+        const data = await res.json();
+        const list = Array.isArray(data.events) ? data.events : [];
+
+        if (!list.length) {
+          eventsList.innerHTML = '<div class="event-meta">বর্তমানে কোনো অনুমোদিত বুকিং তালিকা পাওয়া যায়নি।</div>';
+          return;
+        }
+
+        eventsList.innerHTML = list
+          .map((ev) => {
+            const title = ev.occasion || ev.sevaType || ev.serviceType || "অনুষ্ঠান";
+            const datePart = ev.eventDate || ev.date || "";
+            const timePart = ev.eventTime || ev.timeSlot || ev.time || "";
+            const whoPart = ev.fullName || ev.name || "";
+            return `
+              <div class="event-item">
+                <div><strong>${title}</strong> ${whoPart ? `— ${whoPart}` : ""}</div>
+                <div class="event-meta">তারিখ: ${datePart}${timePart ? ` | সময়/স্লট: ${timePart}` : ""}</div>
+              </div>
+            `;
+          })
+          .join("");
+      } catch (_) {
+        eventsList.innerHTML = '<div class="event-meta">বুকিং তালিকা লোড করা যায়নি।</div>';
+      }
+    }
+
+    verifyBtn.addEventListener("click", async function () {
+      const idVal = verifyIdInput.value.trim();
+      if (!idVal) {
+        showStatus(verifyResult, "error", "অনুগ্রহ করে একটি বুকিং বা টিকিট আইডি লিখুন।");
+        return;
+      }
+
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "যাচাই হচ্ছে...";
+      try {
+        const res = await fetch(`${BOOKING_WEB_APP_URL}?action=verify&id=${encodeURIComponent(idVal)}`);
+        const data = await res.json();
+        if (data && data.valid) {
+          showStatus(
+            verifyResult,
+            "success",
+            `<strong>বুকিং পাওয়া গেছে!</strong><br>আইডি: <strong>${data.id || idVal}</strong> | নাম: ${data.name || "—"} | স্ট্যাটাস: <strong>${data.status || "—"}</strong>`
+          );
+        } else {
+          showStatus(verifyResult, "error", "এই আইডির কোনো বুকিং রেকর্ড পাওয়া যায়নি।");
+        }
+      } catch (_) {
+        showStatus(verifyResult, "error", "যাচাই করার সময় সংযোগে সমস্যা হয়েছে।");
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = "যাচাই করুন";
+      }
+    });
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const eventDate = document.getElementById("eventDate").value;
+      const eventTime = document.getElementById("eventTime").value;
+      const occasion = document.getElementById("occasion").value.trim();
+      const sevaType = document.getElementById("sevaType").value;
+      const prasadQty = document.getElementById("prasadQty").value.trim();
+      const specialNotes = document.getElementById("specialNotes").value.trim();
+
+      if (!fullName || !phone || !address || !eventDate || !eventTime || !sevaType) {
+        showStatus(statusBox, "error", "অনুগ্রহ করে তারকা (*) চিহ্নিত আবশ্যক তথ্যগুলো পূরণ করুন।");
+        return;
+      }
+
+      const payload = {
+        action: "createBooking",
+        source: "booking_html",
+        fullName: fullName,
+        name: fullName,
+        phone: phone,
+        mobile: phone,
+        address: address,
+        occasion: occasion,
+        sevaType: sevaType,
+        serviceType: sevaType,
+        eventDate: eventDate,
+        date: eventDate,
+        eventTime: eventTime,
+        timeSlot: eventTime,
+        prasadQty: prasadQty,
+        guests: prasadQty,
+        specialNotes: specialNotes,
+        notes: specialNotes
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "জমা দেওয়া হচ্ছে...";
+      statusBox.className = "status-box";
+      statusBox.style.display = "none";
+
+      try {
+        const response = await fetch(BOOKING_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const rawText = await response.text();
+        let parsed = null;
+        try {
+          parsed = JSON.parse(rawText);
+        } catch (_) {
+          parsed = null;
+        }
+
+        if (parsed && typeof parsed === "object") {
+          const bookingRef = parsed.bookingId || parsed.ticketId || parsed.TicketId || "";
+          const refHtml = bookingRef ? `<br><strong>বুকিং / টিকিট আইডি:</strong> ${bookingRef}` : "";
+          const msg = parsed.message || "আপনার বুকিং আবেদন সফলভাবে গৃহীত হয়েছে।";
+          showStatus(statusBox, "success", `<strong>সফল!</strong> ${msg}${refHtml}`);
+          form.reset();
+        } else if (response.ok) {
+          showStatus(statusBox, "success", "আপনার বুকিং অনুরোধ সফলভাবে পাঠানো হয়েছে। অনুমোদনের পর জানানো হবে।");
+          form.reset();
+        } else {
+          throw new Error("সার্ভার থেকে ত্রুটিপূর্ণ সাড়া এসেছে।");
+        }
+      } catch (err) {
+        showStatus(
+          statusBox,
+          "error",
+          "বুকিং জমা দিতে সমস্যা হয়েছে। অনুগ্রহ করে ইন্টারনেট সংযোগ বা Web App ডেপ্লয়মেন্ট যাচাই করুন।"
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "বুকিং আবেদন জমা দিন";
+      }
+    });
+
+    refreshEventsBtn.addEventListener("click", loadBookedEvents);
+    loadBookedEvents();
+  </script>
+</body>
+</html>
