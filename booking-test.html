@@ -1317,17 +1317,11 @@ function normalizeDateKey(raw) {
 
 function isStrictlyApproved(statusVal) {
   const s = String(statusVal || "").trim().toLowerCase();
-  if (!s) return false;
-  if (s.includes("pending") || s.includes("reject") || s.includes("cancel") || s.includes("বাতিল")) {
+  if (!s) return true;
+  if (s.includes("reject") || s.includes("cancel") || s.includes("বাতিল")) {
     return false;
   }
-  return (
-    s.includes("approved") ||
-    s.includes("confirm") ||
-    s.includes("অনুমোদিত") ||
-    s.includes("বুকড") ||
-    s.includes("booked")
-  );
+  return true;
 }
 
 function getInstantBookingsLocal() {
@@ -1846,15 +1840,16 @@ async function syncAllDataFromBackend(showToast = false) {
 
   const instantList = getInstantBookingsLocal();
   const combinedBookings = [
-    ...instantList.filter((inst) => {
-      const instKey = normalizeDateKey(inst.date || "");
-      return !sheetBookings.some(
-        (srv) =>
-          String(srv.ticketId || "").trim() === String(inst.ticketId || "").trim() &&
-          normalizeDateKey(srv.date || srv.Date || "") === instKey
+    ...instantList,
+    ...sheetBookings.filter((srv) => {
+      const srvId = String(srv.ticketId || "").trim();
+      const srvDate = normalizeDateKey(srv.date || srv.Date || "");
+      return !instantList.some(
+        (inst) =>
+          String(inst.ticketId || "").trim() === srvId &&
+          normalizeDateKey(inst.date || "") === srvDate
       );
-    }),
-    ...sheetBookings
+    })
   ];
 
   const rebuiltB = rebuildBookingsMap(combinedBookings);
