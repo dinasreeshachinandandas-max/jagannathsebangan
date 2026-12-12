@@ -1846,9 +1846,14 @@ async function syncAllDataFromBackend(showToast = false) {
 
   const instantList = getInstantBookingsLocal();
   const combinedBookings = [
-    ...instantList.filter(
-      (inst) => !sheetBookings.some((srv) => String(srv.ticketId || "") === String(inst.ticketId || ""))
-    ),
+    ...instantList.filter((inst) => {
+      const instKey = normalizeDateKey(inst.date || "");
+      return !sheetBookings.some(
+        (srv) =>
+          String(srv.ticketId || "").trim() === String(inst.ticketId || "").trim() &&
+          normalizeDateKey(srv.date || srv.Date || "") === instKey
+      );
+    }),
     ...sheetBookings
   ];
 
@@ -2109,10 +2114,11 @@ function initBookingForm() {
       }, 2000);
     };
 
-    const instantEntry = { ...payload, status: "Approved" };
+    const bookedDateKey = normalizeDateKey(date) || date;
+    const instantEntry = { ...payload, date: bookedDateKey, status: "Approved" };
     saveInstantBookingLocal(instantEntry);
-    if (!bookingsByDate[date]) bookingsByDate[date] = [];
-    bookingsByDate[date].push(instantEntry);
+    if (!bookingsByDate[bookedDateKey]) bookingsByDate[bookedDateKey] = [];
+    bookingsByDate[bookedDateKey].push(instantEntry);
     allBookingRecords.unshift(instantEntry);
 
     renderRecentBookingsTable();
@@ -2122,7 +2128,12 @@ function initBookingForm() {
 
     // আবেদন সফলভাবে সাবমিট হওয়ার পর ফর্ম স্বয়ংক্রিয়ভাবে ক্লিয়ার করা হলো
     form.reset();
-    selectedDateKey = null;
+    selectedDateKey = bookedDateKey;
+    const [bYear, bMonth] = bookedDateKey.split("-").map(Number);
+    if (bYear && bMonth) {
+      viewYear = bYear;
+      viewMonth = bMonth - 1;
+    }
     updateDateAvailabilityNotice("");
     updateServiceEstimate();
     renderCalendar();
