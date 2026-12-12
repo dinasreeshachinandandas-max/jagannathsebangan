@@ -1805,7 +1805,10 @@ async function syncAllDataFromBackend(showToast = false) {
   let sheetBookings = [];
   try {
     sheetBookings = JSON.parse(localStorage.getItem(BOOKINGS_CACHE_KEY) || "[]");
-  } catch (_) {}
+    if (!Array.isArray(sheetBookings)) sheetBookings = [];
+  } catch (_) {
+    sheetBookings = [];
+  }
 
   let serverPersonalEvents = [];
 
@@ -1815,7 +1818,15 @@ async function syncAllDataFromBackend(showToast = false) {
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.bookings)) {
-          sheetBookings = data.bookings;
+          const localOnly = sheetBookings.filter((localItem) => {
+            if (!isStrictlyApproved(localItem.status)) return false;
+            return !data.bookings.some(
+              (srvItem) =>
+                String(srvItem.ticketId || "") === String(localItem.ticketId || "") &&
+                normalizeDateKey(srvItem.date || srvItem.Date || "") === normalizeDateKey(localItem.date || "")
+            );
+          });
+          sheetBookings = [...localOnly, ...data.bookings];
           localStorage.setItem(BOOKINGS_CACHE_KEY, JSON.stringify(sheetBookings));
         }
         if (Array.isArray(data.personalEvents)) {
@@ -2033,8 +2044,8 @@ function initBookingForm() {
     renderQrCodeIntoElement(qrContainer, verifyUrl, 2);
 
     const statusLine = sentLive
-      ? "🔔 টেলিগ্রামে অনুমোদনের জন্য পাঠানো হয়েছে; Approve চাপলে ক্যালেন্ডারে রেড মার্ক ও অনুমোদিত তালিকায় যুক্ত হবে।"
-      : "📴 অফলাইনে সংরক্ষিত হয়েছে! ইন্টারনেট সংযোগ পেলে স্বয়ংক্রিয়ভাবে টেলিগ্রামে পাঠানো হবে।";
+      ? "✅ ক্যালেন্ডারে তাৎক্ষণিক রেড মার্ক যুক্ত হয়েছে এবং টেলিগ্রামে নোটিফিকেশন পাঠানো হয়েছে।"
+      : "📴 অফলাইনে সংরক্ষিত হয়েছে ও ক্যালেন্ডারে রেড মার্ক যুক্ত হয়েছে; নেট এলে টেলিগ্রামে পাঠানো হবে।";
 
     slipSummary.innerHTML = `
       <div><strong>🎟️ PNR / টিকিট নম্বর:</strong> ${escapeHtml(ticketId)}</div>
@@ -2081,6 +2092,24 @@ function initBookingForm() {
         copyBtn.textContent = "📋 কনফার্মেশন মেসেজ কপি করুন";
       }, 2000);
     };
+
+    // সাবমিট করার সাথে সাথেই ক্যালেন্ডার ও তালিকায় রেড মার্ক যুক্ত করার অংশ
+    const instantEntry = { ...payload, status: "Approved" };
+    if (!bookingsByDate[date]) bookingsByDate[date] = [];
+    bookingsByDate[date].push(instantEntry);
+    allBookingRecords.unshift(instantEntry);
+
+    let cachedRows = [];
+    try {
+      cachedRows = JSON.parse(localStorage.getItem(BOOKINGS_CACHE_KEY) || "[]");
+      if (!Array.isArray(cachedRows)) cachedRows = [];
+    } catch (_) {
+      cachedRows = [];
+    }
+    cachedRows.unshift(instantEntry);
+    localStorage.setItem(BOOKINGS_CACHE_KEY, JSON.stringify(cachedRows));
+
+    renderRecentBookingsTable();
 
     slip.classList.add("show");
     slip.scrollIntoView({ behavior: "smooth", block: "nearest" });
