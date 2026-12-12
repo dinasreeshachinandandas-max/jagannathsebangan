@@ -33,8 +33,8 @@
   --success-bg: #f0fdf4;
   --whatsapp: #16a34a;
   --sms: #1d4ed8;
-  --shadow: 0 10px 28px rgba(93, 25, 11, 0.12);
-  --radius: 16px;
+  --shadow: 0 12px 30px rgba(93, 25, 11, 0.14);
+  --radius: 18px;
 }
 
 * {
@@ -49,7 +49,7 @@ html {
 
 body {
   font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif;
-  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 45%, #fef3c7 100%);
+  background: radial-gradient(circle at top, #fff5dc 0%, #fffdf7 45%, #fef3c7 100%);
   color: var(--text-main);
   line-height: 1.65;
   min-height: 100vh;
@@ -65,13 +65,14 @@ body {
 }
 
 header.top-header {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%);
+  background: linear-gradient(135deg, #2d0903 0%, var(--primary-dark) 40%, var(--primary) 80%, #8c2712 100%);
   color: #fff;
   padding: 18px 20px 12px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 22px rgba(45, 9, 3, 0.28);
   position: sticky;
   top: 0;
   z-index: 100;
+  border-bottom: 2px solid rgba(245, 158, 11, 0.5);
 }
 
 .header-inner {
@@ -91,17 +92,17 @@ header.top-header {
 }
 
 .brand-logo {
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--gold);
+  border: 2.5px solid var(--gold);
   background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25), 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .brand-title {
-  font-size: 1.3rem;
+  font-size: 1.32rem;
   font-weight: 700;
   color: #fffbeb;
 }
@@ -164,12 +165,14 @@ header.top-header {
   gap: 28px;
 }
 
-.section-banner {
-  background: linear-gradient(90deg, #fff7ed 0%, #fef3c7 100%);
-  border-left: 5px solid var(--primary);
+.offline-status-bar {
+  background: #ecfdf5;
+  border: 1.5px solid #6ee7b7;
+  color: #065f46;
   border-radius: 12px;
-  padding: 12px 16px;
-  margin-bottom: 16px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -177,8 +180,31 @@ header.top-header {
   gap: 8px;
 }
 
+.offline-status-bar.is-offline {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.section-banner {
+  background: linear-gradient(90deg, #fff4e0 0%, #fde68a 100%);
+  border-left: 6px solid var(--primary);
+  border-top: 1px solid #f5d08a;
+  border-right: 1px solid #f5d08a;
+  border-bottom: 1px solid #f5d08a;
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(93, 25, 11, 0.08);
+}
+
 .section-banner h2 {
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   color: var(--primary-dark);
   font-weight: 800;
 }
@@ -186,7 +212,7 @@ header.top-header {
 .section-banner span {
   font-size: 0.84rem;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .container {
@@ -216,10 +242,16 @@ header.top-header {
 
 .card {
   background: var(--card-bg);
-  border: 1px solid var(--border-soft);
+  border: 1.5px solid #e7cca8;
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow);
+}
+
+.gorgeous-calendar-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #fff7ea 100%);
+  border: 2px solid #d97706;
+  box-shadow: 0 14px 34px rgba(124, 35, 16, 0.16);
 }
 
 .card-title {
@@ -244,31 +276,34 @@ header.top-header {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
-  background: #fff7ed;
-  border: 1px solid var(--border-soft);
-  padding: 10px 12px;
-  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  border: 1.5px solid var(--gold);
+  padding: 11px 14px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(93, 25, 11, 0.2);
 }
 
 .month-label {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  color: var(--primary-dark);
+  color: #fde68a;
+  letter-spacing: 0.3px;
 }
 
 .nav-btn {
-  background: var(--primary);
-  color: #fff;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #2d0903;
   border: none;
-  border-radius: 8px;
+  border-radius: 9px;
   padding: 7px 12px;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .nav-btn:hover {
-  background: var(--primary-dark);
+  filter: brightness(1.05);
 }
 
 .weekdays {
@@ -276,9 +311,13 @@ header.top-header {
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;
   text-align: center;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.86rem;
-  color: var(--primary);
+  color: var(--primary-dark);
+  background: #fef3c7;
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 1px solid #f3d28f;
   margin-bottom: 8px;
 }
 
@@ -289,10 +328,10 @@ header.top-header {
 }
 
 .day-cell {
-  min-height: 58px;
-  border-radius: 10px;
+  min-height: 62px;
+  border-radius: 12px;
   border: 1px solid #e7d8c9;
-  background: #fff;
+  background: linear-gradient(180deg, #ffffff 0%, #fffcf7 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -301,24 +340,32 @@ header.top-header {
   cursor: pointer;
   transition: all 0.18s ease;
   user-select: none;
+  box-shadow: 0 2px 5px rgba(93, 25, 11, 0.05);
 }
 
 .day-cell.empty {
   background: transparent;
   border-color: transparent;
+  box-shadow: none;
   cursor: default;
 }
 
 .day-cell.free:hover {
   border-color: var(--accent);
   background: #fffbeb;
+  transform: translateY(-1px);
 }
 
 .day-cell.booked {
-  background: var(--danger-bg);
-  border: 1.5px solid var(--danger);
-  color: var(--danger);
-  font-weight: 700;
+  background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+  border: 2px solid #dc2626;
+  color: #b91c1c;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+}
+
+.day-cell.booked:hover {
+  transform: scale(1.03);
 }
 
 .day-cell.selected {
@@ -327,14 +374,15 @@ header.top-header {
 }
 
 .day-num {
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 .day-tag {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   margin-top: 2px;
   text-align: center;
+  font-weight: 700;
 }
 
 .sync-bar {
@@ -355,7 +403,7 @@ header.top-header {
 .sync-btn {
   background: #fff;
   color: var(--primary);
-  border: 1px solid var(--primary);
+  border: 1.5px solid var(--primary);
   border-radius: 8px;
   padding: 6px 12px;
   font-size: 0.82rem;
@@ -369,7 +417,7 @@ header.top-header {
 
 .detail-box {
   margin-top: 16px;
-  border: 1.5px solid #fca5a5;
+  border: 2px solid #f87171;
   background: #fff5f5;
   border-radius: 14px;
   padding: 16px;
@@ -390,7 +438,7 @@ header.top-header {
 
 .detail-heading {
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--danger);
 }
 
@@ -399,7 +447,7 @@ header.top-header {
   color: #fff;
   border: none;
   border-radius: 8px;
-  padding: 5px 10px;
+  padding: 6px 12px;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -407,10 +455,10 @@ header.top-header {
 
 .seba-card {
   background: #fff;
-  border: 1px solid #fecaca;
+  border: 1.5px solid #fecaca;
   border-radius: 12px;
   padding: 14px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 .seba-banner {
@@ -423,15 +471,42 @@ header.top-header {
 }
 
 .seba-banner img {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--gold);
+  border: 2px solid var(--gold);
 }
 
 .seba-row {
-  margin: 4px 0;
+  margin: 5px 0;
+}
+
+.screen-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 6, 2, 0.72);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.screen-popup-backdrop.active {
+  display: flex;
+}
+
+.screen-popup-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #fff5f5 100%);
+  border: 3px solid #dc2626;
+  border-radius: 20px;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
 }
 
 .form-group {
@@ -513,7 +588,7 @@ textarea:focus {
 
 .submit-btn {
   width: 100%;
-  background: linear-gradient(135deg, var(--primary) 0%, #852410 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #8c2712 100%);
   color: #fff;
   border: none;
   border-radius: 12px;
@@ -634,31 +709,6 @@ textarea:focus {
   gap: 10px;
 }
 
-.alarm-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  z-index: 9999;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.alarm-modal-backdrop.active {
-  display: flex;
-}
-
-.alarm-modal-card {
-  background: #fffdf7;
-  border: 3px solid var(--danger);
-  border-radius: 18px;
-  max-width: 460px;
-  width: 100%;
-  padding: 20px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-}
-
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border-soft);
@@ -745,6 +795,11 @@ footer.site-footer {
 </header>
 
 <main class="main-stack">
+  <div class="offline-status-bar" id="offlineStatusBar">
+    <span id="offlineStatusText">🟢 অনলাইন ও অফলাইন ক্যাশ সক্রিয় • ইন্টারনেট ছাড়াও পেজ ও স্থানীয় কাজ সচল থাকবে</span>
+    <button type="button" class="sync-btn" id="syncOfflineQueueBtn">☁️ অফলাইন কিউ সিংক করুন</button>
+  </div>
+
   <section id="booking-engine-section">
     <div class="section-banner">
       <h2>🗓️ ভক্তদের অনুষ্ঠান ও সেবা বুকিং সিস্টেম (PNR টিকিট ও রেড-মার্ক ক্যালেন্ডার)</h2>
@@ -752,7 +807,7 @@ footer.site-footer {
     </div>
 
     <div class="container">
-      <div class="card">
+      <div class="card gorgeous-calendar-card">
         <h3 class="card-title">📅 লাইভ বুকিং সিডিউল ক্যালেন্ডার</h3>
         <p class="card-desc">
           অনুমোদিত বুকিংয়ের তারিখগুলো <strong>লাল (🔴 রেড মার্ক)</strong> ও খালি তারিখগুলো <strong>খালি</strong> দেখাবে। রেড মার্ক তারিখে ক্লিক করলে মন্দিরের মনোগ্রাম, সিম্বল, ইমোজি ও সম্পূর্ণ বিবরণ পর্দায় ভেসে উঠবে।
@@ -793,7 +848,7 @@ footer.site-footer {
       <div class="card">
         <h3 class="card-title">🎟️ রেলওয়ে টিকিট / PNR বুকিং আবেদন ফর্ম</h3>
         <p class="card-desc">
-          আবেদন সাবমিট করলে স্বয়ংক্রিয় PNR/টিকিট নম্বর তৈরি হবে, টেলিগ্রাম বটে অনুমোদনের জন্য পাঠানো হবে এবং অনুমোদনের পর ভক্তের হোয়াটসঅ্যাপে পাঠানোর পূর্ণ মেসেজ ও লিংক তৈরি হবে।
+          আবেদন সাবমিট করলে স্বয়ংক্রিয় PNR/টিকিট নম্বর তৈরি হবে, অনলাইনে থাকলে টেলিগ্রাম বটে অনুমোদনের জন্য পাঠানো হবে এবং অফলাইনে থাকলে সংরক্ষিত হয়ে নেট এলে স্বয়ংক্রিয়ভাবে পাঠানো হবে।
         </p>
 
         <div id="dateAvailabilityNotice" class="availability-alert"></div>
@@ -840,12 +895,16 @@ footer.site-footer {
               <select id="occasionPresetSelect" style="margin-bottom:6px;">
                 <option value="">-- সাধারণ উপলক্ষ নির্বাচন করুন --</option>
                 <option value="জন্মতিথি / জন্মবার্ষিকী সেবা">জন্মতিথি / জন্মবার্ষিকী সেবা</option>
+                <option value="মৃত্যু বার্ষিকী">মৃত্যু বার্ষিকী</option>
                 <option value="শ্রাদ্ধ ও শান্তি কামনা সেবা">শ্রাদ্ধ ও শান্তি কামনা সেবা</option>
+                <option value="অন্নপ্রাশন">অন্নপ্রাশন</option>
+                <option value="গৃহ প্রবেশ">গৃহ প্রবেশ</option>
+                <option value="দেবতা প্রতিষ্ঠা">দেবতা প্রতিষ্ঠা</option>
                 <option value="বিবাহবার্ষিকী ও শুভ কামনা">বিবাহবার্ষিকী ও শুভ কামনা</option>
                 <option value="তিথি / একাদশী / পূর্ণিমা বিশেষ সেবা">তিথি / একাদশী / পূর্ণিমা বিশেষ সেবা</option>
                 <option value="পারিবারিক মঙ্গল কামনা সেবা">পারিবারিক মঙ্গল কামনা সেবা</option>
               </select>
-              <input type="text" id="occasion" name="occasion" placeholder="যেমন: পারিবারিক মঙ্গল কামনা সেবা" required />
+              <input type="text" id="occasion" name="occasion" placeholder="যেমন: অন্নপ্রাশন / গৃহ প্রবেশ / মৃত্যু বার্ষিকী" required />
             </div>
 
             <div class="form-group">
@@ -951,14 +1010,14 @@ footer.site-footer {
   <section id="personal-calendar-section">
     <div class="section-banner">
       <h2>🔔 ব্যক্তিগত প্রোগ্রাম ক্যালেন্ডার ও অ্যালার্ম সিস্টেম</h2>
-      <span>প্রসাদের নিমন্ত্রণ • ভাগবত পাঠ ও পারায়ণ • মিটিং • উৎসব • পূজা ও ব্রত</span>
+      <span>প্রসাদের নিমন্ত্রণ • ভাগবত পাঠ ও পারায়ণ • মৃত্যু বার্ষিকী • অন্নপ্রাশন • গৃহ প্রবেশ • দেবতা প্রতিষ্ঠা</span>
     </div>
 
     <div class="alarm-banner">
       <div>
         <strong style="color:var(--primary-dark);">⏰ স্বয়ংক্রিয় প্রোগ্রাম অ্যালার্ম সিস্টেম:</strong>
         <span id="alarmStatusLabel" style="font-size:0.86rem; color:var(--text-muted);">
-          নির্ধারিত সময়ের আগে পর্দায় অ্যালার্ম পপ-আপ ও সাউন্ড বাজবে (পেজ খোলা অবস্থায় সক্রিয়)।
+          নির্ধারিত সময়ের আগে পর্দায় অ্যালার্ম পপ-আপ ও সাউন্ড বাজবে (অফলাইনেও সম্পূর্ণ সক্রিয়)।
         </span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -968,10 +1027,10 @@ footer.site-footer {
     </div>
 
     <div class="container">
-      <div class="card">
+      <div class="card gorgeous-calendar-card">
         <h3 class="card-title">🗓️ ব্যক্তিগত অনুষ্ঠান ক্যালেন্ডার (রেড মার্ক)</h3>
         <p class="card-desc">
-          আপনার ব্যক্তিগত প্রোগ্রামের তারিখগুলোতে <strong>লাল (🔴 রেড মার্ক)</strong> থাকবে এবং খালি দিনে <strong>খালি</strong> দেখাবে। যেকোনো রেড মার্ক তারিখে ক্লিক করলে নিচে সম্পূর্ণ বিবরণ ভেসে উঠবে।
+          আপনার ব্যক্তিগত প্রোগ্রামের তারিখগুলোতে <strong>লাল (🔴 রেড মার্ক)</strong> থাকবে এবং খালি দিনে <strong>খালি</strong> দেখাবে। যেকোনো রেড মার্ক তারিখে ক্লিক করলে পর্দায় সম্পূর্ণ বিবরণ ভেসে উঠবে।
         </p>
 
         <div class="calendar-header">
@@ -1004,7 +1063,7 @@ footer.site-footer {
       <div class="card">
         <h3 class="card-title">➕ নতুন ব্যক্তিগত প্রোগ্রাম ও অ্যালার্ম যুক্ত করুন</h3>
         <p class="card-desc">
-          প্রসাদের নিমন্ত্রণ, ভাগবত পাঠ, ভাগবত পারায়ণ, মিটিং, উৎসব, পূজা-পার্বণ বা ব্রত যুক্ত করলে ক্যালেন্ডারে রেড মার্ক হবে এবং অ্যালার্ম সেট হয়ে যাবে।
+          প্রসাদের নিমন্ত্রণ, ভাগবত পাঠ, ভাগবত পারায়ণ, মৃত্যু বার্ষিকী, অন্নপ্রাশন, গৃহ প্রবেশ, দেবতা প্রতিষ্ঠা, মিটিং, উৎসব, পূজা-পার্বণ বা ব্রত যুক্ত করলে ক্যালেন্ডারে রেড মার্ক হবে এবং অ্যালার্ম সেট হয়ে যাবে।
         </p>
 
         <form id="personalEventForm">
@@ -1015,6 +1074,10 @@ footer.site-footer {
                 <option value="প্রসাদের নিমন্ত্রণ">প্রসাদের নিমন্ত্রণ</option>
                 <option value="ভাগবত পাঠ">ভাগবত পাঠ</option>
                 <option value="ভাগবত পারায়ণ">ভাগবত পারায়ণ</option>
+                <option value="মৃত্যু বার্ষিকী">মৃত্যু বার্ষিকী</option>
+                <option value="অন্নপ্রাশন">অন্নপ্রাশন</option>
+                <option value="গৃহ প্রবেশ">গৃহ প্রবেশ</option>
+                <option value="দেবতা প্রতিষ্ঠা">দেবতা প্রতিষ্ঠা</option>
                 <option value="মিটিং">মিটিং</option>
                 <option value="মন্দিরের উৎসব">মন্দিরের উৎসব</option>
                 <option value="পূজা ও পার্বণ">পূজা ও পার্বণ</option>
@@ -1024,7 +1087,7 @@ footer.site-footer {
 
             <div class="form-group">
               <label for="pEventTitle">অনুষ্ঠানের শিরোনাম *</label>
-              <input type="text" id="pEventTitle" placeholder="যেমন: শ্রীমদ্ভাগবত পারায়ণ / মহাপ্রসাদ নিমন্ত্রণ" required />
+              <input type="text" id="pEventTitle" placeholder="যেমন: অন্নপ্রাশন / গৃহ প্রবেশ / দেবতা প্রতিষ্ঠা / মৃত্যু বার্ষিকী" required />
             </div>
           </div>
 
@@ -1112,12 +1175,14 @@ footer.site-footer {
 
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
-        <input
-          type="text"
-          id="bookingTableSearch"
-          placeholder="🔍 ভক্তের নাম, টিকিট/PNR, তারিখ বা উপলক্ষ দিয়ে খুঁজুন..."
-          style="max-width:360px;"
-        />
+        <div style="display:flex; gap:8px; flex:1; max-width:440px;">
+          <input
+            type="text"
+            id="bookingTableSearch"
+            placeholder="🔍 ভক্তের নাম, টিকিট/PNR, তারিখ বা উপলক্ষ দিয়ে খুঁজুন..."
+          />
+          <button type="button" class="sync-btn" id="clearSearchBtn">মুছুন</button>
+        </div>
         <span id="bookingCountBadge" style="font-size:0.85rem; font-weight:700; color:var(--primary);">মোট রেকর্ড: ০</span>
       </div>
 
@@ -1142,10 +1207,20 @@ footer.site-footer {
   </section>
 </main>
 
-<div class="alarm-modal-backdrop" id="alarmModalBackdrop" role="dialog" aria-modal="true">
-  <div class="alarm-modal-card">
+<div class="screen-popup-backdrop" id="eventDetailModalBackdrop" role="dialog" aria-modal="true">
+  <div class="screen-popup-card">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:10px; margin-bottom:12px; border-bottom:2px solid #fecaca;">
+      <div id="eventModalTitle" style="font-weight:800; color:#dc2626; font-size:1.05rem;">🔴 অনুষ্ঠানের বিস্তারিত বিবরণ</div>
+      <button type="button" class="close-btn" id="closeEventModalBtn">বন্ধ করুন ✕</button>
+    </div>
+    <div id="eventModalBody" class="seba-card"></div>
+  </div>
+</div>
+
+<div class="screen-popup-backdrop" id="alarmModalBackdrop" role="dialog" aria-modal="true">
+  <div class="screen-popup-card">
     <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-      <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" style="width:46px;height:46px;border-radius:50%;border:2px solid #d97706;" />
+      <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" style="width:48px;height:48px;border-radius:50%;border:2px solid #d97706;" />
       <div>
         <div style="font-weight:800; color:#dc2626; font-size:1.1rem;">🔔 ব্যক্তিগত প্রোগ্রাম অ্যালার্ম!</div>
         <div style="font-size:0.78rem; color:#6b5349;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ক্যালেন্ডার রিমাইন্ডার</div>
@@ -1173,9 +1248,11 @@ const BN_MONTHS = [
   "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
 ];
 
-const BOOKINGS_CACHE_KEY = "sebangan_test_bookings_cache_v1";
-const PERSONAL_EVENTS_KEY = "sebangan_test_personal_events_v1";
-const FIRED_ALARMS_KEY = "sebangan_test_fired_alarms_v1";
+const BOOKINGS_CACHE_KEY = "sebangan_test_bookings_cache_v3";
+const PERSONAL_EVENTS_KEY = "sebangan_test_personal_events_v3";
+const OFFLINE_QUEUE_KEY = "sebangan_test_offline_queue_v3";
+const FIRED_ALARMS_KEY = "sebangan_test_fired_alarms_v3";
+const PAGE_HTML_CACHE_KEY = "sebangan_test_page_html_cache_v3";
 
 let viewYear = 2026;
 let viewMonth = 11;
@@ -1239,7 +1316,7 @@ function normalizeDateKey(raw) {
 
 function isStrictlyApproved(statusVal) {
   const s = String(statusVal || "").trim().toLowerCase();
-  if (!s) return true;
+  if (!s) return false;
   if (s.includes("pending") || s.includes("reject") || s.includes("cancel") || s.includes("বাতিল")) {
     return false;
   }
@@ -1250,6 +1327,70 @@ function isStrictlyApproved(statusVal) {
     s.includes("বুকড") ||
     s.includes("booked")
   );
+}
+
+function getOfflineQueue() {
+  try {
+    const q = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
+    return Array.isArray(q) ? q : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function addToOfflineQueue(item) {
+  const q = getOfflineQueue();
+  q.push({ ...item, queuedAt: Date.now() });
+  localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(q));
+  updateOfflineStatusBar();
+}
+
+function updateOfflineStatusBar() {
+  const bar = document.getElementById("offlineStatusBar");
+  const txt = document.getElementById("offlineStatusText");
+  if (!bar || !txt) return;
+  const qLen = getOfflineQueue().length;
+  const online = navigator.onLine;
+  bar.classList.toggle("is-offline", !online);
+  if (online) {
+    txt.textContent = `🟢 অনলাইন মোড সক্রিয় • অফলাইন কিউতে অপেক্ষমাণ আইটেম: ${toBnNumber(qLen)}টি`;
+  } else {
+    txt.textContent = `🔴 অফলাইন মোডে আছেন • সব কাজ সচল আছে • পেন্ডিং সিংক আইটেম: ${toBnNumber(qLen)}টি`;
+  }
+}
+
+async function flushOfflineQueue() {
+  if (!navigator.onLine || !BOOKING_SCRIPT_URL) {
+    updateOfflineStatusBar();
+    return;
+  }
+  const q = getOfflineQueue();
+  if (!q.length) {
+    updateOfflineStatusBar();
+    return;
+  }
+  const remaining = [];
+  for (const item of q) {
+    try {
+      const formBody = new URLSearchParams();
+      Object.entries(item).forEach(([k, v]) => {
+        if (k !== "queuedAt") formBody.append(k, String(v));
+      });
+      const res = await fetch(BOOKING_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: formBody.toString()
+      });
+      if (!res.ok) remaining.push(item);
+    } catch (_) {
+      remaining.push(item);
+    }
+  }
+  localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(remaining));
+  updateOfflineStatusBar();
+  if (q.length > remaining.length) {
+    await syncAllDataFromBackend(false);
+  }
 }
 
 function rebuildBookingsMap(rows) {
@@ -1322,6 +1463,16 @@ function rebuildPersonalEventsMap(events) {
   return { map, list };
 }
 
+function openScreenPopup(titleText, htmlContent) {
+  const backdrop = document.getElementById("eventDetailModalBackdrop");
+  const titleEl = document.getElementById("eventModalTitle");
+  const bodyEl = document.getElementById("eventModalBody");
+  if (!backdrop || !titleEl || !bodyEl) return;
+  titleEl.textContent = titleText;
+  bodyEl.innerHTML = htmlContent;
+  backdrop.classList.add("active");
+}
+
 function renderCalendar() {
   const grid = document.getElementById("calendarGrid");
   const monthLabel = document.getElementById("monthLabel");
@@ -1376,14 +1527,8 @@ function renderCalendar() {
   }
 }
 
-function showBookedDetails(dateKey, items) {
-  const box = document.getElementById("bookedDetailBox");
-  const heading = document.getElementById("detailHeading");
-  const content = document.getElementById("sebaDetailContent");
-  if (!box || !heading || !content) return;
-
-  heading.textContent = `🔴 ${formatBnDateFromKey(dateKey)} — অনুমোদিত অনুষ্ঠানের বিবরণ`;
-  content.innerHTML = items
+function buildBookingDetailsHtml(dateKey, items) {
+  return items
     .map(
       (b, idx) => `
       <div style="${idx > 0 ? "margin-top:14px; padding-top:14px; border-top:1px dashed #fca5a5;" : ""}">
@@ -1394,6 +1539,7 @@ function showBookedDetails(dateKey, items) {
             <div style="font-size:0.78rem; color:var(--text-muted);">📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • 🎟️ PNR/টিকিট: <strong>${escapeHtml(b.ticketId)}</strong></div>
           </div>
         </div>
+        <div class="seba-row">📅 <strong>তারিখ:</strong> ${escapeHtml(formatBnDateFromKey(dateKey))} (${escapeHtml(dateKey)})</div>
         <div class="seba-row">🎉 <strong>অনুষ্ঠানের উপলক্ষ:</strong> ${escapeHtml(b.occasion)}</div>
         <div class="seba-row">🙏 <strong>ভক্ত / আবেদনকারী:</strong> ${escapeHtml(b.name)}</div>
         <div class="seba-row">🕒 <strong>সময় / বেলা:</strong> ${escapeHtml(b.timeSlot)}</div>
@@ -1405,7 +1551,19 @@ function showBookedDetails(dateKey, items) {
     `
     )
     .join("");
-  box.classList.add("active");
+}
+
+function showBookedDetails(dateKey, items) {
+  const box = document.getElementById("bookedDetailBox");
+  const heading = document.getElementById("detailHeading");
+  const content = document.getElementById("sebaDetailContent");
+  const html = buildBookingDetailsHtml(dateKey, items);
+  if (box && heading && content) {
+    heading.textContent = `🔴 ${formatBnDateFromKey(dateKey)} — অনুমোদিত অনুষ্ঠানের বিবরণ`;
+    content.innerHTML = html;
+    box.classList.add("active");
+  }
+  openScreenPopup(`🔴 ${formatBnDateFromKey(dateKey)} — অনুমোদিত অনুষ্ঠানের বিবরণ`, html);
 }
 
 function hideBookedDetails() {
@@ -1477,14 +1635,8 @@ function renderPersonalCalendar() {
   }
 }
 
-function showPersonalEventDetails(dateKey, items) {
-  const box = document.getElementById("personalDetailBox");
-  const heading = document.getElementById("personalDetailHeading");
-  const content = document.getElementById("personalDetailContent");
-  if (!box || !heading || !content) return;
-
-  heading.textContent = `🔴 ${formatBnDateFromKey(dateKey)} — ব্যক্তিগত প্রোগ্রামের বিবরণ`;
-  content.innerHTML = items
+function buildPersonalDetailsHtml(dateKey, items) {
+  return items
     .map(
       (ev, idx) => `
       <div style="${idx > 0 ? "margin-top:12px; padding-top:12px; border-top:1px dashed #fca5a5;" : ""}">
@@ -1495,6 +1647,7 @@ function showPersonalEventDetails(dateKey, items) {
             <div style="font-size:0.8rem; color:#dc2626; font-weight:700;">🕒 সময়: ${escapeHtml(ev.time)} • ⏰ অ্যালার্ম: ${escapeHtml(toBnNumber(ev.alarmMinutesBefore))} মিনিট আগে</div>
           </div>
         </div>
+        <div class="seba-row">📅 <strong>তারিখ:</strong> ${escapeHtml(formatBnDateFromKey(dateKey))}</div>
         <div class="seba-row">🎉 <strong>অনুষ্ঠান:</strong> ${escapeHtml(ev.title)}</div>
         <div class="seba-row">📍 <strong>স্থান:</strong> ${escapeHtml(ev.location)}</div>
         ${ev.notes ? `<div class="seba-row">📝 <strong>বিবরণ:</strong> ${escapeHtml(ev.notes)}</div>` : ""}
@@ -1502,7 +1655,19 @@ function showPersonalEventDetails(dateKey, items) {
     `
     )
     .join("");
-  box.classList.add("active");
+}
+
+function showPersonalEventDetails(dateKey, items) {
+  const box = document.getElementById("personalDetailBox");
+  const heading = document.getElementById("personalDetailHeading");
+  const content = document.getElementById("personalDetailContent");
+  const html = buildPersonalDetailsHtml(dateKey, items);
+  if (box && heading && content) {
+    heading.textContent = `🔴 ${formatBnDateFromKey(dateKey)} — ব্যক্তিগত প্রোগ্রামের বিবরণ`;
+    content.innerHTML = html;
+    box.classList.add("active");
+  }
+  openScreenPopup(`🔴 ${formatBnDateFromKey(dateKey)} — ব্যক্তিগত প্রোগ্রামের বিবরণ`, html);
 }
 
 function playAlarmToneOnce() {
@@ -1593,7 +1758,7 @@ function renderRecentBookingsTable() {
   if (badge) badge.textContent = `মোট রেকর্ড: ${toBnNumber(filtered.length)}`;
 
   if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:14px;">কোনো অনুমোদিত বুকিং রেকর্ড পাওয়া যায়নি।</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:14px;">কোনো অনুমোদিত বুকিং রেকর্ড পাওয়া যায়নি। (Telegram-এ Approve চাপলে এখানে আসবে)</td></tr>`;
     return;
   }
 
@@ -1631,7 +1796,11 @@ function savePersonalEventLocal(ev) {
 
 async function syncAllDataFromBackend(showToast = false) {
   const statusEl = document.getElementById("syncStatusText");
-  if (statusEl) statusEl.textContent = "🔄 লাইভ বুকিং ও ক্যালেন্ডার সিংক হচ্ছে...";
+  if (statusEl) {
+    statusEl.textContent = navigator.onLine
+      ? "🔄 লাইভ বুকিং ও ক্যালেন্ডার সিংক হচ্ছে..."
+      : "📴 অফলাইন মোড: স্থানীয় সংরক্ষিত ডেটা দেখানো হচ্ছে";
+  }
 
   let sheetBookings = [];
   try {
@@ -1669,15 +1838,18 @@ async function syncAllDataFromBackend(showToast = false) {
   renderRecentBookingsTable();
   renderPersonalCalendar();
   checkDuePersonalAlarms();
+  updateOfflineStatusBar();
 
   const curDateVal = document.getElementById("bookingDate")?.value || selectedDateKey;
   if (curDateVal) updateDateAvailabilityNotice(curDateVal);
 
   if (statusEl) {
-    statusEl.textContent = `✅ সিংক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")}) • প্রতি ৩০ সেকেন্ডে অটো-আপডেট`;
+    statusEl.textContent = navigator.onLine
+      ? `✅ সিংক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")}) • প্রতি ৩০ সেকেন্ডে অটো-আপডেট`
+      : `📴 অফলাইন ক্যাশ সক্রিয় (${new Date().toLocaleTimeString("bn-BD")})`;
   }
   if (showToast && !navigator.onLine) {
-    alert("অফলাইন মোডে আছেন; লোকাল ক্যালেন্ডার দেখানো হচ্ছে।");
+    alert("অফলাইন মোডে আছেন; সংরক্ষিত অফলাইন ক্যালেন্ডার ও রসিদ সিস্টেম সচল রয়েছে।");
   }
 }
 
@@ -1712,7 +1884,11 @@ function applyQuickServicePreset(slotVal, serviceVal) {
 }
 
 function renderQrCodeIntoElement(el, text, cellSize = 2) {
-  if (!el || typeof qrcode === "undefined") return;
+  if (!el) return;
+  if (typeof qrcode === "undefined") {
+    el.innerHTML = `<span style="font-size:0.7rem;color:#6b5349;text-align:center;">অফলাইন<br/>PNR কোড</span>`;
+    return;
+  }
   try {
     const qr = qrcode(0, "M");
     qr.addData(text);
@@ -1827,17 +2003,27 @@ function initBookingForm() {
     };
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "⏳ আবেদন ও টেলিগ্রাম নোটিফিকেশন পাঠানো হচ্ছে...";
+    submitBtn.textContent = navigator.onLine
+      ? "⏳ আবেদন ও টেলিগ্রাম নোটিফিকেশন পাঠানো হচ্ছে..."
+      : "📴 অফলাইনে আবেদন সংরক্ষণ করা হচ্ছে...";
 
-    try {
-      const formBody = new URLSearchParams();
-      Object.entries(payload).forEach(([k, v]) => formBody.append(k, String(v)));
-      await fetch(BOOKING_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-        body: formBody.toString()
-      });
-    } catch (_) {}
+    let sentLive = false;
+    if (navigator.onLine && BOOKING_SCRIPT_URL) {
+      try {
+        const formBody = new URLSearchParams();
+        Object.entries(payload).forEach(([k, v]) => formBody.append(k, String(v)));
+        const res = await fetch(BOOKING_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: formBody.toString()
+        });
+        if (res.ok) sentLive = true;
+      } catch (_) {}
+    }
+
+    if (!sentLive) {
+      addToOfflineQueue(payload);
+    }
 
     const fullMsg = buildConfirmationWhatsappMessage(payload);
     const verifyUrl = `${PORTAL_URL}/booking-test.html?ticket=${encodeURIComponent(ticketId)}`;
@@ -1846,13 +2032,17 @@ function initBookingForm() {
     if (verifyLinkText) verifyLinkText.textContent = `ভেরিফিকেশন লিংক: ${verifyUrl}`;
     renderQrCodeIntoElement(qrContainer, verifyUrl, 2);
 
+    const statusLine = sentLive
+      ? "🔔 টেলিগ্রামে অনুমোদনের জন্য পাঠানো হয়েছে; অনুমোদনের পর ক্যালেন্ডারে রেড মার্ক ও WhatsApp কনফার্মেশন প্রস্তুত হবে।"
+      : "📴 অফলাইনে সংরক্ষিত হয়েছে! ইন্টারনেট সংযোগ পেলে স্বয়ংক্রিয়ভাবে টেলিগ্রামে পাঠানো হবে।";
+
     slipSummary.innerHTML = `
       <div><strong>🎟️ PNR / টিকিট নম্বর:</strong> ${escapeHtml(ticketId)}</div>
       <div><strong>🙏 ভক্তের নাম:</strong> ${escapeHtml(name)} (${escapeHtml(phone)})</div>
       <div><strong>📅 তারিখ ও সময়:</strong> ${escapeHtml(formatBnDateFromKey(date))} — ${escapeHtml(timeSlot)}</div>
       <div><strong>🎉 উপলক্ষ ও সেবা:</strong> ${escapeHtml(occasion)} (${escapeHtml(serviceType)})</div>
       <div><strong>👥 ভক্ত / প্রসাদ সংখ্যা:</strong> ${escapeHtml(toBnNumber(guests))} জন</div>
-      <div style="margin-top:4px; color:#b45309; font-weight:700;">🔔 টেলিগ্রামে অনুমোদনের জন্য পাঠানো হয়েছে; অনুমোদনের পর ক্যালেন্ডারে রেড মার্ক ও WhatsApp কনফার্মেশন প্রস্তুত হবে।</div>
+      <div style="margin-top:4px; color:#b45309; font-weight:700;">${statusLine}</div>
     `;
 
     if (sealBox) {
@@ -1935,17 +2125,22 @@ function initPersonalEventForm() {
 
     savePersonalEventLocal(newEv);
 
+    const eventPayload = { action: "savePersonalEvent", ...newEv };
+    let sentLive = false;
     if (navigator.onLine && BOOKING_SCRIPT_URL) {
       try {
         const formBody = new URLSearchParams();
-        formBody.append("action", "savePersonalEvent");
-        Object.entries(newEv).forEach(([k, v]) => formBody.append(k, String(v)));
-        await fetch(BOOKING_SCRIPT_URL, {
+        Object.entries(eventPayload).forEach(([k, v]) => formBody.append(k, String(v)));
+        const res = await fetch(BOOKING_SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
           body: formBody.toString()
         });
+        if (res.ok) sentLive = true;
       } catch (_) {}
+    }
+    if (!sentLive) {
+      addToOfflineQueue(eventPayload);
     }
 
     const [yy, mm] = date.split("-").map(Number);
@@ -1968,7 +2163,55 @@ function initPersonalEventForm() {
   });
 }
 
+function registerOfflineServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  try {
+    const swCode = `
+      const CACHE_NAME = 'sebangan-booking-offline-v3';
+      self.addEventListener('install', (event) => {
+        self.skipWaiting();
+        event.waitUntil(
+          caches.open(CACHE_NAME).then((cache) => {
+            return cache.addAll([self.location.href]).catch(() => {});
+          })
+        );
+      });
+      self.addEventListener('activate', (event) => {
+        event.waitUntil(
+          caches.keys().then((keys) => Promise.all(
+            keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+          ))
+        );
+        self.clients.claim();
+      });
+      self.addEventListener('fetch', (event) => {
+        if (event.request.method !== 'GET') return;
+        const url = new URL(event.request.url);
+        if (url.origin === self.location.origin) {
+          event.respondWith(
+            fetch(event.request)
+              .then((res) => {
+                const clone = res.clone();
+                caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
+                return res;
+              })
+              .catch(() => caches.match(event.request).then((m) => m || caches.match('booking-test.html')))
+          );
+        }
+      });
+    `;
+    const blob = new Blob([swCode], { type: "application/javascript" });
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl).catch(() => {});
+  } catch (_) {}
+
+  try {
+    localStorage.setItem(PAGE_HTML_CACHE_KEY, String(Date.now()));
+  } catch (_) {}
+}
+
 function initGoogleTranslate() {
+  if (!navigator.onLine) return;
   if (typeof google !== "undefined" && google.translate && google.translate.TranslateElement) {
     try {
       new google.translate.TranslateElement(
@@ -1985,6 +2228,25 @@ function initGoogleTranslate() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  registerOfflineServiceWorker();
+  updateOfflineStatusBar();
+
+  window.addEventListener("online", () => {
+    updateOfflineStatusBar();
+    flushOfflineQueue();
+    syncAllDataFromBackend(false);
+  });
+
+  window.addEventListener("offline", () => {
+    updateOfflineStatusBar();
+    syncAllDataFromBackend(false);
+  });
+
+  document.getElementById("syncOfflineQueueBtn")?.addEventListener("click", () => {
+    flushOfflineQueue();
+    syncAllDataFromBackend(true);
+  });
+
   document.getElementById("prevMonthBtn")?.addEventListener("click", () => {
     viewMonth--;
     if (viewMonth < 0) {
@@ -2025,11 +2287,19 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("closePersonalDetailBtn")?.addEventListener("click", () => {
     document.getElementById("personalDetailBox")?.classList.remove("active");
   });
+  document.getElementById("closeEventModalBtn")?.addEventListener("click", () => {
+    document.getElementById("eventDetailModalBackdrop")?.classList.remove("active");
+  });
 
   document.getElementById("refreshNowBtn")?.addEventListener("click", () => {
     syncAllDataFromBackend(true);
   });
   document.getElementById("bookingTableSearch")?.addEventListener("input", renderRecentBookingsTable);
+  document.getElementById("clearSearchBtn")?.addEventListener("click", () => {
+    const inp = document.getElementById("bookingTableSearch");
+    if (inp) inp.value = "";
+    renderRecentBookingsTable();
+  });
 
   document.getElementById("enableSoundAlarmBtn")?.addEventListener("click", () => {
     soundUnlocked = true;
@@ -2057,9 +2327,13 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPersonalCalendar();
   renderRecentBookingsTable();
   syncAllDataFromBackend(false);
+  flushOfflineQueue();
 
   setInterval(() => {
-    syncAllDataFromBackend(false);
+    if (navigator.onLine) {
+      flushOfflineQueue();
+      syncAllDataFromBackend(false);
+    }
   }, 30000);
 
   setInterval(() => {
