@@ -9,7 +9,7 @@
 <link rel="manifest" href="/manifest.json" />
 <meta name="theme-color" content="#5d190b" />
 <title>অনলাইন বুকিং ও ব্যক্তিগত ক্যালেন্ডার সিস্টেম | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
-<meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — পূর্ণাঙ্গ অনলাইন অনুষ্ঠান, প্রসাদ ও সেবা বুকিং সিস্টেম, লাইভ ক্যালেন্ডার, PNR টিকিট ও ব্যক্তিগত প্রোগ্রাম অ্যালার্ম।" />
+<meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — পূর্ণাঙ্গ অনলাইন অনুষ্ঠান, প্রসাদ ও সেবা বুকিং সিস্টেম, লাইভ ক্যালেন্ডার, PNR টিকিট ও ব্যক্তিগত প্রোগ্রাম অ্যালার্ম।" />
 <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
 <link rel="shortcut icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
 <link rel="apple-touch-icon" sizes="196x196" href="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
@@ -1838,17 +1838,25 @@ async function syncAllDataFromBackend(showToast = false) {
     } catch (_) {}
   }
 
+  const existingActiveRecords = Array.isArray(allBookingRecords) ? allBookingRecords : [];
   const instantList = getInstantBookingsLocal();
   const combinedBookings = [
     ...instantList,
+    ...existingActiveRecords,
     ...sheetBookings.filter((srv) => {
       const srvId = String(srv.ticketId || "").trim();
       const srvDate = normalizeDateKey(srv.date || srv.Date || "");
-      return !instantList.some(
+      const inInstant = instantList.some(
         (inst) =>
           String(inst.ticketId || "").trim() === srvId &&
           normalizeDateKey(inst.date || "") === srvDate
       );
+      const inActive = existingActiveRecords.some(
+        (act) =>
+          String(act.ticketId || "").trim() === srvId &&
+          normalizeDateKey(act.date || "") === srvDate
+      );
+      return !inInstant && !inActive;
     })
   ];
 
