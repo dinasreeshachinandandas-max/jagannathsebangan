@@ -2033,7 +2033,7 @@ function initBookingForm() {
     renderQrCodeIntoElement(qrContainer, verifyUrl, 2);
 
     const statusLine = sentLive
-      ? "🔔 টেলিগ্রামে অনুমোদনের জন্য পাঠানো হয়েছে; অনুমোদনের পর ক্যালেন্ডারে রেড মার্ক ও WhatsApp কনফার্মেশন প্রস্তুত হবে।"
+      ? "🔔 টেলিগ্রামে অনুমোদনের জন্য পাঠানো হয়েছে; Approve চাপলে ক্যালেন্ডারে রেড মার্ক ও অনুমোদিত তালিকায় যুক্ত হবে।"
       : "📴 অফলাইনে সংরক্ষিত হয়েছে! ইন্টারনেট সংযোগ পেলে স্বয়ংক্রিয়ভাবে টেলিগ্রামে পাঠানো হবে।";
 
     slipSummary.innerHTML = `
@@ -2084,6 +2084,13 @@ function initBookingForm() {
 
     slip.classList.add("show");
     slip.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    // আবেদন সফলভাবে সাবমিট হওয়ার পর ফর্ম স্বয়ংক্রিয়ভাবে ক্লিয়ার করা হলো
+    form.reset();
+    selectedDateKey = null;
+    updateDateAvailabilityNotice("");
+    updateServiceEstimate();
+    renderCalendar();
 
     submitBtn.disabled = false;
     submitBtn.textContent = "🎟️ অনুষ্ঠান বুকিং আবেদন সাবমিট করুন";
