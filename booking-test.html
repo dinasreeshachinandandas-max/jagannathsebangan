@@ -1249,6 +1249,7 @@ const BN_MONTHS = [
 ];
 
 const BOOKINGS_CACHE_KEY = "sebangan_test_bookings_cache_v3";
+const INSTANT_BOOKINGS_KEY = "sebangan_instant_bookings_v1";
 const PERSONAL_EVENTS_KEY = "sebangan_test_personal_events_v3";
 const OFFLINE_QUEUE_KEY = "sebangan_test_offline_queue_v3";
 const FIRED_ALARMS_KEY = "sebangan_test_fired_alarms_v3";
@@ -1327,6 +1328,21 @@ function isStrictlyApproved(statusVal) {
     s.includes("বুকড") ||
     s.includes("booked")
   );
+}
+
+function getInstantBookingsLocal() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(INSTANT_BOOKINGS_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveInstantBookingLocal(entry) {
+  const list = getInstantBookingsLocal().filter((x) => x.ticketId !== entry.ticketId);
+  list.unshift(entry);
+  localStorage.setItem(INSTANT_BOOKINGS_KEY, JSON.stringify(list));
 }
 
 function getOfflineQueue() {
@@ -1818,15 +1834,7 @@ async function syncAllDataFromBackend(showToast = false) {
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.bookings)) {
-          const localOnly = sheetBookings.filter((localItem) => {
-            if (!isStrictlyApproved(localItem.status)) return false;
-            return !data.bookings.some(
-              (srvItem) =>
-                String(srvItem.ticketId || "") === String(localItem.ticketId || "") &&
-                normalizeDateKey(srvItem.date || srvItem.Date || "") === normalizeDateKey(localItem.date || "")
-            );
-          });
-          sheetBookings = [...localOnly, ...data.bookings];
+          sheetBookings = data.bookings;
           localStorage.setItem(BOOKINGS_CACHE_KEY, JSON.stringify(sheetBookings));
         }
         if (Array.isArray(data.personalEvents)) {
@@ -1836,7 +1844,15 @@ async function syncAllDataFromBackend(showToast = false) {
     } catch (_) {}
   }
 
-  const rebuiltB = rebuildBookingsMap(sheetBookings);
+  const instantList = getInstantBookingsLocal();
+  const combinedBookings = [
+    ...instantList.filter(
+      (inst) => !sheetBookings.some((srv) => String(srv.ticketId || "") === String(inst.ticketId || ""))
+    ),
+    ...sheetBookings
+  ];
+
+  const rebuiltB = rebuildBookingsMap(combinedBookings);
   bookingsByDate = rebuiltB.map;
   allBookingRecords = rebuiltB.records;
 
@@ -2093,21 +2109,11 @@ function initBookingForm() {
       }, 2000);
     };
 
-    // সাবমিট করার সাথে সাথেই ক্যালেন্ডার ও তালিকায় রেড মার্ক যুক্ত করার অংশ
     const instantEntry = { ...payload, status: "Approved" };
+    saveInstantBookingLocal(instantEntry);
     if (!bookingsByDate[date]) bookingsByDate[date] = [];
     bookingsByDate[date].push(instantEntry);
     allBookingRecords.unshift(instantEntry);
-
-    let cachedRows = [];
-    try {
-      cachedRows = JSON.parse(localStorage.getItem(BOOKINGS_CACHE_KEY) || "[]");
-      if (!Array.isArray(cachedRows)) cachedRows = [];
-    } catch (_) {
-      cachedRows = [];
-    }
-    cachedRows.unshift(instantEntry);
-    localStorage.setItem(BOOKINGS_CACHE_KEY, JSON.stringify(cachedRows));
 
     renderRecentBookingsTable();
 
