@@ -63,6 +63,7 @@
     }
     .form-row { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
     @media (min-width: 640px) { .form-row.cols-2 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 768px) { .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; } }
     label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1.5px solid #d8c2ab; border-radius: 10px;
@@ -119,6 +120,38 @@
     .monogram-banner img {
       width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--primary);
       object-fit: cover; background: #fff; flex-shrink: 0;
+    }
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .fx-tile {
+      background: #fffaf0;
+      border: 1.5px solid #f3d08a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .fx-tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .fx-country {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .fx-rate {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--success);
+      margin-top: 2px;
+    }
+    .fx-code {
+      font-size: 0.75rem;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -242,6 +275,17 @@
     </div>
   </section>
 
+  <!-- আন্তর্জাতিক মানদণ্ডে দৈনিক স্বয়ংক্রিয় মুদ্রা বিনিময় হার (BDT Rate) -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
+      <div class="card-title" style="margin-bottom:0;">🌍 আন্তর্জাতিক মানদণ্ডে বাংলাদেশি টাকার (৳ BDT) দৈনিক স্বয়ংক্রিয় মুদ্রা রেট</div>
+      <button type="button" id="refreshFxRatesBtn" class="btn btn-green" style="padding:6px 12px; font-size:0.82rem;">🔄 লাইভ রেট আপডেট</button>
+    </div>
+    <div class="card-sub" id="fxRateStatusLine">আমেরিকা, লন্ডন, ইন্ডিয়া, দুবাই, সৌদি আরব, ওমান, কুয়েত, কাতার, কানাডা ও জাপানের মুদ্রার বিপরীতে ১ ইউনিট = কত বাংলাদেশি টাকা (দৈনিক স্বয়ংক্রিয়ভাবে আপডেট হয়)</div>
+
+    <div id="fxRatesGrid" class="fx-grid"></div>
+  </section>
+
   <!-- ডোনেশন মাধ্যম ও ডোনেশন ফর্ম -->
   <section class="grid-2">
     <!-- পেমেন্ট মাধ্যমসমূহ -->
@@ -323,6 +367,41 @@
               <option value="দূ্স্ত দরিদ্রদের চিকিৎসা সেবা">দূ্স্ত দরিদ্রদের চিকিৎসা সেবা</option>
               <option value="বৃত্তি প্রদান">বৃত্তি প্রদান</option>
             </select>
+          </div>
+        </div>
+
+        <!-- প্রবাসী ভক্তদের জন্য দেশ ও মুদ্রা অনুযায়ী অটোমেটিক টাকা রূপান্তর -->
+        <div class="channel-box" style="padding:10px 12px; margin-bottom:12px;">
+          <div class="channel-title" style="font-size:0.9rem;">🌐 বিদেশি মুদ্রা থেকে বাংলাদেশি টাকায় স্বয়ংক্রিয় রূপান্তর (ঐচ্ছিক)</div>
+          <div class="form-row cols-3" style="margin-bottom:4px;">
+            <div>
+              <label for="foreignCurrencySelect">দেশ / মুদ্রা নির্বাচন</label>
+              <select id="foreignCurrencySelect">
+                <option value="BDT">বাংলাদেশ (৳ BDT)</option>
+                <option value="USD">আমেরিকা ($ USD)</option>
+                <option value="GBP">লন্ডন / যুক্তরাজ্য (£ GBP)</option>
+                <option value="EUR">ইউরোপ (€ EUR)</option>
+                <option value="INR">ইন্ডিয়া (₹ INR)</option>
+                <option value="AED">দুবাই / UAE (AED)</option>
+                <option value="SAR">সৌদি আরব (SAR)</option>
+                <option value="OMR">ওমান (OMR)</option>
+                <option value="KWD">কুয়েত (KWD)</option>
+                <option value="QAR">কাতার (QAR)</option>
+                <option value="CAD">কানাডা (C$ CAD)</option>
+                <option value="JPY">জাপান (¥ JPY)</option>
+                <option value="AUD">অস্ট্রেলিয়া (A$ AUD)</option>
+                <option value="MYR">মালয়েশিয়া (RM MYR)</option>
+                <option value="SGD">সিঙ্গাপুর (S$ SGD)</option>
+              </select>
+            </div>
+            <div>
+              <label for="foreignAmountInput">বিদেশি মুদ্রার পরিমাণ</label>
+              <input type="number" id="foreignAmountInput" min="0" step="any" placeholder="যেমন: 50" />
+            </div>
+            <div>
+              <label>সমতুল্য বাংলাদেশি টাকা</label>
+              <input type="text" id="convertedBdtPreview" readonly value="৳০ (1 BDT = 1 BDT)" style="background:#fffbeb; font-weight:800; color:#15803d;" />
+            </div>
           </div>
         </div>
 
@@ -497,6 +576,33 @@
   const STORAGE_QUEUE_KEY = "sebangan_donations_pending_queue_v2";
   const STORAGE_REMINDER_KEY = "sebangan_monthly_reminder_cfg_v2";
   const STORAGE_AUDIO_VIDEOS_KEY = "sebangan_promo_videos_v2";
+  const STORAGE_FX_RATES_KEY = "sebangan_fx_bdt_rates_v1";
+
+  const CURRENCY_CATALOG = [
+    { code: "USD", country: "🇺🇸 আমেরিকা (USA)", symbol: "$", fallbackBdt: 121.5 },
+    { code: "GBP", country: "🇬🇧 লন্ডন / যুক্তরাজ্য (UK)", symbol: "£", fallbackBdt: 154.0 },
+    { code: "EUR", country: "🇪🇺 ইউরোপীয় ইউনিয়ন (Euro)", symbol: "€", fallbackBdt: 131.0 },
+    { code: "INR", country: "🇮🇳 ইন্ডিয়া (India)", symbol: "₹", fallbackBdt: 1.43 },
+    { code: "AED", country: "🇦🇪 দুবাই / UAE", symbol: "AED", fallbackBdt: 33.08 },
+    { code: "SAR", country: "🇸🇦 সৌদি আরব (KSA)", symbol: "SAR", fallbackBdt: 32.39 },
+    { code: "OMR", country: "🇴🇲 ওমান (Oman)", symbol: "OMR", fallbackBdt: 315.58 },
+    { code: "KWD", country: "🇰🇼 কুয়েত (Kuwait)", symbol: "KWD", fallbackBdt: 394.8 },
+    { code: "QAR", country: "🇶🇦 কাতার (Qatar)", symbol: "QAR", fallbackBdt: 33.37 },
+    { code: "CAD", country: "🇨🇦 কানাডা (Canada)", symbol: "C$", fallbackBdt: 86.5 },
+    { code: "JPY", country: "🇯🇵 জাপান (Japan)", symbol: "¥", fallbackBdt: 0.79 },
+    { code: "AUD", country: "🇦🇺 অস্ট্রেলিয়া (Australia)", symbol: "A$", fallbackBdt: 78.2 },
+    { code: "MYR", country: "🇲🇾 মালয়েশিয়া (Malaysia)", symbol: "RM", fallbackBdt: 27.3 },
+    { code: "SGD", country: "🇸🇬 সিঙ্গাপুর (Singapore)", symbol: "S$", fallbackBdt: 90.1 }
+  ];
+
+  let fxRatesState = {
+    updatedAt: null,
+    source: "আন্তর্জাতিক মানদণ্ড ক্যাশ",
+    bdtPerUnit: Object.fromEntries([
+      ["BDT", 1],
+      ...CURRENCY_CATALOG.map((c) => [c.code, c.fallbackBdt])
+    ])
+  };
 
   const PURPOSES_LIST = [
     "নিত্য সেবা",
@@ -595,6 +701,118 @@
       if (raw) return JSON.parse(raw);
     } catch (_) {}
     return null;
+  }
+
+  function formatBdtRate(num) {
+    const n = Number(num) || 0;
+    return n < 5 ? n.toFixed(3) : n.toFixed(2);
+  }
+
+  function renderFxRatesGrid() {
+    const grid = document.getElementById("fxRatesGrid");
+    const statusEl = document.getElementById("fxRateStatusLine");
+    if (!grid) return;
+
+    grid.innerHTML = CURRENCY_CATALOG.map((item) => {
+      const bdtVal = fxRatesState.bdtPerUnit[item.code] || item.fallbackBdt;
+      return `
+        <div class="fx-tile" onclick="selectForeignCurrencyTile('${esc(item.code)}')" title="ক্লিক করে ডোনেশন ফর্মে ${esc(item.code)} নির্বাচন করুন">
+          <div class="fx-country">${esc(item.country)}</div>
+          <div class="fx-rate">১ ${esc(item.code)} = ৳${toBn(formatBdtRate(bdtVal))}</div>
+          <div class="fx-code">১০০ ${esc(item.code)} = ৳${toBn((bdtVal * 100).toFixed(0))}</div>
+        </div>
+      `;
+    }).join("");
+
+    if (statusEl) {
+      const timeStr = fxRatesState.updatedAt
+        ? new Date(fxRatesState.updatedAt).toLocaleString("bn-BD")
+        : "সংরক্ষিত মানদণ্ড";
+      statusEl.textContent = `আমেরিকা, লন্ডন, ইন্ডিয়া, দুবাই, সৌদি আরব, ওমান, কুয়েত, কাতার, কানাডা ও জাপানের মুদ্রার বিপরীতে ১ ইউনিট = কত বাংলাদেশি টাকা • সর্বশেষ আপডেট: ${timeStr} (${fxRatesState.source})`;
+    }
+    updateForeignCurrencyConversion(false);
+  }
+
+  window.selectForeignCurrencyTile = function (code) {
+    const sel = document.getElementById("foreignCurrencySelect");
+    const inp = document.getElementById("foreignAmountInput");
+    if (sel) {
+      sel.value = code;
+      updateForeignCurrencyConversion(true);
+      if (inp) inp.focus();
+    }
+  };
+
+  function updateForeignCurrencyConversion(syncToDonorAmount = true) {
+    const code = document.getElementById("foreignCurrencySelect")?.value || "BDT";
+    const fAmt = Number(document.getElementById("foreignAmountInput")?.value || 0);
+    const previewEl = document.getElementById("convertedBdtPreview");
+    const donorAmtEl = document.getElementById("donorAmount");
+    const rate = Number(fxRatesState.bdtPerUnit[code] || 1);
+
+    if (code === "BDT") {
+      if (previewEl) previewEl.value = "৳১ BDT = ৳১ BDT";
+      if (syncToDonorAmount && donorAmtEl && fAmt > 0) {
+        donorAmtEl.value = Math.round(fAmt);
+      }
+      return;
+    }
+
+    const converted = fAmt > 0 ? Math.round(fAmt * rate) : 0;
+    if (previewEl) {
+      previewEl.value = `৳${toBn(converted.toLocaleString("en-IN"))} (১ ${code} = ৳${toBn(formatBdtRate(rate))})`;
+    }
+    if (syncToDonorAmount && donorAmtEl && converted > 0) {
+      donorAmtEl.value = converted;
+    }
+  }
+
+  async function refreshInternationalFxRates(forceOnline = false) {
+    const cached = await loadKV(STORAGE_FX_RATES_KEY);
+    if (cached && cached.bdtPerUnit) {
+      fxRatesState = cached;
+      renderFxRatesGrid();
+    } else {
+      renderFxRatesGrid();
+    }
+
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+    const isStale = !fxRatesState.updatedAt || (Date.now() - Number(fxRatesState.updatedAt) >= ONE_DAY_MS);
+    if (!navigator.onLine || (!forceOnline && !isStale)) return;
+
+    const endpoints = [
+      "https://open.er-api.com/v6/latest/BDT",
+      "https://api.exchangerate-api.com/v4/latest/BDT"
+    ];
+
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const ratesFromBdt = data && data.rates;
+        if (!ratesFromBdt || typeof ratesFromBdt !== "object") continue;
+
+        const nextMap = { BDT: 1 };
+        CURRENCY_CATALOG.forEach((c) => {
+          const perOneBdt = Number(ratesFromBdt[c.code]);
+          if (perOneBdt > 0) {
+            nextMap[c.code] = 1 / perOneBdt;
+          } else {
+            nextMap[c.code] = fxRatesState.bdtPerUnit[c.code] || c.fallbackBdt;
+          }
+        });
+
+        fxRatesState = {
+          updatedAt: Date.now(),
+          source: "আন্তর্জাতিক মানদণ্ড লাইভ রেট (দৈনিক অটো-আপডেট)",
+          bdtPerUnit: nextMap
+        };
+        await saveKV(STORAGE_FX_RATES_KEY, fxRatesState);
+        renderFxRatesGrid();
+        break;
+      } catch (_) {}
+    }
   }
 
   function normalizeRow(raw) {
@@ -915,8 +1133,24 @@
       updateNetBadge();
       await flushQueue();
       await fetchRemoteDonations();
+      await refreshInternationalFxRates(false);
     });
     window.addEventListener("offline", updateNetBadge);
+
+    await refreshInternationalFxRates(false);
+    setInterval(() => {
+      refreshInternationalFxRates(false);
+    }, 60 * 60 * 1000);
+
+    document.getElementById("refreshFxRatesBtn")?.addEventListener("click", async () => {
+      await refreshInternationalFxRates(true);
+    });
+    document.getElementById("foreignCurrencySelect")?.addEventListener("change", () => {
+      updateForeignCurrencyConversion(true);
+    });
+    document.getElementById("foreignAmountInput")?.addEventListener("input", () => {
+      updateForeignCurrencyConversion(true);
+    });
 
     const savedCfg = await loadKV(STORAGE_REMINDER_KEY);
     if (savedCfg && typeof savedCfg === "object") {
@@ -1059,6 +1293,7 @@
     document.getElementById("syncQueueBtn").addEventListener("click", async () => {
       await flushQueue();
       await fetchRemoteDonations();
+      await refreshInternationalFxRates(true);
       renderAccounts();
       alert("🔄 সিঙ্ক প্রক্রিয়া সম্পন্ন হয়েছে!");
     });
@@ -1067,6 +1302,14 @@
       e.preventDefault();
       const submitBtn = document.getElementById("submitDonationFormBtn");
       if (submitBtn) submitBtn.disabled = true;
+
+      const fxCode = document.getElementById("foreignCurrencySelect")?.value || "BDT";
+      const fxAmt = Number(document.getElementById("foreignAmountInput")?.value || 0);
+      const rawNote = cleanText(document.getElementById("donorNote").value, 300);
+      const fxNoteSuffix = (fxCode !== "BDT" && fxAmt > 0)
+        ? ` [বিদেশি মুদ্রা: ${fxAmt} ${fxCode} @ ৳${formatBdtRate(fxRatesState.bdtPerUnit[fxCode] || 1)}]`
+        : "";
+      const finalNote = cleanText(rawNote + fxNoteSuffix, 300);
 
       const nowStr = new Date().toLocaleString("en-GB");
       const rawObj = {
@@ -1079,7 +1322,7 @@
         method: cleanText(document.getElementById("donorMethod").value, 120),
         trxId: cleanText(document.getElementById("donorTrxId").value, 80),
         dateTime: nowStr,
-        note: cleanText(document.getElementById("donorNote").value, 300)
+        note: finalNote
       };
       const adminWaPhone = toWaDigits(document.getElementById("adminWhatsappTarget").value || "01711369035");
       const donorWaPhone = toWaDigits(rawObj.phone);
