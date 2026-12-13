@@ -302,7 +302,7 @@ tr:nth-child(even) { background: #fffcf5; }
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <span id="netStatusPill" class="net-pill">● অনলাইন</span>
         <a href="index.html" class="btn btn-gold">🏠 মূল পোর্টাল</a>
-        <button type="button" class="btn btn-wa" id="refreshAllBtn">↻ শিট ও কিউ সিংক</button>
+        <button type="button" class="btn btn-wa" id="refreshAllBtn" onclick="window.refreshAllNow && window.refreshAllNow()">↻ শিট ও কিউ সিংক</button>
       </div>
     </div>
   </div>
@@ -375,19 +375,19 @@ tr:nth-child(even) { background: #fffcf5; }
     </div>
 
     <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
-      <button type="button" class="btn btn-primary" id="oneClickSendAllBtn">
+      <button type="button" class="btn btn-primary" id="oneClickSendAllBtn" onclick="window.oneClickSendAllNow && window.oneClickSendAllNow()">
         ⚡ এক ক্লিকে সকলের নিকট পাঠান (Telegram + WhatsApp কিউ)
       </button>
-      <button type="button" class="btn btn-wa" id="buildWaQueueBtn">
+      <button type="button" class="btn btn-wa" id="buildWaQueueBtn" onclick="window.buildWaQueueNow && window.buildWaQueueNow()">
         📲 শুধু WhatsApp রিমাইন্ডার কিউ
       </button>
-      <button type="button" class="btn btn-tg" id="sendTelegramBtn">
+      <button type="button" class="btn btn-tg" id="sendTelegramBtn" onclick="window.sendTelegramNow && window.sendTelegramNow()">
         ✈️ শুধু টেলিগ্রাম বটে পাঠান
       </button>
-      <button type="button" class="btn btn-outline" id="copyBroadcastBtn">
+      <button type="button" class="btn btn-outline" id="copyBroadcastBtn" onclick="window.copyBroadcastNow && window.copyBroadcastNow()">
         📋 ডিজিটাল বার্তা কপি করুন
       </button>
-      <button type="button" class="btn btn-gold" id="flushOfflineQueueBtn">
+      <button type="button" class="btn btn-gold" id="flushOfflineQueueBtn" onclick="window.flushOfflineNow && window.flushOfflineNow()">
         🔄 অফলাইন আউটবক্স সিঙ্ক (<span id="offlineOutboxCount">0</span>)
       </button>
     </div>
@@ -434,9 +434,10 @@ tr:nth-child(even) { background: #fffcf5; }
     </div>
 
     <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
-      <button type="button" class="btn btn-primary" id="saveSettingsBtn">💾 সেটিংস সংরক্ষণ করুন</button>
-      <button type="button" class="btn btn-outline" id="loadSampleRowsBtn">📋 নমুনা তালিকা লোড</button>
+      <button type="button" class="btn btn-primary" id="saveSettingsBtn" onclick="window.saveSettingsNow && window.saveSettingsNow()">💾 সেটিংস সংরক্ষণ করুন</button>
+      <button type="button" class="btn btn-outline" id="loadSampleRowsBtn" onclick="window.loadSampleNow && window.loadSampleNow()">📋 নমুনা তালিকা লোড</button>
     </div>
+    <div id="settingsActionFeedback" style="margin-top:8px; font-size:0.84rem; font-weight:700; color:#15803d;"></div>
   </div>
 
   <!-- সদস্য তালিকা ডিরেক্টরি + CSV/Excel এক্সপোর্ট -->
@@ -552,7 +553,6 @@ function getGroupBanglaLabel(grp) {
   return map[grp] || grp;
 }
 
-// মন্দিরের মনোগ্রাম, সিম্বল, ইমোজি ও জয় নিতাই জয় গৌর জয় শ্রী রাধে রাধে যুক্ত ডিজিটালাইজড বৈষ্ণবীয় বার্তা
 function buildDigitalVaishnavaMessage({ recipientName = "সম্মানিত সদস্য মহোদয়", role = "", groupLabel = "", rawMessage = "" }) {
   const body = String(rawMessage || "").trim() || "[এখানে আপনার রিমাইন্ডার বা বিজ্ঞপ্তির মূল বার্তা যুক্ত হবে]";
   const timeBn = new Date().toLocaleString("bn-BD");
@@ -597,9 +597,16 @@ function updateVaishnavaPreview() {
 
 function showBanner(type, text) {
   const el = document.getElementById("liveFeedbackBanner");
-  if (!el) return;
-  el.className = `toast-banner show ${type}`;
-  el.textContent = text;
+  if (el) {
+    el.className = `toast-banner show ${type}`;
+    el.textContent = text;
+    try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+  }
+  const inlineFb = document.getElementById("settingsActionFeedback");
+  if (inlineFb) {
+    inlineFb.style.color = type === "err" ? "#b91c1c" : (type === "warn" ? "#b45309" : "#15803d");
+    inlineFb.textContent = text;
+  }
 }
 
 function updateNetworkPill() {
@@ -626,7 +633,10 @@ function readJson(key, fallback) {
 function writeJson(key, val) {
   try {
     localStorage.setItem(key, JSON.stringify(val));
-  } catch (_) {}
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
 
 function toWaNumber(phone) {
@@ -781,8 +791,9 @@ function renderTable() {
     !q || [m.serial, m.name, m.role, m.address, m.phone].some((v) => String(v || "").toLowerCase().includes(q))
   );
 
+  if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:16px;">কোনো সদস্য পাওয়া যায়নি</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:16px;">কোনো সদস্য পাওয়া যায়নি। 'নমুনা তালিকা লোড' বা 'শিট ও কিউ সিংক' চাপুন।</td></tr>`;
     return;
   }
 
@@ -879,8 +890,26 @@ function saveSettings() {
     tgChatId: (document.getElementById("tgChatId")?.value || DEFAULT_TG_CHAT_ID).trim()
   };
   writeJson(SETTINGS_KEY, cfg);
-  showBanner("ok", "✅ সেটিংস লোকাল স্টোরেজে সংরক্ষিত হয়েছে!");
+  addReminderLog({
+    title: "💾 সেটিংস সংরক্ষিত",
+    message: `Chat ID: ${cfg.tgChatId} | Script URL আপডেট হয়েছে`,
+    status: "সংরক্ষিত"
+  });
+  showBanner("ok", "✅ সেটিংস সফলভাবে সংরক্ষিত হয়েছে!");
   syncFromSheet(false);
+}
+
+function loadSampleNow() {
+  stateData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+  writeJson(STORAGE_KEY, stateData);
+  renderTable();
+  const totalLoaded = stateData.Executive.length + stateData.Advisory.length + stateData.Patron.length;
+  addReminderLog({
+    title: "📋 নমুনা সদস্য তালিকা লোড",
+    message: `পরিচালনা (${stateData.Executive.length}), উপদেষ্টা (${stateData.Advisory.length}) ও পৃষ্ঠপোষক (${stateData.Patron.length}) — মোট ${totalLoaded} জন সদস্য লোড হয়েছে।`,
+    status: "প্রকাশিত"
+  });
+  showBanner("ok", `✓ নমুনা সদস্য তালিকা (${totalLoaded} জন) প্রকাশিত হয়েছে! নিচের টেবিলে তালিকা দেখুন।`);
 }
 
 async function syncFromSheet(showAlert = false) {
@@ -934,7 +963,7 @@ async function syncFromSheet(showAlert = false) {
   } else {
     renderTable();
     if (statusEl) statusEl.textContent = "✓ লোকাল/শিট সিংক প্রস্তুত (গুগল শিটে লিখলে সিংক হবে)";
-    if (showAlert) showBanner("warn", "বর্তমানে সংরক্ষিত তালিকা সক্রিয় রয়েছে; শিটে নতুন রো থাকলে সিংক হবে।");
+    if (showAlert) showBanner("warn", "বর্তমানে সংরক্ষিত/নমুনা তালিকা সক্রিয় রয়েছে; শিটে নতুন রো থাকলে সিংক হবে।");
   }
 }
 
@@ -1143,13 +1172,37 @@ async function flushOfflineOutbox() {
   showBanner("ok", `🔄 অফলাইন আউটবক্স সিংক সম্পন্ন: ${sentCount}টি বার্তা পাঠানো হয়েছে, বাকি ${remaining.length}টি।`);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+window.saveSettingsNow = saveSettings;
+window.loadSampleNow = loadSampleNow;
+window.refreshAllNow = () => { syncFromSheet(true); flushOfflineOutbox(); };
+window.oneClickSendAllNow = oneClickSendAll;
+window.buildWaQueueNow = () => buildWaQueue(false);
+window.sendTelegramNow = () => sendToTelegramBot(false);
+window.flushOfflineNow = flushOfflineOutbox;
+window.copyBroadcastNow = async () => {
+  const val = (document.getElementById("broadcastMessageInput")?.value || "").trim();
+  if (!val) return showBanner("warn", "⚠️ আগে বার্তা লিখুন!");
+  const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
+  const fullCopyText = buildDigitalVaishnavaMessage({
+    recipientName: "শ্রদ্ধেয় সদস্য মহোদয়",
+    groupLabel: getGroupBanglaLabel(grp),
+    rawMessage: val
+  });
+  try {
+    await navigator.clipboard.writeText(fullCopyText);
+    showBanner("ok", "📋 মন্দিরের মনোগ্রাম ও জয় নিতাই-গৌর-রাধে রাধে যুক্ত পূর্ণাঙ্গ ডিজিটাল বার্তা কপি হয়েছে!");
+  } catch (_) {
+    showBanner("warn", "⚠️ ক্লিপবোর্ডে কপি করা যায়নি; প্রিভিউ বক্স থেকে ম্যানুয়ালি কপি করুন।");
+  }
+};
+
+function initPortal() {
   updateNetworkPill();
   const cfg = getSettings();
-  document.getElementById("sheetScriptUrl").value = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
-  if (cfg.csvUrl) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
-  document.getElementById("tgBotToken").value = cfg.tgToken || DEFAULT_TG_TOKEN;
-  document.getElementById("tgChatId").value = cfg.tgChatId || DEFAULT_TG_CHAT_ID;
+  if (document.getElementById("sheetScriptUrl")) document.getElementById("sheetScriptUrl").value = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
+  if (cfg.csvUrl && document.getElementById("sheetCsvUrl")) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
+  if (document.getElementById("tgBotToken")) document.getElementById("tgBotToken").value = cfg.tgToken || DEFAULT_TG_TOKEN;
+  if (document.getElementById("tgChatId")) document.getElementById("tgChatId").value = cfg.tgChatId || DEFAULT_TG_CHAT_ID;
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1167,18 +1220,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("searchInput")?.addEventListener("input", renderTable);
-  document.getElementById("saveSettingsBtn")?.addEventListener("click", saveSettings);
-  document.getElementById("refreshAllBtn")?.addEventListener("click", () => {
-    syncFromSheet(true);
-    flushOfflineOutbox();
-  });
-
-  document.getElementById("loadSampleRowsBtn")?.addEventListener("click", () => {
-    stateData = JSON.parse(JSON.stringify(SAMPLE_DATA));
-    writeJson(STORAGE_KEY, stateData);
-    renderTable();
-    showBanner("ok", "✓ নমুনা সদস্য তালিকা লোড ও সংরক্ষণ করা হয়েছে।");
-  });
 
   document.getElementById("reminderPreset")?.addEventListener("change", (e) => {
     if (e.target.value) {
@@ -1194,11 +1235,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTable();
   });
 
-  document.getElementById("oneClickSendAllBtn")?.addEventListener("click", oneClickSendAll);
-  document.getElementById("buildWaQueueBtn")?.addEventListener("click", () => buildWaQueue(false));
   document.getElementById("openNextWaBtn")?.addEventListener("click", openNextWaInQueue);
-  document.getElementById("sendTelegramBtn")?.addEventListener("click", () => sendToTelegramBot(false));
-  document.getElementById("flushOfflineQueueBtn")?.addEventListener("click", flushOfflineOutbox);
 
   document.getElementById("copyAllPhonesBtn")?.addEventListener("click", async () => {
     const phones = waQueue.map((x) => `${x.name}: ${x.phone}`).join("\n");
@@ -1206,21 +1243,6 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       await navigator.clipboard.writeText(phones);
       showBanner("ok", "📋 কিউতে থাকা সব সদস্যের নাম ও নম্বর কপি হয়েছে!");
-    } catch (_) {}
-  });
-
-  document.getElementById("copyBroadcastBtn")?.addEventListener("click", async () => {
-    const val = (document.getElementById("broadcastMessageInput")?.value || "").trim();
-    if (!val) return showBanner("warn", "⚠️ আগে বার্তা লিখুন!");
-    const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
-    const fullCopyText = buildDigitalVaishnavaMessage({
-      recipientName: "শ্রদ্ধেয় সদস্য মহোদয়",
-      groupLabel: getGroupBanglaLabel(grp),
-      rawMessage: val
-    });
-    try {
-      await navigator.clipboard.writeText(fullCopyText);
-      showBanner("ok", "📋 মন্দিরের মনোগ্রাম ও জয় নিতাই-গৌর-রাধে রাধে যুক্ত পূর্ণাঙ্গ ডিজিটাল বার্তা কপি হয়েছে!");
     } catch (_) {}
   });
 
@@ -1240,7 +1262,13 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTable();
   renderLogs();
   syncFromSheet(false);
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPortal);
+} else {
+  initPortal();
+}
 </script>
 </body>
 </html>
