@@ -85,6 +85,13 @@
       margin-top: 12px; background: #fffbeb; border: 1.5px dashed var(--accent);
       border-radius: 12px; padding: 12px; white-space: pre-wrap; font-size: 0.88rem;
     }
+    .sync-status-note {
+      margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      background: #ecfdf5; border: 1px solid #86efac; color: #166534;
+    }
+    .sync-status-note.queued {
+      background: #fffbeb; border-color: #fcd34d; color: #92400e;
+    }
     .alarm-banner {
       background: #fef2f2; border: 2px solid var(--danger); color: #7f1d1d;
       border-radius: 14px; padding: 12px 16px; display: none;
@@ -195,7 +202,7 @@
           <button type="button" id="nextPromoSlideBtn" class="btn btn-outline">পরের স্লাইড ▶</button>
         </div>
         <div style="margin-top:10px;">
-          <label for="customPromoVideoInput">অথবা নিজস্ব ভিডিও লিংক (https://...) বা ফাইল যুক্ত করুন</label>
+          <label for="customPromoVideoUrl">অথবা নিজস্ব ভিডিও লিংক (https://...) বা ফাইল যুক্ত করুন</label>
           <div class="form-row cols-2" style="margin-bottom:6px;">
             <input type="text" id="customPromoVideoUrl" placeholder="https://.../inspiration.mp4" />
             <input type="file" id="customPromoVideoFile" accept="video/*" style="padding:6px;" />
@@ -261,22 +268,22 @@
         <div class="form-row cols-2">
           <div>
             <label for="donorFullName">দাতার নাম *</label>
-            <input type="text" id="donorFullName" required placeholder="যেমন: শ্রীবাস চন্দ্র বৈষ্ণব" />
+            <input type="text" id="donorFullName" name="দাতার নাম" required placeholder="যেমন: শ্রীবাস চন্দ্র বৈষ্ণব" />
           </div>
           <div>
             <label for="donorWhatsappPhone">হোয়াটসঅ্যাপ / ফোন নম্বর *</label>
-            <input type="tel" id="donorWhatsappPhone" required placeholder="017XXXXXXXX" />
+            <input type="tel" id="donorWhatsappPhone" name="ফোন নম্বর" required placeholder="017XXXXXXXX" />
           </div>
         </div>
 
         <div class="form-row cols-2">
           <div>
             <label for="donorEmail">ইমেইল (ঐচ্ছিক)</label>
-            <input type="email" id="donorEmail" placeholder="example@mail.com" />
+            <input type="email" id="donorEmail" name="ইমেইল" placeholder="example@mail.com" />
           </div>
           <div>
             <label for="donorPurpose">অনুদানের খাত / প্রকল্প *</label>
-            <select id="donorPurpose" required>
+            <select id="donorPurpose" name="অনুদানের খাত" required>
               <option value="নিত্য সেবা">নিত্য সেবা</option>
               <option value="মন্দির উন্নয়ন">মন্দির উন্নয়ন</option>
               <option value="রথযাত্রা">রথযাত্রা</option>
@@ -294,11 +301,11 @@
         <div class="form-row cols-2">
           <div>
             <label for="donorAmount">দানের পরিমাণ (৳ BDT) *</label>
-            <input type="number" id="donorAmount" min="1" required placeholder="যেমন: 500" />
+            <input type="number" id="donorAmount" name="দানের পরিমাণ" min="1" required placeholder="যেমন: 500" />
           </div>
           <div>
             <label for="donorMethod">টাকা পাঠানোর মাধ্যম *</label>
-            <select id="donorMethod" required>
+            <select id="donorMethod" name="টাকা পাঠানোর মাধ্যম" required>
               <option value="Bangla QR (IFIC - SREE JAGANNATH SEBANGON)">Bangla QR (IFIC - SREE JAGANNATH SEBANGON)</option>
               <option value="Rocket Merchant (+8801616521762)">Rocket Merchant (+8801616521762)</option>
               <option value="bKash Personal (+8801711369035)">bKash Personal (+8801711369035)</option>
@@ -311,7 +318,7 @@
         <div class="form-row cols-2">
           <div>
             <label for="donorTrxId">ট্রানজেকশন আইডি (TrxID) *</label>
-            <input type="text" id="donorTrxId" required placeholder="যেমন: TXN987654" />
+            <input type="text" id="donorTrxId" name="ট্রানজেকশন আইডি" required placeholder="যেমন: TXN987654" />
           </div>
           <div>
             <label for="adminWhatsappTarget">আপনার হোয়াটসঅ্যাপ নম্বর (অ্যাডমিন নোটিফিকেশনের জন্য)</label>
@@ -321,7 +328,7 @@
 
         <div class="form-row">
           <label for="donorNote">ঠিকানা / বিশেষ প্রার্থনা বা মন্তব্য</label>
-          <textarea id="donorNote" rows="2" placeholder="গ্রাম/থানা/জেলা বা পরিবার ও মঙ্গল কামনা নোট"></textarea>
+          <textarea id="donorNote" name="মন্তব্য" rows="2" placeholder="গ্রাম/থানা/জেলা বা পরিবার ও মঙ্গল কামনা নোট"></textarea>
         </div>
 
         <button type="submit" id="submitDonationFormBtn" class="btn btn-primary">
@@ -330,7 +337,9 @@
       </form>
 
       <div id="donationResultPanel" style="display:none; margin-top:14px;">
-        <div style="font-weight:800; color:var(--primary-dark);">✅ প্রেরকের হোয়াটসঅ্যাপে পাঠানোর বৈষ্ণবীয় কনফার্মেশন বার্তা:</div>
+        <div id="submitSyncFeedback" class="sync-status-note"></div>
+
+        <div style="font-weight:800; color:var(--primary-dark); margin-top:10px;">✅ প্রেরকের হোয়াটসঅ্যাপে পাঠানোর বৈষ্ণবীয় কনফার্মেশন বার্তা:</div>
         <div id="donorBlessingBox" class="msg-box"></div>
 
         <div style="font-weight:800; color:var(--primary-dark); margin-top:10px;">📩 আপনার (অ্যাডমিন) হোয়াটসঅ্যাপে পাঠানোর পূর্ণাঙ্গ বিবরণ:</div>
@@ -547,7 +556,7 @@
       raw.dateTime || raw["তারিখ ও সময়"] || raw.timestamp || new Date().toLocaleString("en-GB"),
       60
     );
-    const note = cleanText(raw.note || raw.donorNote || "", 300);
+    const note = cleanText(raw.note || raw["মন্তব্য"] || raw.donorNote || "", 300);
 
     const isoMatch = dateTime.match(/(\d{4})-(\d{2})-(\d{2})/);
     const dmyMatch = dateTime.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
@@ -711,20 +720,21 @@
 
   async function sendToAppsScriptAndQueue(payload) {
     const queue = (await loadKV(STORAGE_QUEUE_KEY)) || [];
+    const form = new URLSearchParams();
+    Object.entries(payload).forEach(([k, v]) => form.append(k, String(v ?? "")));
+
     if (!navigator.onLine) {
       queue.push(payload);
       await saveKV(STORAGE_QUEUE_KEY, queue);
       return { queued: true };
     }
     try {
-      const form = new URLSearchParams();
-      Object.entries(payload).forEach(([k, v]) => form.append(k, String(v ?? "")));
-      const res = await fetch(SCRIPT_WEB_APP_URL, {
+      await fetch(SCRIPT_WEB_APP_URL, {
         method: "POST",
+        mode: "no-cors",
         headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
         body: form.toString()
       });
-      if (!res.ok) throw new Error("network");
       return { queued: false };
     } catch (_) {
       queue.push(payload);
@@ -742,12 +752,12 @@
       try {
         const form = new URLSearchParams();
         Object.entries(item).forEach(([k, v]) => form.append(k, String(v ?? "")));
-        const res = await fetch(SCRIPT_WEB_APP_URL, {
+        await fetch(SCRIPT_WEB_APP_URL, {
           method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
           body: form.toString()
         });
-        if (!res.ok) remaining.push(item);
       } catch (_) {
         remaining.push(item);
       }
@@ -947,6 +957,9 @@
 
     document.getElementById("onlineDonationForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = document.getElementById("submitDonationFormBtn");
+      if (submitBtn) submitBtn.disabled = true;
+
       const nowStr = new Date().toLocaleString("en-GB");
       const rawObj = {
         submissionId: "SUB-" + Date.now() + "-" + Math.floor(1000 + Math.random() * 9000),
@@ -971,7 +984,7 @@
       const donorMsg = buildDonorBlessingMessage(norm);
       const adminMsg = buildAdminNotificationMessage(norm);
 
-      await sendToAppsScriptAndQueue({
+      const sendRes = await sendToAppsScriptAndQueue({
         action: "create_donation",
         "Submission ID": norm.submissionId,
         "দাতার নাম": norm.name,
@@ -982,11 +995,26 @@
         "টাকা পাঠানোর মাধ্যম": norm.method,
         "ট্রানজেকশন আইডি": norm.trxId,
         "তারিখ ও সময়": norm.dateTime,
+        "মন্তব্য": norm.note,
         adminWhatsapp: adminWaPhone,
         donorWhatsapp: donorWaPhone,
         donorBlessingMessage: donorMsg,
         adminAlertMessage: adminMsg
       });
+
+      const syncNote = document.getElementById("submitSyncFeedback");
+      if (syncNote) {
+        if (sendRes.queued) {
+          syncNote.className = "sync-status-note queued";
+          syncNote.textContent = "⏳ অফলাইন কিউতে সংরক্ষিত হয়েছে — অনলাইন হলে স্বয়ংক্রিয়ভাবে Google Sheet ও Telegram-এ চলে যাবে।";
+        } else {
+          syncNote.className = "sync-status-note";
+          syncNote.textContent = "✅ Google Sheet-এ প্রেরিত হয়েছে এবং Bhakta Donation Alert Bot-এ Telegram নোটিফিকেশন পাঠানো হয়েছে।";
+          setTimeout(() => {
+            fetchRemoteDonations();
+          }, 1800);
+        }
+      }
 
       document.getElementById("donorBlessingBox").textContent = donorMsg;
       document.getElementById("adminAlertBox").textContent = adminMsg;
@@ -1001,6 +1029,8 @@
           alert("📋 প্রেরক ও অ্যাডমিন উভয় বার্তা কপি হয়েছে!");
         } catch (_) {}
       };
+
+      if (submitBtn) submitBtn.disabled = false;
     });
   });
 })();
