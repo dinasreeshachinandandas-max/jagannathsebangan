@@ -118,6 +118,67 @@ header.top-header {
   padding: 6px 10px;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quick-lang-select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #d4a373;
+  background-color: #fffdf7;
+  color: #2d0903;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.intl-bar {
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 50%, #fff7ed 100%);
+  border: 1.5px solid #e6c89c;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(93, 25, 11, 0.07);
+}
+
+.intl-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.intl-clocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.intl-clock-chip {
+  background: #ffffff;
+  border: 1px solid #e7cca8;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.intl-clock-chip strong {
+  color: var(--primary-dark);
+  font-size: 0.82rem;
+}
+
+.intl-clock-chip span {
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .portal-nav {
@@ -780,6 +841,16 @@ footer.site-footer {
     </div>
 
     <div class="translate-box">
+      <select id="quickLanguageSwitcher" class="quick-lang-select" aria-label="আন্তর্জাতিক ভাষা নির্বাচন">
+        <option value="bn">🌐 বাংলা (BN)</option>
+        <option value="en">🌐 English (EN)</option>
+        <option value="hi">🌐 हिन्दी (HI)</option>
+        <option value="sa">🌐 संस्कृतम् (SA)</option>
+        <option value="ar">🌐 العربية (AR)</option>
+        <option value="es">🌐 Español (ES)</option>
+        <option value="fr">🌐 Français (FR)</option>
+        <option value="de">🌐 Deutsch (DE)</option>
+      </select>
       <div id="google_translate_element"></div>
     </div>
   </div>
@@ -798,6 +869,29 @@ footer.site-footer {
   <div class="offline-status-bar" id="offlineStatusBar">
     <span id="offlineStatusText">🟢 অনলাইন ও অফলাইন ক্যাশ সক্রিয় • ইন্টারনেট ছাড়াও পেজ ও স্থানীয় কাজ সচল থাকবে</span>
     <button type="button" class="sync-btn" id="syncOfflineQueueBtn">☁️ অফলাইন কিউ সিংক করুন</button>
+  </div>
+
+  <div class="intl-bar" id="internationalTimezoneBar">
+    <div class="intl-bar-top">
+      <div style="font-size:0.86rem; font-weight:800; color:var(--primary-dark);">
+        🌍 আন্তর্জাতিক সময় মণ্ডল (World Timezone & Program Time Converter):
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <select id="intlTimezoneSelect" class="quick-lang-select" style="width:auto; min-width:210px; font-size:0.82rem;">
+          <option value="Asia/Dhaka">🇧🇩 বাংলাদেশ (Asia/Dhaka • UTC+6)</option>
+          <option value="Asia/Kolkata">🇮🇳 ভারত / কলকাতা (Asia/Kolkata • UTC+5:30)</option>
+          <option value="America/New_York">🇺🇸 যুক্তরাষ্ট্র / নিউ ইয়র্ক (America/New_York • EST/EDT)</option>
+          <option value="America/Los_Angeles">🇺🇸 যুক্তরাষ্ট্র / লস অ্যাঞ্জেলেস (America/Los_Angeles • PST/PDT)</option>
+          <option value="Europe/London">🇬🇧 যুক্তরাজ্য / লন্ডন (Europe/London • GMT/BST)</option>
+          <option value="Asia/Dubai">🇦🇪 সংযুক্ত আরব আমিরাত / দুবাই (Asia/Dubai • UTC+4)</option>
+          <option value="Asia/Singapore">🇸🇬 সিঙ্গাপুর (Asia/Singapore • UTC+8)</option>
+          <option value="Australia/Sydney">🇦🇺 অস্ট্রেলিয়া / সিডনি (Australia/Sydney • AEST/AEDT)</option>
+        </select>
+        <input type="time" id="intlConvertTimeInput" value="08:00" style="width:auto; padding:5px 8px; font-size:0.82rem;" aria-label="সময় রূপান্তর" />
+        <span id="intlConvertedOutput" style="font-size:0.82rem; font-weight:700; color:#5d190b;"></span>
+      </div>
+    </div>
+    <div class="intl-clocks-grid" id="intlLiveClocksGrid"></div>
   </div>
 
   <section id="booking-engine-section">
@@ -1255,6 +1349,15 @@ const OFFLINE_QUEUE_KEY = "sebangan_test_offline_queue_v3";
 const FIRED_ALARMS_KEY = "sebangan_test_fired_alarms_v3";
 const PAGE_HTML_CACHE_KEY = "sebangan_test_page_html_cache_v3";
 
+const INTL_ZONES = [
+  { label: "🇧🇩 ঢাকা (BD)", tz: "Asia/Dhaka" },
+  { label: "🇮🇳 কলকাতা (IN)", tz: "Asia/Kolkata" },
+  { label: "🇬🇧 লন্ডন (UK)", tz: "Europe/London" },
+  { label: "🇺🇸 নিউ ইয়র্ক (US)", tz: "America/New_York" },
+  { label: "🇦🇪 দুবাই (UAE)", tz: "Asia/Dubai" },
+  { label: "🇸🇬 সিঙ্গাপুর (SG)", tz: "Asia/Singapore" }
+];
+
 let viewYear = 2026;
 let viewMonth = 11;
 let pViewYear = 2026;
@@ -1322,6 +1425,79 @@ function isStrictlyApproved(statusVal) {
     return false;
   }
   return true;
+}
+
+function renderInternationalClocksAndConverter() {
+  const grid = document.getElementById("intlLiveClocksGrid");
+  const now = new Date();
+  if (grid) {
+    grid.innerHTML = INTL_ZONES.map((z) => {
+      let timeStr = "";
+      let dateStr = "";
+      try {
+        timeStr = now.toLocaleTimeString("en-US", {
+          timeZone: z.tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+        dateStr = now.toLocaleDateString("en-US", {
+          timeZone: z.tz,
+          month: "short",
+          day: "numeric"
+        });
+      } catch (_) {
+        timeStr = now.toLocaleTimeString();
+        dateStr = now.toLocaleDateString();
+      }
+      return `
+        <div class="intl-clock-chip">
+          <strong>${escapeHtml(z.label)}</strong>
+          <span>${escapeHtml(dateStr)} • ${escapeHtml(timeStr)}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const targetTz = document.getElementById("intlTimezoneSelect")?.value || "Asia/Dhaka";
+  const timeVal = document.getElementById("intlConvertTimeInput")?.value || "08:00";
+  const outEl = document.getElementById("intlConvertedOutput");
+  if (outEl && /^\d{2}:\d{2}$/.test(timeVal)) {
+    const [hh, mm] = timeVal.split(":").map(Number);
+    const refDate = new Date(2026, 11, 13, hh || 0, mm || 0, 0);
+    let converted = "";
+    try {
+      converted = refDate.toLocaleTimeString("en-US", {
+        timeZone: targetTz,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+    } catch (_) {
+      converted = timeVal;
+    }
+    outEl.textContent = `→ ${targetTz}: ${converted}`;
+  }
+}
+
+function applyQuickLanguage(langCode) {
+  if (!langCode) return;
+  try {
+    localStorage.setItem("sebangan_selected_lang_v1", langCode);
+  } catch (_) {}
+  try {
+    const domain = window.location.hostname;
+    document.cookie = `googtrans=/bn/${langCode}; path=/;`;
+    if (domain && domain !== "localhost") {
+      document.cookie = `googtrans=/bn/${langCode}; domain=.${domain}; path=/;`;
+    }
+  } catch (_) {}
+  const gtCombo = document.querySelector(".goog-te-combo");
+  if (gtCombo) {
+    gtCombo.value = langCode;
+    gtCombo.dispatchEvent(new Event("change"));
+  }
 }
 
 function getInstantBookingsLocal() {
@@ -2287,6 +2463,19 @@ document.addEventListener("DOMContentLoaded", () => {
   registerOfflineServiceWorker();
   updateOfflineStatusBar();
 
+  const savedLang = localStorage.getItem("sebangan_selected_lang_v1");
+  const langSwitcher = document.getElementById("quickLanguageSwitcher");
+  if (savedLang && langSwitcher) {
+    langSwitcher.value = savedLang;
+  }
+  langSwitcher?.addEventListener("change", (e) => {
+    applyQuickLanguage(e.target.value);
+  });
+
+  renderInternationalClocksAndConverter();
+  document.getElementById("intlTimezoneSelect")?.addEventListener("change", renderInternationalClocksAndConverter);
+  document.getElementById("intlConvertTimeInput")?.addEventListener("input", renderInternationalClocksAndConverter);
+
   window.addEventListener("online", () => {
     updateOfflineStatusBar();
     flushOfflineQueue();
@@ -2384,6 +2573,10 @@ document.addEventListener("DOMContentLoaded", () => {
   renderRecentBookingsTable();
   syncAllDataFromBackend(false);
   flushOfflineQueue();
+
+  setInterval(() => {
+    renderInternationalClocksAndConverter();
+  }, 1000);
 
   setInterval(() => {
     if (navigator.onLine) {
