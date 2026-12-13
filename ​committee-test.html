@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>কমিটি ও এক ক্লিকে রিমাইন্ডার পোর্টাল | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3b0e05;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --bg: #fffdf7;
+  --card: #ffffff;
+  --text: #291711;
+  --muted: #6b5349;
+  --border: #ead7c3;
+  --wa: #16a34a;
+  --call: #1d4ed8;
+  --tg: #0284c7;
+  --ok: #15803d;
+  --warn: #b45309;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 60%, #fef3c7 100%);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), #7c2310);
+  color: #fff;
+  padding: 18px 16px;
+  border-bottom: 3px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 18px 14px 56px;
+}
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.net-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: #15803d;
+  color: #fff;
+}
+.net-pill.offline {
+  background: #b91c1c;
+  color: #fff;
+}
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(93, 25, 11, 0.08);
+  margin-bottom: 18px;
+}
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--primary-dark);
+}
+input, select, textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid #d8c3ad;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: #fff;
+  color: var(--text);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tab-btn {
+  background: #fffaf0;
+  color: var(--primary-dark);
+  border: 1.5px solid var(--accent);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fffbeb;
+  border-color: var(--primary);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.btn:hover { opacity: 0.95; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); }
+.btn-wa { background: var(--wa); }
+.btn-call { background: var(--call); }
+.btn-tg { background: var(--tg); }
+.btn-gold { background: var(--accent); color: #291711; }
+.btn-outline {
+  background: #fff;
+  color: var(--primary-dark);
+  border: 1.5px solid var(--primary);
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  max-height: 520px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+th {
+  background: var(--primary);
+  color: #fffbeb;
+  padding: 10px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #f1e4d6;
+  vertical-align: middle;
+}
+tr:nth-child(even) { background: #fffcf5; }
+.phone-txt {
+  display: block;
+  font-weight: 800;
+  font-size: 0.84rem;
+  margin-bottom: 4px;
+}
+.queue-box {
+  background: #fff8eb;
+  border: 1.5px solid #f59e0b;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 12px;
+}
+.status-bar {
+  background: #fafaf9;
+  border: 1px dashed #c8b6a6;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.toast-banner {
+  display: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  border: 1.5px solid transparent;
+}
+.toast-banner.show { display: block; }
+.toast-banner.ok { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+.toast-banner.warn { background: #fffbeb; color: #78350f; border-color: #fcd34d; }
+.toast-banner.err { background: #fef2f2; color: #7f1d1d; border-color: #fca5a5; }
+.log-item {
+  background: #fffaf0;
+  border: 1px solid #ead7c3;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-top:0; padding-bottom:0;">
+    <div class="top-bar">
+      <div>
+        <div style="font-size:1.22rem; font-weight:800; color:#fffbeb;">
+          👥 কমিটি ও এক ক্লিকে রিমাইন্ডার পোর্টাল (৭১ + ২১ + ১১)
+        </div>
+        <div style="font-size:0.82rem; color:#fde68a;">
+          শ্রী শ্রী জগন্নাথ সেবাঙ্গন • অনলাইন ও অফলাইন ১০০% কার্যকরী • গুগল শিট + WhatsApp + টেলিগ্রাম বট + CSV/Excel
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span id="netStatusPill" class="net-pill">● অনলাইন</span>
+        <a href="index.html" class="btn btn-gold">🏠 মূল পোর্টাল</a>
+        <button type="button" class="btn btn-wa" id="refreshAllBtn">↻ শিট ও কিউ সিংক</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="liveFeedbackBanner" class="toast-banner" role="status"></div>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="badge">পরিচালনা পর্ষদ</span>
+      <div class="card-title" id="countExecutive" style="margin-top:6px;">মোট সদস্য: ৭১ জন</div>
+      <div class="card-desc" style="margin-bottom:0;">সভাপতি, সাধারণ সম্পাদক ও কার্যনির্বাহী সদস্যবৃন্দ</div>
+    </div>
+    <div class="card">
+      <span class="badge">উপদেষ্টা মন্ডলী</span>
+      <div class="card-title" id="countAdvisory" style="margin-top:6px;">মোট সদস্য: ২১ জন</div>
+      <div class="card-desc" style="margin-bottom:0;">বরেণ্য আচার্য, শিক্ষাবিদ ও প্রবীণ উপদেষ্টাগণ</div>
+    </div>
+    <div class="card">
+      <span class="badge">পৃষ্ঠপোষক মন্ডলী</span>
+      <div class="card-title" id="countPatron" style="margin-top:6px;">মোট সদস্য: ১১ জন</div>
+      <div class="card-desc" style="margin-bottom:0;">সম্মানিত পৃষ্ঠপোষক ও শুভানুধ্যায়ীবৃন্দ</div>
+    </div>
+  </div>
+
+  <!-- এক ক্লিকে ম্যাসেজ ও রিমাইন্ডার সেন্টার (অনলাইন ও অফলাইন উভয়তেই কাজ করে) -->
+  <div class="card">
+    <div class="card-title">⚡ এক ক্লিকে সকলকে ম্যাসেজ ও রিমাইন্ডার পাঠান (Online + Offline Ready)</div>
+    <div class="card-desc">
+      যেকোনো মন্ডলী বা <strong>সকল সদস্য</strong> নির্বাচন করে বার্তা লিখুন। অফলাইনে থাকলেও বার্তা কিউ/আউটবক্সে সংরক্ষিত হবে; অনলাইন হলেই এক ক্লিকে টেলিগ্রামে যাবে এবং WhatsApp রিমাইন্ডার কিউ থেকে দ্রুত সবার কাছে পাঠানো যাবে।
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label for="targetGroupSelect">প্রাপক দল নির্বাচন করুন</label>
+        <select id="targetGroupSelect">
+          <option value="ALL">সকল সদস্য (পরিচালনা + উপদেষ্টা + পৃষ্ঠপোষক)</option>
+          <option value="Executive">শুধু পরিচালনা পর্ষদ (৭১ সদস্য)</option>
+          <option value="Advisory">শুধু উপদেষ্টা মন্ডলী (২১ সদস্য)</option>
+          <option value="Patron">শুধু পৃষ্ঠপোষক মন্ডলী (১১ সদস্য)</option>
+        </select>
+      </div>
+      <div>
+        <label for="reminderPreset">দ্রুত রিমাইন্ডার টেমপ্লেট</label>
+        <select id="reminderPreset">
+          <option value="">-- নিজস্ব বার্তা লিখুন বা টেমপ্লেট বেছে নিন --</option>
+          <option value="🙏 হরে কৃষ্ণ! শ্রদ্ধেয় সদস্য মহোদয়, শ্রী শ্রী জগন্নাথ সেবাঙ্গনের সভা ও সেবা কার্যক্রমে যথাসময়ে উপস্থিত থাকার জন্য বিনীত অনুরোধ জানানো যাচ্ছে।">সভা ও সেবা রিমাইন্ডার</option>
+          <option value="🪔 রাধে রাধে! আসন্ন মহোৎসব, ভোগ ও প্রসাদ সেবা উপলক্ষে সকল সম্মানিত সদস্যের উপস্থিতি ও সহযোগিতা কামনা করছি।">মহোৎসব ও প্রসাদ রিমাইন্ডার</option>
+          <option value="📅 প্রিয় সদস্য মহোদয়, মন্দিরের সেবা, হিসাব ও জরুরি বিজ্ঞপ্তি পোর্টালে আপডেট করা হয়েছে। অনুগ্রহ করে অবগত থাকুন।">জরুরি বিজ্ঞপ্তি রিমাইন্ডার</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <label for="broadcastMessageInput">ম্যাসেজ / রিমাইন্ডার বার্তা *</label>
+      <textarea id="broadcastMessageInput" rows="3" placeholder="এখানে ম্যাসেজ বা রিমাইন্ডার লিখুন..."></textarea>
+    </div>
+
+    <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+      <button type="button" class="btn btn-primary" id="oneClickSendAllBtn">
+        ⚡ এক ক্লিকে সকলের নিকট পাঠান (Telegram + WhatsApp কিউ)
+      </button>
+      <button type="button" class="btn btn-wa" id="buildWaQueueBtn">
+        📲 শুধু WhatsApp রিমাইন্ডার কিউ
+      </button>
+      <button type="button" class="btn btn-tg" id="sendTelegramBtn">
+        ✈️ শুধু টেলিগ্রাম বটে পাঠান
+      </button>
+      <button type="button" class="btn btn-outline" id="copyBroadcastBtn">
+        📋 বার্তা কপি করুন
+      </button>
+      <button type="button" class="btn btn-gold" id="flushOfflineQueueBtn">
+        🔄 অফলাইন আউটবক্স সিঙ্ক (<span id="offlineOutboxCount">0</span>)
+      </button>
+    </div>
+
+    <div id="waQueueContainer" class="queue-box" style="display:none;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <strong id="waQueueTitle" style="color:#5d190b;">হোয়াটসঅ্যাপ প্রেরণ কিউ</strong>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="openNextWaBtn">▶ পরবর্তী সদস্যের WhatsApp খুলুন</button>
+          <button type="button" class="btn btn-outline" id="copyAllPhonesBtn">📋 সব নম্বর কপি</button>
+        </div>
+      </div>
+      <div id="waQueueList" style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
+
+  <!-- গুগল শিট ও টেলিগ্রাম বট সেটিংস -->
+  <div class="card">
+    <div class="card-title">⚙️ গুগল শিট ও টেলিগ্রাম বট কনফিগারেশন</div>
+    <div class="card-desc">
+      গুগল শিটে `Serial`, `Name`, `Designation`, `Address`, `Phone` কলামে লিখলে Apps Script বা Published CSV থেকে তা ওয়েবসাইটে প্রকাশ পাবে।
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label for="sheetScriptUrl">Google Apps Script Web App URL</label>
+        <input type="url" id="sheetScriptUrl" value="https://script.google.com/macros/s/AKfycbzkXX_VvtzYAu7O8oIiXS1PlmT0i3Qrbg_iKn3Qj6-6XGWfZSP43snIDH07HPXFM1o/exec" />
+      </div>
+      <div>
+        <label for="sheetCsvUrl">ঐচ্ছিক Published Google Sheet CSV URL</label>
+        <input type="url" id="sheetCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" />
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:10px;">
+      <div>
+        <label for="tgBotToken">Telegram Bot Token</label>
+        <input type="password" id="tgBotToken" placeholder="BotFather থেকে প্রাপ্ত Bot Token" />
+      </div>
+      <div>
+        <label for="tgChatId">Telegram Chat ID / Group ID</label>
+        <input type="text" id="tgChatId" placeholder="যেমন: -1001234567890" />
+      </div>
+    </div>
+
+    <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+      <button type="button" class="btn btn-primary" id="saveSettingsBtn">💾 সেটিংস সংরক্ষণ করুন</button>
+      <button type="button" class="btn btn-outline" id="loadSampleRowsBtn">📋 নমুনা তালিকা লোড</button>
+    </div>
+  </div>
+
+  <!-- সদস্য তালিকা ডিরেক্টরি + CSV/Excel এক্সপোর্ট -->
+  <div class="card">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+      <div class="card-title" id="listHeading" style="margin-bottom:0;">📋 পরিচালনা পর্ষদ (৭১) — সদস্য তালিকা</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" id="exportCurrentCsvBtn">📥 বর্তমান তালিকা CSV/Excel</button>
+        <button type="button" class="btn btn-primary" id="exportAllCsvBtn">📊 সকল মন্ডলী CSV/Excel</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="Executive">📋 পরিচালনা পর্ষদ (৭১)</button>
+      <button type="button" class="tab-btn" data-tab="Advisory">🙏 উপদেষ্টা মন্ডলী (২১)</button>
+      <button type="button" class="tab-btn" data-tab="Patron">🌸 পৃষ্ঠপোষক মন্ডলী (১১)</button>
+      <button type="button" class="tab-btn" data-tab="ALL">👥 সকলে একসাথে</button>
+    </div>
+
+    <div class="status-bar">
+      <span id="syncStatus">অফলাইন ক্যাশ ও গুগল শিট সিংক প্রস্তুত...</span>
+      <input type="search" id="searchInput" placeholder="🔍 নাম, পদবি, ঠিকানা বা নম্বর দিয়ে খুঁজুন..." style="max-width:300px; padding:6px 10px;" />
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px;">ক্রমিক</th>
+            <th>সদস্যের নাম</th>
+            <th>পদবি / দায়িত্ব</th>
+            <th>ঠিকানা</th>
+            <th style="width:190px; text-align:center;">মোবাইল ও WhatsApp</th>
+          </tr>
+        </thead>
+        <tbody id="memberTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- পাঠানো বার্তা ও অফলাইন কিউ লগ -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+      <div class="card-title" style="margin-bottom:0;">📜 রিমাইন্ডার ও বার্তা প্রেরণের ইতিহাস (লগ)</div>
+      <button type="button" class="btn btn-outline" id="clearLogsBtn" style="padding:5px 10px; font-size:0.78rem;">লগ পরিষ্কার</button>
+    </div>
+    <div id="reminderLogsList" style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;"></div>
+  </div>
+</main>
+
+<script>
+const STORAGE_KEY = "sebangan_committee_test_v1";
+const SETTINGS_KEY = "sebangan_committee_test_settings_v1";
+const OUTBOX_KEY = "sebangan_reminder_outbox_v1";
+const LOGS_KEY = "sebangan_reminder_logs_v1";
+
+const SAMPLE_DATA = {
+  Executive: [
+    { serial: "০১", name: "শ্রী কৃষ্ণ গোপাল সাহা", role: "সভাপতি", address: "সেনবাগ", phone: "01717300520", group: "Executive" },
+    { serial: "০২", name: "মাষ্টার স্বপন কুমার সাহা", role: "সহ-সভাপতি", address: "সেনবাগ", phone: "01758870138", group: "Executive" },
+    { serial: "০৩", name: "প্রভাষক সুভাষ বণিক", role: "সহ-সভাপতি", address: "সেনবাগ", phone: "01760899800", group: "Executive" },
+    { serial: "০৪", name: "মাষ্টার মিঠু লাল সাহা", role: "সহ-সভাপতি", address: "বাজিরহাটী", phone: "01812994435", group: "Executive" },
+    { serial: "০৫", name: "ডাঃ সমীর মজুমদার", role: "সহ-সভাপতি", address: "সেনবাগ", phone: "01915138574", group: "Executive" },
+    { serial: "০৬", name: "গৌর চন্দ্র দেবনাথ", role: "সহ-সভাপতি", address: "সেনবাগ রাস্তার মাথা", phone: "01833689190", group: "Executive" },
+    { serial: "০৭", name: "শ্রী শংকর মজুমদার", role: "সাধারণ সম্পাদক", address: "সেনবাগ", phone: "01836188118", group: "Executive" },
+    { serial: "০৮", name: "মাষ্টার দিলীপ কুমার সাহা", role: "সহ-সাধারণ সম্পাদক", address: "সেনবাগ", phone: "01815825376", group: "Executive" },
+    { serial: "০৯", name: "শ্রী রতন সাহা", role: "সহ-সাধারণ সম্পাদক", address: "সাহাপুর", phone: "01612978090", group: "Executive" },
+    { serial: "১০", name: "শ্রী রতন বণিক", role: "সহ-সাধারণ সম্পাদক", address: "সেনবাগ", phone: "01818536472", group: "Executive" },
+    { serial: "১১", name: "শ্রী নপুর বণিক", role: "সহ-সাধারণ সম্পাদক", address: "সেনবাগ", phone: "01712673028", group: "Executive" },
+    { serial: "১২", name: "শ্রী সুমন বণিক", role: "সাংগঠনিক সম্পাদক", address: "সেনবাগ", phone: "01711175226", group: "Executive" },
+    { serial: "১৩", name: "শ্রী সুবোধ চন্দ্র দাস", role: "সহ-সাংগঠনিক সম্পাদক", address: "সেকের হাট", phone: "01816558250", group: "Executive" },
+    { serial: "১৪", name: "শ্রী দোলন বণিক", role: "সহ-সাংগঠনিক সম্পাদক", address: "সেনবাগ", phone: "01836832872", group: "Executive" },
+    { serial: "১৫", name: "শ্রী বিশ্বজিৎ বণিক", role: "অর্থ সম্পাদক", address: "সেনবাগ", phone: "01686919760", group: "Executive" },
+    { serial: "১৬", name: "শ্রী সজল বিশ্বাস", role: "সহ-অর্থ সম্পাদক", address: "কানকিরহাট", phone: "01741145182", group: "Executive" },
+    { serial: "১৭", name: "শ্রী কৃষ্ণধন দাস", role: "সহ-অর্থ সম্পাদক", address: "সেনবাগ রাস্তার মাথা", phone: "01819107112", group: "Executive" },
+    { serial: "১৮", name: "মাষ্টার রতন দাস", role: "হিসাব রক্ষক", address: "চাঁদপুর, সেনবাগ", phone: "01815073398", group: "Executive" },
+    { serial: "১৯", name: "শ্রী অদি সাহা", role: "সহ-হিসাব রক্ষক", address: "সেনবাগ", phone: "01763728486", group: "Executive" },
+    { serial: "২০", name: "শ্রী অসিম বণিক", role: "সহ-হিসাব রক্ষক", address: "সেনবাগ", phone: "01674784941", group: "Executive" }
+  ],
+  Advisory: [
+    { serial: "০১", name: "মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ", role: "প্রধান উপদেষ্টা", address: "কেশীঘাট, বৃন্দাবন", phone: "01711369035", group: "Advisory" },
+    { serial: "০২", name: "শ্রীমৎ ভক্তিসাধক বৈষ্ণব দাস বাবাজি মহারাজ", role: "উপদেষ্টা", address: "নোয়াখালী", phone: "01717300520", group: "Advisory" },
+    { serial: "০৩", name: "পণ্ডিত শ্রী রামকৃষ্ণ শাস্ত্রী জী", role: "উপদেষ্টা", address: "সেনবাগ", phone: "01836188118", group: "Advisory" }
+  ],
+  Patron: [
+    { serial: "০১", name: "শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা", role: "সম্মানিত পৃষ্ঠপোষক ও ভূমিদাতা", address: "উত্তর সাহাপুর, সেনবাগ", phone: "01717300520", group: "Patron" },
+    { serial: "০২", name: "শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা", role: "সম্মানিত পৃষ্ঠপোষক ও ভূমিদাতা", address: "উত্তর সাহাপুর, সেনবাগ", phone: "01836188118", group: "Patron" }
+  ]
+};
+
+let stateData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+let activeTab = "Executive";
+let waQueue = [];
+let waQueueIndex = 0;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function showBanner(type, text) {
+  const el = document.getElementById("liveFeedbackBanner");
+  if (!el) return;
+  el.className = `toast-banner show ${type}`;
+  el.textContent = text;
+}
+
+function updateNetworkPill() {
+  const pill = document.getElementById("netStatusPill");
+  if (!pill) return;
+  if (navigator.onLine) {
+    pill.className = "net-pill";
+    pill.textContent = "● অনলাইন";
+  } else {
+    pill.className = "net-pill offline";
+    pill.textContent = "● অফলাইন (লোকাল/কিউ সক্রিয়)";
+  }
+}
+
+function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function writeJson(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (_) {}
+}
+
+function toWaNumber(phone) {
+  const digits = String(phone || "").replace(/[^0-9]/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("880")) return digits;
+  if (digits.startsWith("01")) return "880" + digits;
+  return digits;
+}
+
+function normalizeGroup(raw) {
+  const g = String(raw || "").toLowerCase();
+  if (g.includes("advisory") || g.includes("উপদেষ্টা") || g.includes("২১") || g.includes("21")) return "Advisory";
+  if (g.includes("patron") || g.includes("পৃষ্ঠপোষক") || g.includes("১১") || g.includes("11")) return "Patron";
+  return "Executive";
+}
+
+function ingestMembers(payload) {
+  const next = { Executive: [], Advisory: [], Patron: [] };
+  const addItem = (item, hint) => {
+    if (!item || typeof item !== "object") return;
+    const name = String(item.name || item.Name || item.সদস্যের_নাম || item["সদস্যের নাম"] || item.নাম || "").trim();
+    if (!name) return;
+    const role = String(item.role || item.designation || item.Designation || item.পদবি || item["পদবি / দায়িত্ব"] || "সদস্য").trim();
+    const address = String(item.address || item.Address || item.ঠিকানা || "সেনবাগ, নোয়াখালী").trim();
+    const phone = String(item.phone || item.Phone || item.mobile || item["মোবাইল নম্বর"] || item.ফোন || "").trim();
+    const grp = normalizeGroup(item.group || item.মন্ডলী || hint);
+    const serial = String(item.serial || item.Serial || item.ক্রমিক || "").trim() || String(next[grp].length + 1);
+    next[grp].push({ serial, name, role, address, phone, group: grp });
+  };
+
+  if (Array.isArray(payload)) {
+    payload.forEach((x) => addItem(x, "Executive"));
+  } else if (payload && typeof payload === "object") {
+    const root = payload.data && typeof payload.data === "object" && !Array.isArray(payload.data) ? payload.data : payload;
+    (root.Executive || root.executive || []).forEach((x) => addItem(x, "Executive"));
+    (root.Advisory || root.advisory || []).forEach((x) => addItem(x, "Advisory"));
+    (root.Patron || root.patron || []).forEach((x) => addItem(x, "Patron"));
+    const flat = payload.members || payload.committee || root.members || root.rows || (Array.isArray(payload.data) ? payload.data : []);
+    if (Array.isArray(flat)) flat.forEach((x) => addItem(x, "Executive"));
+  }
+
+  let count = 0;
+  ["Executive", "Advisory", "Patron"].forEach((k) => {
+    if (next[k].length > 0) {
+      stateData[k] = next[k];
+      count += next[k].length;
+    }
+  });
+  return count;
+}
+
+function parseCsv(csvText) {
+  const lines = csvText.split(/\r?\n/).filter((l) => l.trim());
+  if (lines.length < 2) return [];
+  const splitRow = (line) => {
+    const out = [];
+    let cur = "";
+    let q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (q && ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') { q = !q; }
+      else if (ch === "," && !q) { out.push(cur.trim()); cur = ""; }
+      else { cur += ch; }
+    }
+    out.push(cur.trim());
+    return out;
+  };
+  const headers = splitRow(lines[0]);
+  return lines.slice(1).map((line) => {
+    const vals = splitRow(line);
+    const obj = {};
+    headers.forEach((h, i) => { if (h) obj[h] = vals[i] || ""; });
+    return obj;
+  });
+}
+
+function getMembersForGroup(grp) {
+  if (grp === "ALL") {
+    return [...stateData.Executive, ...stateData.Advisory, ...stateData.Patron];
+  }
+  return stateData[grp] || [];
+}
+
+function exportMembersToCsv(grp, fileLabel) {
+  const rows = getMembersForGroup(grp);
+  if (!rows.length) {
+    showBanner("warn", "⚠️ এক্সপোর্ট করার মতো কোনো সদস্য পাওয়া যায়নি।");
+    return;
+  }
+  const csvCell = (val) => {
+    const s = String(val ?? "");
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const header = ["Serial", "Group", "Name", "Designation", "Address", "Phone"];
+  const lines = [header.map(csvCell).join(",")];
+  rows.forEach((m, idx) => {
+    lines.push([
+      m.serial || (idx + 1),
+      m.group || grp,
+      m.name || "",
+      m.role || "",
+      m.address || "",
+      m.phone || ""
+    ].map(csvCell).join(","));
+  });
+
+  // UTF-8 BOM যুক্ত করা হয়েছে যাতে Excel-এ বাংলা ঠিকঠাক দেখায়
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const datePart = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `jagannath-sebangan-${fileLabel}-${datePart}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  addReminderLog({
+    title: `📥 CSV/Excel এক্সপোর্ট (${fileLabel})`,
+    message: `${rows.length} জন সদস্যের তালিকা ডাউনলোড করা হয়েছে।`,
+    status: "সম্পন্ন"
+  });
+  showBanner("ok", `📥 ${rows.length} জন সদস্যের তালিকা CSV/Excel ফাইলে ডাউনলোড হয়েছে!`);
+}
+
+function updateGroupCounts() {
+  const eEl = document.getElementById("countExecutive");
+  const aEl = document.getElementById("countAdvisory");
+  const pEl = document.getElementById("countPatron");
+  if (eEl) eEl.textContent = `মোট সদস্য: ${stateData.Executive.length} জন (লক্ষ্য: ৭১)`;
+  if (aEl) aEl.textContent = `মোট সদস্য: ${stateData.Advisory.length} জন (লক্ষ্য: ২১)`;
+  if (pEl) pEl.textContent = `মোট সদস্য: ${stateData.Patron.length} জন (লক্ষ্য: ১১)`;
+}
+
+function renderTable() {
+  updateGroupCounts();
+  const tbody = document.getElementById("memberTableBody");
+  const heading = document.getElementById("listHeading");
+  const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+  const labelMap = {
+    Executive: "📋 পরিচালনা পর্ষদ (৭১) — সদস্য তালিকা",
+    Advisory: "🙏 উপদেষ্টা মন্ডলী (২১) — সদস্য তালিকা",
+    Patron: "🌸 পৃষ্ঠপোষক মন্ডলী (১১) — সদস্য তালিকা",
+    ALL: "👥 সকল মন্ডলী একসাথে (পরিচালনা + উপদেষ্টা + পৃষ্ঠপোষক)"
+  };
+  if (heading) heading.textContent = labelMap[activeTab] || labelMap.Executive;
+
+  const list = getMembersForGroup(activeTab).filter((m) =>
+    !q || [m.serial, m.name, m.role, m.address, m.phone].some((v) => String(v || "").toLowerCase().includes(q))
+  );
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:16px;">কোনো সদস্য পাওয়া যায়নি</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map((m, idx) => {
+    const telHref = `tel:${String(m.phone || "").replace(/[^+0-9]/g, "")}`;
+    const waNum = toWaNumber(m.phone);
+    const waHref = waNum ? `https://wa.me/${waNum}` : "#";
+    return `
+      <tr>
+        <td><strong>${esc(m.serial || (idx + 1))}</strong></td>
+        <td><strong>${esc(m.name)}</strong></td>
+        <td>${esc(m.role)}</td>
+        <td>${esc(m.address)}</td>
+        <td style="text-align:center;">
+          <span class="phone-txt">${esc(m.phone || "নম্বর নেই")}</span>
+          ${m.phone ? `<a href="${esc(telHref)}" class="btn btn-call" style="padding:4px 8px; font-size:0.76rem;">📞 কল</a>` : ""}
+          ${waNum ? `<a href="${esc(waHref)}" target="_blank" rel="noopener" class="btn btn-wa" style="padding:4px 8px; font-size:0.76rem;">💬 WhatsApp</a>` : ""}
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function addReminderLog(entry) {
+  const logs = readJson(LOGS_KEY, []);
+  logs.unshift({
+    id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    time: new Date().toLocaleString("bn-BD"),
+    ...entry
+  });
+  writeJson(LOGS_KEY, logs.slice(0, 60));
+  renderLogs();
+}
+
+function renderLogs() {
+  const outbox = readJson(OUTBOX_KEY, []);
+  const outCnt = document.getElementById("offlineOutboxCount");
+  if (outCnt) outCnt.textContent = String(outbox.length);
+
+  const box = document.getElementById("reminderLogsList");
+  if (!box) return;
+  const logs = readJson(LOGS_KEY, []);
+  if (!logs.length) {
+    box.innerHTML = `<div class="log-item">এখনও কোনো রিমাইন্ডার বা বার্তা লগ নেই।</div>`;
+    return;
+  }
+  box.innerHTML = logs.map((l) => `
+    <div class="log-item">
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <strong>${esc(l.title || "রিমাইন্ডার")}</strong>
+        <span style="color:#6b5349; font-size:0.78rem;">${esc(l.time)} • ${esc(l.status || "")}</span>
+      </div>
+      <div style="margin-top:4px; white-space:pre-wrap;">${esc(l.message || "")}</div>
+    </div>
+  `).join("");
+}
+
+function enqueueOfflineReminder(grp, msg, channel) {
+  const outbox = readJson(OUTBOX_KEY, []);
+  outbox.push({
+    id: "rem_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+    group: grp,
+    message: msg,
+    channel,
+    createdAt: new Date().toISOString()
+  });
+  writeJson(OUTBOX_KEY, outbox);
+  renderLogs();
+}
+
+function getSettings() {
+  return readJson(SETTINGS_KEY, {});
+}
+
+function saveSettings() {
+  const cfg = {
+    scriptUrl: (document.getElementById("sheetScriptUrl")?.value || "").trim(),
+    csvUrl: (document.getElementById("sheetCsvUrl")?.value || "").trim(),
+    tgToken: (document.getElementById("tgBotToken")?.value || "").trim(),
+    tgChatId: (document.getElementById("tgChatId")?.value || "").trim()
+  };
+  writeJson(SETTINGS_KEY, cfg);
+  showBanner("ok", "✅ সেটিংস লোকাল স্টোরেজে সংরক্ষিত হয়েছে!");
+  syncFromSheet(false);
+}
+
+async function syncFromSheet(showAlert = false) {
+  updateNetworkPill();
+  const statusEl = document.getElementById("syncStatus");
+
+  const cached = readJson(STORAGE_KEY, null);
+  if (cached) {
+    ingestMembers(cached);
+    renderTable();
+  }
+
+  if (!navigator.onLine) {
+    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড: লোকাল স্টোরেজের সদস্য তালিকা সক্রিয় রয়েছে";
+    if (showAlert) showBanner("warn", "📦 আপনি বর্তমানে অফলাইনে আছেন; লোকাল স্টোরেজের ডাটা দেখানো হচ্ছে।");
+    return;
+  }
+
+  const cfg = getSettings();
+  const scriptUrl = cfg.scriptUrl || document.getElementById("sheetScriptUrl")?.value.trim();
+  const csvUrl = cfg.csvUrl || document.getElementById("sheetCsvUrl")?.value.trim();
+
+  let loaded = 0;
+  const targets = [];
+  if (scriptUrl) {
+    targets.push(`${scriptUrl}?action=get_committee&_t=${Date.now()}`);
+    targets.push(`${scriptUrl}?_t=${Date.now()}`);
+  }
+  if (csvUrl) targets.push(csvUrl);
+
+  for (const url of targets) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const txt = await res.text();
+      if (!txt || txt.trim().startsWith("<")) continue;
+      try {
+        loaded = ingestMembers(JSON.parse(txt));
+      } catch (_) {
+        loaded = ingestMembers(parseCsv(txt));
+      }
+      if (loaded > 0) break;
+    } catch (_) {}
+  }
+
+  if (loaded > 0) {
+    writeJson(STORAGE_KEY, stateData);
+    renderTable();
+    if (statusEl) statusEl.textContent = `✓ গুগল শিট থেকে ${loaded} জন সদস্যের তথ্য সিংক হয়েছে (${new Date().toLocaleTimeString("bn-BD")})`;
+    if (showAlert) showBanner("ok", `✓ গুগল শিট থেকে ${loaded} জন সদস্যের তথ্য আপডেট হয়েছে!`);
+  } else {
+    renderTable();
+    if (statusEl) statusEl.textContent = "✓ লোকাল/শিট সিংক প্রস্তুত (গুগল শিটে লিখলে সিংক হবে)";
+    if (showAlert) showBanner("warn", "বর্তমানে সংরক্ষিত তালিকা সক্রিয় রয়েছে; শিটে নতুন রো থাকলে সিংক হবে।");
+  }
+}
+
+function buildWaQueue(silent = false) {
+  const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
+  const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
+  if (!msg) {
+    showBanner("warn", "⚠️ অনুগ্রহ করে আগে ম্যাসেজ বা রিমাইন্ডার বার্তা লিখুন!");
+    return 0;
+  }
+  const members = getMembersForGroup(grp)
+    .map((m) => ({ ...m, waNum: toWaNumber(m.phone) }))
+    .filter((m) => Boolean(m.waNum));
+
+  if (!members.length) {
+    showBanner("warn", "⚠️ নির্বাচিত দলে কোনো বৈধ WhatsApp নম্বর পাওয়া যায়নি।");
+    return 0;
+  }
+
+  waQueue = members.map((m) => ({
+    name: m.name,
+    phone: m.phone,
+    url: `https://wa.me/${m.waNum}?text=${encodeURIComponent(`প্রিয় ${m.name},\n${msg}`)}`
+  }));
+  waQueueIndex = 0;
+
+  const box = document.getElementById("waQueueContainer");
+  const title = document.getElementById("waQueueTitle");
+  const listEl = document.getElementById("waQueueList");
+  box.style.display = "block";
+  title.textContent = `📲 WhatsApp রিমাইন্ডার কিউ প্রস্তুত (${waQueue.length} জন সদস্য)`;
+
+  listEl.innerHTML = waQueue.map((item, i) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:7px 10px; border-radius:8px; border:1px solid #f3d08a; font-size:0.84rem;">
+      <span><strong>${i + 1}. ${esc(item.name)}</strong> (${esc(item.phone)})</span>
+      <a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn btn-wa" style="padding:4px 9px; font-size:0.76rem;" onclick="markWaSent(${i})">WhatsApp খুলুন</a>
+    </div>
+  `).join("");
+
+  if (!silent) {
+    addReminderLog({
+      title: `📲 WhatsApp কিউ প্রস্তুত (${grp})`,
+      message: msg,
+      status: `${waQueue.length} জন সদস্য প্রস্তুত`
+    });
+    showBanner("ok", `📲 ${waQueue.length} জন সদস্যের জন্য WhatsApp রিমাইন্ডার কিউ প্রস্তুত হয়েছে!`);
+  }
+  return waQueue.length;
+}
+
+function markWaSent(i) {
+  const item = waQueue[i];
+  if (item) {
+    addReminderLog({
+      title: `✓ WhatsApp খোলা হয়েছে: ${item.name}`,
+      message: item.phone,
+      status: "WhatsApp প্রেরিত/খোলা"
+    });
+  }
+}
+
+function openNextWaInQueue() {
+  if (!waQueue.length) {
+    const cnt = buildWaQueue(true);
+    if (!cnt) return;
+  }
+  const idx = waQueueIndex % waQueue.length;
+  const item = waQueue[idx];
+  waQueueIndex++;
+  markWaSent(idx);
+  window.open(item.url, "_blank", "noopener");
+}
+
+async function sendToTelegramBot(silent = false) {
+  const cfg = getSettings();
+  const token = (document.getElementById("tgBotToken")?.value || cfg.tgToken || "").trim();
+  const chatId = (document.getElementById("tgChatId")?.value || cfg.tgChatId || "").trim();
+  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || "").trim();
+  const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
+  const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
+
+  if (!msg) {
+    showBanner("warn", "⚠️ অনুগ্রহ করে টেলিগ্রামে পাঠানোর বার্তা লিখুন!");
+    return false;
+  }
+
+  const textToSend = `🛕 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন কমিটি বিজ্ঞপ্তি*\n*গ্রুপ:* ${grp}\n\n${msg}`;
+
+  if (!navigator.onLine) {
+    enqueueOfflineReminder(grp, msg, "telegram");
+    if (!silent) {
+      addReminderLog({
+        title: `📦 অফলাইন কিউতে যুক্ত (${grp})`,
+        message: msg,
+        status: "অফলাইন আউটবক্স"
+      });
+      showBanner("warn", "📦 অফলাইনে আছেন; বার্তাটি অফলাইন আউটবক্সে সংরক্ষিত হয়েছে এবং অনলাইন হলেই পাঠানো যাবে।");
+    }
+    return false;
+  }
+
+  if (token && chatId) {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: textToSend,
+          parse_mode: "Markdown"
+        })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        addReminderLog({
+          title: `✈️ টেলিগ্রামে পাঠানো হয়েছে (${grp})`,
+          message: msg,
+          status: "সফল"
+        });
+        if (!silent) showBanner("ok", "✅ টেলিগ্রাম বটের মাধ্যমে সকলের উদ্দেশ্যে বার্তা পাঠানো হয়েছে!");
+        return true;
+      }
+    } catch (_) {}
+  }
+
+  if (scriptUrl) {
+    try {
+      const u = `${scriptUrl}?action=send_telegram&chat_id=${encodeURIComponent(chatId)}&message=${encodeURIComponent(textToSend)}`;
+      const res = await fetch(u, { cache: "no-store" });
+      const data = await res.json();
+      if (data && data.ok) {
+        addReminderLog({
+          title: `✈️ টেলিগ্রামে পাঠানো হয়েছে (${grp})`,
+          message: msg,
+          status: "সফল (Apps Script)"
+        });
+        if (!silent) showBanner("ok", "✅ টেলিগ্রাম বটের মাধ্যমে বার্তা পাঠানো হয়েছে!");
+        return true;
+      }
+    } catch (_) {}
+  }
+
+  enqueueOfflineReminder(grp, msg, "telegram");
+  addReminderLog({
+    title: `📦 আউটবক্সে সংরক্ষিত (${grp})`,
+    message: msg,
+    status: "পরে সিঙ্ক হবে"
+  });
+  if (!silent) {
+    showBanner("warn", "⚠️ টেলিগ্রাম Token/Chat ID সেট না থাকায় বার্তাটি আউটবক্সে রাখা হয়েছে এবং WhatsApp কিউ প্রস্তুত করা হয়েছে।");
+  }
+  return false;
+}
+
+async function oneClickSendAll() {
+  const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
+  if (!msg) {
+    showBanner("warn", "⚠️ এক ক্লিকে পাঠাতে আগে ম্যাসেজ বা রিমাইন্ডার বার্তা লিখুন!");
+    return;
+  }
+  const waCount = buildWaQueue(true);
+  const tgOk = await sendToTelegramBot(true);
+
+  if (tgOk && waCount > 0) {
+    showBanner("ok", `⚡ এক ক্লিকে টেলিগ্রামে বার্তা পাঠানো হয়েছে এবং ${waCount} জন সদস্যের WhatsApp রিমাইন্ডার কিউ প্রস্তুত হয়েছে!`);
+  } else if (waCount > 0) {
+    showBanner("ok", `⚡ ${waCount} জন সদস্যের WhatsApp রিমাইন্ডার কিউ প্রস্তুত হয়েছে; নিচের বাটন থেকে একের পর এক পাঠাতে পারবেন।`);
+  }
+}
+
+async function flushOfflineOutbox() {
+  updateNetworkPill();
+  const outbox = readJson(OUTBOX_KEY, []);
+  if (!outbox.length) {
+    showBanner("ok", "✓ অফলাইন আউটবক্সে কোনো পেন্ডিং বার্তা নেই।");
+    return;
+  }
+  if (!navigator.onLine) {
+    showBanner("warn", `📦 বর্তমানে অফলাইনে আছেন; আউটবক্সে ${outbox.length}টি বার্তা নিরাপদ আছে।`);
+    return;
+  }
+
+  const remaining = [];
+  let sentCount = 0;
+  for (const item of outbox) {
+    document.getElementById("broadcastMessageInput").value = item.message;
+    document.getElementById("targetGroupSelect").value = item.group || "ALL";
+    const ok = await sendToTelegramBot(true);
+    if (ok) sentCount++;
+    else remaining.push(item);
+  }
+  writeJson(OUTBOX_KEY, remaining);
+  renderLogs();
+  showBanner("ok", `🔄 অফলাইন আউটবক্স সিংক সম্পন্ন: ${sentCount}টি বার্তা পাঠানো হয়েছে, বাকি ${remaining.length}টি।`);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateNetworkPill();
+  const cfg = getSettings();
+  if (cfg.scriptUrl) document.getElementById("sheetScriptUrl").value = cfg.scriptUrl;
+  if (cfg.csvUrl) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
+  if (cfg.tgToken) document.getElementById("tgBotToken").value = cfg.tgToken;
+  if (cfg.tgChatId) document.getElementById("tgChatId").value = cfg.tgChatId;
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderTable();
+    });
+  });
+
+  document.getElementById("exportCurrentCsvBtn")?.addEventListener("click", () => {
+    exportMembersToCsv(activeTab, activeTab.toLowerCase());
+  });
+  document.getElementById("exportAllCsvBtn")?.addEventListener("click", () => {
+    exportMembersToCsv("ALL", "all-committee");
+  });
+
+  document.getElementById("searchInput")?.addEventListener("input", renderTable);
+  document.getElementById("saveSettingsBtn")?.addEventListener("click", saveSettings);
+  document.getElementById("refreshAllBtn")?.addEventListener("click", () => {
+    syncFromSheet(true);
+    flushOfflineOutbox();
+  });
+
+  document.getElementById("loadSampleRowsBtn")?.addEventListener("click", () => {
+    stateData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+    writeJson(STORAGE_KEY, stateData);
+    renderTable();
+    showBanner("ok", "✓ নমুনা সদস্য তালিকা লোড ও সংরক্ষণ করা হয়েছে।");
+  });
+
+  document.getElementById("reminderPreset")?.addEventListener("change", (e) => {
+    if (e.target.value) {
+      document.getElementById("broadcastMessageInput").value = e.target.value;
+    }
+  });
+
+  document.getElementById("oneClickSendAllBtn")?.addEventListener("click", oneClickSendAll);
+  document.getElementById("buildWaQueueBtn")?.addEventListener("click", () => buildWaQueue(false));
+  document.getElementById("openNextWaBtn")?.addEventListener("click", openNextWaInQueue);
+  document.getElementById("sendTelegramBtn")?.addEventListener("click", () => sendToTelegramBot(false));
+  document.getElementById("flushOfflineQueueBtn")?.addEventListener("click", flushOfflineOutbox);
+
+  document.getElementById("copyAllPhonesBtn")?.addEventListener("click", async () => {
+    const phones = waQueue.map((x) => `${x.name}: ${x.phone}`).join("\n");
+    if (!phones) return;
+    try {
+      await navigator.clipboard.writeText(phones);
+      showBanner("ok", "📋 কিউতে থাকা সব সদস্যের নাম ও নম্বর কপি হয়েছে!");
+    } catch (_) {}
+  });
+
+  document.getElementById("copyBroadcastBtn")?.addEventListener("click", async () => {
+    const val = (document.getElementById("broadcastMessageInput")?.value || "").trim();
+    if (!val) return showBanner("warn", "⚠️ আগে বার্তা লিখুন!");
+    try {
+      await navigator.clipboard.writeText(val);
+      showBanner("ok", "📋 বার্তা কপি হয়েছে!");
+    } catch (_) {}
+  });
+
+  document.getElementById("clearLogsBtn")?.addEventListener("click", () => {
+    writeJson(LOGS_KEY, []);
+    renderLogs();
+  });
+
+  window.addEventListener("online", () => {
+    updateNetworkPill();
+    syncFromSheet(false);
+    flushOfflineOutbox();
+  });
+  window.addEventListener("offline", updateNetworkPill);
+
+  renderTable();
+  renderLogs();
+  syncFromSheet(false);
+});
+</script>
+</body>
+</html>
