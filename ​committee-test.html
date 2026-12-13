@@ -445,6 +445,7 @@ tr:nth-child(even) { background: #fffcf5; }
 </main>
 
 <script>
+const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkXX_VvtzYAu7O8oIiXS1PlmT0i3Qrbg_iKn3Qj6-6XGWfZSP43snIDH07HPXFM1o/exec";
 const STORAGE_KEY = "sebangan_committee_test_v1";
 const SETTINGS_KEY = "sebangan_committee_test_settings_v1";
 const OUTBOX_KEY = "sebangan_reminder_outbox_v1";
@@ -635,7 +636,6 @@ function exportMembersToCsv(grp, fileLabel) {
     ].map(csvCell).join(","));
   });
 
-  // UTF-8 BOM যুক্ত করা হয়েছে যাতে Excel-এ বাংলা ঠিকঠাক দেখায়
   const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -755,12 +755,18 @@ function enqueueOfflineReminder(grp, msg, channel) {
 }
 
 function getSettings() {
-  return readJson(SETTINGS_KEY, {});
+  const saved = readJson(SETTINGS_KEY, {});
+  return {
+    scriptUrl: saved.scriptUrl || DEFAULT_SCRIPT_URL,
+    csvUrl: saved.csvUrl || "",
+    tgToken: saved.tgToken || "",
+    tgChatId: saved.tgChatId || ""
+  };
 }
 
 function saveSettings() {
   const cfg = {
-    scriptUrl: (document.getElementById("sheetScriptUrl")?.value || "").trim(),
+    scriptUrl: (document.getElementById("sheetScriptUrl")?.value || DEFAULT_SCRIPT_URL).trim(),
     csvUrl: (document.getElementById("sheetCsvUrl")?.value || "").trim(),
     tgToken: (document.getElementById("tgBotToken")?.value || "").trim(),
     tgChatId: (document.getElementById("tgChatId")?.value || "").trim()
@@ -787,8 +793,8 @@ async function syncFromSheet(showAlert = false) {
   }
 
   const cfg = getSettings();
-  const scriptUrl = cfg.scriptUrl || document.getElementById("sheetScriptUrl")?.value.trim();
-  const csvUrl = cfg.csvUrl || document.getElementById("sheetCsvUrl")?.value.trim();
+  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
+  const csvUrl = (document.getElementById("sheetCsvUrl")?.value || cfg.csvUrl || "").trim();
 
   let loaded = 0;
   const targets = [];
@@ -899,7 +905,7 @@ async function sendToTelegramBot(silent = false) {
   const cfg = getSettings();
   const token = (document.getElementById("tgBotToken")?.value || cfg.tgToken || "").trim();
   const chatId = (document.getElementById("tgChatId")?.value || cfg.tgChatId || "").trim();
-  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || "").trim();
+  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
   const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
   const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
 
@@ -1021,7 +1027,7 @@ async function flushOfflineOutbox() {
 document.addEventListener("DOMContentLoaded", () => {
   updateNetworkPill();
   const cfg = getSettings();
-  if (cfg.scriptUrl) document.getElementById("sheetScriptUrl").value = cfg.scriptUrl;
+  document.getElementById("sheetScriptUrl").value = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
   if (cfg.csvUrl) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
   if (cfg.tgToken) document.getElementById("tgBotToken").value = cfg.tgToken;
   if (cfg.tgChatId) document.getElementById("tgChatId").value = cfg.tgChatId;
