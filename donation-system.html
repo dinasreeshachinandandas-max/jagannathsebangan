@@ -110,6 +110,16 @@
     .kpi { background: #fffaf0; border: 1.5px solid #f3d08a; border-radius: 14px; padding: 12px; }
     .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
     .kpi-val { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+    .monogram-banner {
+      display: flex; align-items: center; gap: 12px;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid var(--gold); border-radius: 12px;
+      padding: 10px 12px; margin-top: 10px;
+    }
+    .monogram-banner img {
+      width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--primary);
+      object-fit: cover; background: #fff; flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -138,23 +148,36 @@
   <!-- প্রেরণা ও রিমাইন্ডার সিস্টেম: অডিও, ভিডিও (ধাপে ধাপে ভিজ্যুয়াল/ভিডিও প্লেয়ার) ও টেক্সট -->
   <section class="card">
     <div class="card-title">🌸 বৈষ্ণবীয় সেবা প্রেরণা ও মাসিক নির্ধারিত অনুদান রিমাইন্ডার (অডিও • ভিডিও • টেক্সট)</div>
-    <div class="card-sub">প্রকল্প ভিত্তিক অনুদানে উৎসাহ এবং প্রতি মাসে নির্ধারিত তারিখে নির্ধারিত হারে সেবার রিমাইন্ডার</div>
+    <div class="card-sub">প্রকল্প ভিত্তিক অনুদানে উৎসাহ এবং প্রতি মাসে নির্ধারিত তারিখে ভক্তি ও সামর্থ্য অনুযায়ী নির্ধারিত হারে সেবার রিমাইন্ডার</div>
 
     <div class="grid-2">
       <div>
         <div class="channel-box">
-          <div class="channel-title">⏰ মাসিক রিমাইন্ডার সেটিংস (অফলাইনেও কাজ করে)</div>
+          <div class="channel-title">⏰ মাসিক রিমাইন্ডার ও ভক্তি-সামর্থ্য অনুযায়ী হার নির্বাচন (অফলাইনেও কাজ করে)</div>
           <div class="form-row cols-2">
             <div>
               <label for="remDayInput">প্রতি মাসের নির্ধারিত তারিখ (১–২৮)</label>
               <input type="number" id="remDayInput" min="1" max="28" value="5" />
             </div>
             <div>
-              <label for="remAmountInput">নির্ধারিত মাসিক হার (৳ BDT)</label>
-              <input type="number" id="remAmountInput" min="10" value="500" />
+              <label for="remAmountTierSelect">ভক্তি ও সামর্থ্য অনুযায়ী মাসিক হার সিলেক্ট করুন</label>
+              <select id="remAmountTierSelect">
+                <option value="101">৳১০১ — নিত্য পুষ্প ও তুলসী সেবা</option>
+                <option value="201">৳২০১ — প্রদীপ ও আরতি সেবা</option>
+                <option value="301">৳৩০১ — বাল্য ও রাজভোগ সেবা</option>
+                <option value="501" selected>৳৫০১ — নিয়মিত মাসিক ভক্ত সেবা</option>
+                <option value="1001">৳১,০০১ — বিশেষ অন্নদান ও উৎসব সেবা</option>
+                <option value="2501">৳২,৫০১ — মন্দির উন্নয়ন ও সেবাকুঞ্জ পৃষ্ঠপোষক</option>
+                <option value="5001">৳৫,০০১ — মহোৎসব ও দরিদ্র সেবা দাতা</option>
+                <option value="custom">নিজস্ব সামর্থ্য অনুযায়ী পরিমাণ লিখুন</option>
+              </select>
             </div>
           </div>
           <div class="form-row cols-2">
+            <div>
+              <label for="remAmountInput">নির্ধারিত মাসিক হার (৳ BDT)</label>
+              <input type="number" id="remAmountInput" min="10" value="501" />
+            </div>
             <div>
               <label for="remProjectSelect">নির্ধারিত সেবা প্রকল্প</label>
               <select id="remProjectSelect">
@@ -170,9 +193,14 @@
                 <option value="বৃত্তি প্রদান">বৃত্তি প্রদান</option>
               </select>
             </div>
+          </div>
+          <div class="form-row cols-2">
             <div>
               <label for="remDonorNameInput">ভক্তের নাম (রিমাইন্ডারের জন্য)</label>
               <input type="text" id="remDonorNameInput" value="ভক্তবৃন্দ" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" id="applyTierToFormBtn" class="btn btn-amber" style="width:100%; justify-content:center;">⬇️ এই হার ডোনেশন ফর্মে বসান</button>
             </div>
           </div>
           <div class="btn-group">
@@ -262,7 +290,7 @@
     <!-- অনলাইন ডোনেশন ফর্ম -->
     <div class="card">
       <div class="card-title">📝 অনলাইন ডোনেশন ফর্ম</div>
-      <div class="card-sub">সাবমিট করলে অফলাইন লেজারে সংরক্ষিত হবে, Apps Script শীটে যাবে এবং Telegram/WhatsApp বার্তা প্রস্তুত হবে</div>
+      <div class="card-sub">সাবমিট করলে অফলাইন লেজারে সংরক্ষিত হবে, Apps Script শীটে যাবে এবং Telegram ও ভক্তের WhatsApp-এ ডিজিটাল মনোগ্রামযুক্ত মঙ্গল কামনা বার্তা যাবে</div>
 
       <form id="onlineDonationForm">
         <div class="form-row cols-2">
@@ -300,9 +328,24 @@
 
         <div class="form-row cols-2">
           <div>
-            <label for="donorAmount">দানের পরিমাণ (৳ BDT) *</label>
-            <input type="number" id="donorAmount" name="দানের পরিমাণ" min="1" required placeholder="যেমন: 500" />
+            <label for="donorTierQuickSelect">ভক্তি ও সামর্থ্য অনুযায়ী অনুদান হার</label>
+            <select id="donorTierQuickSelect">
+              <option value="">-- সামর্থ্য অনুযায়ী নির্বাচন করুন (ঐচ্ছিক) --</option>
+              <option value="101">৳১০১ (নিত্য সেবা)</option>
+              <option value="201">৳২০১ (আরতি ও ভোগ সেবা)</option>
+              <option value="501">৳৫০১ (মাসিক ভক্ত সেবা)</option>
+              <option value="1001">৳১,০০১ (অন্নদান ও উৎসব সেবা)</option>
+              <option value="2501">৳২,৫০১ (মন্দির উন্নয়ন সেবা)</option>
+              <option value="5001">৳৫,০০১ (বিশেষ মহোৎসব পৃষ্ঠপোষক)</option>
+            </select>
           </div>
+          <div>
+            <label for="donorAmount">দানের পরিমাণ (৳ BDT) *</label>
+            <input type="number" id="donorAmount" name="দানের পরিমাণ" min="1" required placeholder="যেমন: 501" />
+          </div>
+        </div>
+
+        <div class="form-row cols-2">
           <div>
             <label for="donorMethod">টাকা পাঠানোর মাধ্যম *</label>
             <select id="donorMethod" name="টাকা পাঠানোর মাধ্যম" required>
@@ -313,40 +356,52 @@
               <option value="Agrani Bank (0200016213678)">Agrani Bank (0200016213678)</option>
             </select>
           </div>
-        </div>
-
-        <div class="form-row cols-2">
           <div>
             <label for="donorTrxId">ট্রানজেকশন আইডি (TrxID) *</label>
             <input type="text" id="donorTrxId" name="ট্রানজেকশন আইডি" required placeholder="যেমন: TXN987654" />
           </div>
+        </div>
+
+        <div class="form-row cols-2">
           <div>
             <label for="adminWhatsappTarget">আপনার হোয়াটসঅ্যাপ নম্বর (অ্যাডমিন নোটিফিকেশনের জন্য)</label>
             <input type="tel" id="adminWhatsappTarget" value="01711369035" />
           </div>
+          <div style="display:flex; align-items:center; gap:8px; padding-top:22px;">
+            <input type="checkbox" id="autoOpenDonorWaChk" checked style="width:18px; height:18px;" />
+            <label for="autoOpenDonorWaChk" style="margin:0; cursor:pointer;">সাবমিটের সাথে সাথে ভক্তের WhatsApp বার্তা খুলুন</label>
+          </div>
         </div>
 
         <div class="form-row">
-          <label for="donorNote">ঠিকানা / বিশেষ প্রার্থনা বা মন্তব্য</label>
+          <label for="donorNote">ঠিকানা / পরিবার-পরিজনের নাম ও বিশেষ প্রার্থনা</label>
           <textarea id="donorNote" name="মন্তব্য" rows="2" placeholder="গ্রাম/থানা/জেলা বা পরিবার ও মঙ্গল কামনা নোট"></textarea>
         </div>
 
         <button type="submit" id="submitDonationFormBtn" class="btn btn-primary">
-          🙏 অনুদান সাবমিট করুন ও কনফার্মেশন বার্তা তৈরি করুন
+          🙏 অনুদান সাবমিট করুন ও ডিজিটাল বৈষ্ণবীয় মঙ্গল বার্তা পাঠান
         </button>
       </form>
 
       <div id="donationResultPanel" style="display:none; margin-top:14px;">
         <div id="submitSyncFeedback" class="sync-status-note"></div>
 
-        <div style="font-weight:800; color:var(--primary-dark); margin-top:10px;">✅ প্রেরকের হোয়াটসঅ্যাপে পাঠানোর বৈষ্ণবীয় কনফার্মেশন বার্তা:</div>
+        <div class="monogram-banner">
+          <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন মনোগ্রাম" />
+          <div>
+            <div style="font-weight:800; color:var(--primary-dark); font-size:0.95rem;">🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — ডিজিটাল বৈষ্ণবীয় আশীর্বাদ ও মঙ্গল বার্তা</div>
+            <div style="font-size:0.8rem; color:var(--muted);">মনোগ্রাম, সিম্বল ও ইমোজি যুক্ত পূর্ণাঙ্গ রসিদ ও পরিবার-পরিজনের মঙ্গল কামনা বার্তা</div>
+          </div>
+        </div>
+
+        <div style="font-weight:800; color:var(--primary-dark); margin-top:10px;">✅ প্রেরকের হোয়াটসঅ্যাপ ও টেলিগ্রামে পাঠানোর ডিজিটালাইজড বৈষ্ণবীয় মঙ্গল কামনা বার্তা:</div>
         <div id="donorBlessingBox" class="msg-box"></div>
 
-        <div style="font-weight:800; color:var(--primary-dark); margin-top:10px;">📩 আপনার (অ্যাডমিন) হোয়াটসঅ্যাপে পাঠানোর পূর্ণাঙ্গ বিবরণ:</div>
+        <div style="font-weight:800; color:var(--primary-dark); margin-top:10px;">📩 আপনার (অ্যাডমিন / Telegram Bot) পূর্ণাঙ্গ বিবরণ:</div>
         <div id="adminAlertBox" class="msg-box"></div>
 
         <div class="btn-group">
-          <a id="sendDonorWaLink" href="#" target="_blank" rel="noopener" class="btn btn-green">💬 প্রেরকের WhatsApp-এ পাঠান</a>
+          <a id="sendDonorWaLink" href="#" target="_blank" rel="noopener" class="btn btn-green">💬 ভক্তের WhatsApp-এ পাঠান</a>
           <a id="sendAdminWaLink" href="#" target="_blank" rel="noopener" class="btn btn-blue">📲 আপনার WhatsApp-এ পাঠান</a>
           <button type="button" id="copyBothMsgsBtn" class="btn btn-outline">📋 উভয় বার্তা কপি</button>
         </div>
@@ -437,6 +492,7 @@
   const SCRIPT_WEB_APP_URL =
     "https://script.google.com/macros/s/AKfycby6Eh27wrWH3XDs-W9F8f5eNUN7_979v0ytldWisnWX63qUABs5iWmUq4Nd2CmWQBE/exec";
 
+  const TEMPLE_MONOGRAM_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
   const STORAGE_DONATIONS_KEY = "sebangan_donations_ledger_v2";
   const STORAGE_QUEUE_KEY = "sebangan_donations_pending_queue_v2";
   const STORAGE_REMINDER_KEY = "sebangan_monthly_reminder_cfg_v2";
@@ -470,7 +526,7 @@
     },
     {
       title: "⏰ প্রতি মাসে নির্ধারিত তারিখে নির্ধারিত হারে সেবা",
-      body: "প্রতি মাসের নির্ধারিত তারিখে নির্ধারিত হারে অনুদান প্রদান করলে নিত্য সেবার ধারাবাহিকতা অটুট থাকে।"
+      body: "প্রতি মাসের নির্ধারিত তারিখে ভক্তি ও সামর্থ্য অনুযায়ী নির্ধারিত হারে অনুদান প্রদান করলে নিত্য সেবার ধারাবাহিকতা অটুট থাকে।"
     }
   ];
 
@@ -692,19 +748,37 @@
     }
   };
 
+  // ডিজিটালাইজড মন্দিরের মনোগ্রাম, সিম্বল ও ইমোজি যুক্ত বৈষ্ণবীয় মঙ্গল কামনা বার্তা
   function buildDonorBlessingMessage(rec) {
     return [
-      "🙏জয় শ্রী রাধে রাধে 🙏",
-      `শ্রদ্ধেয় ভক্ত ${rec.name},`,
-      `শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ (উত্তর সাহাপুর, সেনবাগ, নোয়াখালী)-এর "${rec.purpose}" খাতে ৳${rec.amount} (মাধ্যম: ${rec.method}, TrxID: ${rec.trxId}) অনুদান প্রদান করার জন্য আন্তরিক কৃষ্ণপ্রীতি ও কৃতজ্ঞতা জানাই।`,
-      "শ্রী শ্রী রাধাকৃষ্ণ ও শ্রীল হরিদাস ঠাকুরের কৃপায় আপনার এবং আপনার পরিবার-পরিজনের সুখ, শান্তি, সুস্বাস্থ্য, সমৃদ্ধি ও ভক্তিমার্গে সর্বাঙ্গীন মঙ্গল কামনা করি।",
-      "হরে কৃষ্ণ! রাধে রাধে।"
+      "╔══════════════════════════════╗",
+      "🛕✨ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ✨🛕",
+      "🪷 রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ 🪷",
+      "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
+      `🖼️ মন্দির মনোগ্রাম: ${TEMPLE_MONOGRAM_URL}`,
+      "╚══════════════════════════════╝",
+      "",
+      "🕉️🙏 জয় শ্রী রাধে রাধে • হরে কৃষ্ণ 🙏🕉️",
+      `🌸 পরম শ্রদ্ধেয় ভক্ত **${rec.name}**,`,
+      "",
+      `মন্দিরের পবিত্র **"${rec.purpose}"** প্রকল্পে আপনার ভক্তিপূর্ণ অনুদান **৳${toBn(rec.amount)}/-** সাদরে ও কৃতজ্ঞচিত্তে গৃহীত হয়েছে।`,
+      "",
+      "📜 **ডিজিটাল অনুদান রসিদ বিবরণী:**",
+      `🆔 রসিদ নং: ${rec.submissionId}`,
+      `💳 মাধ্যম: ${rec.method}`,
+      `🔢 TrxID: ${rec.trxId}`,
+      `🕒 তারিখ ও সময়: ${rec.dateTime}`,
+      "",
+      "🦚✨ **বৈষ্ণবীয় আশীর্বাদ ও সর্বাঙ্গীন মঙ্গল কামনা:** ✨🦚",
+      "শ্রী শ্রী জগন্নাথদেব, বলদেব, সুভদ্রা মহারানী, শ্রী শ্রী রাধাকৃষ্ণ, গৌর-নিত্যানন্দ মহাপ্রভু এবং শ্রীল হরিদাস ঠাকুরের অশেষ কৃপায় **আপনার এবং আপনার পরিবার-পরিজনের** সুখ, শান্তি, সুস্বাস্থ্য, দীর্ঘায়ু, সমৃদ্ধি ও শুদ্ধ ভক্তিমার্গে নিরন্তর অগ্রগতি ও সর্বাঙ্গীন মঙ্গল কামনা করি। 🌺🙏",
+      "",
+      "🚩 নিতাই গৌর প্রেমানন্দে হরি হরিবোল! 🚩"
     ].join("\n");
   }
 
-  function buildAdminNotificationMessage(rec) {
+  function buildAdminNotificationMessage(rec, donorWaPhone) {
     return [
-      "📥 নতুন অনলাইন অনুদান প্রাপ্তি বিজ্ঞপ্তি (Telegram/WhatsApp Alert)",
+      "🛕📥 নতুন অনলাইন অনুদান প্রাপ্তি বিজ্ঞপ্তি (Telegram + WhatsApp Alert)",
       `🆔 Submission ID: ${rec.submissionId}`,
       `👤 দাতার নাম: ${rec.name}`,
       `📞 ফোন/WhatsApp: ${rec.phone}`,
@@ -714,7 +788,8 @@
       `💳 মাধ্যম: ${rec.method}`,
       `🔢 TrxID: ${rec.trxId}`,
       `🕒 তারিখ ও সময়: ${rec.dateTime}`,
-      rec.note ? `📝 মন্তব্য: ${rec.note}` : ""
+      rec.note ? `📝 মন্তব্য: ${rec.note}` : "",
+      `📲 ভক্তের WhatsApp-এ সরাসরি মঙ্গল বার্তা পাঠান: https://wa.me/${donorWaPhone}`
     ].filter(Boolean).join("\n");
   }
 
@@ -798,14 +873,14 @@
   function renderInspirationAndReminderText() {
     const cfg = {
       day: Number(document.getElementById("remDayInput")?.value || 5),
-      amount: Number(document.getElementById("remAmountInput")?.value || 500),
+      amount: Number(document.getElementById("remAmountInput")?.value || 501),
       project: document.getElementById("remProjectSelect")?.value || "নিত্য সেবা",
       donorName: document.getElementById("remDonorNameInput")?.value || "ভক্তবৃন্দ"
     };
     const msg = [
-      `🙏জয় শ্রী রাধে রাধে 🙏`,
-      `${cfg.donorName}, "${cfg.project}" প্রকল্পে প্রতি মাসের ${toBn(cfg.day)} তারিখের মধ্যে নির্ধারিত ৳${toBn(cfg.amount)} হারে অনুদান প্রদানের জন্য বিনীত সেবা-রিমাইন্ডার।`,
-      `শাস্ত্রমতে নিত্য সেবা, অন্নদান, বস্ত্রদান, চিকিৎসা সেবা ও বৃত্তি প্রদান পরম কল্যাণকর। আপনার নিয়মিত অংশগ্রহণে মন্দির ও আর্তমানবতার সেবা আরও সমৃদ্ধ হোক। হরে কৃষ্ণ!`
+      `🛕🙏 জয় শ্রী রাধে রাধে 🙏🛕`,
+      `${cfg.donorName}, "${cfg.project}" প্রকল্পে প্রতি মাসের ${toBn(cfg.day)} তারিখের মধ্যে ভক্তি ও সামর্থ্য অনুযায়ী নির্ধারিত ৳${toBn(cfg.amount)} হারে অনুদান প্রদানের জন্য বিনীত সেবা-রিমাইন্ডার।`,
+      `শাস্ত্রমতে নিত্য সেবা, অন্নদান, বস্ত্রদান, চিকিৎসা সেবা ও বৃত্তি প্রদান পরম কল্যাণকর। আপনার নিয়মিত অংশগ্রহণে মন্দির ও আর্তমানবতার সেবা আরও সমৃদ্ধ হোক। হরে কৃষ্ণ! 🪷`
     ].join(" ");
     document.getElementById("inspirationTextBox").textContent = msg;
     return { cfg, msg };
@@ -846,7 +921,12 @@
     const savedCfg = await loadKV(STORAGE_REMINDER_KEY);
     if (savedCfg && typeof savedCfg === "object") {
       if (savedCfg.day) document.getElementById("remDayInput").value = savedCfg.day;
-      if (savedCfg.amount) document.getElementById("remAmountInput").value = savedCfg.amount;
+      if (savedCfg.amount) {
+        document.getElementById("remAmountInput").value = savedCfg.amount;
+        const tierSel = document.getElementById("remAmountTierSelect");
+        const optExists = Array.from(tierSel.options).some((o) => o.value === String(savedCfg.amount));
+        tierSel.value = optExists ? String(savedCfg.amount) : "custom";
+      }
       if (savedCfg.project) document.getElementById("remProjectSelect").value = savedCfg.project;
       if (savedCfg.donorName) document.getElementById("remDonorNameInput").value = savedCfg.donorName;
     }
@@ -868,6 +948,34 @@
       triggerReminderAlarm();
     }
 
+    // ভক্তি ও সামর্থ্য অনুযায়ী মাসিক হার সিলেক্ট হ্যান্ডলার
+    document.getElementById("remAmountTierSelect").addEventListener("change", (e) => {
+      const val = e.target.value;
+      const amtInput = document.getElementById("remAmountInput");
+      if (val !== "custom" && Number(val) > 0) {
+        amtInput.value = val;
+      } else {
+        amtInput.focus();
+      }
+      renderInspirationAndReminderText();
+    });
+
+    document.getElementById("applyTierToFormBtn").addEventListener("click", () => {
+      const amt = document.getElementById("remAmountInput").value;
+      const proj = document.getElementById("remProjectSelect").value;
+      const dName = document.getElementById("remDonorNameInput").value;
+      if (amt) document.getElementById("donorAmount").value = amt;
+      if (proj) document.getElementById("donorPurpose").value = proj;
+      if (dName && dName !== "ভক্তবৃন্দ") document.getElementById("donorFullName").value = dName;
+      document.getElementById("donorAmount").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("donorTierQuickSelect").addEventListener("change", (e) => {
+      if (e.target.value) {
+        document.getElementById("donorAmount").value = e.target.value;
+      }
+    });
+
     ["remDayInput", "remAmountInput", "remProjectSelect", "remDonorNameInput"].forEach((id) => {
       document.getElementById(id).addEventListener("input", renderInspirationAndReminderText);
     });
@@ -875,7 +983,7 @@
     document.getElementById("saveReminderBtn").addEventListener("click", async () => {
       const { cfg } = renderInspirationAndReminderText();
       await saveKV(STORAGE_REMINDER_KEY, cfg);
-      alert("✅ মাসিক অনুদান রিমাইন্ডার সেটিংস অফলাইন/লোকাল স্টোরেজে সংরক্ষিত হয়েছে!");
+      alert("✅ আপনার ভক্তি ও সামর্থ্য অনুযায়ী মাসিক অনুদান রিমাইন্ডার সেটিংস সংরক্ষিত হয়েছে!");
     });
 
     document.getElementById("testReminderNowBtn").addEventListener("click", () => triggerReminderAlarm());
@@ -982,7 +1090,9 @@
       renderAccounts();
 
       const donorMsg = buildDonorBlessingMessage(norm);
-      const adminMsg = buildAdminNotificationMessage(norm);
+      const adminMsg = buildAdminNotificationMessage(norm, donorWaPhone);
+      const donorWaUrl = `https://wa.me/${donorWaPhone}?text=${encodeURIComponent(donorMsg)}`;
+      const adminWaUrl = `https://wa.me/${adminWaPhone}?text=${encodeURIComponent(adminMsg)}`;
 
       const sendRes = await sendToAppsScriptAndQueue({
         action: "create_donation",
@@ -996,8 +1106,10 @@
         "ট্রানজেকশন আইডি": norm.trxId,
         "তারিখ ও সময়": norm.dateTime,
         "মন্তব্য": norm.note,
+        monogramUrl: TEMPLE_MONOGRAM_URL,
         adminWhatsapp: adminWaPhone,
         donorWhatsapp: donorWaPhone,
+        donorWhatsappLink: donorWaUrl,
         donorBlessingMessage: donorMsg,
         adminAlertMessage: adminMsg
       });
@@ -1006,10 +1118,10 @@
       if (syncNote) {
         if (sendRes.queued) {
           syncNote.className = "sync-status-note queued";
-          syncNote.textContent = "⏳ অফলাইন কিউতে সংরক্ষিত হয়েছে — অনলাইন হলে স্বয়ংক্রিয়ভাবে Google Sheet ও Telegram-এ চলে যাবে।";
+          syncNote.textContent = "⏳ অফলাইন মোডে সংরক্ষিত হয়েছে — অনলাইন হলে স্বয়ংক্রিয়ভাবে Google Sheet ও Telegram-এ চলে যাবে এবং নিচের বাটন থেকে অফলাইনেও WhatsApp বার্তা প্রস্তুত রাখা হয়েছে।";
         } else {
           syncNote.className = "sync-status-note";
-          syncNote.textContent = "✅ Google Sheet-এ প্রেরিত হয়েছে এবং Bhakta Donation Alert Bot-এ Telegram নোটিফিকেশন পাঠানো হয়েছে।";
+          syncNote.textContent = "✅ Google Sheet ও Telegram Bot-এ মনোগ্রামযুক্ত বৈষ্ণবীয় মঙ্গল বার্তা পাঠানো হয়েছে এবং ভক্তের WhatsApp বার্তা প্রস্তুত!";
           setTimeout(() => {
             fetchRemoteDonations();
           }, 1800);
@@ -1018,10 +1130,14 @@
 
       document.getElementById("donorBlessingBox").textContent = donorMsg;
       document.getElementById("adminAlertBox").textContent = adminMsg;
-      document.getElementById("sendDonorWaLink").href = `https://wa.me/${donorWaPhone}?text=${encodeURIComponent(donorMsg)}`;
-      document.getElementById("sendAdminWaLink").href = `https://wa.me/${adminWaPhone}?text=${encodeURIComponent(adminMsg)}`;
+      document.getElementById("sendDonorWaLink").href = donorWaUrl;
+      document.getElementById("sendAdminWaLink").href = adminWaUrl;
       document.getElementById("donationResultPanel").style.display = "block";
       document.getElementById("donationResultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      if (document.getElementById("autoOpenDonorWaChk")?.checked) {
+        try { window.open(donorWaUrl, "_blank", "noopener"); } catch (_) {}
+      }
 
       document.getElementById("copyBothMsgsBtn").onclick = async () => {
         try {
