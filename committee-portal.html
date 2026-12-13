@@ -382,11 +382,11 @@ tr:nth-child(even) { background: #fffcf5; }
     <div class="grid-2" style="margin-top:10px;">
       <div>
         <label for="tgBotToken">Telegram Bot Token</label>
-        <input type="password" id="tgBotToken" placeholder="BotFather থেকে প্রাপ্ত Bot Token" />
+        <input type="password" id="tgBotToken" value="8700231804:AAGT1GJ4ueeIouoRnP7IJ2aNDQ-5QallC5Y" placeholder="BotFather থেকে প্রাপ্ত Bot Token" />
       </div>
       <div>
         <label for="tgChatId">Telegram Chat ID / Group ID</label>
-        <input type="text" id="tgChatId" placeholder="যেমন: -1001234567890" />
+        <input type="text" id="tgChatId" value="6921273514" placeholder="যেমন: -1001234567890" />
       </div>
     </div>
 
@@ -446,6 +446,8 @@ tr:nth-child(even) { background: #fffcf5; }
 
 <script>
 const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkXX_VvtzYAu7O8oIiXS1PlmT0i3Qrbg_iKn3Qj6-6XGWfZSP43snIDH07HPXFM1o/exec";
+const DEFAULT_TG_TOKEN = "8700231804:AAGT1GJ4ueeIouoRnP7IJ2aNDQ-5QallC5Y";
+const DEFAULT_TG_CHAT_ID = "6921273514";
 const STORAGE_KEY = "sebangan_committee_test_v1";
 const SETTINGS_KEY = "sebangan_committee_test_settings_v1";
 const OUTBOX_KEY = "sebangan_reminder_outbox_v1";
@@ -759,8 +761,8 @@ function getSettings() {
   return {
     scriptUrl: saved.scriptUrl || DEFAULT_SCRIPT_URL,
     csvUrl: saved.csvUrl || "",
-    tgToken: saved.tgToken || "",
-    tgChatId: saved.tgChatId || ""
+    tgToken: saved.tgToken || DEFAULT_TG_TOKEN,
+    tgChatId: saved.tgChatId || DEFAULT_TG_CHAT_ID
   };
 }
 
@@ -768,8 +770,8 @@ function saveSettings() {
   const cfg = {
     scriptUrl: (document.getElementById("sheetScriptUrl")?.value || DEFAULT_SCRIPT_URL).trim(),
     csvUrl: (document.getElementById("sheetCsvUrl")?.value || "").trim(),
-    tgToken: (document.getElementById("tgBotToken")?.value || "").trim(),
-    tgChatId: (document.getElementById("tgChatId")?.value || "").trim()
+    tgToken: (document.getElementById("tgBotToken")?.value || DEFAULT_TG_TOKEN).trim(),
+    tgChatId: (document.getElementById("tgChatId")?.value || DEFAULT_TG_CHAT_ID).trim()
   };
   writeJson(SETTINGS_KEY, cfg);
   showBanner("ok", "✅ সেটিংস লোকাল স্টোরেজে সংরক্ষিত হয়েছে!");
@@ -903,8 +905,8 @@ function openNextWaInQueue() {
 
 async function sendToTelegramBot(silent = false) {
   const cfg = getSettings();
-  const token = (document.getElementById("tgBotToken")?.value || cfg.tgToken || "").trim();
-  const chatId = (document.getElementById("tgChatId")?.value || cfg.tgChatId || "").trim();
+  const token = (document.getElementById("tgBotToken")?.value || cfg.tgToken || DEFAULT_TG_TOKEN).trim();
+  const chatId = (document.getElementById("tgChatId")?.value || cfg.tgChatId || DEFAULT_TG_CHAT_ID).trim();
   const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
   const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
   const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
@@ -1029,8 +1031,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const cfg = getSettings();
   document.getElementById("sheetScriptUrl").value = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
   if (cfg.csvUrl) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
-  if (cfg.tgToken) document.getElementById("tgBotToken").value = cfg.tgToken;
-  if (cfg.tgChatId) document.getElementById("tgChatId").value = cfg.tgChatId;
+  document.getElementById("tgBotToken").value = cfg.tgToken || DEFAULT_TG_TOKEN;
+  document.getElementById("tgChatId").value = cfg.tgChatId || DEFAULT_TG_CHAT_ID;
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
