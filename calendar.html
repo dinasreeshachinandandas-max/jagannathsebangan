@@ -1,205 +1,430 @@
-<script>
-  (function () {
-    "use strict";
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন - বৈষ্ণবীয় পঞ্জিকা ও ক্যালেন্ডার</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Hind Siliguri', sans-serif; }
+  </style>
+</head>
+<body class="bg-amber-50 min-h-screen text-gray-800 pb-24">
 
-    const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-    const BN_MONTHS = [
-      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
-      "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
-    ];
-    const BANGLA_MONTHS = [
-      "বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন",
-      "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"
-    ];
+  <!-- Header Section -->
+  <header class="bg-gradient-to-r from-red-700 to-amber-800 text-white text-center py-6 shadow-lg rounded-b-3xl">
+    <h1 class="text-2xl font-bold">শ্রী শ্রী জগন্নাথ সেবাঙ্গন</h1>
+    <p class="text-sm opacity-90">ডিজিটাল বৈষ্ণবীয় ব্রত ও পঞ্জিকা অ্যাপ</p>
+    <p id="auto-sync-status" class="text-[11px] mt-1 text-amber-200 font-semibold">
+      ↻ স্বয়ংক্রিয় তারিখ ও পঞ্জিকা সিঙ্ক সক্রিয়
+    </p>
+  </header>
 
-    const DEFAULT_EVENTS = [
-      {
-        date: "2026-12-20",
-        title: "শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী",
-        subtitle: "০৪ পৌষ ১৪৩৩ বঙ্গাব্দ, রবিবার • পারণ: পরদিন প্রাতঃ ০৬:৪৭ হতে ১০:১৮ মধ্যে",
-        badge: "একাদশী ও গীতা জয়ন্তী",
-        isEkadashi: true
-      },
-      {
-        date: "2026-12-30",
-        title: "সফলা একাদশী ব্রত",
-        subtitle: "পারণ: পরদিন নির্ধারিত প্রাতঃকালীন পারণ সময়ে",
-        badge: "একাদশী",
-        isEkadashi: true
-      },
-      {
-        date: "2027-01-13",
-        title: "পৌষ সংক্রান্তি ও মকর স্নান",
-        subtitle: "বিশেষ পূজা, হরিনাম সংকীর্তন ও মহাপ্রসাদ বিতরণ",
-        badge: "উৎসব",
-        isEkadashi: false
+  <!-- Main Container -->
+  <main class="max-w-md mx-auto px-4 mt-6 space-y-6">
+
+    <!-- View 1: Overview (এক নজরে) -->
+    <section id="view-overview" class="space-y-6">
+      <!-- Today's Overview Card -->
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-amber-200 text-center relative overflow-hidden">
+        <div class="bg-red-100 text-red-800 text-xs font-bold uppercase px-3 py-1 rounded-full inline-block mb-2">
+          আজকের তিথি ও পঞ্জিকা
+        </div>
+        <h2 class="text-3xl font-bold text-red-700 my-1" id="today-date">১৪ ডিসেম্বর ২০২৬</h2>
+        <p class="text-base font-semibold text-gray-600" id="bangla-date-line">অগ্রহায়ণ ১৪৩৩ বঙ্গাব্দ | বৈষ্ণবীয় পঞ্জিকা</p>
+
+        <hr class="my-4 border-amber-100">
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
+            <span class="block text-gray-500 text-xs">সূর্যোদয়</span>
+            <span class="font-bold text-amber-900" id="sunrise-time">০৬:৩২ AM</span>
+          </div>
+          <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
+            <span class="block text-gray-500 text-xs">সূর্যাস্ত</span>
+            <span class="font-bold text-amber-900" id="sunset-time">০৫:১৪ PM</span>
+          </div>
+        </div>
+
+        <!-- Next Ekadashi Alert -->
+        <div class="mt-4 bg-orange-600 text-white p-3 rounded-xl shadow-sm text-sm font-semibold flex items-center justify-center gap-2">
+          <span>🌸 আগামী একাদশী:</span>
+          <span id="next-ekadashi">শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী (২০ ডিসেম্বর ২০২৬)</span>
+        </div>
+      </div>
+
+      <!-- Vaishnava Vrat & Festivals Section -->
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-amber-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+            📅 আসন্ন ব্রত ও পূজা-পার্বণ সূচি
+          </h3>
+          <button type="button" id="manual-refresh-btn" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-lg">
+            ↻ আপডেট
+          </button>
+        </div>
+        <div id="upcoming-events-list" class="space-y-3 text-sm"></div>
+      </div>
+
+      <!-- Daily Mantra & Sloka Section -->
+      <div class="bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl shadow-md p-5 border border-orange-200 text-center">
+        <h3 class="text-sm font-bold text-red-800 uppercase tracking-wide mb-2">🙏 আজকের মহামন্ত্র</h3>
+        <p class="text-lg font-bold text-gray-900 font-serif">
+          "হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে<br>হরে রাম হরে রাম রাম রাম হরে হরে"
+        </p>
+        <p class="text-xs text-gray-600 mt-2">মহাপ্রভুর পবিত্র তারকব্রহ্ম নাম সংকীর্তন</p>
+      </div>
+    </section>
+
+    <!-- View 2: Calendar (ক্যালেন্ডার) -->
+    <section id="view-calendar" class="hidden bg-white rounded-2xl shadow-md p-5 border border-amber-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-red-800">🗓️ মাসিক বৈষ্ণবীয় ক্যালেন্ডার</h3>
+        <span id="calendar-month-label" class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full"></span>
+      </div>
+      <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-amber-900 mb-2">
+        <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div>শুক্র</div><div>শনি</div>
+      </div>
+      <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 text-center text-sm"></div>
+      <p class="text-[11px] text-gray-500 mt-3">
+        লাল ঘর: আজকের দিন • কমলা বর্ডার: নির্ধারিত ব্রত/একাদশী ও উৎসব
+      </p>
+    </section>
+
+    <!-- View 3: Vrat & Ekadashi Guide (ব্রতাদি) -->
+    <section id="view-vrat" class="hidden bg-white rounded-2xl shadow-md p-5 border border-amber-200 space-y-3 text-sm">
+      <h3 class="text-lg font-bold text-red-800">📖 বৈষ্ণবীয় একাদশী ও ব্রত নির্দেশিকা</h3>
+      <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+        <p class="font-bold text-gray-800">শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী (২০ ডিসেম্বর ২০২৬ • ০৪ পৌষ ১৪৩৩, রবিবার)</p>
+        <p class="text-xs text-gray-600 mt-1">পারণ: পরদিন (বাংলাদেশ সময় অনুযায়ী) প্রাতঃ ০৬:৪৭ হতে ১০:১৮ মধ্যে।</p>
+      </div>
+      <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+        <p class="font-bold text-gray-800">ব্রত সমর্পণ ও পারণকালীন মন্ত্র</p>
+        <p class="text-xs text-gray-700 mt-1">
+          <strong>সমর্পণ:</strong> অজ্ঞানতিমিরান্ধস্য ব্রতেনানেন কেশব। প্রসীদ সুমুখো নাথ প্রদোভব (প্রদীয়তাম) ॥<br>
+          <strong>পারণ:</strong> তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া। ব্রতেনানেন সন্তুষ্টঃ স্বস্তি ভক্তিং প্রযচ্ছ মে ॥
+        </p>
+      </div>
+    </section>
+
+    <!-- View 4: Settings (সেটিংস) -->
+    <section id="view-settings" class="hidden bg-white rounded-2xl shadow-md p-5 border border-amber-200 space-y-4 text-sm">
+      <h3 class="text-lg font-bold text-red-800">⚙️ অটো-আপডেট ও রিমাইন্ডার সেটিংস</h3>
+      <label class="flex items-center justify-between p-3 bg-amber-50 rounded-xl border border-amber-200 cursor-pointer">
+        <span class="font-semibold">স্বয়ংক্রিয় তারিখ ও ডেটা আপডেট</span>
+        <input type="checkbox" id="toggle-auto-update" checked class="w-4 h-4 accent-red-700">
+      </label>
+      <label class="flex items-center justify-between p-3 bg-amber-50 rounded-xl border border-amber-200 cursor-pointer">
+        <span class="font-semibold">একাদশী ও উৎসব রিমাইন্ডার অ্যালার্ট</span>
+        <input type="checkbox" id="toggle-ekadashi-alert" checked class="w-4 h-4 accent-red-700">
+      </label>
+      <button type="button" id="reset-cache-btn" class="w-full py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">
+        🔄 পুরোনো ক্যাশ সাফ করে নতুনভাবে সিঙ্ক করুন
+      </button>
+      <div class="text-xs text-gray-500" id="last-synced-timestamp">সর্বশেষ আপডেট: যাচাই করা হচ্ছে...</div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around py-3 shadow-lg max-w-md mx-auto">
+    <button type="button" data-nav="view-overview" class="nav-btn flex flex-col items-center text-red-700 font-bold text-xs">
+      <span class="text-lg">🏠</span> <span>এক নজরে</span>
+    </button>
+    <button type="button" data-nav="view-calendar" class="nav-btn flex flex-col items-center text-gray-500 hover:text-red-700 text-xs">
+      <span class="text-lg">📅</span> <span>ক্যালেন্ডার</span>
+    </button>
+    <button type="button" data-nav="view-vrat" class="nav-btn flex flex-col items-center text-gray-500 hover:text-red-700 text-xs">
+      <span class="text-lg">📖</span> <span>ব্রতাদি</span>
+    </button>
+    <button type="button" data-nav="view-settings" class="nav-btn flex flex-col items-center text-gray-500 hover:text-red-700 text-xs">
+      <span class="text-lg">⚙️</span> <span>সেটিংস</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CACHE_VERSION = "v3";
+      const CACHE_KEY = "jsb_panjika_events_cache_" + CACHE_VERSION;
+      const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      const BN_MONTHS = [
+        "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+        "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+      ];
+      const BANGLA_MONTHS = [
+        "বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন",
+        "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"
+      ];
+
+      const DEFAULT_EVENTS = [
+        {
+          date: "2026-12-20",
+          title: "শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী",
+          subtitle: "০৪ পৌষ ১৪৩৩ বঙ্গাব্দ, রবিবার • পারণ: পরদিন প্রাতঃ ০৬:৪৭ হতে ১০:১৮ মধ্যে",
+          badge: "একাদশী ও গীতা জয়ন্তী",
+          isEkadashi: true
+        },
+        {
+          date: "2026-12-30",
+          title: "সফলা একাদশী ব্রত",
+          subtitle: "পারণ: পরদিন নির্ধারিত প্রাতঃকালীন পারণ সময়ে",
+          badge: "একাদশী",
+          isEkadashi: true
+        },
+        {
+          date: "2027-01-13",
+          title: "পৌষ সংক্রান্তি ও মকর স্নান",
+          subtitle: "বিশেষ পূজা, হরিনাম সংকীর্তন ও মহাপ্রসাদ বিতরণ",
+          badge: "উৎসব",
+          isEkadashi: false
+        }
+      ];
+
+      function toBn(val) {
+        return String(val ?? "").replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
       }
-    ];
 
-    function toBn(val) {
-      return String(val ?? "").replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
-    }
-
-    function toEn(val) {
-      return String(val ?? "").replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
-    }
-
-    function formatTodayBn(dateObj = new Date()) {
-      return `${toBn(dateObj.getDate())} ${BN_MONTHS[dateObj.getMonth()]} ${toBn(dateObj.getFullYear())}`;
-    }
-
-    function getBanglaMonthAndYear(now = new Date()) {
-      const y = now.getFullYear();
-      const m = now.getMonth() + 1;
-      const d = now.getDate();
-      const bangabda = (m > 4 || (m === 4 && d >= 14)) ? y - 593 : y - 594;
-
-      let bnMonthIdx = 7;
-      if (m === 4 && d >= 14) bnMonthIdx = 0;
-      else if (m === 5) bnMonthIdx = d < 15 ? 0 : 1;
-      else if (m === 6) bnMonthIdx = d < 15 ? 1 : 2;
-      else if (m === 7) bnMonthIdx = d < 16 ? 2 : 3;
-      else if (m === 8) bnMonthIdx = d < 16 ? 3 : 4;
-      else if (m === 9) bnMonthIdx = d < 16 ? 4 : 5;
-      else if (m === 10) bnMonthIdx = d < 16 ? 5 : 6;
-      else if (m === 11) bnMonthIdx = d < 15 ? 6 : 7;
-      else if (m === 12) bnMonthIdx = d < 15 ? 7 : 8;
-      else if (m === 1) bnMonthIdx = d < 14 ? 8 : 9;
-      else if (m === 2) bnMonthIdx = d < 13 ? 9 : 10;
-      else if (m === 3) bnMonthIdx = d < 15 ? 10 : 11;
-      else bnMonthIdx = 11;
-
-      return `${BANGLA_MONTHS[bnMonthIdx]} ${toBn(bangabda)} বঙ্গাব্দ`;
-    }
-
-    function parseEventDate(raw) {
-      if (!raw) return null;
-      const s = toEn(String(raw).trim());
-      const m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-      const dt = new Date(s);
-      return isNaN(dt) ? null : dt;
-    }
-
-    function normalizeEventsFromJson(json) {
-      const list = Array.isArray(json)
-        ? json
-        : Array.isArray(json?.events)
-        ? json.events
-        : Array.isArray(json?.festivals)
-        ? json.festivals
-        : Array.isArray(json?.ekadashi)
-        ? json.ekadashi
-        : [];
-
-      return list
-        .map((item) => {
-          const title = item.title || item.name || item.event || item.festivals || "";
-          const date = item.date || item.gregorianDate || item.startDate || "";
-          if (!title || !date) return null;
-          const isEk = Boolean(item.isEkadashi) || /একাদশী/i.test(title);
-          return {
-            date: toEn(String(date)),
-            title,
-            subtitle: item.subtitle || item.parana || item.note || "বৈষ্ণবীয় ব্রত ও সেবা সূচি",
-            badge: item.badge || (isEk ? "একাদশী" : "উৎসব"),
-            isEkadashi: isEk
-          };
-        })
-        .filter(Boolean);
-    }
-
-    async function fetchExternalEvents() {
-      const sources = ["festivals-ekadashi.json", "panjika-data.json"];
-      for (const src of sources) {
-        try {
-          const res = await fetch(`${src}?_t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) continue;
-          const json = await res.json();
-          const parsed = normalizeEventsFromJson(json);
-          if (parsed.length > 0) return parsed;
-        } catch (_) {}
-      }
-      return null;
-    }
-
-    function renderUpcoming(events, now = new Date()) {
-      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const upcoming = events
-        .map((ev) => ({ ev, dt: parseEventDate(ev.date) }))
-        .filter((x) => x.dt && x.dt.getTime() >= startToday)
-        .sort((a, b) => a.dt.getTime() - b.dt.getTime());
-
-      const nextEk = upcoming.find((x) => x.ev.isEkadashi) || upcoming[0];
-      const nextEkEl = document.getElementById("next-ekadashi");
-      if (nextEkEl && nextEk) {
-        nextEkEl.textContent = `${nextEk.ev.title} (${formatTodayBn(nextEk.dt)})`;
+      function toEn(val) {
+        return String(val ?? "").replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
       }
 
-      const listEl = document.getElementById("upcoming-events-list");
-      if (!listEl) return;
+      function formatTodayBn(dateObj = new Date()) {
+        return `${toBn(dateObj.getDate())} ${BN_MONTHS[dateObj.getMonth()]} ${toBn(dateObj.getFullYear())}`;
+      }
 
-      const displayItems = upcoming.length > 0 ? upcoming.slice(0, 4) : DEFAULT_EVENTS.map((ev) => ({ ev, dt: parseEventDate(ev.date) }));
-      listEl.innerHTML = displayItems
-        .map(({ ev, dt }) => {
-          const isEk = ev.isEkadashi;
-          const borderCls = isEk ? "border-red-600" : "border-amber-600";
-          const badgeCls = isEk ? "bg-red-700" : "bg-amber-600";
-          const dateStr = dt ? ` • ${formatTodayBn(dt)}` : "";
-          return `
-            <div class="p-3 bg-amber-50 rounded-xl border-l-4 ${borderCls} flex justify-between items-center gap-2">
-              <div>
-                <p class="font-bold text-gray-800">${ev.title}${dateStr}</p>
-                <p class="text-xs text-gray-500">${ev.subtitle}</p>
-              </div>
-              <span class="text-xs ${badgeCls} text-white px-2.5 py-1 rounded-full font-semibold shrink-0">${ev.badge}</span>
-            </div>
-          `;
-        })
-        .join("");
-    }
+      function getBanglaMonthAndYear(now = new Date()) {
+        const y = now.getFullYear();
+        const m = now.getMonth() + 1;
+        const d = now.getDate();
+        const bangabda = (m > 4 || (m === 4 && d >= 14)) ? y - 593 : y - 594;
 
-    async function syncAppNow() {
-      const now = new Date();
-      const todayEl = document.getElementById("today-date");
-      const bnLineEl = document.getElementById("bangla-date-line");
-      const syncStatusEl = document.getElementById("auto-sync-status");
+        let bnMonthIdx = 7;
+        if (m === 4 && d >= 14) bnMonthIdx = 0;
+        else if (m === 5) bnMonthIdx = d < 15 ? 0 : 1;
+        else if (m === 6) bnMonthIdx = d < 15 ? 1 : 2;
+        else if (m === 7) bnMonthIdx = d < 16 ? 2 : 3;
+        else if (m === 8) bnMonthIdx = d < 16 ? 3 : 4;
+        else if (m === 9) bnMonthIdx = d < 16 ? 4 : 5;
+        else if (m === 10) bnMonthIdx = d < 16 ? 5 : 6;
+        else if (m === 11) bnMonthIdx = d < 15 ? 6 : 7;
+        else if (m === 12) bnMonthIdx = d < 15 ? 7 : 8;
+        else if (m === 1) bnMonthIdx = d < 14 ? 8 : 9;
+        else if (m === 2) bnMonthIdx = d < 13 ? 9 : 10;
+        else if (m === 3) bnMonthIdx = d < 15 ? 10 : 11;
+        else bnMonthIdx = 11;
 
-      if (todayEl) todayEl.textContent = formatTodayBn(now);
-      if (bnLineEl) bnLineEl.textContent = `${getBanglaMonthAndYear(now)} | বৈষ্ণবীয় পঞ্জিকা`;
+        return `${BANGLA_MONTHS[bnMonthIdx]} ${toBn(bangabda)} বঙ্গাব্দ`;
+      }
 
-      let events = DEFAULT_EVENTS;
-      if (navigator.onLine) {
-        const remote = await fetchExternalEvents();
-        if (remote && remote.length > 0) {
-          events = remote;
+      function parseEventDate(raw) {
+        if (!raw) return null;
+        const s = toEn(String(raw).trim());
+        const m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+        if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        const dt = new Date(s);
+        return isNaN(dt) ? null : dt;
+      }
+
+      function normalizeEventsFromJson(json) {
+        const list = Array.isArray(json)
+          ? json
+          : Array.isArray(json?.events)
+          ? json.events
+          : Array.isArray(json?.festivals)
+          ? json.festivals
+          : Array.isArray(json?.ekadashi)
+          ? json.ekadashi
+          : [];
+
+        return list
+          .map((item) => {
+            const title = item.title || item.name || item.event || item.festivals || "";
+            const date = item.date || item.gregorianDate || item.startDate || "";
+            if (!title || !date) return null;
+            const isEk = Boolean(item.isEkadashi) || /একাদশী/i.test(title);
+            return {
+              date: toEn(String(date)),
+              title,
+              subtitle: item.subtitle || item.parana || item.note || "বৈষ্ণবীয় ব্রত ও সেবা সূচি",
+              badge: item.badge || (isEk ? "একাদশী" : "উৎসব"),
+              isEkadashi: isEk
+            };
+          })
+          .filter(Boolean);
+      }
+
+      async function fetchExternalEvents() {
+        const sources = ["festivals-ekadashi.json", "panjika-data.json"];
+        for (const src of sources) {
           try {
-            localStorage.setItem("jsb_panjika_events_cache", JSON.stringify(remote));
+            const res = await fetch(`${src}?_t=${Date.now()}`, { cache: "no-store" });
+            if (!res.ok) continue;
+            const json = await res.json();
+            const parsed = normalizeEventsFromJson(json);
+            if (parsed.length > 0) return parsed;
           } catch (_) {}
         }
-      } else {
-        try {
-          const cached = localStorage.getItem("jsb_panjika_events_cache");
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (Array.isArray(parsed) && parsed.length > 0) events = parsed;
+        return null;
+      }
+
+      function renderUpcoming(events, now = new Date()) {
+        const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const upcoming = events
+          .map((ev) => ({ ev, dt: parseEventDate(ev.date) }))
+          .filter((x) => x.dt && x.dt.getTime() >= startToday)
+          .sort((a, b) => a.dt.getTime() - b.dt.getTime());
+
+        const nextEk = upcoming.find((x) => x.ev.isEkadashi) || upcoming[0];
+        const nextEkEl = document.getElementById("next-ekadashi");
+        if (nextEkEl && nextEk) {
+          nextEkEl.textContent = `${nextEk.ev.title} (${formatTodayBn(nextEk.dt)})`;
+        }
+
+        const listEl = document.getElementById("upcoming-events-list");
+        if (!listEl) return;
+
+        const displayItems = upcoming.length > 0
+          ? upcoming.slice(0, 4)
+          : DEFAULT_EVENTS.map((ev) => ({ ev, dt: parseEventDate(ev.date) }));
+
+        listEl.innerHTML = displayItems
+          .map(({ ev, dt }) => {
+            const isEk = ev.isEkadashi;
+            const borderCls = isEk ? "border-red-600" : "border-amber-600";
+            const badgeCls = isEk ? "bg-red-700" : "bg-amber-600";
+            const dateStr = dt ? ` • ${formatTodayBn(dt)}` : "";
+            return `
+              <div class="p-3 bg-amber-50 rounded-xl border-l-4 ${borderCls} flex justify-between items-center gap-2">
+                <div>
+                  <p class="font-bold text-gray-800">${ev.title}${dateStr}</p>
+                  <p class="text-xs text-gray-500">${ev.subtitle}</p>
+                </div>
+                <span class="text-xs ${badgeCls} text-white px-2.5 py-1 rounded-full font-semibold shrink-0">${ev.badge}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderCalendar(events, now = new Date()) {
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayDate = now.getDate();
+
+        const eventDays = new Set(
+          events
+            .map((ev) => parseEventDate(ev.date))
+            .filter((dt) => dt && dt.getFullYear() === year && dt.getMonth() === month)
+            .map((dt) => dt.getDate())
+        );
+
+        const labelEl = document.getElementById("calendar-month-label");
+        if (labelEl) labelEl.textContent = `${BN_MONTHS[month]} ${toBn(year)}`;
+
+        const gridEl = document.getElementById("calendar-days-grid");
+        if (!gridEl) return;
+
+        let html = "";
+        for (let i = 0; i < firstDay; i++) {
+          html += `<div class="p-2"></div>`;
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const isToday = d === todayDate;
+          const isEvent = eventDays.has(d);
+          let cls = "bg-amber-50 text-gray-800 border-amber-200";
+          if (isToday) {
+            cls = "bg-red-700 text-white font-bold shadow border-red-700";
+          } else if (isEvent) {
+            cls = "bg-orange-100 text-red-900 font-bold border-2 border-orange-500";
           }
-        } catch (_) {}
+          html += `<div class="p-2 rounded-lg border ${cls}">${toBn(d)}</div>`;
+        }
+        gridEl.innerHTML = html;
       }
 
-      renderUpcoming(events, now);
+      async function syncAppNow(forceClearCache = false) {
+        if (forceClearCache) {
+          try {
+            Object.keys(localStorage).forEach((k) => {
+              if (k.startsWith("jsb_panjika_events_cache")) localStorage.removeItem(k);
+            });
+          } catch (_) {}
+        }
 
-      const timeLabel = now.toLocaleTimeString("bn-BD", { timeStyle: "short" });
-      if (syncStatusEl) {
-        syncStatusEl.textContent = `✓ স্বয়ংক্রিয় আপডেট সক্রিয় • সর্বশেষ সিঙ্ক: ${toBn(timeLabel)}`;
+        const autoEnabled = document.getElementById("toggle-auto-update")?.checked !== false;
+        if (!autoEnabled && !forceClearCache) return;
+
+        const now = new Date();
+        const todayEl = document.getElementById("today-date");
+        const bnLineEl = document.getElementById("bangla-date-line");
+        const syncStatusEl = document.getElementById("auto-sync-status");
+        const lastSyncEl = document.getElementById("last-synced-timestamp");
+
+        if (todayEl) todayEl.textContent = formatTodayBn(now);
+        if (bnLineEl) bnLineEl.textContent = `${getBanglaMonthAndYear(now)} | বৈষ্ণবীয় পঞ্জিকা`;
+
+        let events = DEFAULT_EVENTS;
+        if (navigator.onLine) {
+          const remote = await fetchExternalEvents();
+          if (remote && remote.length > 0) {
+            events = remote;
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify(remote));
+            } catch (_) {}
+          }
+        } else {
+          try {
+            const cached = localStorage.getItem(CACHE_KEY);
+            if (cached) {
+              const parsed = JSON.parse(cached);
+              if (Array.isArray(parsed) && parsed.length > 0) events = parsed;
+            }
+          } catch (_) {}
+        }
+
+        renderUpcoming(events, now);
+        renderCalendar(events, now);
+
+        const timeLabel = now.toLocaleTimeString("bn-BD", { timeStyle: "short" });
+        if (syncStatusEl) {
+          syncStatusEl.textContent = `✓ স্বয়ংক্রিয় আপডেট সক্রিয় • সর্বশেষ সিঙ্ক: ${toBn(timeLabel)}`;
+        }
+        if (lastSyncEl) {
+          lastSyncEl.textContent = `সর্বশেষ আপডেট: ${formatTodayBn(now)} (${toBn(timeLabel)})`;
+        }
       }
-    }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("manual-refresh-btn")?.addEventListener("click", syncAppNow);
-      syncAppNow();
-      setInterval(syncAppNow, 5 * 60 * 1000);
-      window.addEventListener("online", syncAppNow);
-    });
-  })();
-</script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.dataset.nav;
+            ["view-overview", "view-calendar", "view-vrat", "view-settings"].forEach((secId) => {
+              document.getElementById(secId)?.classList.toggle("hidden", secId !== targetId);
+            });
+            document.querySelectorAll(".nav-btn").forEach((b) => {
+              const active = b.dataset.nav === targetId;
+              b.classList.toggle("text-red-700", active);
+              b.classList.toggle("font-bold", active);
+              b.classList.toggle("text-gray-500", !active);
+            });
+          });
+        });
+
+        document.getElementById("manual-refresh-btn")?.addEventListener("click", () => syncAppNow(false));
+        document.getElementById("reset-cache-btn")?.addEventListener("click", () => syncAppNow(true));
+        document.getElementById("toggle-auto-update")?.addEventListener("change", () => syncAppNow(false));
+
+        syncAppNow(true);
+        setInterval(() => syncAppNow(false), 5 * 60 * 1000);
+        window.addEventListener("online", () => syncAppNow(false));
+      });
+    })();
+  </script>
+
+</body>
+</html>
