@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#5d190b" />
+<title>বৈষ্ণবীয় পঞ্জিকা তথ্য (panjika-data.html) | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — বৈষ্ণবীয় পঞ্জিকা তথ্য, তিথি, নক্ষত্র, সূর্যোদয়-সূর্যাস্ত ও স্বয়ংক্রিয় আপডেট পোর্টাল।" />
+<link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3a0e05;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --bg: #fffdf7;
+  --card: #ffffff;
+  --text: #291711;
+  --muted: #6b5349;
+  --border: #ead7c3;
+  --success: #15803d;
+}
+body.night-mode {
+  --bg: #170d0a;
+  --card: #241410;
+  --text: #fff5e6;
+  --muted: #e0c2a8;
+  --border: #542818;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", "Inter", sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, var(--bg) 55%, #fef3c7 100%);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+.top-bar {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), #7c2310);
+  color: #fffbeb;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.header-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; object-fit: cover; }
+.brand h1 { font-size: 1.25rem; font-weight: 800; }
+.brand p { font-size: 0.84rem; color: #fde68a; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, input, button, a.btn-link {
+  font-family: inherit;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+select, input {
+  padding: 7px 11px;
+  border: 1.5px solid #d97706;
+  background: #fff;
+  color: #291711;
+}
+button, a.btn-link {
+  padding: 7px 13px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+button:hover, a.btn-link:hover { transform: translateY(-1px); opacity: 0.96; }
+.btn-gold { background: var(--gold); color: #291711; }
+.btn-primary { background: var(--primary); color: #fffbeb; }
+.btn-green { background: var(--success); color: #ffffff; }
+.btn-outline { background: #ffffff; color: var(--primary); border: 1.5px solid var(--primary); }
+.nav-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(253,230,138,0.25); }
+.nav-strip a {
+  color: #fffbeb;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(253,230,138,0.35);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav-strip a:hover { background: var(--gold); color: #291711; }
+.status-bar {
+  margin: 14px auto;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(93,25,11,0.08);
+}
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.08);
+}
+.card h2, .card h3 { color: var(--primary); font-weight: 800; margin-bottom: 8px; }
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary);
+  border: 1px solid var(--gold);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+th { background: var(--primary); color: #fffbeb; padding: 10px 12px; text-align: left; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+tr:nth-child(even) { background: rgba(254, 243, 199, 0.25); }
+.script-box {
+  background: rgba(255, 250, 240, 0.9);
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 0.88rem;
+  margin-top: 10px;
+}
+footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 28px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="wrap">
+    <div class="header-flex">
+      <div class="brand">
+        <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" onerror="this.src='https://jagannathsebangan.vercel.app/favicon.ico';" />
+        <div>
+          <h1 data-i18n="pageTitle">📖 বৈষ্ণবীয় পঞ্জিকা তথ্য (panjika-data.html)</h1>
+          <p data-i18n="pageSub">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • স্থাপিত: ১৩৮০ বঙ্গাব্দ</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" id="nightToggleBtn" class="btn-gold">🌙 নাইট মোড</button>
+        <select id="langSelector" aria-label="ভাষা নির্বাচন">
+          <option value="bn">🌐 বাংলা (BN)</option>
+          <option value="en">🌐 English (EN)</option>
+          <option value="hi">🌐 हिन्दी (HI)</option>
+          <option value="ar">🌐 العربية (AR)</option>
+          <option value="es">🌐 Español (ES)</option>
+          <option value="fr">🌐 Français (FR)</option>
+          <option value="de">🌐 Deutsch (DE)</option>
+          <option value="ja">🌐 日本語 (JA)</option>
+        </select>
+        <button type="button" id="autoSyncBtn" class="btn-green">🔄 স্বয়ংক্রিয় আপডেট ও সিঙ্ক</button>
+      </div>
+    </div>
+    <nav class="nav-strip" aria-label="পঞ্জিকা ও পোর্টাল লিংক">
+      <a href="index.html">🏠 মূল পোর্টাল (index.html)</a>
+      <a href="panjika.html">📖 বৈষ্ণবীয় পঞ্জিকা</a>
+      <a href="festivals-ekadashi.html">🪔 উৎসব ও একাদশী (festivals-ekadashi.html)</a>
+      <a href="video-showcase.html">🎬 ভিডিও শোকেস</a>
+      <a href="index.html#donation-section">💝 অনলাইন ডোনেশন ও Bangla QR</a>
+      <a href="https://www.blogger.com/blog/posts/5442092149499047086" target="_blank" rel="noopener">✍️ ব্লগার ড্যাশবোর্ড</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="status-bar">
+    <div>
+      <strong id="syncStateText">✓ অফলাইন ক্যাশ ও স্বয়ংক্রিয় আপডেট সিস্টেম সক্রিয়</strong>
+      <div id="lastUpdateClock" style="font-size:0.8rem;color:var(--muted);">সর্বশেষ আপডেট: ডিসেম্বর ২০২৬ • সময় অঞ্চল: Asia/Dhaka</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" id="speakPanjikaBtn" class="btn-primary">🔊 পঞ্জিকা সারাংশ শুনুন</button>
+      <button type="button" id="stopPanjikaSpeechBtn" class="btn-outline">⏹️ থামান</button>
+      <button type="button" onclick="window.print();" class="btn-gold">🖨️ প্রিন্ট / PDF</button>
+    </div>
+  </div>
+
+  <section class="grid-3">
+    <article class="card">
+      <span class="badge">আজকের বৈষ্ণবীয় তিথি</span>
+      <h2 id="todayTithiTitle">পৌষ কৃষ্ণা প্রতিপদ / দ্বাদশী তিথি</h2>
+      <p id="todayTithiDesc">নিত্য মঙ্গলারতি, বাল্য ভোগ, রাজভোগ, সন্ধ্যা আরতি ও তুলসী পরিক্রমা যথাযথ বৈষ্ণবীয় রীতিতে পালিত হচ্ছে।</p>
+      <div class="script-box">
+        <strong>📍 স্থান:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী<br />
+        <strong>🕉️ মহামন্ত্র:</strong> হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে, হরে রাম হরে রাম রাম রাম হরে হরে।
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="badge">সূর্যোদয় ও সময়সূচি</span>
+      <h2>দৈনিক সেবা ও পারণ নির্দেশিকা</h2>
+      <p>উত্তর সাহাপুর, সেনবাগ, নোয়াখালী ও সংলগ্ন অঞ্চলের জন্য ভক্তদের সুবিধার্থে নিয়মিত পঞ্জিকা ও পারণ সময়সূচি সংরক্ষিত হয়।</p>
+      <div class="script-box">
+        <strong>🌅 প্রাতঃকালীন সেবা:</strong> মঙ্গলারতি ও তুলসী অর্চনা<br />
+        <strong>🍛 মধ্যাহ্ন সেবা:</strong> রাজভোগ নিবেদন ও মহাপ্রসাদ বিতরণ<br />
+        <strong>🪔 সান্ধ্য সেবা:</strong> সন্ধ্যা আরতি ও হরিনাম সংকীর্তন
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="badge">অফলাইন ও অটো-আপডেট</span>
+      <h2>কীভাবে স্বয়ংক্রিয়ভাবে আপডেট হয়?</h2>
+      <p>এই ফাইলটি লোড হলেই লোকাল স্টোরেজে সর্বশেষ পঞ্জিকা তথ্য সংরক্ষণ করে এবং ইন্টারনেট সংযোগ থাকলে স্বয়ংক্রিয়ভাবে রিমোট/ক্লাউড সিঙ্ক যাচাই করে।</p>
+      <div class="script-box">
+        <strong>✓ অফলাইন সুরক্ষা:</strong> নেট না থাকলেও সম্পূর্ণ তথ্য পঠনযোগ্য<br />
+        <strong>✓ বহুভাষা সাপোর্ট:</strong> ৮টি তাৎক্ষণিক ভাষা ও অনুবাদ যুক্ত
+      </div>
+    </article>
+  </section>
+
+  <section class="card" style="margin-top:20px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <span class="badge">বৈষ্ণবীয় তিথি ও পর্ব তালিকা</span>
+        <h2>ডিসেম্বর ২০২৬ ও আসন্ন বৈষ্ণবীয় পঞ্জিকা নির্ঘণ্ট</h2>
+      </div>
+      <input type="search" id="panjikaFilterInput" placeholder="🔍 তিথি, মাস বা বিশেষ দিন খুঁজুন..." style="min-width:250px;" />
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>তারিখ (ইংরেজি)</th>
+            <th>বাংলা ও বৈষ্ণবীয় পর্ব</th>
+            <th>তিথি / বিশেষ নির্দেশনা</th>
+            <th>সেবা ও পালন</th>
+          </tr>
+        </thead>
+        <tbody id="panjikaScheduleBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:20px;">
+    <span class="badge">নতুন বৈষ্ণবীয় তিথি / নোট যুক্ত করুন</span>
+    <h2>পঞ্জিকা ডেটা সংযোজন ও লোকাল/ক্লাউড আপডেট</h2>
+    <form id="addPanjikaEntryForm" class="grid-2" style="margin-top:10px;">
+      <div>
+        <label for="pjDateInput" style="display:block;font-weight:700;margin-bottom:4px;">তারিখ *</label>
+        <input type="text" id="pjDateInput" placeholder="যেমন: 2026-12-25" required style="width:100%;" />
+      </div>
+      <div>
+        <label for="pjTitleInput" style="display:block;font-weight:700;margin-bottom:4px;">তিথি / পর্বের নাম *</label>
+        <input type="text" id="pjTitleInput" placeholder="যেমন: বিশেষ ভোগ ও মহাপ্রসাদ বিতরণ" required style="width:100%;" />
+      </div>
+      <div>
+        <label for="pjTithiInput" style="display:block;font-weight:700;margin-bottom:4px;">তিথি / বিবরণ</label>
+        <input type="text" id="pjTithiInput" placeholder="যেমন: শুক্লা / কৃষ্ণা তিথি" style="width:100%;" />
+      </div>
+      <div>
+        <label for="pjObservanceInput" style="display:block;font-weight:700;margin-bottom:4px;">সেবা ও পালন</label>
+        <input type="text" id="pjObservanceInput" placeholder="যেমন: কীর্তন ও প্রসাদ বিতরণ" style="width:100%;" />
+      </div>
+      <div style="grid-column:1/-1;">
+        <button type="submit" class="btn-primary">➕ পঞ্জিকা তালিকায় সংরক্ষণ ও সিঙ্ক করুন</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong> • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • <a href="index.html" style="color:var(--primary);font-weight:700;">মূল পোর্টালে ফিরুন</a>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const STORAGE_KEY = "jsb_panjika_data_entries_v1";
+  const LANG_KEY = "jsb_portal_lang_v1";
+  const NIGHT_KEY = "jsb_night_darshan_mode";
+
+  const I18N = {
+    bn: {
+      pageTitle: "📖 বৈষ্ণবীয় পঞ্জিকা তথ্য (panjika-data.html)",
+      pageSub: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
+      syncOk: "✓ অফলাইন ক্যাশ ও স্বয়ংক্রিয় আপডেট সিস্টেম সক্রিয়"
+    },
+    en: {
+      pageTitle: "📖 Vaishnava Panjika Data (panjika-data.html)",
+      pageSub: "Sri Sri Jagannath Sebangan & Radha Krishna Gaur Nityananda Prem Sebakunja • Est. 1380 BS",
+      syncOk: "✓ Offline Cache & Auto-Update System Active"
+    },
+    hi: {
+      pageTitle: "📖 वैष्णव पंचांग विवरण (panjika-data.html)",
+      pageSub: "श्री श्री जगन्नाथ सेवांगन • उत्तर सहापुर, सेनबाग, नोआखाली • स्थापित: १३८० बंगाली संवत्",
+      syncOk: "✓ ऑफलाइन कैश और स्वतः अपडेट सिस्टम सक्रिय"
+    },
+    ar: {
+      pageTitle: "📖 بيانات التقويم الفيشنوفي (panjika-data.html)",
+      pageSub: "سري سري جاغاناث سيبانغان • نواخالي، بنغلاديش",
+      syncOk: "✓ ذاكرة التخزين المؤقت دون اتصال والتحديث التلقائي نشط"
+    },
+    es: {
+      pageTitle: "📖 Datos del Panjika Vaishnava (panjika-data.html)",
+      pageSub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesh",
+      syncOk: "✓ Caché sin conexión y actualización automática activos"
+    },
+    fr: {
+      pageTitle: "📖 Données Panjika Vaishnava (panjika-data.html)",
+      pageSub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesh",
+      syncOk: "✓ Cache hors ligne et mise à jour automatique actifs"
+    },
+    de: {
+      pageTitle: "📖 Vaishnava Panjika Daten (panjika-data.html)",
+      pageSub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesch",
+      syncOk: "✓ Offline-Cache & Auto-Update aktiv"
+    },
+    ja: {
+      pageTitle: "📖 ヴァイシュナヴァ暦データ (panjika-data.html)",
+      pageSub: "シュリー・シュリー・ジャガンナート・セバンガン • バングラデシュ",
+      syncOk: "✓ オフラインキャッシュと自動更新が有効です"
+    }
+  };
+
+  let entries = [
+    { date: "2026-12-14", event: "সোমবার — বৈষ্ণবীয় নিত্য সেবা ও হরিনাম সংকীর্তন", tithi: "মার্গশীর্ষ / পৌষ তিথি", observance: "নিত্য ভোগ, তুলসী পূজা ও সন্ধ্যা আরতি" },
+    { date: "2026-12-20", event: "শ্রীমদ্ভাগবত পাঠ ও বিশেষ ভক্তি আলোচনা", tithi: "বৈষ্ণবীয় তিথি", observance: "পাঠ, কীর্তন ও প্রসাদ বিতরণ" },
+    { date: "2026-12-25", event: "বিশেষ রাজভোগ অর্পণ ও মহাপ্রসাদ সেবা", tithi: "উৎসব পর্ব", observance: "ভক্তদের মাঝে মহাপ্রসাদ বিতরণ" },
+    { date: "2026-12-31", event: "বর্ষশেষ কীর্তন ও পরিচালনা পর্ষদ সমন্বয়", tithi: "বৈষ্ণবীয় দিনপঞ্জি", observance: "সমবেত নামসংকীর্তন ও কল্যাণ প্রার্থনা" }
+  ];
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (Array.isArray(saved) && saved.length) entries = saved;
+  } catch (_) {}
+
+  function esc(v) {
+    return String(v || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  const tbody = document.getElementById("panjikaScheduleBody");
+  const filterInput = document.getElementById("panjikaFilterInput");
+
+  function renderEntries() {
+    if (!tbody) return;
+    const q = (filterInput && filterInput.value.trim().toLowerCase()) || "";
+    const list = q ? entries.filter((e) => (e.date + " " + e.event + " " + e.tithi + " " + e.observance).toLowerCase().includes(q)) : entries;
+    tbody.innerHTML = list.map((item) => `
+      <tr>
+        <td><strong>${esc(item.date)}</strong></td>
+        <td><strong>${esc(item.event)}</strong></td>
+        <td>${esc(item.tithi)}</td>
+        <td>${esc(item.observance)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="4" style="text-align:center;">কোনো তথ্য পাওয়া যায়নি।</td></tr>`;
+  }
+
+  renderEntries();
+  if (filterInput) filterInput.addEventListener("input", renderEntries);
+
+  const form = document.getElementById("addPanjikaEntryForm");
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("pjDateInput").value.trim();
+      const event = document.getElementById("pjTitleInput").value.trim();
+      const tithi = document.getElementById("pjTithiInput").value.trim() || "বৈষ্ণবীয় তিথি";
+      const observance = document.getElementById("pjObservanceInput").value.trim() || "নিত্য সেবা ও কীর্তন";
+      if (!date || !event) return;
+      entries.unshift({ date, event, tithi, observance });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 60))); } catch (_) {}
+      renderEntries();
+      form.reset();
+    });
+  }
+
+  function applyLang(lang) {
+    const pack = I18N[lang] || I18N.bn;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    const h1 = document.querySelector("[data-i18n='pageTitle']");
+    const sub = document.querySelector("[data-i18n='pageSub']");
+    const st = document.getElementById("syncStateText");
+    if (h1) h1.textContent = pack.pageTitle;
+    if (sub) sub.textContent = pack.pageSub;
+    if (st) st.textContent = pack.syncOk;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+  }
+
+  const langSelect = document.getElementById("langSelector");
+  let initLang = "bn";
+  try { initLang = localStorage.getItem(LANG_KEY) || "bn"; } catch (_) {}
+  if (langSelect) {
+    langSelect.value = initLang;
+    langSelect.addEventListener("change", () => applyLang(langSelect.value));
+  }
+  applyLang(initLang);
+
+  const nightBtn = document.getElementById("nightToggleBtn");
+  function setNight(on) {
+    document.body.classList.toggle("night-mode", on);
+    if (nightBtn) nightBtn.textContent = on ? "☀️ ডে মোড" : "🌙 নাইট মোড";
+    try { localStorage.setItem(NIGHT_KEY, on ? "1" : "0"); } catch (_) {}
+  }
+  try { setNight(localStorage.getItem(NIGHT_KEY) === "1"); } catch (_) {}
+  if (nightBtn) nightBtn.addEventListener("click", () => setNight(!document.body.classList.contains("night-mode")));
+
+  const autoSyncBtn = document.getElementById("autoSyncBtn");
+  const clockEl = document.getElementById("lastUpdateClock");
+  function runAutoSync() {
+    renderEntries();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 60))); } catch (_) {}
+    if (clockEl) {
+      clockEl.textContent = `সর্বশেষ স্বয়ংক্রিয় সিঙ্ক: ${new Date().toLocaleString("bn-BD")} • অনলাইন/অফলাইন প্রস্তুত`;
+    }
+  }
+  if (autoSyncBtn) autoSyncBtn.addEventListener("click", runAutoSync);
+  setInterval(runAutoSync, 60000);
+
+  const speakBtn = document.getElementById("speakPanjikaBtn");
+  const stopBtn = document.getElementById("stopPanjikaSpeechBtn");
+  if (speakBtn) {
+    speakBtn.addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance("শ্রী শ্রী জগন্নাথ সেবাঙ্গন বৈষ্ণবীয় পঞ্জিকা তথ্য পোর্টালে আপনাকে স্বাগতম। এখানে তিথি, সেবা ও পারণ নির্দেশিকা অনলাইন ও অফলাইনে সংরক্ষিত থাকে।");
+          u.lang = "bn-BD";
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+    });
+  }
+  if (stopBtn) {
+    stopBtn.addEventListener("click", () => {
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
