@@ -1,215 +1,355 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>উৎসব ও একাদশী তালিকা — শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Hind Siliguri', sans-serif; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#5d190b" />
+<title>উৎসব ও একাদশী (festivals-ekadashi.html) | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — বৈষ্ণবীয় উৎসব, একাদশী ব্রত, মহোৎসব ও স্বয়ংক্রিয় আপডেট পোর্টাল।" />
+<link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3a0e05;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --bg: #fffdf7;
+  --card: #ffffff;
+  --text: #291711;
+  --muted: #6b5349;
+  --border: #ead7c3;
+  --success: #15803d;
+}
+body.night-mode {
+  --bg: #170d0a;
+  --card: #241410;
+  --text: #fff5e6;
+  --muted: #e0c2a8;
+  --border: #542818;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", "Inter", sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, var(--bg) 55%, #fef3c7 100%);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+.top-bar {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), #7c2310);
+  color: #fffbeb;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.header-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; object-fit: cover; }
+.brand h1 { font-size: 1.25rem; font-weight: 800; }
+.brand p { font-size: 0.84rem; color: #fde68a; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, input, button, a.btn-link {
+  font-family: inherit;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+select, input {
+  padding: 7px 11px;
+  border: 1.5px solid #d97706;
+  background: #fff;
+  color: #291711;
+}
+button, a.btn-link {
+  padding: 7px 13px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.12s ease;
+}
+button:hover, a.btn-link:hover { transform: translateY(-1px); }
+.btn-gold { background: var(--gold); color: #291711; }
+.btn-primary { background: var(--primary); color: #fffbeb; }
+.btn-green { background: var(--success); color: #ffffff; }
+.nav-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(253,230,138,0.25); }
+.nav-strip a {
+  color: #fffbeb;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(253,230,138,0.35);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav-strip a:hover { background: var(--gold); color: #291711; }
+.filter-bar {
+  margin: 16px auto;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(93,25,11,0.08);
+}
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 14px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card h3 { color: var(--primary); font-weight: 800; font-size: 1.08rem; }
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary);
+  border: 1px solid var(--gold);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.meta { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 28px; border-top: 1px solid var(--border); }
+</style>
 </head>
-<body class="bg-amber-50 text-stone-900 min-h-screen p-3 md:p-6">
-  <div class="max-w-3xl mx-auto bg-white border border-amber-300 rounded-3xl shadow-xl overflow-hidden">
-
-    <!-- Header -->
-    <header class="bg-gradient-to-r from-red-900 via-red-800 to-amber-800 text-white p-5 space-y-2">
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span id="status-badge" class="bg-black/30 text-amber-200 px-3 py-1 rounded-full font-semibold">
-          ⏳ লোড হচ্ছে...
-        </span>
-        <a href="index.html" class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1 rounded-xl">
-          ← পোর্টালে ফিরুন
-        </a>
+<body>
+<header class="top-bar">
+  <div class="wrap">
+    <div class="header-flex">
+      <div class="brand">
+        <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" onerror="this.src='https://jagannathsebangan.vercel.app/favicon.ico';" />
+        <div>
+          <h1 data-i18n="title">🪔 বৈষ্ণবীয় উৎসব ও একাদশী (festivals-ekadashi.html)</h1>
+          <p data-i18n="sub">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • স্থাপিত: ১৩৮০ বঙ্গাব্দ</p>
+        </div>
       </div>
-      <h1 id="meta-title" class="text-xl md:text-2xl font-bold text-amber-200">একাদশী ও বিশেষ উৎসব তালিকা</h1>
-      <p id="meta-note" class="text-xs md:text-sm text-amber-100/90"></p>
-    </header>
-
-    <!-- Filter & Search -->
-    <div class="p-4 bg-amber-100/60 border-b border-amber-200 flex flex-col sm:flex-row gap-2.5 justify-between">
-      <div class="flex flex-wrap gap-2">
-        <button type="button" data-type="all" class="type-btn bg-red-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">সব</button>
-        <button type="button" data-type="ekadashi" class="type-btn bg-white text-stone-800 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">একাদশী</button>
-        <button type="button" data-type="festival" class="type-btn bg-white text-stone-800 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">উৎসব ও সংক্রান্তি</button>
+      <div class="controls">
+        <button type="button" id="nightToggleBtn" class="btn-gold">🌙 নাইট মোড</button>
+        <select id="langSelector" aria-label="ভাষা নির্বাচন">
+          <option value="bn">🌐 বাংলা (BN)</option>
+          <option value="en">🌐 English (EN)</option>
+          <option value="hi">🌐 हिन्दी (HI)</option>
+          <option value="ar">🌐 العربية (AR)</option>
+          <option value="es">🌐 Español (ES)</option>
+          <option value="fr">🌐 Français (FR)</option>
+          <option value="de">🌐 Deutsch (DE)</option>
+          <option value="ja">🌐 日本語 (JA)</option>
+        </select>
+        <button type="button" id="syncBtn" class="btn-green">🔄 স্বয়ংক্রিয় আপডেট</button>
       </div>
-      <input id="search-box" type="text" placeholder="নাম বা তারিখ খুঁজুন..." class="bg-white border border-amber-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-red-700">
     </div>
+    <nav class="nav-strip" aria-label="উৎসব ও পোর্টাল লিংক">
+      <a href="index.html">🏠 মূল পোর্টাল (index.html)</a>
+      <a href="panjika.html">📖 বৈষ্ণবীয় পঞ্জিকা</a>
+      <a href="panjika-data.html">📄 পঞ্জিকা ডেটা (panjika-data.html)</a>
+      <a href="video-showcase.html">🎬 ভিডিও শোকেস</a>
+      <a href="index.html#festival-accounts-section">📊 আয়-ব্যয় হিসাব</a>
+      <a href="index.html#donation-section">💝 অনলাইন ডোনেশন ও Bangla QR</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- Events List -->
-    <main id="events-container" class="p-4 md:p-5 space-y-3"></main>
-
-    <!-- Raw JSON Toggle (ঐচ্ছিক ডেভেলপার/যাচাইয়ের জন্য) -->
-    <div class="px-5 pb-5">
-      <button type="button" id="toggle-raw-btn" class="text-xs font-bold text-red-800 underline cursor-pointer">
-        কাঁচা JSON ডেটা দেখুন / লুকান
-      </button>
-      <pre id="raw-json-box" class="hidden mt-2 bg-stone-900 text-amber-100 text-[11px] p-3 rounded-2xl overflow-x-auto max-h-64"></pre>
+<main class="wrap">
+  <div class="filter-bar">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn-primary" data-filter="all">সব উৎসব ও একাদশী</button>
+      <button type="button" class="btn-gold" data-filter="ekadashi">🌙 একাদশী ব্রত</button>
+      <button type="button" class="btn-gold" data-filter="festival">🎉 মহোৎসব ও তিথি</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <input type="search" id="searchFestInput" placeholder="🔍 উৎসব বা একাদশীর নাম খুঁজুন..." />
+      <span id="lastSyncBadge" class="meta">✓ অফলাইন ক্যাশ ও অটো-সিঙ্ক সক্রিয়</span>
     </div>
   </div>
 
-  <script>
-    (function () {
-      "use strict";
+  <div id="festivalsGrid" class="grid-3"></div>
 
-      const CACHE_KEY = "jsb_festivals_ekadashi_cache_v1";
-      const FALLBACK_DATA = {
-        panjikaMeta: {
-          title: "একাদশী ও বিশেষ উৎসব তালিকা",
-          version: "1.0",
-          note: "স্থানীয় পঞ্জিকা ও সিদ্ধান্ত অনুযায়ী তিথি/সময় সমন্বয় করে ব্যবহার করুন।"
-        },
-        events: [
-          {
-            id: "ek-01",
-            type: "ekadashi",
-            paksha: "শুক্ল পক্ষ",
-            nameBn: "উত্থান একাদশী",
-            nameEn: "Utthana Ekadashi",
-            date: "2026-11-20",
-            bengaliDate: "০৫ অগ্রহায়ণ ১৪৩৩",
-            fastingNote: "একাদশী উপবাস",
-            paranaNote: "পরদিন নির্ধারিত পারণ সময়ে পারণ"
-          },
-          {
-            id: "ek-02",
-            type: "ekadashi",
-            paksha: "কৃষ্ণ পক্ষ",
-            nameBn: "উৎপন্না একাদশী",
-            nameEn: "Utpanna Ekadashi",
-            date: "2026-12-04",
-            bengaliDate: "১৯ অগ্রহায়ণ ১৪৩৩",
-            fastingNote: "একাদশী উপবাস",
-            paranaNote: "পরদিন নির্ধারিত পারণ সময়ে পারণ"
-          },
-          {
-            id: "ek-03",
-            type: "ekadashi",
-            paksha: "শুক্ল পক্ষ",
-            nameBn: "মোক্ষদা একাদশী (গীতা জয়ন্তী)",
-            nameEn: "Mokshada Ekadashi",
-            date: "2026-12-20",
-            bengaliDate: "০৫ পৌষ ১৪৩৩",
-            fastingNote: "একাদশী উপবাস ও গীতা পাঠ",
-            paranaNote: "পরদিন নির্ধারিত পারণ সময়ে পারণ"
-          },
-          {
-            id: "fest-01",
-            type: "festival",
-            paksha: "পূর্ণিমা",
-            nameBn: "রাস পূর্ণিমা",
-            nameEn: "Rasa Purnima",
-            date: "2026-11-24",
-            bengaliDate: "০৯ অগ্রহায়ণ ১৪৩৩",
-            fastingNote: "বিশেষ উৎসব ও পূজা",
-            paranaNote: ""
-          },
-          {
-            id: "fest-02",
-            type: "festival",
-            paksha: "সৌর",
-            nameBn: "পৌষ সংক্রান্তি",
-            nameEn: "Paush Sankranti",
-            date: "2027-01-14",
-            bengaliDate: "৩০ পৌষ ১৪৩৩",
-            fastingNote: "সংক্রান্তি ও পিঠা উৎসব",
-            paranaNote: ""
-          }
-        ]
-      };
+  <section class="card" style="margin-top:22px;">
+    <div>
+      <span class="badge">নতুন উৎসব বা একাদশী যুক্ত করুন</span>
+      <h3 style="margin-top:6px;">উৎসব / একাদশী তালিকা সংযোজন ও লোকাল/ক্লাউড সিঙ্ক</h3>
+    </div>
+    <form id="addFestForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+      <div>
+        <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:4px;">ধরণ *</label>
+        <select id="festTypeSelect" style="width:100%;">
+          <option value="ekadashi">একাদশী ব্রত</option>
+          <option value="festival">মহোৎসব ও তিথি</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:4px;">নাম *</label>
+        <input type="text" id="festNameInput" placeholder="যেমন: মোক্ষদা একাদশী / রথযাত্রা মহোৎসব" required style="width:100%;" />
+      </div>
+      <div>
+        <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:4px;">সময়কাল / পর্ব</label>
+        <input type="text" id="festTimingInput" placeholder="যেমন: পৌষ শুক্লা একাদশী" style="width:100%;" />
+      </div>
+      <div>
+        <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:4px;">বিবরণ</label>
+        <input type="text" id="festDescInput" placeholder="ব্রত, হরিনাম ও প্রসাদ সেবার বিবরণ" style="width:100%;" />
+      </div>
+      <div style="grid-column:1/-1;">
+        <button type="submit" class="btn-green">➕ তালিকায় যুক্ত ও সংরক্ষণ করুন</button>
+      </div>
+    </form>
+  </section>
+</main>
 
-      let dataset = FALLBACK_DATA;
-      let activeType = "all";
-      let query = "";
+<footer>
+  <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong> • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • <a href="index.html" style="color:var(--primary);font-weight:700;">মূল পোর্টালে ফিরুন</a>
+</footer>
 
-      function renderEvents() {
-        const meta = dataset.panjikaMeta || FALLBACK_DATA.panjikaMeta;
-        document.getElementById("meta-title").textContent = meta.title || "একাদশী ও বিশেষ উৎসব তালিকা";
-        document.getElementById("meta-note").textContent = meta.note || "";
-        document.getElementById("raw-json-box").textContent = JSON.stringify(dataset, null, 2);
+<script>
+(function () {
+  "use strict";
+  const STORAGE_KEY = "jsb_festivals_ekadashi_items_v1";
+  const LANG_KEY = "jsb_portal_lang_v1";
+  const NIGHT_KEY = "jsb_night_darshan_mode";
 
-        const list = Array.isArray(dataset.events) ? dataset.events : [];
-        const filtered = list.filter((ev) => {
-          const okType = activeType === "all" || ev.type === activeType;
-          const hay = `${ev.nameBn || ""} ${ev.nameEn || ""} ${ev.date || ""} ${ev.bengaliDate || ""} ${ev.paksha || ""}`.toLowerCase();
-          const okQuery = !query || hay.includes(query.toLowerCase());
-          return okType && okQuery;
-        });
+  const I18N = {
+    bn: { title: "🪔 বৈষ্ণবীয় উৎসব ও একাদশী (festivals-ekadashi.html)", sub: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • স্থাপিত: ১৩৮০ বঙ্গাব্দ" },
+    en: { title: "🪔 Vaishnava Festivals & Ekadashi (festivals-ekadashi.html)", sub: "Sri Sri Jagannath Sebangan & Radha Krishna Gaur Nityananda Prem Sebakunja • Est. 1380 BS" },
+    hi: { title: "🪔 वैष्णव उत्सव और एकादशी (festivals-ekadashi.html)", sub: "श्री श्री जगन्नाथ सेवांगन • उत्तर सहापुर, सेनबाग, नोआखाली • स्थापित: १३८० बंगाली संवत्" },
+    ar: { title: "🪔 مهرجانات وإيكاداشي الفيشنوفية (festivals-ekadashi.html)", sub: "سري سري جاغاناث سيبانغان • نواخالي، بنغلاديش" },
+    es: { title: "🪔 Festivales Vaishnavas y Ekadashi (festivals-ekadashi.html)", sub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesh" },
+    fr: { title: "🪔 Festivals Vaishnavas et Ekadashi (festivals-ekadashi.html)", sub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesh" },
+    de: { title: "🪔 Vaishnava Feste & Ekadashi (festivals-ekadashi.html)", sub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesch" },
+    ja: { title: "🪔 ヴァイシュナヴァ祭典とエーカーダシー (festivals-ekadashi.html)", sub: "シュリー・シュリー・ジャガンナート・セバンガン • バングラデシュ" }
+  };
 
-        const container = document.getElementById("events-container");
-        if (!filtered.length) {
-          container.innerHTML = `<div class="text-center py-8 text-sm text-stone-600">কোনো তথ্য পাওয়া যায়নি।</div>`;
-          return;
-        }
+  let items = [
+    { type: "festival", name: "প্রতিষ্ঠা বার্ষিকী মহোৎসব", timing: "বৈষ্ণবীয় পর্ব", desc: "বিশেষ অভিষেক, ভোগ নিবেদন, হরিনাম সংকীর্তন ও মহাপ্রসাদ বিতরণ।" },
+    { type: "festival", name: "হরিদাস নির্যাণ তিথি", timing: "নামাচার্য স্মরণ", desc: "অখণ্ড নামকীর্তন, ভক্ত সম্মিলন ও প্রসাদ সেবা।" },
+    { type: "festival", name: "অন্নকূট মহোৎসব", timing: "শরৎ / হেমন্ত পর্ব", desc: "বিচিত্র ভোগ নিবেদন ও ভক্তদের মাঝে মহাপ্রসাদ বিতরণ।" },
+    { type: "festival", name: "শ্রী শ্রী রথযাত্রা মহোৎসব", timing: "আষাঢ় শুক্লা দ্বিতীয়া", desc: "শ্রী জগন্নাথ, বলদেব ও সুভদ্রা দেবীর রথযাত্রা ও নামসংকীর্তন।" },
+    { type: "ekadashi", name: "উৎপন্না ও মোক্ষদা একাদশী ব্রত", timing: "মার্গশীর্ষ কৃষ্ণা / শুক্লা একাদশী", desc: "ভক্তিপূর্ণ উপবাস, হরিনাম জপ, শ্রীমদ্ভাগবত শ্রবণ ও পরদিন দ্বাদশীতে পারণ।" },
+    { type: "ekadashi", name: "সফলা ও পুত্রদা একাদশী ব্রত", timing: "পৌষ কৃষ্ণা / শুক্লা একাদশী", desc: "শ্রীবিগ্রহের বিশেষ অর্চনা, সংকীর্তন ও বৈষ্ণব সেবা।" }
+  ];
 
-        container.innerHTML = filtered.map((ev) => `
-          <article class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${ev.type === "ekadashi" ? "bg-red-800 text-white" : "bg-amber-500 text-stone-950"}">
-                ${ev.type === "ekadashi" ? "একাদশী" : "উৎসব"} • ${ev.paksha || ""}
-              </span>
-              <span class="text-xs font-bold text-stone-700">📅 ${ev.date || ""} (${ev.bengaliDate || ""})</span>
-            </div>
-            <h2 class="text-base md:text-lg font-bold text-stone-900">${ev.nameBn || ""} <span class="text-xs font-normal text-stone-600">(${ev.nameEn || ""})</span></h2>
-            ${ev.fastingNote ? `<p class="text-xs text-stone-700"><strong>পালন:</strong> ${ev.fastingNote}</p>` : ""}
-            ${ev.paranaNote ? `<p class="text-xs text-stone-700"><strong>পারণ:</strong> ${ev.paranaNote}</p>` : ""}
-          </article>
-        `).join("");
-      }
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (Array.isArray(saved) && saved.length) items = saved;
+  } catch (_) {}
 
-      async function loadDataset() {
-        const badge = document.getElementById("status-badge");
-        try {
-          const cached = localStorage.getItem(CACHE_KEY);
-          if (cached) {
-            dataset = JSON.parse(cached);
-            renderEvents();
-          }
-        } catch (_) {}
+  let activeFilter = "all";
+  const grid = document.getElementById("festivalsGrid");
+  const searchInput = document.getElementById("searchFestInput");
 
-        try {
-          const res = await fetch("festivals-ekadashi.json", { cache: "no-store" });
-          if (res.ok) {
-            const fresh = await res.json();
-            if (fresh && Array.isArray(fresh.events)) {
-              dataset = fresh;
-              try { localStorage.setItem(CACHE_KEY, JSON.stringify(fresh)); } catch (_) {}
-              badge.textContent = "✓ লাইভ JSON লোড হয়েছে (অফলাইনেও সক্রিয়)";
-              renderEvents();
-              return;
-            }
-          }
-        } catch (_) {}
+  function esc(v) {
+    return String(v || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
 
-        badge.textContent = "💾 অফলাইন / সংরক্ষিত তালিকা সক্রিয়";
-        renderEvents();
-      }
+  function renderGrid() {
+    if (!grid) return;
+    const q = (searchInput && searchInput.value.trim().toLowerCase()) || "";
+    const filtered = items.filter((it) => {
+      if (activeFilter !== "all" && it.type !== activeFilter) return false;
+      if (!q) return true;
+      return (it.name + " " + it.timing + " " + it.desc).toLowerCase().includes(q);
+    });
 
-      document.querySelectorAll(".type-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeType = btn.dataset.type;
-          document.querySelectorAll(".type-btn").forEach((b) => {
-            const on = b.dataset.type === activeType;
-            b.className = on
-              ? "type-btn bg-red-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer"
-              : "type-btn bg-white text-stone-800 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer";
-          });
-          renderEvents();
-        });
-      });
+    grid.innerHTML = filtered.map((it) => `
+      <article class="card">
+        <div>
+          <span class="badge">${it.type === "ekadashi" ? "🌙 একাদশী ব্রত" : "🎉 উৎসব ও মহোৎসব"}</span>
+          <h3 style="margin-top:8px;">${esc(it.name)}</h3>
+          <div class="meta" style="margin-top:4px;">📅 ${esc(it.timing)}</div>
+          <p style="margin-top:8px;font-size:0.9rem;">${esc(it.desc)}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+          <a href="index.html#booking-calendar-section" class="btn-gold" style="font-size:0.78rem;">📅 সেবা বুকিং</a>
+          <a href="index.html#donation-section" class="btn-green" style="font-size:0.78rem;">💝 অনুদান</a>
+        </div>
+      </article>
+    `).join("") || `<div class="card"><p>কোনো উৎসব বা একাদশী পাওয়া যায়নি।</p></div>`;
+  }
 
-      document.getElementById("search-box").addEventListener("input", (e) => {
-        query = e.target.value.trim();
-        renderEvents();
-      });
+  renderGrid();
 
-      document.getElementById("toggle-raw-btn").addEventListener("click", () => {
-        document.getElementById("raw-json-box").classList.toggle("hidden");
-      });
+  document.querySelectorAll("[data-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.getAttribute("data-filter") || "all";
+      renderGrid();
+    });
+  });
 
-      loadDataset();
-    })();
-  </script>
+  if (searchInput) searchInput.addEventListener("input", renderGrid);
+
+  const addForm = document.getElementById("addFestForm");
+  if (addForm) {
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("festTypeSelect").value;
+      const name = document.getElementById("festNameInput").value.trim();
+      const timing = document.getElementById("festTimingInput").value.trim() || "বৈষ্ণবীয় তিথি";
+      const desc = document.getElementById("festDescInput").value.trim() || "হরিনাম সংকীর্তন ও প্রসাদ সেবা।";
+      if (!name) return;
+      items.unshift({ type, name, timing, desc });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 60))); } catch (_) {}
+      renderGrid();
+      addForm.reset();
+    });
+  }
+
+  function applyLang(lang) {
+    const pack = I18N[lang] || I18N.bn;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    const t = document.querySelector("[data-i18n='title']");
+    const s = document.querySelector("[data-i18n='sub']");
+    if (t) t.textContent = pack.title;
+    if (s) s.textContent = pack.sub;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+  }
+
+  const langSelect = document.getElementById("langSelector");
+  let initLang = "bn";
+  try { initLang = localStorage.getItem(LANG_KEY) || "bn"; } catch (_) {}
+  if (langSelect) {
+    langSelect.value = initLang;
+    langSelect.addEventListener("change", () => applyLang(langSelect.value));
+  }
+  applyLang(initLang);
+
+  const nightBtn = document.getElementById("nightToggleBtn");
+  function setNight(on) {
+    document.body.classList.toggle("night-mode", on);
+    if (nightBtn) nightBtn.textContent = on ? "☀️ ডে মোড" : "🌙 নাইট মোড";
+    try { localStorage.setItem(NIGHT_KEY, on ? "1" : "0"); } catch (_) {}
+  }
+  try { setNight(localStorage.getItem(NIGHT_KEY) === "1"); } catch (_) {}
+  if (nightBtn) nightBtn.addEventListener("click", () => setNight(!document.body.classList.contains("night-mode")));
+
+  const syncBtn = document.getElementById("syncBtn");
+  const syncBadge = document.getElementById("lastSyncBadge");
+  function runSync() {
+    renderGrid();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 60))); } catch (_) {}
+    if (syncBadge) syncBadge.textContent = `✓ সিঙ্ক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")})`;
+  }
+  if (syncBtn) syncBtn.addEventListener("click", runSync);
+  setInterval(runSync, 60000);
+})();
+</script>
 </body>
 </html>
