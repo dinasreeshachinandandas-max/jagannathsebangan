@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#5d190b" />
+<title>Global Devotee Seva, Donation & Roster Hub | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3a0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --bg-cream: #fffdf7;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --shadow: 0 10px 26px rgba(93, 25, 11, 0.11);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hind Siliguri", "Inter", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 45%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+header.top-bar {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%);
+  color: #fffbeb;
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.header-wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.monogram-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2.5px solid var(--gold);
+  background: #fffbeb;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.monogram-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #fffbeb;
+}
+
+.brand-sub {
+  font-size: 0.83rem;
+  color: #fde68a;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.14s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--primary-dark);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fffbeb;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--primary-dark);
+  border: 1.5px solid var(--primary);
+}
+
+.main-container {
+  max-width: 1220px;
+  margin: 20px auto 52px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.status-strip {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.status-strip.offline {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 920px) {
+  .grid-2 {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: #ffffff;
+  color: var(--text-main);
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(93, 25, 11, 0.12);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  max-height: 360px;
+}
+
+table.hub-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+
+table.hub-table th {
+  background: var(--primary);
+  color: #fffbeb;
+  padding: 9px 11px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+}
+
+table.hub-table td {
+  padding: 8px 11px;
+  border-bottom: 1px solid #f1e4d6;
+}
+
+.qr-box {
+  text-align: center;
+  background: #fffaf0;
+  border: 1px dashed #d97706;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.qr-box img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 6px;
+  border: 1px solid var(--border-soft);
+  margin: 0 auto 8px;
+  display: block;
+}
+
+.notice-highlight {
+  background: #fffbeb;
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+
+@media print {
+  header.top-bar,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}
+</style>
+</head>
+<body>
+<svg id="monogramFallbackSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="display:none;">
+  <circle cx="60" cy="60" r="56" fill="#fff8eb" stroke="#d97706" stroke-width="4"/>
+  <text x="60" y="54" text-anchor="middle" font-size="28">🪷</text>
+  <text x="60" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#5d190b">জগন্নাথ সেবাঙ্গন</text>
+</svg>
+
+<header class="top-bar">
+  <div class="header-wrap">
+    <div class="brand-group">
+      <div class="monogram-ring">
+        <img class="temple-logo-img" src="Tample_logo_192.png" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন" />
+      </div>
+      <div>
+        <div id="uiMainTitle" class="brand-title">🪷 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — আন্তর্জাতিক ভক্ত সেবা, অনুদান ও রোস্টার পোর্টাল 🪔</div>
+        <div id="uiSubTitle" class="brand-sub">Uttar Sahapur, Senbagh, Noakhali, Bangladesh • Global Seva, Donation & Roster</div>
+      </div>
+    </div>
+    <div class="header-actions no-print">
+      <button type="button" id="toggleLangBtn" class="btn btn-gold">🌐 English / বাংলা</button>
+      <a href="index.html" class="btn btn-outline">🏠 Home</a>
+      <a href="accounts.html" class="btn btn-outline">📊 Accounts</a>
+      <a href="festival-live-studio.html" class="btn btn-outline">🔴 Live Studio</a>
+      <button type="button" id="exportHubJsonBtn" class="btn btn-success">⬇ JSON</button>
+      <button type="button" onclick="window.print()" class="btn btn-outline">🖨️ Print</button>
+    </div>
+  </div>
+</header>
+
+<main class="main-container">
+  <div id="hubStatusBar" class="status-strip" role="status" aria-live="polite">
+    <div id="hubStatusText" style="font-weight:700; font-size:0.9rem;">
+      ✓ Online & Offline Hub Active • Local / IndexedDB storage ready
+    </div>
+    <div id="hubCountsText" style="font-size:0.8rem; background:rgba(0,0,0,0.22); padding:4px 10px; border-radius:999px;">
+      Seva/Donation: 0 • Roster: 0
+    </div>
+  </div>
+
+  <!-- ১. ভক্ত সেবা / বুকিং ও অনুদান রেজিস্ট্রেশন + বাংলা QR -->
+  <section class="grid-2">
+    <div class="card no-print">
+      <h1 id="formSectionTitle" class="card-title">🙏 ভক্ত সেবা বুকিং ও অনুদান নিবন্ধন (Seva Booking & Donation)</h1>
+      <p id="formSectionDesc" class="card-desc">
+        দেশ বা বিদেশ থেকে যেকোনো ভক্ত সেবা, ভোগ/অন্নদান বুকিং বা অনুদানের তথ্য নিবন্ধন ও সংরক্ষণ করুন।
+      </p>
+
+      <form id="sevaDonationForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="sdName" id="lblName">ভক্তের নাম (Full Name) *</label>
+            <input type="text" id="sdName" placeholder="শ্রী ভক্ত দাস / Devotee Name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="sdCountryCity" id="lblLocation">দেশ / শহর / ঠিকানা (Country & City)</label>
+            <input type="text" id="sdCountryCity" value="Bangladesh • Noakhali" />
+          </div>
+
+          <div class="form-group">
+            <label for="sdType" id="lblType">নিবন্ধনের ধরণ (Type) *</label>
+            <select id="sdType">
+              <option value="Donation (অনুদান)">Donation (অনুদান)</option>
+              <option value="Seva Booking (সেবা বুকিং)">Seva Booking (সেবা বুকিং)</option>
+              <option value="Festival Sponsorship (উৎসব পৃষ্ঠপোষকতা)">Festival Sponsorship (উৎসব পৃষ্ঠপোষকতা)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sdFund" id="lblFund">খাত / উৎসব (Fund / Festival)</label>
+            <select id="sdFund">
+              <option value="অন্নদান সেবা (Annadan Seva)">অন্নদান সেবা (Annadan Seva)</option>
+              <option value="গোমাতা সেবা (Gomata Seva)">গোমাতা সেবা (Gomata Seva)</option>
+              <option value="বৃদ্ধাশ্রম নির্মাণ (Ashram Construction)">বৃদ্ধাশ্রম নির্মাণ (Ashram Construction)</option>
+              <option value="রথযাত্রা মহোৎসব (Rathyatra)">রথযাত্রা মহোৎসব (Rathyatra)</option>
+              <option value="দরিদ্র চিকিৎসা সেবা (Medical Seva)">দরিদ্র চিকিৎসা সেবা (Medical Seva)</option>
+              <option value="সাধারণ সেবা তহবিল (General Fund)">সাধারণ সেবা তহবিল (General Fund)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sdAmount" id="lblAmount">পরিমাণ (Amount - BDT/USD)</label>
+            <input type="text" id="sdAmount" placeholder="যেমন: 2000 BDT বা $25" />
+          </div>
+
+          <div class="form-group">
+            <label for="sdMethod" id="lblMethod">পেমেন্ট মাধ্যম (Payment Method)</label>
+            <input type="text" id="sdMethod" value="Bangla QR / Mobile / Bank" />
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="sdNote" id="lblNote">সংকল্প / বিশেষ বার্তা (Prayer / Note)</label>
+            <textarea id="sdNote" placeholder="পরিবারের মঙ্গল, সেবা সংকল্প বা বিশেষ বার্তা লিখুন..."></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" id="saveSdBtn" class="btn btn-primary">💾 সংরক্ষণ করুন (Save Record)</button>
+          <button type="reset" class="btn btn-outline">↺ Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 id="qrCardTitle" class="card-title">📲 ডিজিটাল পেমেন্ট ও মঙ্গল নোটিশ</h2>
+      <div id="globalNoticeBox" class="notice-highlight">
+        🪷 <strong>মঙ্গল বার্তা:</strong> দেশ ও বিদেশের সকল বৈষ্ণব ও শুভানুধ্যায়ী ভক্তদের শ্রী শ্রী জগন্নাথ সেবাঙ্গনের নিত্য সেবা, উৎসব ও মানবকল্যাণমূলক কর্মকাণ্ডে স্বাগতম। 🙏
+      </div>
+      <div class="qr-box">
+        <img
+          src="bangla-qr.png"
+          alt="Bangla QR Payment"
+          onerror="this.style.display='none';"
+        />
+        <div style="font-weight:800; color:var(--primary-dark); font-size:0.95rem;">বাংলা QR ও ডিজিটাল অনুদান</div>
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+          স্ক্যান করে বা পেমেন্ট তথ্য যুক্ত করে বাম পাশের ফর্মে সংরক্ষণ করুন।
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ২. সংরক্ষিত সেবা বুকিং ও অনুদান তালিকা -->
+  <section class="card">
+    <h2 id="sdListTitle" class="card-title">📋 সংরক্ষিত ভক্ত সেবা বুকিং ও অনুদান তালিকা</h2>
+    <div class="table-wrap">
+      <table class="hub-table">
+        <thead>
+          <tr>
+            <th>তারিখ</th>
+            <th>নাম</th>
+            <th>স্থান</th>
+            <th>ধরণ ও খাত</th>
+            <th>পরিমাণ</th>
+            <th>সংকল্প / নোট</th>
+            <th class="no-print">মুছুন</th>
+          </tr>
+        </thead>
+        <tbody id="sdTableTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ৩. নিত্য ও উৎসবের সেবা রোস্টার (Seva Roster) -->
+  <section class="card">
+    <h2 id="rosterTitle" class="card-title">🗓️ নিত্য ও উৎসবের সেবা রোস্টার (Daily & Festival Seva Roster)</h2>
+    <p id="rosterDesc" class="card-desc">আরতি, ভোগ, কীর্তন ও মহাপ্রসাদ বিতরণের দায়িত্ব তালিকা দেখুন বা নতুন রোস্টার যুক্ত করুন।</p>
+
+    <form id="addRosterForm" class="form-grid no-print" style="margin-bottom:14px;">
+      <div class="form-group">
+        <label for="rosterSlot">সময় / সেবা পর্ব (Time / Seva Slot)</label>
+        <input type="text" id="rosterSlot" placeholder="যেমন: সকাল ৫:০০ • মঙ্গল আরতি" required />
+      </div>
+      <div class="form-group">
+        <label for="rosterSevak">দায়িত্বপ্রাপ্ত সেবক / দল (Sevak / Team)</label>
+        <input type="text" id="rosterSevak" placeholder="যেমন: সেবাঙ্গন কীর্তন ও পূজা দল" required />
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <button type="submit" class="btn btn-gold">➕ রোস্টারে যুক্ত করুন</button>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table class="hub-table">
+        <thead>
+          <tr>
+            <th>সময় / সেবা পর্ব</th>
+            <th>দায়িত্বপ্রাপ্ত সেবক / দল</th>
+            <th class="no-print">মুছুন</th>
+          </tr>
+        </thead>
+        <tbody id="rosterTableTbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_SD = "jsb_global_hub_sd_v1";
+  const STORAGE_ROSTER = "jsb_global_hub_roster_v1";
+  const IDB_NAME = "JSB_GlobalHub_DB";
+  const IDB_STORE = "hub_store";
+
+  const DEFAULT_SD = [
+    {
+      id: "sd-1",
+      date: "2026-12-14",
+      name: "শ্রীবাস চন্দ্র বৈষ্ণব",
+      location: "Noakhali, Bangladesh",
+      type: "Seva Booking (সেবা বুকিং)",
+      fund: "গোমাতা সেবা (Gomata Seva)",
+      amount: "1500 BDT",
+      note: "সর্বজীবে মঙ্গল কামনায় গোমাতা সেবা"
+    }
+  ];
+
+  const DEFAULT_ROSTER = [
+    { id: "r-1", slot: "প্রাতঃ ০৫:০০ • মঙ্গল আরতি ও তুলসী পরিক্রমা", sevak: "মন্দির সেবা বিভাগ" },
+    { id: "r-2", slot: "দুপুর ১২:৩০ • রাজভোগ নিবেদন ও মহাপ্রসাদ", sevak: "পাকশালা ও ভোগ সেবা দল" },
+    { id: "r-3", slot: "সন্ধ্যা ০৬:৩০ • সন্ধ্যা আরতি ও হরিনাম সংকীর্তন", sevak: "ভক্ত ও কীর্তন মণ্ডলী" }
+  ];
+
+  let sdList = [...DEFAULT_SD];
+  let rosterList = [...DEFAULT_ROSTER];
+  let isEnglish = false;
+
+  function applyLogoFallback() {
+    const svgEl = document.getElementById("monogramFallbackSvg");
+    if (!svgEl) return;
+    const uri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgEl.outerHTML.replace(' style="display:none;"', ""));
+    document.querySelectorAll("img.temple-logo-img").forEach((img) => {
+      img.addEventListener("error", () => {
+        img.src = uri;
+      });
+    });
+  }
+
+  function escapeHtml(v) {
+    return String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function openDb() {
+    return new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE, { keyPath: "key" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveData(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify({ value, ts: Date.now() }));
+    } catch (_) {}
+    try {
+      const db = await openDb();
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put({ key, value, ts: Date.now() });
+    } catch (_) {}
+  }
+
+  async function loadData(key) {
+    try {
+      const db = await openDb();
+      const rec = await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const r = tx.objectStore(IDB_STORE).get(key);
+        r.onsuccess = () => resolve(r.result || null);
+        r.onerror = () => resolve(null);
+      });
+      if (rec && rec.value !== undefined) return rec.value;
+    } catch (_) {}
+
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.value !== undefined ? parsed.value : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function applyLanguage() {
+    const titleEl = document.getElementById("uiMainTitle");
+    const formTitle = document.getElementById("formSectionTitle");
+    const sdListTitle = document.getElementById("sdListTitle");
+    const rosterTitle = document.getElementById("rosterTitle");
+
+    if (isEnglish) {
+      if (titleEl) titleEl.textContent = "🪷 Sri Sri Jagannath Sebangan — Global Devotee Seva, Donation & Roster Portal 🪔";
+      if (formTitle) formTitle.textContent = "🙏 Devotee Seva Booking & Donation Registration";
+      if (sdListTitle) sdListTitle.textContent = "📋 Recorded Seva Bookings & Donations";
+      if (rosterTitle) rosterTitle.textContent = "🗓️ Daily & Festival Seva Roster";
+    } else {
+      if (titleEl) titleEl.textContent = "🪷 শ্রী শ্রী জগন্নাথ সেবাঙ্গন — আন্তর্জাতিক ভক্ত সেবা, অনুদান ও রোস্টার পোর্টাল 🪔";
+      if (formTitle) formTitle.textContent = "🙏 ভক্ত সেবা বুকিং ও অনুদান নিবন্ধন (Seva Booking & Donation)";
+      if (sdListTitle) sdListTitle.textContent = "📋 সংরক্ষিত ভক্ত সেবা বুকিং ও অনুদান তালিকা";
+      if (rosterTitle) rosterTitle.textContent = "🗓️ নিত্য ও উৎসবের সেবা রোস্টার (Daily & Festival Seva Roster)";
+    }
+  }
+
+  function updateStatus() {
+    const bar = document.getElementById("hubStatusBar");
+    const txt = document.getElementById("hubStatusText");
+    const cnt = document.getElementById("hubCountsText");
+    const online = navigator.onLine;
+    if (bar) bar.classList.toggle("offline", !online);
+    if (txt) {
+      txt.textContent = online
+        ? "✓ অনলাইন ও অফলাইন পোর্টাল সক্রিয় • Global Seva, Donation & Roster Ready"
+        : "⚠ অফলাইন মোড সক্রিয় • Local / IndexedDB সংরক্ষিত তথ্য প্রদর্শিত হচ্ছে";
+    }
+    if (cnt) {
+      cnt.textContent = `সেবা/অনুদান: ${sdList.length} • রোস্টার: ${rosterList.length}`;
+    }
+  }
+
+  function renderSdTable() {
+    const tbody = document.getElementById("sdTableTbody");
+    if (!tbody) return;
+    tbody.innerHTML = sdList.length
+      ? sdList
+          .map(
+            (r) => `
+          <tr>
+            <td>${escapeHtml(r.date)}</td>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(r.location)}</td>
+            <td>${escapeHtml(r.type)} • ${escapeHtml(r.fund)}</td>
+            <td><strong>${escapeHtml(r.amount || "-")}</strong></td>
+            <td>${escapeHtml(r.note || "-")}</td>
+            <td class="no-print">
+              <button type="button" class="btn btn-outline" style="padding:3px 8px;font-size:0.75rem;" data-del-sd="${escapeHtml(r.id)}">✕</button>
+            </td>
+          </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="7" style="text-align:center;padding:12px;">কোনো তথ্য নেই</td></tr>`;
+
+    tbody.querySelectorAll("[data-del-sd]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        sdList = sdList.filter((x) => x.id !== btn.dataset.delSd);
+        await saveData(STORAGE_SD, sdList);
+        updateStatus();
+        renderSdTable();
+      });
+    });
+  }
+
+  function renderRosterTable() {
+    const tbody = document.getElementById("rosterTableTbody");
+    if (!tbody) return;
+    tbody.innerHTML = rosterList.length
+      ? rosterList
+          .map(
+            (r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.slot)}</strong></td>
+            <td>${escapeHtml(r.sevak)}</td>
+            <td class="no-print">
+              <button type="button" class="btn btn-outline" style="padding:3px 8px;font-size:0.75rem;" data-del-r="${escapeHtml(r.id)}">✕</button>
+            </td>
+          </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="3" style="text-align:center;padding:12px;">কোনো রোস্টার নেই</td></tr>`;
+
+    tbody.querySelectorAll("[data-del-r]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        rosterList = rosterList.filter((x) => x.id !== btn.dataset.delR);
+        await saveData(STORAGE_ROSTER, rosterList);
+        updateStatus();
+        renderRosterTable();
+      });
+    });
+  }
+
+  function exportJson() {
+    const blob = new Blob(
+      [JSON.stringify({ exportedAt: new Date().toISOString(), sevaDonations: sdList, roster: rosterList }, null, 2)],
+      { type: "application/json;charset=utf-8" }
+    );
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `jagannath-sebangan-global-hub-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    applyLogoFallback();
+
+    const savedSd = await loadData(STORAGE_SD);
+    const savedRoster = await loadData(STORAGE_ROSTER);
+    if (Array.isArray(savedSd) && savedSd.length > 0) sdList = savedSd;
+    if (Array.isArray(savedRoster) && savedRoster.length > 0) rosterList = savedRoster;
+
+    document.getElementById("toggleLangBtn")?.addEventListener("click", () => {
+      isEnglish = !isEnglish;
+      applyLanguage();
+    });
+
+    document.getElementById("sevaDonationForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = (document.getElementById("sdName")?.value || "").trim();
+      if (!name) return;
+      const item = {
+        id: "sd-" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        name,
+        location: (document.getElementById("sdCountryCity")?.value || "").trim(),
+        type: document.getElementById("sdType")?.value || "Donation",
+        fund: document.getElementById("sdFund")?.value || "General Fund",
+        amount: (document.getElementById("sdAmount")?.value || "").trim(),
+        note: (document.getElementById("sdNote")?.value || "").trim()
+      };
+      sdList.unshift(item);
+      await saveData(STORAGE_SD, sdList);
+      e.target.reset();
+      updateStatus();
+      renderSdTable();
+    });
+
+    document.getElementById("addRosterForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const slot = (document.getElementById("rosterSlot")?.value || "").trim();
+      const sevak = (document.getElementById("rosterSevak")?.value || "").trim();
+      if (!slot || !sevak) return;
+      rosterList.push({ id: "r-" + Date.now(), slot, sevak });
+      await saveData(STORAGE_ROSTER, rosterList);
+      e.target.reset();
+      updateStatus();
+      renderRosterTable();
+    });
+
+    document.getElementById("exportHubJsonBtn")?.addEventListener("click", exportJson);
+
+    window.addEventListener("online", updateStatus);
+    window.addEventListener("offline", updateStatus);
+
+    applyLanguage();
+    updateStatus();
+    renderSdTable();
+    renderRosterTable();
+  });
+})();
+</script>
+</body>
+</html>
