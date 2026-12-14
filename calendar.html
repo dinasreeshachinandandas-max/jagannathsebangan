@@ -3,22 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন - বৈষ্ণবীয় পঞ্জিকা ও ক্যালেন্ডার</title>
+  <title id="page-title">শ্রী শ্রী জগন্নাথ সেবাঙ্গন - বৈষ্ণবীয় পঞ্জিকা ও ক্যালেন্ডার</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Hind Siliguri', sans-serif; }
+    body { font-family: 'Hind Siliguri', 'Noto Sans Devanagari', 'Noto Sans', sans-serif; }
+    .red-mark-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #dc2626;
+      display: inline-block;
+    }
   </style>
 </head>
 <body class="bg-amber-50 min-h-screen text-gray-800 pb-24">
 
   <!-- Header Section -->
-  <header class="bg-gradient-to-r from-red-700 to-amber-800 text-white text-center py-6 shadow-lg rounded-b-3xl">
-    <h1 class="text-2xl font-bold">শ্রী শ্রী জগন্নাথ সেবাঙ্গন</h1>
-    <p class="text-sm opacity-90">ডিজিটাল বৈষ্ণবীয় ব্রত ও পঞ্জিকা অ্যাপ</p>
-    <p id="auto-sync-status" class="text-[11px] mt-1 text-amber-200 font-semibold">
-      ↻ স্বয়ংক্রিয় তারিখ ও পঞ্জিকা সিঙ্ক সক্রিয়
-    </p>
+  <header class="bg-gradient-to-r from-red-700 to-amber-800 text-white text-center py-5 shadow-lg rounded-b-3xl px-4">
+    <h1 id="app-main-title" class="text-2xl font-bold">শ্রী শ্রী জগন্নাথ সেবাঙ্গন</h1>
+    <p id="app-subtitle" class="text-sm opacity-90">ডিজিটাল বৈষ্ণবীয় ব্রত ও পঞ্জিকা অ্যাপ</p>
+
+    <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-xs">
+      <span id="network-status-pill" class="bg-emerald-600/90 text-white px-2.5 py-0.5 rounded-full font-semibold">
+        ● অনলাইন
+      </span>
+      <span id="auto-sync-status" class="text-amber-200 font-semibold">
+        ↻ স্বয়ংক্রিয় তারিখ ও পঞ্জিকা সিঙ্ক সক্রিয়
+      </span>
+      <span id="active-district-badge" class="bg-black/25 text-white px-2.5 py-0.5 rounded-full font-semibold">
+        📍 নোয়াখালী
+      </span>
+    </div>
+
+    <!-- দ্রুত ভাষা পরিবর্তন বার -->
+    <div class="mt-3 flex items-center justify-center gap-2 text-xs">
+      <label for="header-lang-select" id="lbl-quick-lang" class="font-semibold text-amber-100">🌐 ভাষা:</label>
+      <select id="header-lang-select" class="bg-white text-gray-900 font-bold rounded-lg px-2.5 py-1 shadow-sm focus:outline-none">
+        <option value="bn" selected>বাংলা (Bangla)</option>
+        <option value="en">English (ইংরেজি)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="sa">संस्कृतम् (Sanskrit)</option>
+        <option value="ar">العربية (Arabic)</option>
+        <option value="es">Español (Spanish)</option>
+        <option value="fr">Français (French)</option>
+        <option value="de">Deutsch (German)</option>
+        <option value="ja">日本語 (Japanese)</option>
+        <option value="custom">অন্য যেকোনো ভাষা (Custom Code)...</option>
+      </select>
+    </div>
   </header>
 
   <!-- Main Container -->
@@ -28,36 +61,57 @@
     <section id="view-overview" class="space-y-6">
       <!-- Today's Overview Card -->
       <div class="bg-white rounded-2xl shadow-md p-6 border border-amber-200 text-center relative overflow-hidden">
-        <div class="bg-red-100 text-red-800 text-xs font-bold uppercase px-3 py-1 rounded-full inline-block mb-2">
+        <div id="today-badge-text" class="bg-red-100 text-red-800 text-xs font-bold uppercase px-3 py-1 rounded-full inline-block mb-2">
           আজকের তিথি ও পঞ্জিকা
         </div>
         <h2 class="text-3xl font-bold text-red-700 my-1" id="today-date">১৪ ডিসেম্বর ২০২৬</h2>
         <p class="text-base font-semibold text-gray-600" id="bangla-date-line">অগ্রহায়ণ ১৪৩৩ বঙ্গাব্দ | বৈষ্ণবীয় পঞ্জিকা</p>
 
+        <!-- দ্রুত জেলা পরিবর্তনের বার -->
+        <div class="mt-3 flex items-center justify-center gap-2 text-xs">
+          <label for="quick-district-select" id="lbl-district-short" class="font-semibold text-gray-600">অঞ্চল/জেলা:</label>
+          <select id="quick-district-select" class="bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1 font-bold text-amber-950 focus:outline-none focus:border-red-600">
+            <option value="noakhali" selected>নোয়াখালী</option>
+            <option value="chattogram">চট্টগ্রাম</option>
+            <option value="dhaka">ঢাকা</option>
+            <option value="sylhet">সিলেট</option>
+            <option value="rajshahi">রাজশাহী</option>
+            <option value="khulna">খুলনা</option>
+            <option value="barishal">বরিশাল</option>
+            <option value="rangpur">রংপুর</option>
+            <option value="mymensingh">ময়মনসিংহ</option>
+          </select>
+        </div>
+
         <hr class="my-4 border-amber-100">
 
         <div class="grid grid-cols-2 gap-3 text-sm">
           <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
-            <span class="block text-gray-500 text-xs">সূর্যোদয়</span>
-            <span class="font-bold text-amber-900" id="sunrise-time">০৬:৩২ AM</span>
+            <span class="block text-gray-500 text-xs"><span id="lbl-sunrise">সূর্যোদয়</span> (<span id="sunrise-district-label">নোয়াখালী</span>)</span>
+            <span class="font-bold text-amber-900" id="sunrise-time">০৬:২৭ AM</span>
           </div>
           <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
-            <span class="block text-gray-500 text-xs">সূর্যাস্ত</span>
-            <span class="font-bold text-amber-900" id="sunset-time">০৫:১৪ PM</span>
+            <span class="block text-gray-500 text-xs"><span id="lbl-sunset">সূর্যাস্ত</span> (<span id="sunset-district-label">নোয়াখালী</span>)</span>
+            <span class="font-bold text-amber-900" id="sunset-time">০৫:১২ PM</span>
           </div>
         </div>
 
         <!-- Next Ekadashi Alert -->
-        <div class="mt-4 bg-orange-600 text-white p-3 rounded-xl shadow-sm text-sm font-semibold flex items-center justify-center gap-2">
-          <span>🌸 আগামী একাদশী:</span>
-          <span id="next-ekadashi">শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী (২০ ডিসেম্বর ২০২৬)</span>
+        <div class="mt-4 bg-orange-600 text-white p-3 rounded-xl shadow-sm text-xs sm:text-sm font-semibold flex flex-col gap-1">
+          <div class="flex items-center justify-center gap-1.5 flex-wrap">
+            <span id="lbl-next-ekadashi">🌸 আগামী একাদশী:</span>
+            <span id="next-ekadashi">শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী (২০ ডিসেম্বর ২০২৬)</span>
+          </div>
+          <span id="next-parana-hint" class="text-[11px] text-amber-100 font-normal">
+            পারণ (নোয়াখালী): ২১ ডিসেম্বর ২০২৬ প্রাতঃ ০৬:৪২ হতে ১০:১৩ মধ্যে
+          </span>
         </div>
       </div>
 
       <!-- Vaishnava Vrat & Festivals Section -->
       <div class="bg-white rounded-2xl shadow-md p-5 border border-amber-200">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+          <h3 id="lbl-upcoming-heading" class="text-lg font-bold text-gray-800 flex items-center gap-2">
             📅 আসন্ন ব্রত ও পূজা-পার্বণ সূচি
           </h3>
           <button type="button" id="manual-refresh-btn" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-lg">
@@ -69,56 +123,191 @@
 
       <!-- Daily Mantra & Sloka Section -->
       <div class="bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl shadow-md p-5 border border-orange-200 text-center">
-        <h3 class="text-sm font-bold text-red-800 uppercase tracking-wide mb-2">🙏 আজকের মহামন্ত্র</h3>
-        <p class="text-lg font-bold text-gray-900 font-serif">
+        <h3 id="lbl-daily-mantra" class="text-sm font-bold text-red-800 uppercase tracking-wide mb-2">🙏 আজকের মহামন্ত্র</h3>
+        <p id="mantra-text" class="text-lg font-bold text-gray-900">
           "হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে<br>হরে রাম হরে রাম রাম রাম হরে হরে"
         </p>
-        <p class="text-xs text-gray-600 mt-2">মহাপ্রভুর পবিত্র তারকব্রহ্ম নাম সংকীর্তন</p>
+        <p id="mantra-subtext" class="text-xs text-gray-600 mt-2">মহাপ্রভুর পবিত্র তারকব্রহ্ম নাম সংকীর্তন</p>
       </div>
     </section>
 
     <!-- View 2: Calendar (ক্যালেন্ডার) -->
-    <section id="view-calendar" class="hidden bg-white rounded-2xl shadow-md p-5 border border-amber-200">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-red-800">🗓️ মাসিক বৈষ্ণবীয় ক্যালেন্ডার</h3>
-        <span id="calendar-month-label" class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full"></span>
+    <section id="view-calendar" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-amber-200">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 id="lbl-calendar-heading" class="text-lg font-bold text-red-800">🗓️ মাসিক বৈষ্ণবীয় ও ছুটি ক্যালেন্ডার</h3>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="prev-month-btn" class="px-2 py-1 text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg">◀</button>
+            <span id="calendar-month-label" class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full"></span>
+            <button type="button" id="next-month-btn" class="px-2 py-1 text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg">▶</button>
+          </div>
+        </div>
+
+        <!-- নির্দিষ্ট মাস দ্রুত নির্বাচন -->
+        <div class="mb-3 flex items-center justify-between gap-2 bg-amber-50 p-2 rounded-xl border border-amber-200 text-xs">
+          <label for="calendar-month-picker" id="lbl-pick-month" class="font-semibold text-amber-950">নির্দিষ্ট মাস দেখুন:</label>
+          <select id="calendar-month-picker" class="bg-white border border-amber-300 rounded-lg px-2 py-1 font-bold text-red-800">
+            <option value="2026-12">ডিসেম্বর ২০২৬ (পৌষ ১৪৩৩)</option>
+            <option value="2027-01">জানুয়ারি ২০২৭ (মাঘ ১৪৩৩)</option>
+            <option value="2027-02">ফেব্রুয়ারি ২০২৭ (ফাল্গুন ১৪৩৩)</option>
+            <option value="2027-03">মার্চ ২০২৭ (চৈত্র ১৪৩৩)</option>
+            <option value="2027-04">এপ্রিল ২০২৭ (বৈশাখ ১৪৩৪)</option>
+            <option value="2027-05">মে ২০২৭ (জ্যৈষ্ঠ ১৪৩৪)</option>
+          </select>
+        </div>
+
+        <div id="weekdays-row" class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-amber-900 mb-2">
+          <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div>শুক্র</div><div>শনি</div>
+        </div>
+        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 text-center text-sm"></div>
+
+        <div class="mt-3 pt-3 border-t border-amber-100 flex flex-wrap gap-3 text-[11px] text-gray-600">
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-red-700 inline-block"></span>
+            <span id="legend-today">আজকের দিন</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded border-2 border-red-600 bg-red-50 inline-flex items-center justify-center">
+              <span class="red-mark-dot"></span>
+            </span>
+            <span id="legend-redmark">সরকারি ছুটি ও বিশেষ পর্ব (লাল মার্ক)</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded border-2 border-orange-500 bg-orange-100 inline-block"></span>
+            <span id="legend-vrat">ব্রত / একাদশী / তিথি</span>
+          </span>
+        </div>
       </div>
-      <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-amber-900 mb-2">
-        <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div>শুক্র</div><div>শনি</div>
+
+      <!-- ক্যালেন্ডারের ঠিক নিচে পর্বের বর্ণনা -->
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-red-200">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h4 id="parva-desc-title" class="text-base font-bold text-red-800">📜 পর্ব, সরকারি ছুটি ও তিথির বর্ণনা</h4>
+          <button type="button" id="show-month-parvas-btn" class="text-[11px] bg-red-50 hover:bg-red-100 text-red-700 font-bold px-2.5 py-1 rounded-lg border border-red-200 shrink-0">
+            মাসের সব পর্ব দেখুন
+          </button>
+        </div>
+        <div id="parva-description-box" class="space-y-2.5 text-xs text-gray-700"></div>
       </div>
-      <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 text-center text-sm"></div>
-      <p class="text-[11px] text-gray-500 mt-3">
-        লাল ঘর: আজকের দিন • কমলা বর্ডার: নির্ধারিত ব্রত/একাদশী ও উৎসব
-      </p>
     </section>
 
-    <!-- View 3: Vrat & Ekadashi Guide (ব্রতাদি) -->
-    <section id="view-vrat" class="hidden bg-white rounded-2xl shadow-md p-5 border border-amber-200 space-y-3 text-sm">
-      <h3 class="text-lg font-bold text-red-800">📖 বৈষ্ণবীয় একাদশী ও ব্রত নির্দেশিকা</h3>
-      <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
-        <p class="font-bold text-gray-800">শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী (২০ ডিসেম্বর ২০২৬ • ০৪ পৌষ ১৪৩৩, রবিবার)</p>
-        <p class="text-xs text-gray-600 mt-1">পারণ: পরদিন (বাংলাদেশ সময় অনুযায়ী) প্রাতঃ ০৬:৪৭ হতে ১০:১৮ মধ্যে।</p>
+    <!-- View 3: Vrat, Panjika & Parva Guide (ব্রতাদি ও পঞ্জিকা) -->
+    <section id="view-vrat" class="hidden space-y-4 text-sm">
+      <!-- মাসভিত্তিক পঞ্জিকা ও ছুটির তালিকা ফিল্টার -->
+      <div class="bg-white rounded-2xl shadow-md p-4 border border-amber-200 flex items-center justify-between gap-2 text-xs">
+        <label for="panjika-month-filter" id="lbl-filter-month" class="font-bold text-red-800">🗓️ মাস অনুযায়ী পঞ্জিকা ও ছুটি:</label>
+        <select id="panjika-month-filter" class="bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1.5 font-bold text-gray-800">
+          <option value="all">সব মাস (ডিসেম্বর ২০২৬ – মে ২০২৭)</option>
+          <option value="2026-12">ডিসেম্বর ২০২৬</option>
+          <option value="2027-01">জানুয়ারি ২০২৭</option>
+          <option value="2027-02">ফেব্রুয়ারি ২০২৭</option>
+          <option value="2027-03">মার্চ ২০২৭</option>
+          <option value="2027-04">এপ্রিল ২০২৭</option>
+          <option value="2027-05">মে ২০২৭</option>
+        </select>
       </div>
-      <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
-        <p class="font-bold text-gray-800">ব্রত সমর্পণ ও পারণকালীন মন্ত্র</p>
-        <p class="text-xs text-gray-700 mt-1">
-          <strong>সমর্পণ:</strong> অজ্ঞানতিমিরান্ধস্য ব্রতেনানেন কেশব। প্রসীদ সুমুখো নাথ প্রদোভব (প্রদীয়তাম) ॥<br>
-          <strong>পারণ:</strong> তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া। ব্রতেনানেন সন্তুষ্টঃ স্বস্তি ভক্তিং প্রযচ্ছ মে ॥
-        </p>
+
+      <!-- অমাবস্যা ও পূর্ণিমা -->
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-amber-200 space-y-3">
+        <h3 id="lbl-lunar-heading" class="text-lg font-bold text-red-800">🌕 অমাবস্যা ও পূর্ণিমা নির্ঘণ্ট</h3>
+        <div id="lunar-tithi-list" class="space-y-2"></div>
+      </div>
+
+      <!-- ব্রত ও পারণের সময় -->
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-amber-200 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="lbl-vrat-heading" class="text-lg font-bold text-red-800">📖 একাদশী, ব্রত ও পারণের সময়</h3>
+          <span id="vrat-district-tag" class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">নোয়াখালী</span>
+        </div>
+        <div id="vrat-parana-list" class="space-y-2.5"></div>
+        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+          <p id="lbl-mantra-guide" class="font-bold text-gray-800">ব্রত সমর্পণ ও পারণকালীন মন্ত্র</p>
+          <p id="vrat-mantra-body" class="text-xs text-gray-700 mt-1 leading-relaxed">
+            <strong>সমর্পণ:</strong> অজ্ঞানতিমিরান্ধস্য ব্রতেনানেন কেশব। প্রসীদ সুমুখো নাথ প্রদোভব (প্রদীয়তাম) ॥<br>
+            <strong>পারণ:</strong> তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া। ব্রতেনানেন সন্তুষ্টঃ স্বস্তি ভক্তিং প্রযচ্ছ মে ॥
+          </p>
+        </div>
+      </div>
+
+      <!-- পূজা-পার্বণ ও বিশেষ পর্বের তালিকা -->
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-red-200 space-y-3">
+        <h3 id="lbl-parva-list-heading" class="text-lg font-bold text-red-800">🚩 পূজা-পার্বণ, সরকারি ছুটি ও বিশেষ পর্বের তালিকা</h3>
+        <div id="special-parva-list" class="space-y-2.5"></div>
       </div>
     </section>
 
     <!-- View 4: Settings (সেটিংস) -->
     <section id="view-settings" class="hidden bg-white rounded-2xl shadow-md p-5 border border-amber-200 space-y-4 text-sm">
-      <h3 class="text-lg font-bold text-red-800">⚙️ অটো-আপডেট ও রিমাইন্ডার সেটিংস</h3>
+      <h3 id="lbl-settings-heading" class="text-lg font-bold text-red-800">⚙️ ভাষা, অঞ্চল, গুগল ক্যালেন্ডার ও অফলাইন সেটিংস</h3>
+
+      <!-- যেকোনো ভাষায় রূপান্তর প্যানেল -->
+      <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 space-y-2.5">
+        <p id="lbl-lang-box-title" class="font-bold text-gray-900 text-xs">🌐 যেকোনো ভাষায় রূপান্তর (Online Live + Offline Cache)</p>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="settings-lang-select" class="px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg font-bold text-gray-900">
+            <option value="bn">বাংলা (bn)</option>
+            <option value="en">English (en)</option>
+            <option value="hi">हिन्दी (hi)</option>
+            <option value="sa">संस्कृतम् (sa)</option>
+            <option value="ar">العربية (ar)</option>
+            <option value="es">Español (es)</option>
+            <option value="fr">Français (fr)</option>
+            <option value="de">Deutsch (de)</option>
+            <option value="ja">日本語 (ja)</option>
+            <option value="custom">কাস্টম কোড...</option>
+          </select>
+          <input type="text" id="custom-lang-code" placeholder="যেমন: ta, te, ko, pt" class="px-2.5 py-1.5 text-xs bg-white border border-amber-300 rounded-lg">
+        </div>
+        <button type="button" id="apply-language-btn" class="w-full py-2 px-3 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs">
+          ভাষা রূপান্তর প্রয়োগ ও অফলাইনে সংরক্ষণ করুন
+        </button>
+        <p id="lang-status-msg" class="text-[11px] text-gray-600"></p>
+      </div>
+
+      <!-- জেলা/অঞ্চল -->
+      <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 space-y-2">
+        <label for="settings-district-select" id="lbl-district-settings" class="block font-bold text-gray-800 text-xs">
+          📍 সূর্যোদয়, সূর্যাস্ত ও পারণের সময় নির্ণয়ের জেলা/অঞ্চল
+        </label>
+        <select id="settings-district-select" class="w-full px-3 py-2 text-xs bg-white border border-amber-300 rounded-lg font-bold text-gray-900">
+          <option value="noakhali">নোয়াখালী (ঢাকার তুলনায় পার্থক্য: সূর্যোদয় -৫ মি., সূর্যাস্ত -২ মি.)</option>
+          <option value="chattogram">চট্টগ্রাম (ঢাকার তুলনায় পার্থক্য: সূর্যোদয় -৭ মি., সূর্যাস্ত -৪ মি.)</option>
+          <option value="dhaka">ঢাকা (স্ট্যান্ডার্ড সময়)</option>
+          <option value="sylhet">সিলেট (ঢাকার তুলনায় পার্থক্য: সূর্যোদয় -৯ মি., সূর্যাস্ত -৭ মি.)</option>
+          <option value="rajshahi">রাজশাহী (ঢাকার তুলনায় পার্থক্য: সূর্যোদয় +৭ মি., সূর্যাস্ত +৭ মি.)</option>
+          <option value="khulna">খুলনা (ঢাকার তুলনায় পার্থক্য: সূর্যোদয় +৪ মি., সূর্যাস্ত +৫ মি.)</option>
+          <option value="barishal">বরিশাল (ঢাকার তুলনায় পার্থক্য: সূর্যোদয় +১ মি., সূর্যাস্ত +২ মি.)</option>
+          <option value="rangpur">রংপুর (ঢাকার তুলনায় পার্থক্য: সূর্যোদয় +৪ মি., সূর্যাস্ত +২ মি.)</option>
+          <option value="mymensingh">ময়মনসিংহ (ঢাকার তুলনায় পার্থক্য: সূর্যোদয় -১ মি., সূর্যাস্ত -১ মি.)</option>
+        </select>
+      </div>
+
       <label class="flex items-center justify-between p-3 bg-amber-50 rounded-xl border border-amber-200 cursor-pointer">
-        <span class="font-semibold">স্বয়ংক্রিয় তারিখ ও ডেটা আপডেট</span>
+        <span id="lbl-auto-update" class="font-semibold">স্বয়ংক্রিয় তারিখ ও ডেটা আপডেট</span>
         <input type="checkbox" id="toggle-auto-update" checked class="w-4 h-4 accent-red-700">
       </label>
+
       <label class="flex items-center justify-between p-3 bg-amber-50 rounded-xl border border-amber-200 cursor-pointer">
-        <span class="font-semibold">একাদশী ও উৎসব রিমাইন্ডার অ্যালার্ট</span>
+        <span id="lbl-ekadashi-alert" class="font-semibold">একাদশী ও উৎসব রিমাইন্ডার অ্যালার্ট</span>
         <input type="checkbox" id="toggle-ekadashi-alert" checked class="w-4 h-4 accent-red-700">
       </label>
+
+      <div class="p-3 bg-red-50/70 rounded-xl border border-red-200 space-y-2.5">
+        <p id="lbl-gcal-title" class="font-bold text-red-900 text-xs">🔗 গুগল ক্যালেন্ডার লাইভ সংযোগ (Google Calendar v3 API)</p>
+        <div>
+          <label for="gcal-api-key" class="block text-[11px] font-semibold text-gray-700 mb-1">Google Calendar API Key</label>
+          <input type="text" id="gcal-api-key" placeholder="AIzaSy... (ঐচ্ছিক)" class="w-full px-3 py-1.5 text-xs bg-white border border-amber-300 rounded-lg focus:outline-none focus:border-red-600">
+        </div>
+        <div>
+          <label for="gcal-calendar-id" class="block text-[11px] font-semibold text-gray-700 mb-1">Calendar ID</label>
+          <input type="text" id="gcal-calendar-id" value="en.bd#holiday@group.v.calendar.google.com" class="w-full px-3 py-1.5 text-xs bg-white border border-amber-300 rounded-lg focus:outline-none focus:border-red-600">
+        </div>
+        <button type="button" id="save-gcal-btn" class="w-full py-2 px-3 rounded-lg bg-red-700 hover:bg-red-800 text-white font-bold text-xs">
+          গুগল ক্যালেন্ডার সংযোগ সংরক্ষণ ও লাইভ সিঙ্ক করুন
+        </button>
+        <p id="gcal-live-status" class="text-[11px] text-gray-600"></p>
+      </div>
+
       <button type="button" id="reset-cache-btn" class="w-full py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">
         🔄 পুরোনো ক্যাশ সাফ করে নতুনভাবে সিঙ্ক করুন
       </button>
@@ -130,16 +319,16 @@
   <!-- Bottom Navigation Bar -->
   <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around py-3 shadow-lg max-w-md mx-auto">
     <button type="button" data-nav="view-overview" class="nav-btn flex flex-col items-center text-red-700 font-bold text-xs">
-      <span class="text-lg">🏠</span> <span>এক নজরে</span>
+      <span class="text-lg">🏠</span> <span class="nav-label">এক নজরে</span>
     </button>
     <button type="button" data-nav="view-calendar" class="nav-btn flex flex-col items-center text-gray-500 hover:text-red-700 text-xs">
-      <span class="text-lg">📅</span> <span>ক্যালেন্ডার</span>
+      <span class="text-lg">📅</span> <span class="nav-label">ক্যালেন্ডার</span>
     </button>
     <button type="button" data-nav="view-vrat" class="nav-btn flex flex-col items-center text-gray-500 hover:text-red-700 text-xs">
-      <span class="text-lg">📖</span> <span>ব্রতাদি</span>
+      <span class="text-lg">📖</span> <span class="nav-label">ব্রতাদি</span>
     </button>
     <button type="button" data-nav="view-settings" class="nav-btn flex flex-col items-center text-gray-500 hover:text-red-700 text-xs">
-      <span class="text-lg">⚙️</span> <span>সেটিংস</span>
+      <span class="text-lg">⚙️</span> <span class="nav-label">সেটিংস</span>
     </button>
   </nav>
 
@@ -147,41 +336,523 @@
     (function () {
       "use strict";
 
-      const CACHE_VERSION = "v3";
+      const CACHE_VERSION = "v6";
       const CACHE_KEY = "jsb_panjika_events_cache_" + CACHE_VERSION;
+      const GCAL_CFG_KEY = "jsb_gcal_config_" + CACHE_VERSION;
+      const DISTRICT_KEY = "jsb_selected_district_" + CACHE_VERSION;
+      const LANG_KEY = "jsb_selected_lang_" + CACHE_VERSION;
+      const TRANS_CACHE_PREFIX = "jsb_lang_pack_" + CACHE_VERSION + "_";
+
       const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
       const BN_MONTHS = [
         "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
         "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+      ];
+      const EN_MONTHS = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
       ];
       const BANGLA_MONTHS = [
         "বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন",
         "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"
       ];
 
+      // বিল্ট-ইন ভাষা প্যাক (বাংলা ও ইংরেজি — সম্পূর্ণ অফলাইনে কার্যকরী)
+      const UI_DICTIONARY = {
+        bn: {
+          pageTitle: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন - বৈষ্ণবীয় পঞ্জিকা ও ক্যালেন্ডার",
+          mainTitle: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন",
+          subtitle: "ডিজিটাল বৈষ্ণবীয় ব্রত ও পঞ্জিকা অ্যাপ",
+          onlineBadge: "● অনলাইন",
+          offlineBadge: "● অফলাইন মোড",
+          quickLang: "🌐 ভাষা:",
+          todayBadge: "আজকের তিথি ও পঞ্জিকা",
+          districtShort: "অঞ্চল/জেলা:",
+          sunrise: "সূর্যোদয়",
+          sunset: "সূর্যাস্ত",
+          nextEkadashi: "🌸 আগামী একাদশী:",
+          upcomingHeading: "📅 আসন্ন ব্রত ও পূজা-পার্বণ সূচি",
+          refreshBtn: "↻ আপডেট",
+          dailyMantra: "🙏 আজকের মহামন্ত্র",
+          mantraSubtext: "মহাপ্রভুর পবিত্র তারকব্রহ্ম নাম সংকীর্তন",
+          calendarHeading: "🗓️ মাসিক বৈষ্ণবীয় ও ছুটি ক্যালেন্ডার",
+          pickMonth: "নির্দিষ্ট মাস দেখুন:",
+          weekdays: ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"],
+          legendToday: "আজকের দিন",
+          legendRedmark: "সরকারি ছুটি ও বিশেষ পর্ব (লাল মার্ক)",
+          legendVrat: "ব্রত / একাদশী / তিথি",
+          parvaDescHeading: "📜 পর্ব, সরকারি ছুটি ও তিথির বর্ণনা",
+          showMonthParvas: "মাসের সব পর্ব দেখুন",
+          filterMonth: "🗓️ মাস অনুযায়ী পঞ্জিকা ও ছুটি:",
+          lunarHeading: "🌕 অমাবস্যা ও পূর্ণিমা নির্ঘণ্ট",
+          vratHeading: "📖 একাদশী, ব্রত ও পারণের সময়",
+          mantraGuide: "ব্রত সমর্পণ ও পারণকালীন মন্ত্র",
+          parvaListHeading: "🚩 পূজা-পার্বণ, সরকারি ছুটি ও বিশেষ পর্বের তালিকা",
+          settingsHeading: "⚙️ ভাষা, অঞ্চল, গুগল ক্যালেন্ডার ও অফলাইন সেটিংস",
+          langBoxTitle: "🌐 যেকোনো ভাষায় রূপান্তর (Online Live + Offline Cache)",
+          applyLangBtn: "ভাষা রূপান্তর প্রয়োগ ও অফলাইনে সংরক্ষণ করুন",
+          navLabels: ["এক নজরে", "ক্যালেন্ডার", "ব্রতাদি", "সেটিংস"]
+        },
+        en: {
+          pageTitle: "Sri Sri Jagannath Sebangan - Vaishnava Panjika & Calendar",
+          mainTitle: "Sri Sri Jagannath Sebangan",
+          subtitle: "Digital Vaishnava Vrat & Panjika App",
+          onlineBadge: "● Online",
+          offlineBadge: "● Offline Mode",
+          quickLang: "🌐 Lang:",
+          todayBadge: "Today's Tithi & Panjika",
+          districtShort: "District/Region:",
+          sunrise: "Sunrise",
+          sunset: "Sunset",
+          nextEkadashi: "🌸 Next Ekadashi:",
+          upcomingHeading: "📅 Upcoming Vrat & Festival Schedule",
+          refreshBtn: "↻ Refresh",
+          dailyMantra: "🙏 Today's Mahamantra",
+          mantraSubtext: "Mahaprabhu's sacred Taraka-Brahma Nama Sankirtan",
+          calendarHeading: "🗓️ Monthly Vaishnava & Holiday Calendar",
+          pickMonth: "Select Month:",
+          weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          legendToday: "Today",
+          legendRedmark: "Govt Holiday & Special Parva (Red Mark)",
+          legendVrat: "Vrat / Ekadashi / Tithi",
+          parvaDescHeading: "📜 Parva, Holiday & Tithi Details",
+          showMonthParvas: "Show All in Month",
+          filterMonth: "🗓️ Filter by Month:",
+          lunarHeading: "🌕 Amavasya & Purnima Schedule",
+          vratHeading: "📖 Ekadashi, Vrat & Parana Timings",
+          mantraGuide: "Vrat Offering & Parana Mantras",
+          parvaListHeading: "🚩 Puja, Holidays & Special Parvas",
+          settingsHeading: "⚙️ Language, Region, Google Calendar & Offline Settings",
+          langBoxTitle: "🌐 Translate to Any Language (Online Live + Offline Cache)",
+          applyLangBtn: "Apply Language & Save for Offline",
+          navLabels: ["Overview", "Calendar", "Vrat", "Settings"]
+        }
+      };
+
+      const DISTRICT_PROFILES = {
+        noakhali:   { name: "নোয়াখালী",   enName: "Noakhali",   riseOffset: -5, sunsetOffset: -2 },
+        chattogram: { name: "চট্টগ্রাম",   enName: "Chattogram", riseOffset: -7, sunsetOffset: -4 },
+        dhaka:      { name: "ঢাকা",        enName: "Dhaka",      riseOffset: 0,  sunsetOffset: 0  },
+        sylhet:     { name: "সিলেট",      enName: "Sylhet",     riseOffset: -9, sunsetOffset: -7 },
+        rajshahi:   { name: "রাজশাহী",    enName: "Rajshahi",   riseOffset: 7,  sunsetOffset: 7  },
+        khulna:     { name: "খুলনা",      enName: "Khulna",     riseOffset: 4,  sunsetOffset: 5  },
+        barishal:   { name: "বরিশাল",     enName: "Barishal",   riseOffset: 1,  sunsetOffset: 2  },
+        rangpur:    { name: "রংপুর",      enName: "Rangpur",    riseOffset: 4,  sunsetOffset: 2  },
+        mymensingh: { name: "ময়মনসিংহ",  enName: "Mymensingh", riseOffset: -1, sunsetOffset: -1 }
+      };
+
+      const LUNAR_TITHIS = [
+        { date: "2026-12-08", type: "অমাবস্যা", title: "কার্তিক অমাবস্যা", detail: "পিতৃপুরুষের তর্পণ, শ্রাদ্ধ ও শান্তি কামনায় বিশেষ তিথি।" },
+        { date: "2026-12-23", type: "পূর্ণিমা", title: "মার্গশীর্ষ / অগ্রহায়ণ পূর্ণিমা", detail: "পূর্ণিমা ব্রত, সত্যনারায়ণ পূজা ও হরিনাম সংকীর্তনের শুভ তিথি।" },
+        { date: "2027-01-07", type: "অমাবস্যা", title: "পৌষ অমাবস্যা", detail: "পবিত্র স্নান, দান-ধ্যান ও পিতৃতর্পণের পুণ্য তিথি।" },
+        { date: "2027-01-22", type: "পূর্ণিমা", title: "পৌষ পূর্ণিমা (শাকম্ভরী পূর্ণিমা)", detail: "তীর্থস্নান, পূজা-অর্চনা ও ভক্তসমাগমের বিশেষ তিথি।" },
+        { date: "2027-02-06", type: "অমাবস্যা", title: "মাঘ অমাবস্যা (মৌনী অমাবস্যা)", detail: "মৌন ব্রত, গঙ্গাস্নান ও পিতৃপুরুষের তর্পণের বিশেষ তিথি।" },
+        { date: "2027-02-20", type: "পূর্ণিমা", title: "মাঘ পূর্ণিমা", detail: "মাঘ স্নান সমাপনী ও হরিনাম সংকীর্তনের শুভ তিথি।" },
+        { date: "2027-03-08", type: "অমাবস্যা", title: "ফাল্গুন অমাবস্যা", detail: "পিতৃতর্পণ ও বিশেষ ভজন-পূজার তিথি।" },
+        { date: "2027-03-22", type: "পূর্ণিমা", title: "দোল পূর্ণিমা / ফাল্গুনী পূর্ণিমা", detail: "শ্রীকৃষ্ণ ও শ্রীরাধিকার দোলযাত্রা এবং পূর্ণিমা ব্রত।" },
+        { date: "2027-04-06", type: "অমাবস্যা", title: "চৈত্র অমাবস্যা", detail: "চৈত্র মাসের অমাবস্যা তিথি ও পিতৃসমাধানে তর্পণ।" },
+        { date: "2027-04-21", type: "পূর্ণিমা", title: "চৈত্র পূর্ণিমা", detail: "পূর্ণিমা ব্রত ও হরিনাম সংকীর্তনের শুভ তিথি।" },
+        { date: "2027-05-06", type: "অমাবস্যা", title: "বৈশাখ অমাবস্যা", detail: "বৈশাখ মাসের অমাবস্যা তিথি ও পবিত্র স্নান।" },
+        { date: "2027-05-20", type: "পূর্ণিমা", title: "বৈশাখ পূর্ণিমা / বুদ্ধ পূর্ণিমা", detail: "পূর্ণিমা ব্রত ও বুদ্ধ পূর্ণিমার বিশেষ তিথি।" }
+      ];
+
+      const VRAT_PARANA_SCHEDULE = [
+        {
+          date: "2026-12-20",
+          paranaDateLabel: "২১ ডিসেম্বর ২০২৬, সোমবার",
+          title: "শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী",
+          vratTime: "২০ ডিসেম্বর ২০২৬, রবিবার (০৪ পৌষ ১৪৩৩)",
+          baseStartMin: 6 * 60 + 47,
+          baseEndMin: 10 * 60 + 18,
+          description: "ভগবান শ্রীকৃষ্ণ কুরুক্ষেত্রে অর্জুনকে শ্রীমদ্ভগবদ্গীতা উপদেশ দেন। একাদশী ব্রত, গীতা পাঠ ও দান-ধ্যানের মহাপুণ্য দিবস।"
+        },
+        {
+          date: "2026-12-30",
+          paranaDateLabel: "৩১ ডিসেম্বর ২০২৬, বৃহস্পতিবার",
+          title: "সফলা একাদশী ব্রত",
+          vratTime: "৩০ ডিসেম্বর ২০২৬, বুধবার (১৫ পৌষ ১৪৩৩)",
+          baseStartMin: 6 * 60 + 50,
+          baseEndMin: 10 * 60 + 15,
+          description: "পৌষ কৃষ্ণ একাদশী ব্রত। ভগবান বিষ্ণুর আরাধনা, নামজপ ও সংযম পালনের মাধ্যমে ব্রত সম্পন্ন হয়।"
+        },
+        {
+          date: "2027-01-13",
+          paranaDateLabel: "১৪ জানুয়ারি ২০২৭, বৃহস্পতিবার",
+          title: "ষটতিলা একাদশী ব্রত",
+          vratTime: "১৩ জানুয়ারি ২০২৭, বুধবার",
+          baseStartMin: 6 * 60 + 45,
+          baseEndMin: 10 * 60 + 10,
+          description: "তিল দান, তিল স্নান ও শ্রীহরির পূজার বিশেষ ব্রত তিথি।"
+        },
+        {
+          date: "2027-01-28",
+          paranaDateLabel: "২৯ জানুয়ারি ২০২৭, শুক্রবার",
+          title: "জয়া একাদশী ব্রত",
+          vratTime: "২৮ জানুয়ারি ২০২৭, বৃহস্পতিবার",
+          baseStartMin: 6 * 60 + 40,
+          baseEndMin: 10 * 60 + 5,
+          description: "মাঘ শুক্ল একাদশী ব্রত; বৈষ্ণব ভক্তদের জন্য বিশেষ ভজন ও ব্রতপালন দিবস।"
+        },
+        {
+          date: "2027-02-11",
+          paranaDateLabel: "১২ ফেব্রুয়ারি ২০২৭, শুক্রবার",
+          title: "বিজয়া একাদশী ব্রত",
+          vratTime: "১১ ফেব্রুয়ারি ২০২৭, বৃহস্পতিবার",
+          baseStartMin: 6 * 60 + 32,
+          baseEndMin: 9 * 60 + 58,
+          description: "মাঘ কৃষ্ণ একাদশী ব্রত ও শ্রীহরির বিশেষ সেবা-পূজা।"
+        },
+        {
+          date: "2027-03-18",
+          paranaDateLabel: "১৯ মার্চ ২০২৭, শুক্রবার",
+          title: "আমলকী একাদশী ব্রত",
+          vratTime: "১৮ মার্চ ২০২৭, বৃহস্পতিবার",
+          baseStartMin: 6 * 60 + 6,
+          baseEndMin: 9 * 60 + 35,
+          description: "আমলকী বৃক্ষের পূজা, একাদশী ব্রত ও ভজন-কীর্তনের শুভ তিথি।"
+        },
+        {
+          date: "2027-04-17",
+          paranaDateLabel: "১৮ এপ্রিল ২০২৭, রবিবার",
+          title: "কামদা একাদশী ব্রত",
+          vratTime: "১৭ এপ্রিল ২০২৭, শনিবার",
+          baseStartMin: 5 * 60 + 38,
+          baseEndMin: 9 * 60 + 12,
+          description: "চৈত্র শুক্ল একাদশী ব্রত ও বৈষ্ণবীয় নামসংকীর্তন।"
+        }
+      ];
+
       const DEFAULT_EVENTS = [
+        {
+          date: "2026-12-16",
+          title: "মহান বিজয় দিবস",
+          subtitle: "বাংলাদেশের জাতীয় ও সরকারি ছুটির দিন • বিশেষ পর্ব ও শ্রদ্ধাঞ্জলি",
+          badge: "সরকারি ছুটি ও বিশেষ পর্ব",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি / পঞ্জিকা",
+          description: "১৯৭১ সালের ১৬ ডিসেম্বর পাকিস্তানি বাহিনীর আত্মসমর্পণের মাধ্যমে অর্জিত মহান বিজয় দিবস। সারাদেশে জাতীয় পতাকা উত্তোলন, শহীদ স্মৃতিসৌধে শ্রদ্ধা নিবেদন ও বিশেষ অনুষ্ঠান পালিত হয়।"
+        },
         {
           date: "2026-12-20",
           title: "শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তী",
-          subtitle: "০৪ পৌষ ১৪৩৩ বঙ্গাব্দ, রবিবার • পারণ: পরদিন প্রাতঃ ০৬:৪৭ হতে ১০:১৮ মধ্যে",
+          subtitle: "০৪ পৌষ ১৪৩৩ বঙ্গাব্দ, রবিবার • গীতা পাঠ ও কীর্তন",
           badge: "একাদশী ও গীতা জয়ন্তী",
-          isEkadashi: true
+          isEkadashi: true,
+          isRedMark: true,
+          source: "বৈষ্ণবীয় পঞ্জিকা",
+          description: "শ্রীমদ্ভগবদ্গীতার আবির্ভাব তিথি ও মোক্ষদা একাদশী ব্রত। মন্দির ও সেবাঙ্গনে গীতা পাঠ, আলোচনা, কীর্তন ও মহাপ্রসাদ বিতরণ অনুষ্ঠিত হয়।"
+        },
+        {
+          date: "2026-12-23",
+          title: "মার্গশীর্ষ পূর্ণিমা ব্রত",
+          subtitle: "০৮ পৌষ ১৪৩৩ বঙ্গাব্দ, বুধবার • পূর্ণিমা তিথি ও পূজা-পার্বণ",
+          badge: "পূর্ণিমা",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বৈষ্ণবীয় পঞ্জিকা",
+          description: "পূর্ণিমা তিথিতে বিশেষ পূজা-অর্চনা, সত্যনারায়ণ পূজা ও নামসংকীর্তন পালিত হয়।"
+        },
+        {
+          date: "2026-12-25",
+          title: "বড়দিন (Christmas Day)",
+          subtitle: "বাংলাদেশের সাধারণ সরকারি ছুটির দিন",
+          badge: "সরকারি ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি",
+          description: "খ্রিস্টান ধর্মাবলম্বীদের প্রধান ধর্মীয় উৎসব বড়দিন উপলক্ষে বাংলাদেশে সরকারি ছুটি পালিত হয়।"
         },
         {
           date: "2026-12-30",
           title: "সফলা একাদশী ব্রত",
-          subtitle: "পারণ: পরদিন নির্ধারিত প্রাতঃকালীন পারণ সময়ে",
+          subtitle: "১৫ পৌষ ১৪৩৩ বঙ্গাব্দ, বুধবার • একাদশী ব্রত",
           badge: "একাদশী",
-          isEkadashi: true
+          isEkadashi: true,
+          isRedMark: false,
+          source: "বৈষ্ণবীয় পঞ্জিকা",
+          description: "পৌষ কৃষ্ণ একাদশী ব্রত ও ভগবান মধুসূদনের বিশেষ সেবা-পূজা।"
+        },
+        {
+          date: "2026-12-31",
+          title: "ব্যাংক হলিডে (New Year's Eve)",
+          subtitle: "ব্যাংক ও আর্থিক প্রতিষ্ঠানের বার্ষিক হিসাব সমাপনী ছুটি",
+          badge: "ব্যাংক ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ ব্যাংক / ছুটি তালিকা",
+          description: "বছরের শেষ কার্যদিবসে ব্যাংক ও আর্থিক প্রতিষ্ঠানের বার্ষিক হিসাব ক্লোজিং উপলক্ষে ছুটি।"
         },
         {
           date: "2027-01-13",
-          title: "পৌষ সংক্রান্তি ও মকর স্নান",
+          title: "পৌষ সংক্রান্তি, মকর স্নান ও ষটতিলা একাদশী",
           subtitle: "বিশেষ পূজা, হরিনাম সংকীর্তন ও মহাপ্রসাদ বিতরণ",
-          badge: "উৎসব",
-          isEkadashi: false
+          badge: "বিশেষ পর্ব",
+          isEkadashi: true,
+          isRedMark: true,
+          source: "পঞ্জিকা ও বিশেষ পর্ব",
+          description: "পৌষ সংক্রান্তি ও মকর স্নান উপলক্ষে পবিত্র স্নান, পূজা, সংকীর্তন ও ব্রতপালন অনুষ্ঠিত হয়।"
+        },
+        {
+          date: "2027-01-24",
+          title: "শবে বরাত (সম্ভাব্য)",
+          subtitle: "বাংলাদেশের সরকারি ও ব্যাংক ছুটি",
+          badge: "সরকারি ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "হিজরি শাবান মাসের ১৪ ও ১৫ তারিখের মধ্যবর্তী রাত শবে বরাত উপলক্ষে সরকারি ছুটি নির্ধারিত।"
+        },
+        {
+          date: "2027-02-21",
+          title: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+          subtitle: "বাংলাদেশের জাতীয় ও সরকারি ছুটির দিন",
+          badge: "জাতীয় ছুটি ও পর্ব",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "১৯৫২ সালের ভাষা আন্দোলনের শহীদদের স্মরণে প্রভাতফেরি, শহীদ মিনারে পুষ্পস্তবক অর্পণ ও মাতৃভাষা দিবস পালিত হয়।"
+        },
+        {
+          date: "2027-03-05",
+          title: "জুমাতুল বিদা",
+          subtitle: "বাংলাদেশের সাধারণ সরকারি ছুটি",
+          badge: "সরকারি ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "রমজান মাসের শেষ শুক্রবার জুমাতুল বিদা উপলক্ষে সরকারি ছুটি।"
+        },
+        {
+          date: "2027-03-07",
+          title: "শবে কদর (সম্ভাব্য)",
+          subtitle: "বাংলাদেশের সরকারি ও ব্যাংক ছুটি",
+          badge: "সরকারি ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "লাইলাতুল কদর উপলক্ষে সরকারি ও ব্যাংক ছুটি।"
+        },
+        {
+          date: "2027-03-10",
+          title: "ঈদ-উল-ফিতর (সম্ভাব্য মূল দিন)",
+          subtitle: "বাংলাদেশের সরকারি ছুটি",
+          badge: "সরকারি ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "পবিত্র ঈদ-উল-ফিতর উপলক্ষে সরকারি ছুটি ও উৎসব।"
+        },
+        {
+          date: "2027-03-22",
+          title: "শ্রীশ্রী দোলযাত্রা ও ফাল্গুনী পূর্ণিমা",
+          subtitle: "বৈষ্ণবীয় বিশেষ উৎসব ও পূর্ণিমা তিথি",
+          badge: "বিশেষ পর্ব",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বৈষ্ণবীয় পঞ্জিকা",
+          description: "শ্রীরাধা-কৃষ্ণের দোলযাত্রা উৎসব, আবির-কীর্তন ও পূর্ণিমা ব্রত।"
+        },
+        {
+          date: "2027-03-26",
+          title: "মহান স্বাধীনতা ও জাতীয় দিবস",
+          subtitle: "বাংলাদেশের জাতীয় ও সরকারি ছুটির দিন",
+          badge: "জাতীয় ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "১৯৭১ সালের ২৬ মার্চ ঘোষিত মহান স্বাধীনতা দিবস উপলক্ষে জাতীয় ছুটি ও বিশেষ পর্ব।"
+        },
+        {
+          date: "2027-04-14",
+          title: "পহেলা বৈশাখ (বাংলা নববর্ষ ১৪৩৪)",
+          subtitle: "বাংলাদেশের জাতীয় ও সরকারি ছুটির দিন",
+          badge: "নববর্ষ ও ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "বাংলা নববর্ষ ১৪৩৪-এর প্রথম দিন পহেলা বৈশাখ উপলক্ষে সরকারি ছুটি ও বিশেষ পর্ব।"
+        },
+        {
+          date: "2027-05-01",
+          title: "মে দিবস (আন্তর্জাতিক শ্রমিক দিবস)",
+          subtitle: "বাংলাদেশের সরকারি ছুটির দিন",
+          badge: "সরকারি ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "আন্তর্জাতিক শ্রমিক দিবস উপলক্ষে সরকারি ছুটি।"
+        },
+        {
+          date: "2027-05-17",
+          title: "ঈদ-উল-আজহা (সম্ভাব্য মূল দিন)",
+          subtitle: "বাংলাদেশের সরকারি ছুটি",
+          badge: "সরকারি ছুটি",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি ২০২৭",
+          description: "পবিত্র ঈদ-উল-আজহা উপলক্ষে সরকারি ছুটি।"
+        },
+        {
+          date: "2027-05-20",
+          title: "বুদ্ধ পূর্ণিমা ও বৈশাখ পূর্ণিমা",
+          subtitle: "সরকারি ছুটি ও পূর্ণিমা তিথি",
+          badge: "সরকারি ছুটি ও পর্ব",
+          isEkadashi: false,
+          isRedMark: true,
+          source: "বাংলাদেশ সরকারি ছুটি / পঞ্জিকা",
+          description: "বুদ্ধ পূর্ণিমা উপলক্ষে সরকারি ছুটি এবং বৈশাখ পূর্ণিমার বিশেষ তিথি।"
         }
       ];
+
+      let activeCalendarDate = new Date();
+      let currentMergedEvents = [...DEFAULT_EVENTS];
+      let activeLangPack = null; // কাস্টম/অনলাইন অনুবাদ প্যাক
+
+      function getCurrentLang() {
+        try {
+          return localStorage.getItem(LANG_KEY) || "bn";
+        } catch (_) {
+          return "bn";
+        }
+      }
+
+      function saveCurrentLang(code) {
+        try {
+          localStorage.setItem(LANG_KEY, code);
+        } catch (_) {}
+      }
+
+      function loadCachedLangPack(code) {
+        try {
+          const raw = localStorage.getItem(TRANS_CACHE_PREFIX + code);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveCachedLangPack(code, pack) {
+        try {
+          localStorage.setItem(TRANS_CACHE_PREFIX + code, JSON.stringify(pack));
+        } catch (_) {}
+      }
+
+      // অনলাইনে যেকোনো ভাষায় অনুবাদ (MyMemory API) + অফলাইন ক্যাশ ব্যাকআপ
+      async function translateStringOnline(text, targetLang) {
+        if (!text || targetLang === "bn") return text;
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=bn|${encodeURIComponent(targetLang)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Translation failed");
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText;
+        if (!translated || /MYMEMORY WARNING/i.test(translated)) return text;
+        return translated;
+      }
+
+      async function prepareLanguagePack(langCode) {
+        const cleanCode = String(langCode || "bn").trim().toLowerCase();
+        const statusEl = document.getElementById("lang-status-msg");
+
+        if (cleanCode === "bn" || cleanCode === "en") {
+          activeLangPack = null;
+          if (statusEl) {
+            statusEl.textContent = cleanCode === "bn"
+              ? "✓ বাংলা ভাষা সক্রিয় (১০০% অফলাইন সমর্থিত)।"
+              : "✓ English active (100% offline supported).";
+          }
+          return cleanCode;
+        }
+
+        const cached = loadCachedLangPack(cleanCode);
+        if (cached) {
+          activeLangPack = cached;
+        }
+
+        if (navigator.onLine) {
+          if (statusEl) statusEl.textContent = `⏳ "${cleanCode}" ভাষায় লাইভ অনুবাদ করা হচ্ছে...`;
+          const base = UI_DICTIONARY.bn;
+          const pack = {
+            ui: { ...base },
+            events: {},
+            lunar: {},
+            vrat: {}
+          };
+
+          const uiKeys = Object.keys(base).filter((k) => typeof base[k] === "string");
+          for (const key of uiKeys) {
+            try {
+              pack.ui[key] = await translateStringOnline(base[key], cleanCode);
+            } catch (_) {
+              pack.ui[key] = cached?.ui?.[key] || base[key];
+            }
+          }
+
+          try {
+            pack.ui.weekdays = await Promise.all(
+              base.weekdays.map((d) => translateStringOnline(d, cleanCode).catch(() => cached?.ui?.weekdays?.[base.weekdays.indexOf(d)] || d))
+            );
+            pack.ui.navLabels = await Promise.all(
+              base.navLabels.map((n) => translateStringOnline(n, cleanCode).catch(() => cached?.ui?.navLabels?.[base.navLabels.indexOf(n)] || n))
+            );
+          } catch (_) {}
+
+          // প্রধান ইভেন্ট ও ব্রতসমূহ অনুবাদ করে ক্যাশে রাখা
+          for (const ev of DEFAULT_EVENTS.slice(0, 10)) {
+            try {
+              pack.events[ev.title] = {
+                title: await translateStringOnline(ev.title, cleanCode),
+                subtitle: await translateStringOnline(ev.subtitle, cleanCode),
+                badge: await translateStringOnline(ev.badge, cleanCode),
+                description: await translateStringOnline(ev.description, cleanCode)
+              };
+            } catch (_) {
+              if (cached?.events?.[ev.title]) pack.events[ev.title] = cached.events[ev.title];
+            }
+          }
+
+          activeLangPack = pack;
+          saveCachedLangPack(cleanCode, pack);
+          if (statusEl) {
+            statusEl.textContent = `✓ "${cleanCode}" ভাষা অনুবাদ ও অফলাইন ক্যাশে সংরক্ষিত হয়েছে।`;
+          }
+        } else {
+          if (cached) {
+            activeLangPack = cached;
+            if (statusEl) {
+              statusEl.textContent = `✓ অফলাইন মোডে "${cleanCode}" ভাষার সংরক্ষিত প্যাক চালু হয়েছে।`;
+            }
+          } else {
+            activeLangPack = null;
+            if (statusEl) {
+              statusEl.textContent = `⚠ অফলাইনে "${cleanCode}" ভাষার ক্যাশ পাওয়া যায়নি। ইন্টারনেট যুক্ত হলে একবার অনুবাদ করে সংরক্ষণ করুন।`;
+            }
+          }
+        }
+
+        return cleanCode;
+      }
+
+      function getActiveDictionary() {
+        const lang = getCurrentLang();
+        if (lang === "en") return UI_DICTIONARY.en;
+        if (lang !== "bn" && activeLangPack?.ui) return activeLangPack.ui;
+        return UI_DICTIONARY.bn;
+      }
+
+      function localizeEventItem(ev) {
+        const lang = getCurrentLang();
+        if (lang === "bn") return ev;
+        const translated = activeLangPack?.events?.[ev.title];
+        if (!translated) return ev;
+        return {
+          ...ev,
+          title: translated.title || ev.title,
+          subtitle: translated.subtitle || ev.subtitle,
+          badge: translated.badge || ev.badge,
+          description: translated.description || ev.description
+        };
+      }
 
       function toBn(val) {
         return String(val ?? "").replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
@@ -191,8 +862,51 @@
         return String(val ?? "").replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
       }
 
+      function toIsoDate(dt) {
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const d = String(dt.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
       function formatTodayBn(dateObj = new Date()) {
+        const lang = getCurrentLang();
+        if (lang === "en") {
+          return `${dateObj.getDate()} ${EN_MONTHS[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+        }
         return `${toBn(dateObj.getDate())} ${BN_MONTHS[dateObj.getMonth()]} ${toBn(dateObj.getFullYear())}`;
+      }
+
+      function formatMinutesToAmPm(totalMinutes) {
+        const lang = getCurrentLang();
+        const mins = ((totalMinutes % 1440) + 1440) % 1440;
+        const h24 = Math.floor(mins / 60);
+        const m = mins % 60;
+        const period = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const hh = String(h12).padStart(2, "0");
+        const mm = String(m).padStart(2, "0");
+        if (lang === "en") return `${hh}:${mm} ${period}`;
+        return `${toBn(hh)}:${toBn(mm)} ${period}`;
+      }
+
+      function getSelectedDistrict() {
+        try {
+          const saved = localStorage.getItem(DISTRICT_KEY);
+          if (saved && DISTRICT_PROFILES[saved]) return saved;
+        } catch (_) {}
+        return "noakhali";
+      }
+
+      function setSelectedDistrict(code) {
+        const valid = DISTRICT_PROFILES[code] ? code : "noakhali";
+        try {
+          localStorage.setItem(DISTRICT_KEY, valid);
+        } catch (_) {}
+        ["quick-district-select", "settings-district-select"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.value !== valid) el.value = valid;
+        });
       }
 
       function getBanglaMonthAndYear(now = new Date()) {
@@ -228,6 +942,162 @@
         return isNaN(dt) ? null : dt;
       }
 
+      function updateNetworkPill() {
+        const pill = document.getElementById("network-status-pill");
+        const dict = getActiveDictionary();
+        if (!pill) return;
+        const online = navigator.onLine;
+        pill.textContent = online ? dict.onlineBadge : dict.offlineBadge;
+        pill.className = online
+          ? "bg-emerald-600/90 text-white px-2.5 py-0.5 rounded-full font-semibold"
+          : "bg-stone-800/90 text-amber-200 px-2.5 py-0.5 rounded-full font-semibold";
+      }
+
+      function applyStaticTranslations() {
+        const lang = getCurrentLang();
+        const dict = getActiveDictionary();
+        document.documentElement.lang = lang;
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val) el.textContent = val;
+        };
+
+        setText("page-title", dict.pageTitle);
+        setText("app-main-title", dict.mainTitle);
+        setText("app-subtitle", dict.subtitle);
+        setText("lbl-quick-lang", dict.quickLang);
+        setText("today-badge-text", dict.todayBadge);
+        setText("lbl-district-short", dict.districtShort);
+        setText("lbl-sunrise", dict.sunrise);
+        setText("lbl-sunset", dict.sunset);
+        setText("lbl-next-ekadashi", dict.nextEkadashi);
+        setText("lbl-upcoming-heading", dict.upcomingHeading);
+        setText("manual-refresh-btn", dict.refreshBtn);
+        setText("lbl-daily-mantra", dict.dailyMantra);
+        setText("mantra-subtext", dict.mantraSubtext);
+        setText("lbl-calendar-heading", dict.calendarHeading);
+        setText("lbl-pick-month", dict.pickMonth);
+        setText("legend-today", dict.legendToday);
+        setText("legend-redmark", dict.legendRedmark);
+        setText("legend-vrat", dict.legendVrat);
+        setText("show-month-parvas", dict.showMonthParvas);
+        setText("lbl-filter-month", dict.filterMonth);
+        setText("lbl-lunar-heading", dict.lunarHeading);
+        setText("lbl-vrat-heading", dict.vratHeading);
+        setText("lbl-mantra-guide", dict.mantraGuide);
+        setText("lbl-parva-list-heading", dict.parvaListHeading);
+        setText("lbl-settings-heading", dict.settingsHeading);
+        setText("lbl-lang-box-title", dict.langBoxTitle);
+        setText("apply-language-btn", dict.applyLangBtn);
+
+        const weekRow = document.getElementById("weekdays-row");
+        if (weekRow && Array.isArray(dict.weekdays)) {
+          weekRow.innerHTML = dict.weekdays.map((d) => `<div>${d}</div>`).join("");
+        }
+
+        const navSpans = document.querySelectorAll(".nav-btn .nav-label");
+        if (Array.isArray(dict.navLabels)) {
+          navSpans.forEach((sp, idx) => {
+            if (dict.navLabels[idx]) sp.textContent = dict.navLabels[idx];
+          });
+        }
+
+        updateNetworkPill();
+      }
+
+      function updateDistrictTimes() {
+        const code = getSelectedDistrict();
+        const profile = DISTRICT_PROFILES[code] || DISTRICT_PROFILES.noakhali;
+        const lang = getCurrentLang();
+        const dispName = lang === "en" ? profile.enName : profile.name;
+
+        const baseRiseMin = 6 * 60 + 32;
+        const baseSunsetMin = 17 * 60 + 14;
+
+        const riseEl = document.getElementById("sunrise-time");
+        const sunsetEl = document.getElementById("sunset-time");
+        const riseLbl = document.getElementById("sunrise-district-label");
+        const sunsetLbl = document.getElementById("sunset-district-label");
+        const badgeEl = document.getElementById("active-district-badge");
+        const vratTagEl = document.getElementById("vrat-district-tag");
+
+        if (riseEl) riseEl.textContent = formatMinutesToAmPm(baseRiseMin + profile.riseOffset);
+        if (sunsetEl) sunsetEl.textContent = formatMinutesToAmPm(baseSunsetMin + profile.sunsetOffset);
+        if (riseLbl) riseLbl.textContent = dispName;
+        if (sunsetLbl) sunsetLbl.textContent = dispName;
+        if (badgeEl) badgeEl.textContent = `📍 ${dispName}`;
+        if (vratTagEl) vratTagEl.textContent = dispName;
+      }
+
+      function getGcalConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(GCAL_CFG_KEY) || "{}");
+          return {
+            apiKey: (saved.apiKey || "").trim(),
+            calendarId: (saved.calendarId || "en.bd#holiday@group.v.calendar.google.com").trim()
+          };
+        } catch (_) {
+          return { apiKey: "", calendarId: "en.bd#holiday@group.v.calendar.google.com" };
+        }
+      }
+
+      function saveGcalConfig(apiKey, calendarId) {
+        try {
+          localStorage.setItem(GCAL_CFG_KEY, JSON.stringify({ apiKey, calendarId }));
+        } catch (_) {}
+      }
+
+      async function fetchGoogleCalendarLiveEvents() {
+        const cfg = getGcalConfig();
+        const statusEl = document.getElementById("gcal-live-status");
+        if (!cfg.apiKey || !cfg.calendarId) {
+          if (statusEl) {
+            statusEl.textContent = "API Key না দেওয়ায় বিল্ট-ইন সরকারি ছুটি ও পর্বের তালিকা অফলাইন/অনলাইনে সক্রিয় আছে।";
+          }
+          return [];
+        }
+
+        const timeMin = new Date(2026, 10, 1).toISOString();
+        const timeMax = new Date(2027, 11, 31).toISOString();
+        const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.calendarId)}/events?key=${encodeURIComponent(cfg.apiKey)}&singleEvents=true&orderBy=startTime&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}&maxResults=100`;
+
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const items = Array.isArray(data.items) ? data.items : [];
+          const mapped = items
+            .map((ev) => {
+              const rawDate = ev.start?.date || (ev.start?.dateTime ? ev.start.dateTime.slice(0, 10) : "");
+              const title = ev.summary || "";
+              if (!rawDate || !title) return null;
+              const isEk = /একাদশী|ekadashi/i.test(title);
+              return {
+                date: rawDate,
+                title,
+                subtitle: ev.description || "গুগল ক্যালেন্ডার থেকে লাইভ প্রাপ্ত ছুটি ও পর্ব",
+                badge: isEk ? "একাদশী" : "গুগল ক্যালেন্ডার ছুটি/পর্ব",
+                isEkadashi: isEk,
+                isRedMark: true,
+                source: "Google Calendar Live",
+                description: ev.description || `${title} — গুগল ক্যালেন্ডার (${cfg.calendarId}) থেকে সংগৃহীত বিশেষ দিন ও ছুটির সূচি।`
+              };
+            })
+            .filter(Boolean);
+
+          if (statusEl) {
+            statusEl.textContent = `✓ গুগল ক্যালেন্ডার থেকে ${toBn(mapped.length)}টি লাইভ ইভেন্ট লোড ও ক্যাশ হয়েছে।`;
+          }
+          return mapped;
+        } catch (err) {
+          if (statusEl) {
+            statusEl.textContent = `⚠ গুগল ক্যালেন্ডার লাইভ সিঙ্ক করা যায়নি (${err.message})। সংরক্ষিত/বিল্ট-ইন তালিকা সক্রিয় রয়েছে।`;
+          }
+          return [];
+        }
+      }
+
       function normalizeEventsFromJson(json) {
         const list = Array.isArray(json)
           ? json
@@ -250,7 +1120,10 @@
               title,
               subtitle: item.subtitle || item.parana || item.note || "বৈষ্ণবীয় ব্রত ও সেবা সূচি",
               badge: item.badge || (isEk ? "একাদশী" : "উৎসব"),
-              isEkadashi: isEk
+              isEkadashi: isEk,
+              isRedMark: item.isRedMark !== undefined ? Boolean(item.isRedMark) : true,
+              source: item.source || "JSON ফাইল",
+              description: item.description || item.subtitle || title
             };
           })
           .filter(Boolean);
@@ -270,36 +1143,76 @@
         return null;
       }
 
+      function mergeEvents(baseList, extraList) {
+        const map = new Map();
+        baseList.forEach((ev) => {
+          const dt = parseEventDate(ev.date);
+          const iso = dt ? toIsoDate(dt) : ev.date;
+          map.set(`${iso}__${ev.title}`, { ...ev, date: iso });
+        });
+        extraList.forEach((ev) => {
+          const dt = parseEventDate(ev.date);
+          const iso = dt ? toIsoDate(dt) : ev.date;
+          map.set(`${iso}__${ev.title}`, { ...ev, date: iso });
+        });
+        return Array.from(map.values());
+      }
+
       function renderUpcoming(events, now = new Date()) {
+        const profile = DISTRICT_PROFILES[getSelectedDistrict()] || DISTRICT_PROFILES.noakhali;
+        const lang = getCurrentLang();
+        const dispName = lang === "en" ? profile.enName : profile.name;
+
         const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
         const upcoming = events
           .map((ev) => ({ ev, dt: parseEventDate(ev.date) }))
           .filter((x) => x.dt && x.dt.getTime() >= startToday)
           .sort((a, b) => a.dt.getTime() - b.dt.getTime());
 
-        const nextEk = upcoming.find((x) => x.ev.isEkadashi) || upcoming[0];
+        const nextEkRaw = upcoming.find((x) => x.ev.isEkadashi) || upcoming[0];
         const nextEkEl = document.getElementById("next-ekadashi");
-        if (nextEkEl && nextEk) {
-          nextEkEl.textContent = `${nextEk.ev.title} (${formatTodayBn(nextEk.dt)})`;
+        const nextParanaHintEl = document.getElementById("next-parana-hint");
+
+        if (nextEkEl && nextEkRaw) {
+          const locEk = localizeEventItem(nextEkRaw.ev);
+          nextEkEl.textContent = `${locEk.title} (${formatTodayBn(nextEkRaw.dt)})`;
+        }
+        if (nextParanaHintEl && nextEkRaw) {
+          const matchedVrat = VRAT_PARANA_SCHEDULE.find((v) => v.date === toIsoDate(nextEkRaw.dt));
+          if (matchedVrat) {
+            const pStart = formatMinutesToAmPm(matchedVrat.baseStartMin + profile.riseOffset);
+            const pEnd = formatMinutesToAmPm(matchedVrat.baseEndMin + profile.riseOffset);
+            nextParanaHintEl.textContent = lang === "en"
+              ? `Parana (${dispName}): Next day ${pStart} – ${pEnd}`
+              : `পারণ (${dispName}): ${matchedVrat.paranaDateLabel} প্রাতঃ ${pStart} হতে ${pEnd} মধ্যে`;
+          } else {
+            nextParanaHintEl.textContent = lang === "en"
+              ? `Region: ${dispName} • See Vrat tab for Parana timing`
+              : `অঞ্চল: ${dispName} • বিস্তারিত পারণ সময় "ব্রতাদি" ট্যাবে দেখুন`;
+          }
         }
 
         const listEl = document.getElementById("upcoming-events-list");
         if (!listEl) return;
 
         const displayItems = upcoming.length > 0
-          ? upcoming.slice(0, 4)
-          : DEFAULT_EVENTS.map((ev) => ({ ev, dt: parseEventDate(ev.date) }));
+          ? upcoming.slice(0, 5)
+          : DEFAULT_EVENTS.slice(0, 4).map((ev) => ({ ev, dt: parseEventDate(ev.date) }));
 
         listEl.innerHTML = displayItems
-          .map(({ ev, dt }) => {
+          .map(({ ev: rawEv, dt }) => {
+            const ev = localizeEventItem(rawEv);
             const isEk = ev.isEkadashi;
             const borderCls = isEk ? "border-red-600" : "border-amber-600";
-            const badgeCls = isEk ? "bg-red-700" : "bg-amber-600";
+            const badgeCls = ev.isRedMark ? "bg-red-700" : "bg-amber-600";
             const dateStr = dt ? ` • ${formatTodayBn(dt)}` : "";
             return `
               <div class="p-3 bg-amber-50 rounded-xl border-l-4 ${borderCls} flex justify-between items-center gap-2">
                 <div>
-                  <p class="font-bold text-gray-800">${ev.title}${dateStr}</p>
+                  <p class="font-bold text-gray-800 flex items-center gap-1.5">
+                    ${ev.isRedMark ? '<span class="red-mark-dot"></span>' : ""}
+                    <span>${ev.title}${dateStr}</span>
+                  </p>
                   <p class="text-xs text-gray-500">${ev.subtitle}</p>
                 </div>
                 <span class="text-xs ${badgeCls} text-white px-2.5 py-1 rounded-full font-semibold shrink-0">${ev.badge}</span>
@@ -309,22 +1222,91 @@
           .join("");
       }
 
-      function renderCalendar(events, now = new Date()) {
-        const year = now.getFullYear();
-        const month = now.getMonth();
+      function renderParvaDescriptionForDate(dateObj, events, showWholeMonth = false) {
+        const boxEl = document.getElementById("parva-description-box");
+        const titleEl = document.getElementById("parva-desc-title");
+        if (!boxEl || !titleEl) return;
+
+        const lang = getCurrentLang();
+        const year = dateObj.getFullYear();
+        const month = dateObj.getMonth();
+        const targetIso = toIsoDate(dateObj);
+        const monthName = lang === "en" ? EN_MONTHS[month] : BN_MONTHS[month];
+        const yearDisp = lang === "en" ? year : toBn(year);
+
+        const monthItems = events
+          .map((ev) => ({ ev: localizeEventItem(ev), dt: parseEventDate(ev.date) }))
+          .filter((x) => x.dt && x.dt.getFullYear() === year && x.dt.getMonth() === month)
+          .sort((a, b) => a.dt.getTime() - b.dt.getTime());
+
+        const selectedItems = showWholeMonth
+          ? monthItems
+          : monthItems.filter((x) => toIsoDate(x.dt) === targetIso);
+
+        titleEl.textContent = showWholeMonth
+          ? `📜 ${monthName} ${yearDisp} — ${lang === "en" ? "Parvas & Holidays" : "পর্ব, ছুটি ও তিথির বর্ণনা"}`
+          : `📜 ${formatTodayBn(dateObj)} — ${lang === "en" ? "Details" : "পর্ব ও তিথির বর্ণনা"}`;
+
+        if (selectedItems.length === 0) {
+          boxEl.innerHTML = `
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <p class="font-semibold text-gray-800">${formatTodayBn(dateObj)} — ${lang === "en" ? "No separate holiday or special parva listed on this date." : "এই তারিখে আলাদা কোনো সরকারি ছুটি বা বিশেষ পর্ব তালিকাভুক্ত নেই।"}</p>
+              <p class="text-[11px] text-gray-500 mt-1">${lang === "en" ? 'Click "Show All in Month" or tap a red-marked date.' : 'মাসের সব পর্ব ও ছুটির বর্ণনা দেখতে উপরের "মাসের সব পর্ব দেখুন" বাটনে ক্লিক করুন অথবা লাল মার্ক যুক্ত দিনে ক্লিক করুন।'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        boxEl.innerHTML = selectedItems
+          .map(({ ev, dt }) => `
+            <div class="p-3 rounded-xl border ${ev.isRedMark ? "bg-red-50/70 border-red-200" : "bg-amber-50 border-amber-200"}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <p class="font-bold text-gray-900 flex items-center gap-1.5 text-sm">
+                  ${ev.isRedMark ? '<span class="red-mark-dot"></span>' : ""}
+                  <span>${ev.title}</span>
+                </p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${ev.isRedMark ? "bg-red-700 text-white" : "bg-amber-700 text-white"}">${ev.badge}</span>
+              </div>
+              <p class="text-[11px] font-semibold text-red-800 mb-1">${formatTodayBn(dt)} • ${ev.source || "Panjika"}</p>
+              <p class="text-xs text-gray-700 leading-relaxed">${ev.description || ev.subtitle}</p>
+            </div>
+          `)
+          .join("");
+      }
+
+      function renderCalendar(events, now = new Date(), viewDate = activeCalendarDate, selectedDate = null) {
+        const lang = getCurrentLang();
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
         const firstDay = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const todayDate = now.getDate();
 
-        const eventDays = new Set(
-          events
-            .map((ev) => parseEventDate(ev.date))
-            .filter((dt) => dt && dt.getFullYear() === year && dt.getMonth() === month)
-            .map((dt) => dt.getDate())
-        );
+        const isCurrentRealMonth = now.getFullYear() === year && now.getMonth() === month;
+        const todayDate = isCurrentRealMonth ? now.getDate() : -1;
+
+        const dayEventsMap = new Map();
+        events.forEach((rawEv) => {
+          const ev = localizeEventItem(rawEv);
+          const dt = parseEventDate(ev.date);
+          if (dt && dt.getFullYear() === year && dt.getMonth() === month) {
+            const d = dt.getDate();
+            if (!dayEventsMap.has(d)) dayEventsMap.set(d, []);
+            dayEventsMap.get(d).push(ev);
+          }
+        });
 
         const labelEl = document.getElementById("calendar-month-label");
-        if (labelEl) labelEl.textContent = `${BN_MONTHS[month]} ${toBn(year)}`;
+        if (labelEl) {
+          labelEl.textContent = lang === "en"
+            ? `${EN_MONTHS[month]} ${year}`
+            : `${BN_MONTHS[month]} ${toBn(year)}`;
+        }
+
+        const pickerEl = document.getElementById("calendar-month-picker");
+        const pickerVal = `${year}-${String(month + 1).padStart(2, "0")}`;
+        if (pickerEl && Array.from(pickerEl.options).some((o) => o.value === pickerVal)) {
+          pickerEl.value = pickerVal;
+        }
 
         const gridEl = document.getElementById("calendar-days-grid");
         if (!gridEl) return;
@@ -333,18 +1315,133 @@
         for (let i = 0; i < firstDay; i++) {
           html += `<div class="p-2"></div>`;
         }
+
         for (let d = 1; d <= daysInMonth; d++) {
           const isToday = d === todayDate;
-          const isEvent = eventDays.has(d);
-          let cls = "bg-amber-50 text-gray-800 border-amber-200";
+          const dayEvs = dayEventsMap.get(d) || [];
+          const hasEvent = dayEvs.length > 0;
+          const hasRedMark = dayEvs.some((e) => e.isRedMark);
+          const isSelected = selectedDate && selectedDate.getFullYear() === year && selectedDate.getMonth() === month && selectedDate.getDate() === d;
+
+          let cls = "bg-amber-50 text-gray-800 border-amber-200 hover:bg-amber-100";
           if (isToday) {
             cls = "bg-red-700 text-white font-bold shadow border-red-700";
-          } else if (isEvent) {
-            cls = "bg-orange-100 text-red-900 font-bold border-2 border-orange-500";
+          } else if (hasRedMark) {
+            cls = "bg-red-50 text-red-900 font-bold border-2 border-red-600 hover:bg-red-100";
+          } else if (hasEvent) {
+            cls = "bg-orange-100 text-red-900 font-bold border-2 border-orange-500 hover:bg-orange-200";
           }
-          html += `<div class="p-2 rounded-lg border ${cls}">${toBn(d)}</div>`;
+
+          if (isSelected && !isToday) {
+            cls += " ring-2 ring-red-800";
+          }
+
+          const titleAttr = dayEvs.map((e) => e.title).join(" | ");
+          const redBadge = hasRedMark
+            ? `<span class="absolute top-1 right-1 red-mark-dot"></span>`
+            : "";
+
+          html += `
+            <button type="button" data-cal-day="${d}" title="${titleAttr}" class="cal-day-btn relative p-2 rounded-lg border ${cls} flex flex-col items-center justify-center min-h-[42px]">
+              ${redBadge}
+              <span>${lang === "en" ? d : toBn(d)}</span>
+            </button>
+          `;
         }
         gridEl.innerHTML = html;
+
+        gridEl.querySelectorAll(".cal-day-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const clickedDay = Number(btn.dataset.calDay);
+            const clickedDt = new Date(year, month, clickedDay);
+            renderCalendar(events, now, viewDate, clickedDt);
+            renderParvaDescriptionForDate(clickedDt, events, false);
+          });
+        });
+
+        renderParvaDescriptionForDate(selectedDate || new Date(year, month, 1), events, !selectedDate);
+      }
+
+      function matchesMonthFilter(dateStr, filterVal) {
+        if (!filterVal || filterVal === "all") return true;
+        const dt = parseEventDate(dateStr);
+        if (!dt) return true;
+        const ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+        return ym === filterVal;
+      }
+
+      function renderPanjikaGuide(events) {
+        const filterVal = document.getElementById("panjika-month-filter")?.value || "all";
+        const profile = DISTRICT_PROFILES[getSelectedDistrict()] || DISTRICT_PROFILES.noakhali;
+        const lang = getCurrentLang();
+        const dispName = lang === "en" ? profile.enName : profile.name;
+
+        const lunarEl = document.getElementById("lunar-tithi-list");
+        if (lunarEl) {
+          const filteredLunar = LUNAR_TITHIS.filter((item) => matchesMonthFilter(item.date, filterVal));
+          lunarEl.innerHTML = filteredLunar.length > 0
+            ? filteredLunar.map((item) => {
+                const dt = parseEventDate(item.date);
+                const isPurnima = item.type.includes("পূর্ণিমা");
+                return `
+                  <div class="p-3 rounded-xl border ${isPurnima ? "bg-amber-50 border-amber-300" : "bg-stone-100 border-stone-300"}">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="font-bold text-gray-900 text-xs sm:text-sm">${item.title}</p>
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isPurnima ? "bg-amber-700 text-white" : "bg-gray-800 text-white"}">${item.type}</span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-red-800 mt-0.5">${dt ? formatTodayBn(dt) : item.date}</p>
+                    <p class="text-xs text-gray-600 mt-1">${item.detail}</p>
+                  </div>
+                `;
+              }).join("")
+            : `<p class="text-xs text-gray-500">${lang === "en" ? "No lunar tithi listed for this month." : "এই মাসের জন্য আলাদা অমাবস্যা/পূর্ণিমা নির্ঘণ্ট তালিকাভুক্ত নেই।"}</p>`;
+        }
+
+        const vratEl = document.getElementById("vrat-parana-list");
+        if (vratEl) {
+          const filteredVrat = VRAT_PARANA_SCHEDULE.filter((v) => matchesMonthFilter(v.date, filterVal));
+          vratEl.innerHTML = filteredVrat.length > 0
+            ? filteredVrat.map((v) => {
+                const locV = localizeEventItem(v);
+                const pStart = formatMinutesToAmPm(v.baseStartMin + profile.riseOffset);
+                const pEnd = formatMinutesToAmPm(v.baseEndMin + profile.riseOffset);
+                return `
+                  <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <p class="font-bold text-gray-900">${locV.title}</p>
+                    <p class="text-xs text-gray-700 mt-1"><strong>${lang === "en" ? "Vrat:" : "ব্রত পালনের দিন:"}</strong> ${v.vratTime}</p>
+                    <p class="text-xs text-red-800 font-semibold mt-0.5">
+                      <strong>${lang === "en" ? `Parana (${dispName}):` : `পারণের সময় (${dispName}):`}</strong> ${lang === "en" ? `${pStart} – ${pEnd}` : `${v.paranaDateLabel} প্রাতঃ ${pStart} হতে ${pEnd} মধ্যে`}
+                    </p>
+                    <p class="text-xs text-gray-600 mt-1">${locV.description}</p>
+                  </div>
+                `;
+              }).join("")
+            : `<p class="text-xs text-gray-500">${lang === "en" ? "No Vrat listed for this month." : "এই মাসের জন্য আলাদা একাদশী/ব্রত তালিকাভুক্ত নেই।"}</p>`;
+        }
+
+        const parvaEl = document.getElementById("special-parva-list");
+        if (parvaEl) {
+          const sorted = [...events]
+            .map((ev) => ({ ev: localizeEventItem(ev), dt: parseEventDate(ev.date) }))
+            .filter((x) => x.dt && matchesMonthFilter(ev.date, filterVal))
+            .sort((a, b) => a.dt.getTime() - b.dt.getTime());
+
+          parvaEl.innerHTML = sorted.length > 0
+            ? sorted.map(({ ev, dt }) => `
+                <div class="p-3 rounded-xl border ${ev.isRedMark ? "bg-red-50/70 border-red-200" : "bg-amber-50 border-amber-200"}">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="font-bold text-gray-900 flex items-center gap-1.5 text-xs sm:text-sm">
+                      ${ev.isRedMark ? '<span class="red-mark-dot"></span>' : ""}
+                      <span>${ev.title}</span>
+                    </p>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${ev.isRedMark ? "bg-red-700 text-white" : "bg-amber-700 text-white"}">${ev.badge}</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-gray-600 mt-0.5">${formatTodayBn(dt)}</p>
+                  <p class="text-xs text-gray-700 mt-1">${ev.description || ev.subtitle}</p>
+                </div>
+              `).join("")
+            : `<p class="text-xs text-gray-500">${lang === "en" ? "No events listed for this month." : "এই মাসের জন্য আলাদা উৎসব/ছুটির তালিকাভুক্ত নেই।"}</p>`;
+        }
       }
 
       async function syncAppNow(forceClearCache = false) {
@@ -365,18 +1462,26 @@
         const syncStatusEl = document.getElementById("auto-sync-status");
         const lastSyncEl = document.getElementById("last-synced-timestamp");
 
+        applyStaticTranslations();
+        updateDistrictTimes();
+
         if (todayEl) todayEl.textContent = formatTodayBn(now);
         if (bnLineEl) bnLineEl.textContent = `${getBanglaMonthAndYear(now)} | বৈষ্ণবীয় পঞ্জিকা`;
 
-        let events = DEFAULT_EVENTS;
+        let events = [...DEFAULT_EVENTS];
+
         if (navigator.onLine) {
-          const remote = await fetchExternalEvents();
-          if (remote && remote.length > 0) {
-            events = remote;
-            try {
-              localStorage.setItem(CACHE_KEY, JSON.stringify(remote));
-            } catch (_) {}
+          const remoteJson = await fetchExternalEvents();
+          if (remoteJson && remoteJson.length > 0) {
+            events = mergeEvents(events, remoteJson);
           }
+          const gcalLive = await fetchGoogleCalendarLiveEvents();
+          if (gcalLive && gcalLive.length > 0) {
+            events = mergeEvents(events, gcalLive);
+          }
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(events));
+          } catch (_) {}
         } else {
           try {
             const cached = localStorage.getItem(CACHE_KEY);
@@ -387,19 +1492,76 @@
           } catch (_) {}
         }
 
-        renderUpcoming(events, now);
-        renderCalendar(events, now);
+        currentMergedEvents = events;
+        renderUpcoming(currentMergedEvents, now);
+        renderCalendar(currentMergedEvents, now, activeCalendarDate, null);
+        renderPanjikaGuide(currentMergedEvents);
 
-        const timeLabel = now.toLocaleTimeString("bn-BD", { timeStyle: "short" });
+        const timeLabel = now.toLocaleTimeString(getCurrentLang() === "en" ? "en-US" : "bn-BD", { timeStyle: "short" });
+        const dispTime = getCurrentLang() === "en" ? timeLabel : toBn(timeLabel);
         if (syncStatusEl) {
-          syncStatusEl.textContent = `✓ স্বয়ংক্রিয় আপডেট সক্রিয় • সর্বশেষ সিঙ্ক: ${toBn(timeLabel)}`;
+          syncStatusEl.textContent = getCurrentLang() === "en"
+            ? `✓ Sync Active • ${dispTime}`
+            : `✓ স্বয়ংক্রিয় আপডেট সক্রিয় • সর্বশেষ সিঙ্ক: ${dispTime}`;
         }
         if (lastSyncEl) {
-          lastSyncEl.textContent = `সর্বশেষ আপডেট: ${formatTodayBn(now)} (${toBn(timeLabel)})`;
+          lastSyncEl.textContent = getCurrentLang() === "en"
+            ? `Last Updated: ${formatTodayBn(now)} (${dispTime})`
+            : `সর্বশেষ আপডেট: ${formatTodayBn(now)} (${dispTime})`;
         }
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
+      async function handleLanguageSelection(rawSelection) {
+        const customInput = document.getElementById("custom-lang-code");
+        let chosen = rawSelection;
+        if (rawSelection === "custom") {
+          chosen = (customInput?.value || "bn").trim().toLowerCase() || "bn";
+        }
+        saveCurrentLang(chosen);
+
+        const hSelect = document.getElementById("header-lang-select");
+        const sSelect = document.getElementById("settings-lang-select");
+        if (hSelect) {
+          const hasOpt = Array.from(hSelect.options).some((o) => o.value === chosen);
+          hSelect.value = hasOpt ? chosen : "custom";
+        }
+        if (sSelect) {
+          const hasOpt = Array.from(sSelect.options).some((o) => o.value === chosen);
+          sSelect.value = hasOpt ? chosen : "custom";
+        }
+
+        await prepareLanguagePack(chosen);
+        await syncAppNow(false);
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        const savedDistrict = getSelectedDistrict();
+        setSelectedDistrict(savedDistrict);
+
+        const savedLang = getCurrentLang();
+        await prepareLanguagePack(savedLang);
+
+        const hSelect = document.getElementById("header-lang-select");
+        const sSelect = document.getElementById("settings-lang-select");
+        const cInput = document.getElementById("custom-lang-code");
+        if (hSelect) {
+          const hasOpt = Array.from(hSelect.options).some((o) => o.value === savedLang);
+          hSelect.value = hasOpt ? savedLang : "custom";
+        }
+        if (sSelect) {
+          const hasOpt = Array.from(sSelect.options).some((o) => o.value === savedLang);
+          sSelect.value = hasOpt ? savedLang : "custom";
+        }
+        if (cInput && !["bn", "en", "hi", "sa", "ar", "es", "fr", "de", "ja"].includes(savedLang)) {
+          cInput.value = savedLang;
+        }
+
+        const cfg = getGcalConfig();
+        const apiInput = document.getElementById("gcal-api-key");
+        const calInput = document.getElementById("gcal-calendar-id");
+        if (apiInput) apiInput.value = cfg.apiKey;
+        if (calInput) calInput.value = cfg.calendarId;
+
         document.querySelectorAll(".nav-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const targetId = btn.dataset.nav;
@@ -415,13 +1577,79 @@
           });
         });
 
+        hSelect?.addEventListener("change", (e) => handleLanguageSelection(e.target.value));
+        sSelect?.addEventListener("change", (e) => {
+          if (e.target.value !== "custom") handleLanguageSelection(e.target.value);
+        });
+        document.getElementById("apply-language-btn")?.addEventListener("click", () => {
+          const selVal = sSelect?.value || "bn";
+          handleLanguageSelection(selVal);
+        });
+
+        const handleDistrictChange = (newCode) => {
+          setSelectedDistrict(newCode);
+          const now = new Date();
+          updateDistrictTimes();
+          renderUpcoming(currentMergedEvents, now);
+          renderPanjikaGuide(currentMergedEvents);
+        };
+
+        document.getElementById("quick-district-select")?.addEventListener("change", (e) => {
+          handleDistrictChange(e.target.value);
+        });
+        document.getElementById("settings-district-select")?.addEventListener("change", (e) => {
+          handleDistrictChange(e.target.value);
+        });
+
+        document.getElementById("prev-month-btn")?.addEventListener("click", () => {
+          activeCalendarDate = new Date(activeCalendarDate.getFullYear(), activeCalendarDate.getMonth() - 1, 1);
+          renderCalendar(currentMergedEvents, new Date(), activeCalendarDate, null);
+        });
+
+        document.getElementById("next-month-btn")?.addEventListener("click", () => {
+          activeCalendarDate = new Date(activeCalendarDate.getFullYear(), activeCalendarDate.getMonth() + 1, 1);
+          renderCalendar(currentMergedEvents, new Date(), activeCalendarDate, null);
+        });
+
+        document.getElementById("calendar-month-picker")?.addEventListener("change", (e) => {
+          const [yStr, mStr] = String(e.target.value || "").split("-");
+          const y = Number(yStr);
+          const m = Number(mStr) - 1;
+          if (!isNaN(y) && !isNaN(m)) {
+            activeCalendarDate = new Date(y, m, 1);
+            renderCalendar(currentMergedEvents, new Date(), activeCalendarDate, null);
+          }
+        });
+
+        document.getElementById("panjika-month-filter")?.addEventListener("change", () => {
+          renderPanjikaGuide(currentMergedEvents);
+        });
+
+        document.getElementById("show-month-parvas-btn")?.addEventListener("click", () => {
+          renderCalendar(currentMergedEvents, new Date(), activeCalendarDate, null);
+        });
+
+        document.getElementById("save-gcal-btn")?.addEventListener("click", () => {
+          const nextKey = document.getElementById("gcal-api-key")?.value || "";
+          const nextCal = document.getElementById("gcal-calendar-id")?.value || "en.bd#holiday@group.v.calendar.google.com";
+          saveGcalConfig(nextKey, nextCal);
+          syncAppNow(true);
+        });
+
         document.getElementById("manual-refresh-btn")?.addEventListener("click", () => syncAppNow(false));
         document.getElementById("reset-cache-btn")?.addEventListener("click", () => syncAppNow(true));
         document.getElementById("toggle-auto-update")?.addEventListener("change", () => syncAppNow(false));
 
-        syncAppNow(true);
+        await syncAppNow(false);
         setInterval(() => syncAppNow(false), 5 * 60 * 1000);
-        window.addEventListener("online", () => syncAppNow(false));
+        window.addEventListener("online", () => {
+          updateNetworkPill();
+          syncAppNow(false);
+        });
+        window.addEventListener("offline", () => {
+          updateNetworkPill();
+          syncAppNow(false);
+        });
       });
     })();
   </script>
