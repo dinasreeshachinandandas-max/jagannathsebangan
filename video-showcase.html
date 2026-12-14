@@ -3,152 +3,641 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ভিডিও শোকেস — শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+  <title id="doc-title-1">শ্রী শ্রী জগন্নাথ সেবাঙ্গন — ভিডিও আর্কাইভ ও সেবা স্টুডিও</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Hind Siliguri', sans-serif; }
+    body { font-family: 'Hind Siliguri', 'Noto Sans Devanagari', 'Noto Sans', sans-serif; }
   </style>
 </head>
-<body class="bg-amber-50 text-gray-900 min-h-screen pb-10">
+<body class="bg-stone-950 text-amber-50 min-h-screen p-3 md:p-6">
+  <div class="max-w-4xl mx-auto bg-stone-900 border border-amber-500/40 rounded-3xl p-5 md:p-7 shadow-2xl space-y-6">
 
-  <header class="bg-gradient-to-r from-red-800 to-amber-800 text-white px-4 py-6 shadow-md">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <p class="text-xs text-amber-200 font-semibold">শ্রী শ্রী জগন্নাথ সেবাঙ্গন • রিপোজিটরি ভিডিও শোকেস</p>
-        <h1 class="text-2xl font-bold mt-0.5">🎬 ভিডিও আর্কাইভ ও সেবা গ্যালারি</h1>
+    <!-- Top Header -->
+    <header class="border-b border-amber-500/20 pb-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="net-pill-1" class="bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-semibold">● অনলাইন</span>
+          <span class="bg-amber-500/20 text-amber-200 px-2.5 py-0.5 rounded-full font-semibold border border-amber-400/30">
+            💾 LocalStorage + IndexedDB সক্রিয়
+          </span>
+          <span class="bg-red-900/70 text-amber-200 px-2.5 py-0.5 rounded-full font-semibold border border-red-400/30">
+            video-showcase.html
+          </span>
+        </div>
+        <a href="https://jagannathsebangan.vercel.app" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline hover:text-amber-100">
+          jagannathsebangan.vercel.app
+        </a>
       </div>
-      <a href="index.html" class="inline-flex items-center justify-center bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
-        ← মূল পোর্টালে ফিরুন
-      </a>
-    </div>
-  </header>
 
-  <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6">
-    <!-- ফিল্টার ও সার্চ বার -->
-    <section class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 flex flex-col sm:flex-row gap-3 justify-between">
-      <div class="flex flex-wrap gap-2" id="repo-category-bar">
-        <button data-cat="all" class="repo-cat-btn bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-full">সব ভিডিও</button>
-        <button data-cat="kirtan" class="repo-cat-btn bg-amber-100 text-amber-950 text-xs font-bold px-3 py-1.5 rounded-full">নাম-সংকীর্তন</button>
-        <button data-cat="seba" class="repo-cat-btn bg-amber-100 text-amber-950 text-xs font-bold px-3 py-1.5 rounded-full">সেবামূলক কার্যক্রম</button>
-        <button data-cat="parba" class="repo-cat-btn bg-amber-100 text-amber-950 text-xs font-bold px-3 py-1.5 rounded-full">ব্রত ও পর্ব</button>
-      </div>
-      <input id="repo-search-input" type="text" placeholder="ভিডিও খুঁজুন..." class="border border-amber-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-red-600">
-    </section>
-
-    <!-- প্রধান ভিডিও প্লেয়ার -->
-    <section class="bg-white rounded-2xl p-5 shadow-md border border-amber-200 space-y-3">
-      <div class="aspect-video w-full bg-stone-950 rounded-xl overflow-hidden flex items-center justify-center text-white relative" id="repo-player-box">
-        <div class="text-center p-6 space-y-2">
-          <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">নির্বাচিত ভিডিও প্রিভিউ</p>
-          <h2 id="repo-active-title" class="text-xl font-bold">শ্রী শ্রী জগন্নাথ সেবাঙ্গন — পরিচিতি ও নিত্যসেবা</h2>
-          <p id="repo-active-desc" class="text-xs text-stone-300 max-w-lg mx-auto">নিচের যেকোনো ভিডিও কার্ডে ক্লিক করুন অথবা নিজের ভিডিও লিংক যুক্ত করুন।</p>
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <img
+          src="Temple_logo_192.png"
+          alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন লোগো"
+          class="w-16 h-16 rounded-full border-2 border-amber-400/70 bg-stone-950 object-cover shrink-0"
+          onerror="this.style.display='none'"
+        >
+        <div class="space-y-1">
+          <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Digital Media Archive &amp; Seva Project Studio</p>
+          <h1 id="heading-1" class="text-2xl md:text-3xl font-bold text-amber-200"></h1>
+          <p id="sub-1" class="text-xs md:text-sm text-amber-100/80"></p>
         </div>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
-        <span id="repo-active-meta">ক্যাটাগরি: সেবামূলক কার্যক্রম • অবস্থান: সেনবাগ, নোয়াখালী</span>
-        <span class="font-bold text-red-800">ফাইল: video-showcase.html</span>
+
+      <!-- Language Switcher + Any Language -->
+      <div class="space-y-2 pt-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-lang="bn" class="lang-btn-1 bg-amber-500 text-stone-950 font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer">বাংলা</button>
+          <button type="button" data-lang="en" class="lang-btn-1 bg-stone-800 text-amber-200 font-bold px-3.5 py-1.5 rounded-xl text-xs border border-amber-500/30 cursor-pointer">English</button>
+          <button type="button" data-lang="hi" class="lang-btn-1 bg-stone-800 text-amber-200 font-bold px-3.5 py-1.5 rounded-xl text-xs border border-amber-500/30 cursor-pointer">हिन्दी</button>
+          <select id="lang-extra-1" class="bg-stone-800 text-amber-200 font-bold px-3 py-1.5 rounded-xl text-xs border border-amber-500/30 cursor-pointer">
+            <option value="">🌐 যেকোনো ভাষা...</option>
+            <option value="sa">संस्कृतम् (sa)</option>
+            <option value="ar">العربية (ar)</option>
+            <option value="es">Español (es)</option>
+            <option value="fr">Français (fr)</option>
+            <option value="de">Deutsch (de)</option>
+            <option value="ja">日本語 (ja)</option>
+            <option value="custom">কাস্টম ভাষা কোড...</option>
+          </select>
+        </div>
+
+        <div id="custom-lang-box-1" class="hidden flex flex-wrap items-center gap-2">
+          <input id="custom-lang-inp-1" type="text" placeholder="কোড লিখুন (যেমন: ta, ko, pt)" class="bg-stone-950 border border-amber-500/40 rounded-xl px-3 py-1 text-xs text-amber-100 w-48">
+          <button type="button" id="apply-custom-lang-1" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-3 py-1 rounded-xl text-xs cursor-pointer">রূপান্তর ও সংরক্ষণ</button>
+        </div>
+        <p id="lang-status-1" class="text-[11px] text-amber-300/90 min-h-[16px]"></p>
+      </div>
+
+      <!-- Quick Portal Links -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <a href="index.html" class="bg-stone-800 hover:bg-stone-700 text-amber-200 px-3 py-1 rounded-lg border border-amber-500/25">🏠 মূল পাতা</a>
+        <a href="panjika.html" class="bg-stone-800 hover:bg-stone-700 text-amber-200 px-3 py-1 rounded-lg border border-amber-500/25">📅 ডিজিটাল পঞ্জিকা</a>
+        <a href="video.showcase.html" class="bg-stone-800 hover:bg-stone-700 text-amber-200 px-3 py-1 rounded-lg border border-amber-500/25">📱 শর্টস শোকেস</a>
+        <a href="donation-system.html" class="bg-stone-800 hover:bg-stone-700 text-amber-200 px-3 py-1 rounded-lg border border-amber-500/25">🙏 সেবা ও অনুদান</a>
+      </div>
+    </header>
+
+    <!-- Featured Archive Stage -->
+    <section class="bg-gradient-to-br from-red-950 via-stone-900 to-amber-950 border border-amber-400/40 rounded-2xl p-5 md:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="stage-badge-1" class="text-xs font-bold bg-amber-500 text-stone-950 px-3 py-1 rounded-full"></span>
+        <div class="flex items-center gap-2">
+          <span id="stage-tag-1" class="text-xs text-amber-200 bg-black/35 px-2.5 py-1 rounded-full border border-amber-400/25"></span>
+          <button type="button" id="bookmark-btn-1" class="text-xs bg-stone-800 hover:bg-stone-700 text-amber-300 font-bold px-2.5 py-1 rounded-full border border-amber-400/30 cursor-pointer">
+            ☆ সংরক্ষণ
+          </button>
+        </div>
+      </div>
+
+      <div id="stage-media-container" class="rounded-xl overflow-hidden bg-stone-950/80 border border-amber-500/25 p-4 space-y-2">
+        <h2 id="stage-title-1" class="text-xl md:text-2xl font-bold text-amber-200"></h2>
+        <p id="stage-desc-1" class="text-sm md:text-base text-amber-50/95 leading-relaxed"></p>
+        <div id="stage-bullets-1" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-amber-100"></div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 justify-between items-center pt-1">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="speak-stage-1" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer">🔊 এই অধ্যায় পড়ুন</button>
+          <button type="button" id="stop-stage-1" class="bg-rose-800 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-xl text-xs cursor-pointer">⏹ বন্ধ</button>
+          <button type="button" id="copy-stage-1" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-bold px-3 py-1.5 rounded-xl text-xs border border-amber-400/30 cursor-pointer">📋 কপি</button>
+        </div>
+        <span id="archive-count-1" class="text-xs text-amber-300 font-semibold"></span>
       </div>
     </section>
 
-    <!-- ভিডিও লিস্ট -->
-    <section id="repo-video-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></section>
-  </main>
+    <!-- Filter & Search -->
+    <section class="bg-stone-950/60 border border-amber-500/25 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 justify-between">
+      <div class="flex flex-wrap gap-2" id="filter-btns-1">
+        <button type="button" data-filter="all" class="filter-1 bg-amber-500 text-stone-950 font-bold px-3 py-1 rounded-xl text-xs cursor-pointer">সব অধ্যায়</button>
+        <button type="button" data-filter="heritage" class="filter-1 bg-stone-800 text-amber-200 font-bold px-3 py-1 rounded-xl text-xs border border-amber-500/25 cursor-pointer">পরিচিতি ও সেবা</button>
+        <button type="button" data-filter="projects" class="filter-1 bg-stone-800 text-amber-200 font-bold px-3 py-1 rounded-xl text-xs border border-amber-500/25 cursor-pointer">সেবা প্রকল্প</button>
+        <button type="button" data-filter="saved" class="filter-1 bg-stone-800 text-amber-200 font-bold px-3 py-1 rounded-xl text-xs border border-amber-500/25 cursor-pointer">★ বুকমার্ক</button>
+      </div>
+      <input id="search-1" type="text" placeholder="বিষয় বা সেবা খুঁজুন..." class="bg-stone-900 border border-amber-500/30 rounded-xl px-3 py-1.5 text-xs text-amber-100 focus:outline-none focus:border-amber-400">
+    </section>
+
+    <!-- Archive Cards Grid -->
+    <section id="archive-grid-1" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+    <!-- New Feature: Add Custom Seva / Media Entry (Saved Offline) -->
+    <section class="bg-stone-950/75 border border-amber-500/30 rounded-2xl p-4 md:p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm md:text-base font-bold text-amber-300">➕ নতুন সেবা বা ভিডিও নোট যুক্ত করুন (অফলাইনে সংরক্ষিত হবে)</h3>
+        <button type="button" id="export-json-1" class="text-xs bg-stone-800 hover:bg-stone-700 text-amber-200 font-bold px-3 py-1 rounded-lg border border-amber-500/30 cursor-pointer">
+          ⬇ JSON ব্যাকআপ
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        <input id="new-title-1" type="text" placeholder="শিরোনাম (যেমন: শীতবস্ত্র বিতরণ সেবা)" class="bg-stone-900 border border-amber-500/30 rounded-xl px-3 py-2 text-amber-100">
+        <input id="new-media-1" type="text" placeholder="ভিডিও/পেজ লিংক (ঐচ্ছিক, যেমন: https://...)" class="bg-stone-900 border border-amber-500/30 rounded-xl px-3 py-2 text-amber-100">
+      </div>
+      <textarea id="new-desc-1" rows="2" placeholder="বিস্তারিত বর্ণনা লিখুন..." class="w-full bg-stone-900 border border-amber-500/30 rounded-xl px-3 py-2 text-xs text-amber-100"></textarea>
+      <div class="flex items-center justify-between gap-2">
+        <span id="add-status-1" class="text-[11px] text-emerald-400"></span>
+        <button type="button" id="add-entry-btn-1" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">
+          ✓ আর্কাইভে যুক্ত করুন
+        </button>
+      </div>
+    </section>
+  </div>
 
   <script>
     (function () {
-      const REPO_VIDEOS = [
-        {
-          id: "v1",
-          title: "সেবাঙ্গন পরিচিতি ও নিত্যসেবা কার্যক্রম",
-          cat: "seba",
-          catLabel: "সেবামূলক কার্যক্রম",
-          duration: "০৩:৪৫",
-          desc: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালীতে পরিচালিত নিত্যসেবা ও ভক্তকল্যাণমূলক কার্যক্রমের সংক্ষিপ্ত চিত্র।"
+      "use strict";
+
+      const DATA_KEY = "jsb_video_showcase_archive_v1";
+      const LANG_KEY = "jsb_video_showcase_lang_v1";
+      const PACK_PREFIX = "jsb_video_showcase_pack_";
+      const IDB_NAME = "JSB_VideoShowcase_IDB";
+      const IDB_STORE = "archive_store";
+
+      const BASE_CONTENT = {
+        bn: {
+          langCode: "bn-BD",
+          heading: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+          sub: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ • স্থাপিত: ১৩৮০ বঙ্গাব্দ • ডিজিটাল আর্কাইভ",
+          items: [
+            {
+              id: "arc-1",
+              cat: "heritage",
+              badge: "পরিচিতি ও ঐতিহ্য",
+              tag: "১৩৮০ বঙ্গাব্দ",
+              title: "মন্দিরের পরিচিতি ও তীর্থপীঠ ঐতিহ্য",
+              desc: "শ্রীধাম বৃন্দাবনস্থিত পবিত্র কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ-এর শাখা মন্দির এবং আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ কর্তৃক পরিচালিত এই পবিত্র তীর্থপীঠটি ১৩৮০ বঙ্গাব্দে উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশে প্রতিষ্ঠিত হয়।",
+              points: ["শাখা: কেশীঘাট রাধা মুরারী মোহন কুঞ্জ", "অবস্থান: সেনবাগ, নোয়াখালী"]
+            },
+            {
+              id: "arc-2",
+              cat: "heritage",
+              badge: "নিত্য সেবা ও সংকীর্তন",
+              tag: "৬ বেলা আরতি",
+              title: "নিত্য ছয় বেলা আরতি সেবা, শাস্ত্র পাঠ ও হরিনাম সংকীর্তন",
+              desc: "নিয়মিত নিষ্ঠা ও শাস্ত্রীয় রীতিতে নিত্য ছয় বেলা আরতি সেবা, অর্চন ও ভোগ নিবেদনের পাশাপাশি শাস্ত্র পাঠ, ভাগবত আলোচনা ও হরিনাম সংকীর্তন অনুষ্ঠিত হয়।",
+              points: ["দৈনিক ৬ বেলা আরতি ও ভোগ", "ভাগবত পাঠ ও হরিনাম সংকীর্তন"]
+            },
+            {
+              id: "arc-3",
+              cat: "heritage",
+              badge: "উৎসব ও পঞ্জিকা",
+              tag: "২০ ডিসেম্বর ২০২৬ • মোক্ষদা একাদশী",
+              title: "প্রতিষ্ঠা বার্ষিকী, হরিদাস নির্যাণ মহোৎসব, অন্নকূট, রথযাত্রা ও একাদশী",
+              desc: "প্রতিষ্ঠা বার্ষিকী, হরিদাস নির্যাণ মহোৎসব, অন্নকূট, রথযাত্রা এবং ২০ ডিসেম্বর ২০২৬ (০৪ পৌষ ১৪৩৩, রবিবার) শ্রীশ্রী মোক্ষদা একাদশীব্রত ও গীতা জয়ন্তীসহ উৎসব ও ব্রত পঞ্জিকায় যুক্ত থাকে।",
+              points: ["অন্নকূট ও রথযাত্রা মহোৎসব", "মোক্ষদা একাদশী ও গীতা জয়ন্তী"]
+            },
+            {
+              id: "arc-4",
+              cat: "projects",
+              badge: "চলমান ও ভবিষ্যৎ সেবা",
+              tag: "সেবামূলক প্রকল্প",
+              title: "অন্নদান, গোমাতা সেবা, বৃদ্ধাশ্রম নির্মাণ, বস্ত্র ও বৃত্তি এবং চিকিৎসা সেবা",
+              desc: "চলমান অন্নদান, গোমাতা সেবা, বস্ত্র ও বৃত্তি প্রদান এবং চিকিৎসা সেবার পাশাপাশি বৃদ্ধাশ্রম নির্মাণ ও সেবাকেন্দ্রের সম্প্রসারণ আমাদের ভবিষ্যৎ কর্মপন্থা।",
+              points: ["অন্নদান, গোমাতা ও চিকিৎসা সেবা", "বৃদ্ধাশ্রম নির্মাণ ও বস্ত্র-বৃত্তি"]
+            },
+            {
+              id: "arc-5",
+              cat: "projects",
+              badge: "সহযোগিতার আহ্বান",
+              tag: "গ্লোবাল পোর্টাল",
+              title: "অংশগ্রহণ ও সহযোগিতার উদাত্ত আহ্বান",
+              desc: "দেশ-বিদেশের সকল ভক্ত ও শুভানুধ্যায়ীর প্রতি সেবা ও অনুদানের মাধ্যমে যুক্ত হওয়ার উদাত্ত আহ্বান জানাই। https://jagannathsebangan.vercel.app ভিজিট করুন ও ফোনে সংরক্ষণ করুন। হরে কৃষ্ণ।",
+              points: ["সক্রিয় সেবায় অংশগ্রহণ", "পোর্টাল ও অ্যাপ সংরক্ষণ"]
+            }
+          ]
         },
-        {
-          id: "v2",
-          title: "হরিনাম সংকীর্তন ও তুলসী আরতি",
-          cat: "kirtan",
-          catLabel: "নাম-সংকীর্তন",
-          duration: "০৫:২০",
-          desc: "সন্ধ্যা আরতি ও সমবেত হরিনাম সংকীর্তনের বিশেষ মুহূর্ত।"
+        en: {
+          langCode: "en-US",
+          heading: "Sri Sri Jagannath Sebangan & Radha-Krishna Gaur Nityananda Prem Sebakunja",
+          sub: "Uttar Sahapur, Senbagh, Noakhali, Bangladesh • Est. 1380 Bangabda • Digital Archive",
+          items: [
+            {
+              id: "arc-1",
+              cat: "heritage",
+              badge: "Introduction & Heritage",
+              tag: "1380 Bangabda",
+              title: "Temple Introduction & Sacred Heritage",
+              desc: "Established in 1380 Bangabda in Uttar Sahapur, Senbagh, Noakhali, Bangladesh, this shrine is a branch of Keshighat Sri Sri Radha Murari Mohan Kunja in Sri Dham Vrindavan under the International Sri Sri Radha Murari Mohan Seba Sangha.",
+              points: ["Vrindavan Branch Heritage", "Senbagh, Noakhali, Bangladesh"]
+            },
+            {
+              id: "arc-2",
+              cat: "heritage",
+              badge: "Daily Seva & Sankirtan",
+              tag: "6 Daily Aratis",
+              title: "Six Daily Arati Sevas, Scripture Study & Harinam Sankirtan",
+              desc: "Six daily arati sevas, deity worship, and bhoga offerings are held every day alongside scripture recitation, Bhagavata discussions, and Harinam sankirtan.",
+              points: ["Six Daily Aratis & Bhoga", "Bhagavata & Harinam Sankirtan"]
+            },
+            {
+              id: "arc-3",
+              cat: "heritage",
+              badge: "Festivals & Panjika",
+              tag: "Dec 20, 2026 • Mokshada Ekadashi",
+              title: "Foundation Anniversary, Haridas Niryan Mahotsav, Annakut, Rathyatra & Ekadashi",
+              desc: "Foundation Anniversary, Haridas Niryan Mahotsav, Annakut, Rathyatra, and Mokshada Ekadashi with Gita Jayanti on December 20, 2026 are featured in the digital calendar.",
+              points: ["Annakut & Rathyatra", "Mokshada Ekadashi & Gita Jayanti"]
+            },
+            {
+              id: "arc-4",
+              cat: "projects",
+              badge: "Ongoing & Future Seva",
+              tag: "Service Projects",
+              title: "Annadan, Gomata Seva, Old-Age Home Construction, Aid & Healthcare",
+              desc: "Alongside ongoing Annadan, Gomata Seva, clothing and scholarships, and healthcare support, our future vision includes building an old-age home and expanding seva facilities.",
+              points: ["Annadan, Gomata & Healthcare", "Old-Age Home, Aid & Scholarships"]
+            },
+            {
+              id: "arc-5",
+              cat: "projects",
+              badge: "Call for Participation",
+              tag: "Global Portal",
+              title: "Earnest Invitation for Participation & Support",
+              desc: "We invite devotees and well-wishers worldwide to join through seva and contributions. Visit https://jagannathsebangan.vercel.app and save the portal on your phone. Hare Krishna.",
+              points: ["Join Seva Initiatives", "Save Portal & Offline Access"]
+            }
+          ]
         },
-        {
-          id: "v3",
-          title: "একাদশী ব্রত ও পঞ্জিকা নির্দেশিকা",
-          cat: "parba",
-          catLabel: "ব্রত ও পর্ব",
-          duration: "০৪:১০",
-          desc: "ব্রত পালন, পারণ সময় ও বৈষ্ণবীয় পর্বদিনের নিয়মাবলি।"
-        },
-        {
-          id: "v4",
-          title: "আর্তমানবতা ও সহযোগিতা আহ্বান",
-          cat: "seba",
-          catLabel: "সেবামূলক কার্যক্রম",
-          duration: "০২:৫৫",
-          desc: "সমাজসেবা ও ধর্মীয় কার্যক্রমে ভক্ত ও শুভানুধ্যায়ীদের অংশগ্রহণের আহ্বান।"
+        hi: {
+          langCode: "hi-IN",
+          heading: "श्री श्री जगन्नाथ सेवांगन एवं राधा-कृष्ण गौर नित्यानंद प्रेम सेवाकुंज",
+          sub: "उत्तर सहापुर, सेनबाग, नोआखाली, बांग्लादेश • स्थापित: १३८० बंगब्द • डिजिटल आर्काइव",
+          items: [
+            {
+              id: "arc-1",
+              cat: "heritage",
+              badge: "परिचय एवं परंपरा",
+              tag: "१३८० बंगब्द",
+              title: "मंदिर का परिचय एवं पावन परंपरा",
+              desc: "श्रीधाम वृंदावन स्थित केशीघाट श्री श्री राधा मुरारी मोहन कुंज की शाखा तथा अंतर्राष्ट्रीय श्री श्री राधा मुरारी मोहन सेवा संघ द्वारा संचालित यह तीर्थस्थल १३८० बंगब्द में उत्तर सहापुर, सेनबाग, नोआखाली, बांग्लादेश में स्थापित हुआ।",
+              points: ["वृंदावन शाखा परंपरा", "सेनबाग, नोआखाली, बांग्लादेश"]
+            },
+            {
+              id: "arc-2",
+              cat: "heritage",
+              badge: "नित्य सेवा एवं संकीर्तन",
+              tag: "६ बेला आरती",
+              title: "नित्य छह बेला आरती सेवा, शास्त्र पाठ एवं हरिनाम संकीर्तन",
+              desc: "प्रतिदिन छह बेला आरती सेवा, अर्चन व भोग अर्पण के साथ नियमित शास्त्र पाठ, भागवत चर्चा और हरिनाम संकीर्तन संपन्न होता है।",
+              points: ["दैनिक ६ बेला आरती व भोग", "भागवत पाठ एवं संकीर्तन"]
+            },
+            {
+              id: "arc-3",
+              cat: "heritage",
+              badge: "उत्सव एवं पंजिका",
+              tag: "२० दिसंबर २०२६ • मोक्षदा एकादशी",
+              title: "स्थापना वार्षिकी, हरिदास निर्याण महोत्सव, अन्नकूट, रथयात्रा एवं एकादशी",
+              desc: "स्थापना वार्षिकी, हरिदास निर्याण महोत्सव, अन्नकूट, रथयात्रा तथा २० दिसंबर २०२६ को मोक्षदा एकादशी व्रत व गीता जयंती डिजिटल पंजिका में अद्यतन रहते हैं।",
+              points: ["अन्नकूट एवं रथयात्रा", "मोक्षदा एकादशी एवं गीता जयंती"]
+            },
+            {
+              id: "arc-4",
+              cat: "projects",
+              badge: "वर्तमान एवं आगामी सेवा",
+              tag: "सेवा प्रकल्प",
+              title: "अन्नदान, गोमाता सेवा, वृद्धाश्रम निर्माण, वस्त्र-छात्रवृत्ति एवं चिकित्सा सेवा",
+              desc: "वर्तमान अन्नदान, गोमाता सेवा, वस्त्र-छात्रवृत्ति और चिकित्सा सहायता के साथ वृद्धाश्रम निर्माण एवं सेवा केंद्र का विस्तार हमारा आगामी लक्ष्य है।",
+              points: ["अन्नदान, गोसेवा व चिकित्सा", "वृद्धाश्रम निर्माण व सहायता"]
+            },
+            {
+              id: "arc-5",
+              cat: "projects",
+              badge: "सहयोग का आह्वान",
+              tag: "ग्लोबल पोर्टल",
+              title: "सेवा और सहयोग का हार्दिक आह्वान",
+              desc: "देश-विदेश के सभी भक्तों व शुभेच्छुओं से सेवा और सहयोग के माध्यम से जुड़ने का आह्वान है। https://jagannathsebangan.vercel.app देखें और फ़ोन में सहेजें। हरे कृष्ण।",
+              points: ["सेवा में सहभागिता", "पोर्टल व ऑफ़लाइन सुविधा"]
+            }
+          ]
         }
-      ];
+      };
 
-      let currentCat = "all";
-      let searchTerm = "";
+      let lang = "bn";
+      let filterCat = "all";
+      let searchQ = "";
+      let activeId = "arc-1";
+      let savedIds = ["arc-1", "arc-4"];
+      let customEntries = [];
+      const translatedPacks = {};
 
-      function renderGrid() {
-        const grid = document.getElementById("repo-video-grid");
-        const filtered = REPO_VIDEOS.filter((v) => {
-          const matchCat = currentCat === "all" || v.cat === currentCat;
-          const matchSearch = !searchTerm || v.title.includes(searchTerm) || v.desc.includes(searchTerm);
-          return matchCat && matchSearch;
-        });
-
-        grid.innerHTML = filtered.map((v) => `
-          <article class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
-                <span class="bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">${v.catLabel}</span>
-                <span class="text-gray-500">⏱ ${v.duration}</span>
-              </div>
-              <h3 class="font-bold text-base text-gray-900">${v.title}</h3>
-              <p class="text-xs text-gray-600 mt-1 leading-relaxed">${v.desc}</p>
-            </div>
-            <button data-vid="${v.id}" class="play-repo-btn w-full py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold">
-              ▶ প্রিভিউ দেখুন
-            </button>
-          </article>
-        `).join("");
-
-        grid.querySelectorAll(".play-repo-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const vid = REPO_VIDEOS.find((item) => item.id === btn.dataset.vid);
-            if (!vid) return;
-            document.getElementById("repo-active-title").textContent = vid.title;
-            document.getElementById("repo-active-desc").textContent = vid.desc;
-            document.getElementById("repo-active-meta").textContent = `ক্যাটাগরি: ${vid.catLabel} • সময়: ${vid.duration}`;
-          });
-        });
+      function putIDB(val) {
+        if (typeof indexedDB === "undefined") return;
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "k" });
+          };
+          req.onsuccess = (e) => {
+            try {
+              e.target.result.transaction(IDB_STORE, "readwrite").objectStore(IDB_STORE).put({ k: "main", v: val, ts: Date.now() });
+            } catch (_) {}
+          };
+        } catch (_) {}
       }
 
-      document.querySelectorAll(".repo-cat-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentCat = btn.dataset.cat;
-          document.querySelectorAll(".repo-cat-btn").forEach((b) => {
-            const active = b.dataset.cat === currentCat;
-            b.className = active
-              ? "repo-cat-btn bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-full"
-              : "repo-cat-btn bg-amber-100 text-amber-950 text-xs font-bold px-3 py-1.5 rounded-full";
+      function saveState() {
+        const payload = { savedIds, customEntries, translatedPacks };
+        try { localStorage.setItem(DATA_KEY, JSON.stringify(payload)); } catch (_) {}
+        putIDB(payload);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(DATA_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (Array.isArray(p.savedIds)) savedIds = p.savedIds;
+            if (Array.isArray(p.customEntries)) customEntries = p.customEntries;
+            if (p.translatedPacks && typeof p.translatedPacks === "object") Object.assign(translatedPacks, p.translatedPacks);
+          }
+          const savedLang = localStorage.getItem(LANG_KEY);
+          if (savedLang) lang = savedLang;
+        } catch (_) {}
+      }
+
+      function getActivePack() {
+        if (BASE_CONTENT[lang]) return BASE_CONTENT[lang];
+        if (translatedPacks[lang]) return translatedPacks[lang];
+        try {
+          const raw = localStorage.getItem(PACK_PREFIX + lang);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            translatedPacks[lang] = parsed;
+            return parsed;
+          }
+        } catch (_) {}
+        return BASE_CONTENT.bn;
+      }
+
+      function getAllItems() {
+        const pack = getActivePack();
+        const mappedCustom = customEntries.map((c) => ({
+          id: c.id,
+          cat: "projects",
+          badge: "সংযোজিত সেবা / মিডিয়া",
+          tag: c.mediaUrl ? "লিংক যুক্ত" : "কাস্টম নোট",
+          title: c.title,
+          desc: c.desc,
+          mediaUrl: c.mediaUrl || "",
+          points: c.mediaUrl ? [c.mediaUrl] : ["অফলাইনে সংরক্ষিত"]
+        }));
+        return [...pack.items, ...mappedCustom];
+      }
+
+      function updateNetBadge() {
+        const pill = document.getElementById("net-pill-1");
+        if (!pill) return;
+        pill.textContent = navigator.onLine ? "● অনলাইন" : "● অফলাইন মোড";
+        pill.className = navigator.onLine
+          ? "bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-semibold"
+          : "bg-stone-700 text-amber-200 px-2.5 py-0.5 rounded-full font-semibold";
+      }
+
+      async function translateStr(text, target) {
+        if (!text || target === "bn") return text;
+        const u = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=bn|${encodeURIComponent(target)}`;
+        const r = await fetch(u);
+        if (!r.ok) return text;
+        const j = await r.json();
+        const out = j?.responseData?.translatedText;
+        return out && !/MYMEMORY WARNING/i.test(out) ? out : text;
+      }
+
+      async function setLanguage(code) {
+        const clean = String(code || "bn").trim().toLowerCase();
+        if (!clean) return;
+        lang = clean;
+        try { localStorage.setItem(LANG_KEY, clean); } catch (_) {}
+
+        const statusEl = document.getElementById("lang-status-1");
+        if (BASE_CONTENT[clean]) {
+          if (statusEl) statusEl.textContent = `✓ "${clean}" ভাষা সক্রিয়।`;
+          renderAll();
+          return;
+        }
+
+        const existing = translatedPacks[clean] || (() => {
+          try { return JSON.parse(localStorage.getItem(PACK_PREFIX + clean) || "null"); } catch (_) { return null; }
+        })();
+
+        if (existing) {
+          translatedPacks[clean] = existing;
+          renderAll();
+          if (!navigator.onLine) {
+            if (statusEl) statusEl.textContent = `✓ অফলাইনে "${clean}" ভাষার ক্যাশ সক্রিয়।`;
+            return;
+          }
+        }
+
+        if (!navigator.onLine) {
+          if (statusEl) statusEl.textContent = `⚠ অফলাইনে "${clean}" ভাষার অনুবাদ পাওয়া যায়নি।`;
+          renderAll();
+          return;
+        }
+
+        if (statusEl) statusEl.textContent = `⏳ "${clean}" ভাষায় রূপান্তর চলছে...`;
+        const bn = BASE_CONTENT.bn;
+        const pack = {
+          langCode: clean,
+          heading: await translateStr(bn.heading, clean),
+          sub: await translateStr(bn.sub, clean),
+          items: []
+        };
+        for (const it of bn.items) {
+          pack.items.push({
+            ...it,
+            badge: await translateStr(it.badge, clean),
+            tag: await translateStr(it.tag, clean),
+            title: await translateStr(it.title, clean),
+            desc: await translateStr(it.desc, clean),
+            points: await Promise.all((it.points || []).map((p) => translateStr(p, clean)))
           });
-          renderGrid();
+        }
+        translatedPacks[clean] = pack;
+        try { localStorage.setItem(PACK_PREFIX + clean, JSON.stringify(pack)); } catch (_) {}
+        saveState();
+        if (statusEl) statusEl.textContent = `✓ "${clean}" ভাষায় রূপান্তর সম্পন্ন ও অফলাইনে সংরক্ষিত।`;
+        renderAll();
+      }
+
+      function renderAll() {
+        const pack = getActivePack();
+        const items = getAllItems();
+        const current = items.find((x) => x.id === activeId) || items[0];
+        if (current) activeId = current.id;
+
+        document.documentElement.lang = lang;
+        document.getElementById("heading-1").textContent = pack.heading;
+        document.getElementById("sub-1").textContent = pack.sub;
+
+        document.querySelectorAll(".lang-btn-1").forEach((b) => {
+          const active = b.dataset.lang === lang;
+          b.className = active
+            ? "lang-btn-1 bg-amber-500 text-stone-950 font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer"
+            : "lang-btn-1 bg-stone-800 text-amber-200 font-bold px-3.5 py-1.5 rounded-xl text-xs border border-amber-500/30 cursor-pointer";
+        });
+
+        if (current) {
+          document.getElementById("stage-badge-1").textContent = current.badge;
+          document.getElementById("stage-tag-1").textContent = current.tag;
+          document.getElementById("stage-title-1").textContent = current.title;
+          document.getElementById("stage-desc-1").textContent = current.desc;
+          const isSaved = savedIds.includes(current.id);
+          document.getElementById("bookmark-btn-1").textContent = isSaved ? "★ সংরক্ষিত" : "☆ সংরক্ষণ";
+
+          const bBox = document.getElementById("stage-bullets-1");
+          bBox.innerHTML = (current.points || []).map((pt) =>
+            `<div class="bg-stone-900/90 border border-amber-500/20 rounded-lg px-3 py-1.5">• ${pt}</div>`
+          ).join("");
+        }
+
+        const filtered = items.filter((it) => {
+          const catOk = filterCat === "all" || (filterCat === "saved" ? savedIds.includes(it.id) : it.cat === filterCat);
+          const qOk = !searchQ || it.title.toLowerCase().includes(searchQ.toLowerCase()) || it.desc.toLowerCase().includes(searchQ.toLowerCase());
+          return catOk && qOk;
+        });
+
+        document.getElementById("archive-count-1").textContent = `মোট অধ্যায়: ${filtered.length} / ${items.length}`;
+        const grid = document.getElementById("archive-grid-1");
+        grid.innerHTML = filtered.map((it) => {
+          const selected = it.id === activeId;
+          return `
+            <article class="rounded-2xl p-4 border transition ${selected ? "bg-red-950/60 border-amber-400" : "bg-stone-950/60 border-amber-500/25"} flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+                  <span class="font-bold text-amber-300">${it.badge}</span>
+                  <span class="text-amber-100/70">${it.tag}</span>
+                </div>
+                <h3 class="font-bold text-base text-amber-100">${it.title}</h3>
+                <p class="text-xs text-amber-100/80 mt-1 line-clamp-3">${it.desc}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" data-open="${it.id}" class="open-item-1 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                  বিস্তারিত দেখুন
+                </button>
+                ${it.mediaUrl ? `<a href="${it.mediaUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-300 underline">লিংক খুলুন ↗</a>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".open-item-1").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeId = btn.dataset.open;
+            renderAll();
+          });
+        });
+
+        updateNetBadge();
+      }
+
+      function speakText(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = getActivePack().langCode || lang;
+        window.speechSynthesis.speak(u);
+      }
+
+      loadState();
+      renderAll();
+
+      document.querySelectorAll(".lang-btn-1").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("lang-extra-1").value = "";
+          document.getElementById("custom-lang-box-1").classList.add("hidden");
+          setLanguage(btn.dataset.lang);
         });
       });
 
-      document.getElementById("repo-search-input")?.addEventListener("input", (e) => {
-        searchTerm = e.target.value.trim();
-        renderGrid();
+      document.getElementById("lang-extra-1").addEventListener("change", (e) => {
+        if (e.target.value === "custom") {
+          document.getElementById("custom-lang-box-1").classList.remove("hidden");
+          return;
+        }
+        document.getElementById("custom-lang-box-1").classList.add("hidden");
+        if (e.target.value) setLanguage(e.target.value);
       });
 
-      renderGrid();
+      document.getElementById("apply-custom-lang-1").addEventListener("click", () => {
+        const c = document.getElementById("custom-lang-inp-1").value.trim();
+        if (c) setLanguage(c);
+      });
+
+      document.querySelectorAll(".filter-1").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterCat = btn.dataset.filter;
+          document.querySelectorAll(".filter-1").forEach((b) => {
+            const on = b.dataset.filter === filterCat;
+            b.className = on
+              ? "filter-1 bg-amber-500 text-stone-950 font-bold px-3 py-1 rounded-xl text-xs cursor-pointer"
+              : "filter-1 bg-stone-800 text-amber-200 font-bold px-3 py-1 rounded-xl text-xs border border-amber-500/25 cursor-pointer";
+          });
+          renderAll();
+        });
+      });
+
+      document.getElementById("search-1").addEventListener("input", (e) => {
+        searchQ = e.target.value.trim();
+        renderAll();
+      });
+
+      document.getElementById("bookmark-btn-1").addEventListener("click", () => {
+        const idx = savedIds.indexOf(activeId);
+        if (idx >= 0) savedIds.splice(idx, 1);
+        else savedIds.push(activeId);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("speak-stage-1").addEventListener("click", () => {
+        const item = getAllItems().find((x) => x.id === activeId);
+        if (item) speakText(`${item.title}. ${item.desc}`);
+      });
+
+      document.getElementById("stop-stage-1").addEventListener("click", () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      });
+
+      document.getElementById("copy-stage-1").addEventListener("click", async () => {
+        const item = getAllItems().find((x) => x.id === activeId);
+        if (!item) return;
+        const txt = `${item.title}\n${item.desc}`;
+        try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      });
+
+      document.getElementById("add-entry-btn-1").addEventListener("click", () => {
+        const title = document.getElementById("new-title-1").value.trim();
+        const mediaUrl = document.getElementById("new-media-1").value.trim();
+        const desc = document.getElementById("new-desc-1").value.trim();
+        const st = document.getElementById("add-status-1");
+        if (!title || !desc) {
+          st.textContent = "⚠ শিরোনাম ও বিস্তারিত বর্ণনা লিখুন।";
+          return;
+        }
+        const entry = { id: "custom-" + Date.now(), title, mediaUrl, desc };
+        customEntries.push(entry);
+        activeId = entry.id;
+        saveState();
+        document.getElementById("new-title-1").value = "";
+        document.getElementById("new-media-1").value = "";
+        document.getElementById("new-desc-1").value = "";
+        st.textContent = "✓ অফলাইনে সংরক্ষণ করা হয়েছে।";
+        renderAll();
+      });
+
+      document.getElementById("export-json-1").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ savedIds, customEntries }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "jagannath-sebangan-archive.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      window.addEventListener("online", updateNetBadge);
+      window.addEventListener("offline", updateNetBadge);
     })();
   </script>
 </body>
