@@ -38,42 +38,54 @@ body {
   line-height: 1.65;
   min-height: 100vh;
 }
+
+/* অনেক ছোট ও পাশাপাশি হরাইজন্টাল স্ক্রলযোগ্য ড্যাশবোর্ড হেডার */
 .top-bar {
   background: linear-gradient(135deg, var(--primary-dark), var(--primary), #7c2310);
   color: #fffbeb;
-  padding: 16px 20px;
+  padding: 8px 12px;
   position: sticky;
   top: 0;
   z-index: 90;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
 }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-.header-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; object-fit: cover; }
-.brand h1 { font-size: 1.25rem; font-weight: 800; }
-.brand p { font-size: 0.84rem; color: #fde68a; }
-.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+.header-compact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+.brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.brand img { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; object-fit: cover; }
+.brand h1 { font-size: 0.98rem; font-weight: 800; line-height: 1.2; }
+.brand p { font-size: 0.72rem; color: #fde68a; line-height: 1.15; }
+.controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
 select, input, button, a.btn-link {
   font-family: inherit;
-  border-radius: 10px;
-  font-size: 0.86rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
   font-weight: 700;
+  flex-shrink: 0;
 }
 select, input {
-  padding: 7px 11px;
-  border: 1.5px solid #d97706;
+  padding: 4px 8px;
+  border: 1px solid #d97706;
   background: #fff;
   color: #291711;
 }
 button, a.btn-link {
-  padding: 7px 13px;
+  padding: 5px 9px;
   border: none;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   transition: transform 0.12s ease, opacity 0.2s ease;
 }
 button:hover, a.btn-link:hover { transform: translateY(-1px); opacity: 0.96; }
@@ -81,19 +93,31 @@ button:hover, a.btn-link:hover { transform: translateY(-1px); opacity: 0.96; }
 .btn-primary { background: var(--primary); color: #fffbeb; }
 .btn-green { background: var(--success); color: #ffffff; }
 .btn-whatsapp { background: #16a34a; color: #ffffff; }
-.btn-danger { background: var(--danger); color: #ffffff; padding: 5px 10px; font-size: 0.78rem; }
-.btn-mini { background: #fef3c7; color: var(--primary); border: 1px solid var(--accent); padding: 5px 10px; font-size: 0.78rem; }
+.btn-danger { background: var(--danger); color: #ffffff; padding: 4px 8px; font-size: 0.75rem; }
+.btn-mini { background: #fef3c7; color: var(--primary); border: 1px solid var(--accent); padding: 4px 8px; font-size: 0.75rem; }
 .btn-outline { background: #ffffff; color: var(--primary); border: 1.5px solid var(--primary); }
-.nav-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(253,230,138,0.25); }
+
+.nav-strip {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(253,230,138,0.22);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
 .nav-strip a {
   color: #fffbeb;
   background: rgba(255,255,255,0.14);
   border: 1px solid rgba(253,230,138,0.35);
-  padding: 5px 11px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-decoration: none;
+  flex-shrink: 0;
 }
 .nav-strip a:hover { background: var(--gold); color: #291711; }
 
@@ -256,15 +280,15 @@ body.night-mode .disclaimer-note {
 .toast-msg.show { display: block; }
 footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 28px; border-top: 1px solid var(--border); }
 
-/* Dedicated 1433 Calendar, Nrisingha Ashtakam & Mala Japa Styles */
-.month-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+/* 1433 Calendar, Day Detail Modal, Nrisingha Ashtakam & Mala Japa Styles */
+.month-tabs { display: flex; gap: 6px; margin: 10px 0; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; }
 .month-tab-btn {
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1.5px solid var(--primary);
   background: #fff;
   color: var(--primary);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 800;
 }
 body.night-mode .month-tab-btn {
@@ -276,51 +300,97 @@ body.night-mode .month-tab-btn {
   background: var(--primary);
   color: #fffbeb;
 }
+.calendar-scroll-wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
 .mini-cal-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(74px, 1fr));
   gap: 5px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .cal-dow {
   text-align: center;
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   padding: 6px 2px;
   background: var(--primary);
   color: #fffbeb;
   border-radius: 6px;
 }
 .cal-cell {
-  min-height: 54px;
+  min-height: 66px;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 4px 5px;
-  background: rgba(255,255,255,0.85);
-  font-size: 0.78rem;
+  background: rgba(255,255,255,0.9);
+  font-size: 0.74rem;
   line-height: 1.25;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  text-align: left;
+  width: 100%;
+  color: var(--text);
+}
+.cal-cell:hover:not(.empty) {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  box-shadow: 0 3px 8px rgba(93,25,11,0.12);
 }
 body.night-mode .cal-cell {
-  background: rgba(36, 20, 16, 0.85);
+  background: rgba(36, 20, 16, 0.9);
+  color: var(--text);
 }
 .cal-cell.empty {
   background: transparent;
   border-style: dashed;
-  opacity: 0.45;
+  opacity: 0.4;
+  cursor: default;
 }
-.cal-cell .bn-num { font-weight: 800; color: var(--primary); font-size: 0.86rem; }
+.cal-cell .bn-num { font-weight: 800; color: var(--primary); font-size: 0.86rem; display: block; }
 body.night-mode .cal-cell .bn-num { color: #fde68a; }
-.cal-cell .en-num { float: right; color: var(--muted); font-size: 0.74rem; font-weight: 700; }
-.cal-tag-ek { display: inline-block; background: #15803d; color: #fff; font-size: 0.66rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
-.cal-tag-pu { display: inline-block; background: #0284c7; color: #fff; font-size: 0.66rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
-.cal-tag-am { display: inline-block; background: #1f2937; color: #fff; font-size: 0.66rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
+.cal-cell .en-pair { color: var(--muted); font-size: 0.68rem; font-weight: 700; display: block; margin-top: 1px; }
+.cal-tag-ek { display: inline-block; background: #15803d; color: #fff; font-size: 0.63rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
+.cal-tag-pu { display: inline-block; background: #0284c7; color: #fff; font-size: 0.63rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
+.cal-tag-am { display: inline-block; background: #1f2937; color: #fff; font-size: 0.63rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
+.cal-tag-today { display: inline-block; background: #b45309; color: #fff; font-size: 0.63rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 800; }
 .cal-cell.is-today-cell {
-  outline: 2px solid var(--success);
+  outline: 2.5px solid var(--success);
   background: #dcfce7 !important;
 }
 body.night-mode .cal-cell.is-today-cell {
-  background: rgba(21, 128, 61, 0.35) !important;
+  background: rgba(21, 128, 61, 0.38) !important;
 }
+.cal-cell.is-selected-cell {
+  outline: 2px solid var(--accent);
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+}
+
+/* Day Click Detail Modal */
+.day-detail-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 13, 10, 0.65);
+  z-index: 150;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.day-detail-modal.open { display: flex; }
+.day-detail-box {
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  max-width: 540px;
+  width: 100%;
+  padding: 18px 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  animation: popReveal 0.22s ease;
+}
+
 .sloka-card {
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -354,7 +424,7 @@ body.night-mode .japa-counter-box {
 <body>
 <header class="top-bar">
   <div class="wrap">
-    <div class="header-flex">
+    <div class="header-compact-row">
       <div class="brand">
         <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" onerror="this.src='https://jagannathsebangan.vercel.app/favicon.ico';" />
         <div>
@@ -493,7 +563,7 @@ body.night-mode .japa-counter-box {
     <span class="badge">১৪৩৩ বঙ্গাব্দ ক্যালেন্ডার • ২০২৬-২০২৭ খ্রীষ্টাব্দ (বাংলাদেশ সময় সমন্বিত)</span>
     <h2>📅 রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ক্যালেন্ডার, বাংলা-ইংরেজি তারিখ, পূজা-পার্বণ ও পারণ সময়</h2>
     <p style="font-size:0.9rem;color:var(--muted);">
-      কার্তিক (শ্রী দামোদর), অগ্রহায়ণ (শ্রী কেশব), পৌষ (শ্রীনারায়ণ), মাঘ (শ্রী মাধব), ফাল্গুন (শ্রীগোবিন্দ) ও চৈত্র (শ্রী বিষ্ণু) — বাংলা ও খ্রীষ্টাব্দ তারিখ সমন্বয়, বার, বিশেষ বৈষ্ণবীয় উৎসব/ব্রত/তিথি এবং তৎপরদিন পারণের সময়সূচি অফলাইন ও অনলাইনে সম্পূর্ণ কার্যকর।
+      কার্তিক (শ্রী দামোদর), অগ্রহায়ণ (শ্রী কেশব), পৌষ (শ্রীনারায়ণ), মাঘ (শ্রী মাধব), ফাল্গুন (শ্রীগোবিন্দ) ও চৈত্র (শ্রী বিষ্ণু) — বাংলা ও খ্রীষ্টাব্দ তারিখ সমন্বয়, আজকের তারিখ চিহ্নিতকরণ এবং যেকোনো তারিখে ক্লিক করলে পর্দায় বিস্তারিত বিবরণ দেখার সুবিধা।
     </p>
 
     <div class="month-tabs" id="monthTabBar" role="tablist" aria-label="বাংলা মাস নির্বাচন"></div>
@@ -501,12 +571,15 @@ body.night-mode .japa-counter-box {
     <div class="grid-2" style="margin-top:12px;align-items:start;">
       <div>
         <h3 id="selectedMonthCalendarHeading">কার্তিক-শ্রীদামোদর • অক্টোবর-নভেম্বর ২০২৬</h3>
-        <div class="mini-cal-grid" id="selectedMonthGrid"></div>
+        <div class="calendar-scroll-wrap">
+          <div class="mini-cal-grid" id="selectedMonthGrid"></div>
+        </div>
         <div style="margin-top:8px;font-size:0.78rem;color:var(--muted);">
+          <span class="cal-tag-today">আজকের দিন</span>
           <span class="cal-tag-ek">একাদশী / ব্রত</span>
           <span class="cal-tag-pu">পূর্ণিমা</span>
           <span class="cal-tag-am">অমাবস্যা</span>
-          <span style="margin-left:6px;">• সবুজ বর্ডার = আজকের তারিখ (Asia/Dhaka)</span>
+          <span style="margin-left:6px;">• যেকোনো তারিখে ক্লিক করলে বিস্তারিত পপ-আপ খুলবে</span>
         </div>
       </div>
 
@@ -724,6 +797,37 @@ body.night-mode .japa-counter-box {
   </section>
 </main>
 
+<!-- তারিখে ক্লিক করলে বিস্তারিত বিবরণ পর্দায় ভেসে ওঠার পপ-আপ মোডাল -->
+<div id="dayDetailModal" class="day-detail-modal" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+  <div class="day-detail-box">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+      <div>
+        <span class="badge" id="dayModalBadge">তারিখের বিস্তারিত বিবরণ</span>
+        <h3 id="dayModalTitle" style="margin-bottom:2px;">তারিখ</h3>
+        <div id="dayModalSubDates" style="font-size:0.88rem;font-weight:700;color:var(--muted);"></div>
+      </div>
+      <button type="button" id="closeDayModalBtn" class="btn-mini">✕ বন্ধ করুন</button>
+    </div>
+
+    <div class="script-box" style="margin-top:12px;">
+      <strong>🪔 ব্রত / উৎসব / তিথি ও সেবা:</strong>
+      <div id="dayModalEventDesc" style="margin-top:4px;font-weight:700;"></div>
+    </div>
+
+    <div class="script-box" style="margin-top:10px;">
+      <strong>🍛 পারণের সময় / নির্দেশিকা:</strong>
+      <div id="dayModalParanDesc" style="margin-top:4px;"></div>
+    </div>
+
+    <div id="dayModalExtraMeta" class="script-box" style="margin-top:10px;font-size:0.84rem;"></div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+      <button type="button" id="copyDayDetailBtn" class="btn-mini">📋 বিবরণ কপি</button>
+      <button type="button" id="waDayDetailBtn" class="btn-whatsapp">📲 WhatsApp শেয়ার</button>
+    </div>
+  </div>
+</div>
+
 <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
 
 <footer>
@@ -791,11 +895,12 @@ body.night-mode .japa-counter-box {
       id: "kartik",
       label: "কার্তিক-শ্রীদামোদর (অক্টো-নভে ২০২৬)",
       heading: "কার্তিক (শ্রী দামোদর) মাস, ৩০ দিন, অক্টোবর-নভেম্বর ২০২৬",
-      startDow: 1, // সোম
+      startYear: 2026, startMonth: 10, startDay: 19,
+      startDow: 1,
       daysCount: 30,
       purnimaBn: [17],
       amavasyaBn: [2],
-      ekadashiBn: [10, 25],
+      ekadashiBn: [4, 18],
       meta: {
         bibaho: "০৬/০৭/০৮/১১/২০/২৭",
         panchamrita: "নাই",
@@ -822,7 +927,8 @@ body.night-mode .japa-counter-box {
       id: "agrahayan",
       label: "অগ্রহায়ণ-শ্রীকেশব (নভে-ডিসে ২০২৬)",
       heading: "অগ্রহায়ণ (শ্রী কেশব) মাস, ২৯ দিন, নভেম্বর-ডিসেম্বর ২০২৬",
-      startDow: 3, // বুধ
+      startYear: 2026, startMonth: 11, startDay: 18,
+      startDow: 3,
       daysCount: 29,
       purnimaBn: [7],
       amavasyaBn: [22],
@@ -840,14 +946,16 @@ body.night-mode .japa-counter-box {
         { bn: "১৭ অগ্রহায়ণ", en: "০৪ ডিসেম্বর-২০২৬", dow: "শুক্রবার", event: "শ্রী উৎপন্না একাদশী ব্রত", paran: "প্রাতঃ ০৮/১২/০১ হতে ১০/০৯/২৬ মধ্যে" },
         { bn: "২৫ অগ্রহায়ণ", en: "১২ ডিসেম্বর-২০২৬", dow: "শনিবার", event: "বৈষ্ণবাচার্য্য ড. শ্রীরাধাগোবিন্দ নাথজির তিরোধান তিথি", paran: "" },
         { bn: "২৬ অগ্রহায়ণ", en: "১৩ ডিসেম্বর-২০২৬", dow: "রবিবার", event: "শ্রী বীরচন্দ্র প্রভুর আবির্ভাব তিথি", paran: "" },
-        { bn: "২৭ অগ্রহায়ণ", en: "১৪ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "সিদ্ধ মনোহর দাস বাবাজী মহারাজ্জীর (গোবিন্দকুন্ড) শুভ আবির্ভাব তিথি", paran: "" }
+        { bn: "২৭ অগ্রহায়ণ", en: "১৪ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "সিদ্ধ মনোহর দাস বাবাজী মহারাজ্জীর (গোবিন্দকুন্ড) শুভ আবির্ভাব তিথি", paran: "" },
+        { bn: "২৮ অগ্রহায়ণ", en: "১৫ ডিসেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শুক্লপক্ষ • ষষ্ঠী • ধনিষ্ঠা নক্ষত্র → শতভিষা নক্ষত্র • নিত্য সেবা, আরতি ও সংকীর্তন", paran: "পরবর্তী বড় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬; পারণ ২১ ডিসেম্বর প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে)" }
       ]
     },
     {
       id: "poush",
       label: "পৌষ-শ্রীনারায়ণ (ডিসে ২০২৬-জানু ২০২৭)",
       heading: "পৌষ (শ্রীনারায়ণ) মাস, ৩০ দিন, ডিসেম্বর ২০২৬-জানুয়ারি ২০২৭",
-      startDow: 4, // বৃহস্পতি
+      startYear: 2026, startMonth: 12, startDay: 17,
+      startDow: 4,
       daysCount: 30,
       purnimaBn: [7],
       amavasyaBn: [22],
@@ -868,7 +976,8 @@ body.night-mode .japa-counter-box {
       id: "magh",
       label: "মাঘ-শ্রীমাধব (জানু-ফেব্রু ২০২৭)",
       heading: "মাঘ (শ্রী মাধব) মাস, ৩০ দিন, জানুয়ারি-ফেব্রুয়ারি ২০২৭",
-      startDow: 6, // শনি
+      startYear: 2027, startMonth: 1, startDay: 16,
+      startDow: 6,
       daysCount: 30,
       purnimaBn: [6],
       amavasyaBn: [21],
@@ -892,7 +1001,8 @@ body.night-mode .japa-counter-box {
       id: "falgun",
       label: "ফাল্গুন-শ্রীগোবিন্দ (ফেব্রু-মার্চ ২০২৭)",
       heading: "ফাল্গুন (শ্রী গোবিন্দ) মাস, ৩০ দিন, ফেব্রুয়ারি-মার্চ ২০২৭",
-      startDow: 0, // রবি
+      startYear: 2027, startMonth: 2, startDay: 15,
+      startDow: 1,
       daysCount: 30,
       purnimaBn: [6],
       amavasyaBn: [22],
@@ -917,7 +1027,8 @@ body.night-mode .japa-counter-box {
       id: "chaitra",
       label: "চৈত্র-শ্রীবিষ্ণু (মার্চ-এপ্রিল ২০২৭)",
       heading: "চৈত্র (শ্রী বিষ্ণু) মাস, ৩০ দিন, মার্চ-এপ্রিল ২০২৭",
-      startDow: 2, // মঙ্গল
+      startYear: 2027, startMonth: 3, startDay: 17,
+      startDow: 3,
       daysCount: 30,
       purnimaBn: [6],
       amavasyaBn: [21],
@@ -1047,7 +1158,7 @@ body.night-mode .japa-counter-box {
       tithi: "শুক্লপক্ষ • ষষ্ঠী (দৃক/আন্তর্জাতিক: রাত ২১:১৯ / ০৯:১৯ PM পর্যন্ত; সূর্যসিদ্ধান্ত: ৫:০৮ PM পর্যন্ত; এরপর শুক্ল সপ্তমী)",
       observance: "ধনিষ্ঠা নক্ষত্র (পরবর্তী: শতভিষা নক্ষত্র) • নিত্য সেবা, আরতি ও হরিনাম সংকীর্তন",
       ekadashiAlert: "পরবর্তী বড় বৈষ্ণবীয় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
-      paranWindow: "মোক্ষদা একাদশীর পরদিন (২১ ডিসেম্বর ২০২৬) সূর্যোদয়ের পর নির্ধারিত দ্বাদশী পারণ সময়ে ব্রত পারণ করুন।",
+      paranWindow: "মোক্ষদা একাদশীর পরদিন (২১ ডিসেম্বর ২০২৬) প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে দ্বাদশী পারণ করুন।",
       photoUrl: "https://jagannathsebangan.vercel.app/Tample_logo_192.png",
       videoUrl: "",
       notes: "হাতে লেখা বা কপি-পেস্ট করে যেকোনো সময় আপডেট দিন"
@@ -1145,6 +1256,26 @@ body.night-mode .japa-counter-box {
   function toBanglaDigits(num) {
     const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
     return String(num).replace(/\d/g, (d) => map[Number(d)]);
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function addDaysToGregorian(y, m, d, offsetDays) {
+    const dt = new Date(Date.UTC(y, m - 1, d + offsetDays));
+    const yy = dt.getUTCFullYear();
+    const mm = dt.getUTCMonth() + 1;
+    const dd = dt.getUTCDate();
+    const iso = `${yy}-${pad2(mm)}-${pad2(dd)}`;
+    const bnMonths = ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
+    const dowNames = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্ররবার", "শনিবার"];
+    return {
+      iso,
+      shortEn: `${toBanglaDigits(pad2(dd))} ${bnMonths[mm - 1]}`,
+      fullEn: `${toBanglaDigits(pad2(dd))}-${bnMonths[mm - 1]}-${toBanglaDigits(yy)}`,
+      dow: dowNames[dt.getUTCDay()]
+    };
   }
 
   const siddhantaSelect = document.getElementById("siddhantaMode");
@@ -1296,7 +1427,7 @@ body.night-mode .japa-counter-box {
     }
   }
 
-  /* ১৪৩৩ ক্যালেন্ডার রেন্ডারিং */
+  /* ১৪৩৩ ক্যালেন্ডার রেন্ডারিং + দৈনিক চিহ্নিতকরণ + ক্লিকে বিস্তারিত পপ-আপ */
   const monthTabBar = document.getElementById("monthTabBar");
   const selectedMonthCalendarHeading = document.getElementById("selectedMonthCalendarHeading");
   const selectedMonthGrid = document.getElementById("selectedMonthGrid");
@@ -1305,11 +1436,110 @@ body.night-mode .japa-counter-box {
   const selectedMonthEventsBody = document.getElementById("selectedMonthEventsBody");
   const full1433SearchInput = document.getElementById("full1433SearchInput");
   const full1433AllEventsBody = document.getElementById("full1433AllEventsBody");
-  let activeMonthId = "poush";
+
+  const dayDetailModal = document.getElementById("dayDetailModal");
+  const closeDayModalBtn = document.getElementById("closeDayModalBtn");
+  const dayModalBadge = document.getElementById("dayModalBadge");
+  const dayModalTitle = document.getElementById("dayModalTitle");
+  const dayModalSubDates = document.getElementById("dayModalSubDates");
+  const dayModalEventDesc = document.getElementById("dayModalEventDesc");
+  const dayModalParanDesc = document.getElementById("dayModalParanDesc");
+  const dayModalExtraMeta = document.getElementById("dayModalExtraMeta");
+  const copyDayDetailBtn = document.getElementById("copyDayDetailBtn");
+  const waDayDetailBtn = document.getElementById("waDayDetailBtn");
+
+  let activeMonthId = "agrahayan";
+  let selectedCellIso = "";
+  let lastOpenedDayShareText = "";
+
+  function openDayDetailPopup(payload) {
+    lastOpenedDayShareText = `📅 *${payload.bnDateLabel}* (${payload.enDateLabel} • ${payload.dow})\n🪔 ${payload.eventText}\n🍛 পারণ: ${payload.paranText}\n📍 শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
+    if (dayModalBadge) {
+      dayModalBadge.textContent = payload.isToday ? "আজকের চিহ্নিত তারিখ (Asia/Dhaka)" : "তারিখের বিস্তারিত বিবরণ";
+    }
+    if (dayModalTitle) dayModalTitle.textContent = `${payload.bnDateLabel} • ${payload.dow}`;
+    if (dayModalSubDates) dayModalSubDates.textContent = `খ্রীষ্টাব্দ তারিখ: ${payload.enDateLabel} (${payload.iso})`;
+    if (dayModalEventDesc) dayModalEventDesc.textContent = payload.eventText;
+    if (dayModalParanDesc) dayModalParanDesc.textContent = payload.paranText;
+    if (dayModalExtraMeta) {
+      dayModalExtraMeta.innerHTML = `
+        <strong>মাস:</strong> ${esc(payload.monthHeading)}<br />
+        <strong>তথ্যসূত্র:</strong> রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ পঞ্জিকা ও লোকাল ডায়েরি
+      `;
+    }
+    if (dayDetailModal) dayDetailModal.classList.add("open");
+  }
+
+  if (closeDayModalBtn && dayDetailModal) {
+    closeDayModalBtn.addEventListener("click", () => dayDetailModal.classList.remove("open"));
+    dayDetailModal.addEventListener("click", (e) => {
+      if (e.target === dayDetailModal) dayDetailModal.classList.remove("open");
+    });
+  }
+  if (copyDayDetailBtn) {
+    copyDayDetailBtn.addEventListener("click", async () => {
+      if (!lastOpenedDayShareText) return;
+      try {
+        await navigator.clipboard.writeText(lastOpenedDayShareText);
+        showToast("তারিখের বিস্তারিত বিবরণ কপি হয়েছে।");
+      } catch (_) {
+        showToast("কপি করা সম্ভব হয়নি।");
+      }
+    });
+  }
+  if (waDayDetailBtn) {
+    waDayDetailBtn.addEventListener("click", () => {
+      if (!lastOpenedDayShareText) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(lastOpenedDayShareText)}`, "_blank", "noopener");
+    });
+  }
+
+  function buildDayInfoForCell(monthObj, bnDayNum, gregInfo, todayISO) {
+    const bnDayStr = toBanglaDigits(pad2(bnDayNum));
+    const bnDateLabel = `${bnDayStr} ${monthObj.label.split("-")[0]}`;
+    const matchedRow = monthObj.rows.find((r) => {
+      const m = r.bn.match(/(\d+)/);
+      return m && Number(m[1]) === bnDayNum;
+    });
+    const localEntry = entries.find((e) => e.date === gregInfo.iso);
+
+    let eventParts = [];
+    if (matchedRow && matchedRow.event) eventParts.push(matchedRow.event);
+    if (localEntry && localEntry.event && (!matchedRow || !matchedRow.event.includes(localEntry.event))) {
+      eventParts.push(`${localEntry.event} (${localEntry.tithi || ""})`);
+    }
+    if (monthObj.ekadashiBn.includes(bnDayNum) && !eventParts.join(" ").includes("একাদশী")) {
+      eventParts.push("শ্রীশ্রী একাদশী ব্রত");
+    }
+    if (monthObj.purnimaBn.includes(bnDayNum) && !eventParts.join(" ").includes("পূর্ণিমা")) {
+      eventParts.push("শ্রীপূর্ণিমা তিথি");
+    }
+    if (monthObj.amavasyaBn.includes(bnDayNum) && !eventParts.join(" ").includes("অমাবস্যা")) {
+      eventParts.push("শ্রীঅমাবস্যা তিথি");
+    }
+    if (!eventParts.length) {
+      eventParts.push("নিত্য বৈষ্ণবীয় সেবা, আরতি ও হরিনাম সংকীর্তন");
+    }
+
+    const paranText = (matchedRow && matchedRow.paran)
+      || (localEntry && localEntry.paranWindow)
+      || "বিশেষ ব্রত/পারণ নির্দেশনা থাকলে তা এখানে দেখানো হয়।";
+
+    return {
+      iso: gregInfo.iso,
+      bnDateLabel,
+      enDateLabel: gregInfo.fullEn,
+      dow: gregInfo.dow,
+      eventText: eventParts.join(" • "),
+      paranText,
+      monthHeading: monthObj.heading,
+      isToday: gregInfo.iso === todayISO
+    };
+  }
 
   function render1433CalendarSection() {
     const todayISO = getDhakaTodayISO();
-    const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[0];
+    const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[1];
 
     if (monthTabBar) {
       monthTabBar.innerHTML = CALENDAR_1433_MONTHS.map((m) => `
@@ -1335,25 +1565,24 @@ body.night-mode .japa-counter-box {
       const dows = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি"];
       let html = dows.map((d) => `<div class="cal-dow">${d}</div>`).join("");
       for (let i = 0; i < activeMonth.startDow; i++) {
-        html += `<div class="cal-cell empty"></div>`;
+        html += `<div class="cal-cell empty" aria-hidden="true"></div>`;
       }
       for (let d = 1; d <= activeMonth.daysCount; d++) {
-        const matchedRow = activeMonth.rows.find((r) => {
-          const numMatch = r.bn.match(/(\d+)/);
-          return numMatch && Number(numMatch[1]) === d;
-        });
-        const isTodayCell = matchedRow && matchedRow.en.includes("১৫ ডিসেম্বর-২০২৬") && todayISO === "2026-12-15";
+        const gregInfo = addDaysToGregorian(activeMonth.startYear, activeMonth.startMonth, activeMonth.startDay, d - 1);
+        const isTodayCell = gregInfo.iso === todayISO;
+        const isSelectedCell = selectedCellIso && gregInfo.iso === selectedCellIso;
         let tagHtml = "";
+        if (isTodayCell) tagHtml += `<span class="cal-tag-today">আজ</span>`;
         if (activeMonth.ekadashiBn.includes(d)) tagHtml += `<span class="cal-tag-ek">একাদশী</span>`;
         if (activeMonth.purnimaBn.includes(d)) tagHtml += `<span class="cal-tag-pu">পূর্ণিমা</span>`;
         if (activeMonth.amavasyaBn.includes(d)) tagHtml += `<span class="cal-tag-am">অমাবস্যা</span>`;
-        const enShort = matchedRow ? esc(matchedRow.en.split("-")[0]) : "";
+
         html += `
-          <div class="cal-cell ${isTodayCell ? "is-today-cell" : ""}">
-            <span class="bn-num">${toBanglaDigits(d)}</span>
-            <span class="en-num">${enShort}</span>
+          <button type="button" class="cal-cell ${isTodayCell ? "is-today-cell" : ""} ${isSelectedCell ? "is-selected-cell" : ""}" data-cal-bn-day="${d}" data-cal-iso="${esc(gregInfo.iso)}">
+            <span class="bn-num">${toBanglaDigits(pad2(d))}</span>
+            <span class="en-pair">${esc(gregInfo.shortEn)}</span>
             <div>${tagHtml}</div>
-          </div>
+          </button>
         `;
       }
       selectedMonthGrid.innerHTML = html;
@@ -1371,6 +1600,20 @@ body.night-mode .japa-counter-box {
     }
 
     renderFull1433AllEvents();
+  }
+
+  if (selectedMonthGrid) {
+    selectedMonthGrid.addEventListener("click", (e) => {
+      const cellBtn = e.target.closest("[data-cal-bn-day]");
+      if (!cellBtn) return;
+      const bnDayNum = Number(cellBtn.getAttribute("data-cal-bn-day"));
+      const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[1];
+      const gregInfo = addDaysToGregorian(activeMonth.startYear, activeMonth.startMonth, activeMonth.startDay, bnDayNum - 1);
+      selectedCellIso = gregInfo.iso;
+      render1433CalendarSection();
+      const detailPayload = buildDayInfoForCell(activeMonth, bnDayNum, gregInfo, getDhakaTodayISO());
+      openDayDetailPopup(detailPayload);
+    });
   }
 
   function renderFull1433AllEvents() {
@@ -1404,7 +1647,7 @@ body.night-mode .japa-counter-box {
     monthTabBar.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-month-id]");
       if (!btn) return;
-      activeMonthId = btn.getAttribute("data-month-id") || "poush";
+      activeMonthId = btn.getAttribute("data-month-id") || "agrahayan";
       render1433CalendarSection();
     });
   }
