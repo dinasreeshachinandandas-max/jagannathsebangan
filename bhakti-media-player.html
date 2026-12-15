@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#5d190b" />
+<title>সনাতন অডিও-ভিডিও প্লেয়ার, নাম কীর্তন, গীতা ও ভাগবত প্রেম রস সুধা | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3a0e05;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --bg: #fffdf7;
+  --card: #ffffff;
+  --text: #291711;
+  --muted: #6b5349;
+  --border: #ead7c3;
+  --success: #15803d;
+}
+body.night-mode {
+  --bg: #170d0a;
+  --card: #241410;
+  --text: #fff5e6;
+  --muted: #e0c2a8;
+  --border: #542818;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", "Inter", sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, var(--bg) 55%, #fef3c7 100%);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+.top-bar {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), #7c2310);
+  color: #fffbeb;
+  padding: 10px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 14px; }
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; object-fit: cover; }
+.brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+.brand p { font-size: 0.74rem; color: #fde68a; }
+button, a.btn-link, select, input {
+  font-family: inherit;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+select, input { padding: 5px 9px; border: 1px solid var(--accent); background: #fff; color: #291711; }
+button, a.btn-link { padding: 6px 10px; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.btn-gold { background: var(--gold); color: #291711; }
+.btn-primary { background: var(--primary); color: #fffbeb; }
+.btn-green { background: var(--success); color: #fff; }
+.btn-mini { background: #fef3c7; color: var(--primary); border: 1px solid var(--accent); padding: 5px 9px; font-size: 0.76rem; }
+.nav-strip {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(253,230,138,0.22);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.nav-strip a {
+  color: #fffbeb;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(253,230,138,0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav-strip a:hover { background: var(--gold); color: #291711; }
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary);
+  border: 1px solid var(--gold);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(93,25,11,0.08);
+  margin-top: 16px;
+}
+.card h2, .card h3 { color: var(--primary); font-weight: 800; margin-bottom: 6px; }
+body.night-mode .card h2, body.night-mode .card h3 { color: #fde68a; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; margin-top: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+.player-stage {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 10px;
+}
+body.night-mode .player-stage { background: linear-gradient(135deg, #3a170c 0%, #572312 100%); }
+.track-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255,250,240,0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+body.night-mode .track-card { background: rgba(58,14,5,0.55); }
+.script-box {
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(254,243,199,0.35);
+  margin-top: 10px;
+}
+body.night-mode .script-box { background: rgba(84,40,24,0.35); }
+footer { text-align: center; padding: 20px 14px; color: var(--muted); font-size: 0.84rem; margin-top: 24px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="wrap">
+    <div class="header-row">
+      <div class="brand">
+        <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" onerror="this.src='https://jagannathsebangan.vercel.app/favicon.ico';" />
+        <div>
+          <h1>🎵 সনাতন অডিও-ভিডিও প্লেয়ার, নাম কীর্তন, গীতা ও ভাগবত প্রেম রস সুধা</h1>
+          <p>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" id="nightToggleBtn" class="btn-gold">🌙 নাইট মোড</button>
+        <a href="panjika-data.html" class="btn-mini">📖 পঞ্জিকা তথ্য</a>
+      </div>
+    </div>
+    <nav class="nav-strip">
+      <a href="index.html">🏠 মূল পোর্টাল</a>
+      <a href="panjika-data.html">📖 বৈষ্ণবীয় পঞ্জিকা তথ্য</a>
+      <a href="weather-news-alert.html">🌦️ আবহাওয়া, অ্যালার্ম ও সংবাদ</a>
+      <a href="#media-player-box">🎬 অডিও ও ভিডিও প্লেয়ার</a>
+      <a href="#kirtan-bhajan-box">🎶 নাম কীর্তন ও ভজন কীর্তন</a>
+      <a href="#gita-bhagavat-box">📖 শ্রীমদ্ভগবদ্গীতা ও ভাগবত প্রেম রস সুধা</a>
+      <a href="#sacred-links-box">🔗 ধর্মীয় লিঙ্কসমূহ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="media-player-box" class="card">
+    <span class="badge">🎬 সনাতন ধর্মীয় অডিও ও ভিডিও প্লেয়ার</span>
+    <h2>ভক্তি অডিও-ভিডিও প্লেয়ার ও নিজস্ব/ইউটিউব লিংক সংযোজন</h2>
+    <p style="font-size:0.88rem;color:var(--muted);">নিচের তালিকা থেকে যেকোনো নাম কীর্তন, ভজন বা ধর্মীয় ভিডিও/অডিও নির্বাচন করুন অথবা যেকোনো ইউটিউব/অডিও/ভিডিও লিংক যুক্ত করে প্লে করুন।</p>
+
+    <div class="player-stage">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <span class="badge" id="activeMediaBadge">🎶 এখন চলছে</span>
+          <h3 id="activeMediaTitle" style="margin-bottom:2px;">হরে কৃষ্ণ মহামন্ত্র নাম সংকীর্তন</h3>
+          <div id="activeMediaDesc" style="font-size:0.85rem;color:var(--muted);">ভক্তিমূলক পরিবেশনা ও শ্রবণ-কীর্তন</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="ttsReadActiveBtn" class="btn-primary">🔊 বাংলা/সংস্কৃত পাঠ শুনুন</button>
+          <button type="button" id="ttsStopBtn" class="btn-mini">⏹️ পাঠ থামান</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;align-items:center;">
+        <div>
+          <iframe id="ytPlayerFrame" src="https://www.youtube.com/embed/videoseries?list=PL8f1c7G9x5Q" title="ভক্তি ভিডিও প্লেয়ার" style="width:100%;height:215px;border:1px solid var(--border);border-radius:12px;background:#000;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div>
+          <audio id="htmlAudioPlayer" controls style="width:100%;margin-bottom:10px;"></audio>
+          <div class="script-box">
+            <strong>🕉️ জপ ও কীর্তন সুর নির্দেশিকা:</strong><br />
+            হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে,<br />
+            হরে রাম হরে রাম রাম রাম হরে হরে।
+          </div>
+          <form id="customMediaForm" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+            <input type="text" id="customMediaTitle" placeholder="শিরোনাম (যেমন: গৌর আরতি)..." style="flex:1;min-width:140px;" />
+            <input type="url" id="customMediaUrl" placeholder="YouTube বা .mp3/.mp4 লিংক..." required style="flex:1.5;min-width:180px;" />
+            <button type="submit" class="btn-green">▶ প্লে ও যুক্ত করুন</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" id="mediaPlaylistGrid"></div>
+  </section>
+
+  <section id="kirtan-bhajan-box" class="card">
+    <span class="badge">🎶 নাম কীর্তন ও ভজন কীর্তন</span>
+    <h2>প্রচলিত নাম কীর্তন, গৌর-নিতাই ভজন ও সংকীর্তন পদ</h2>
+    <div class="grid-2">
+      <div class="script-box">
+        <strong>🕉️ হরে কৃষ্ণ মহামন্ত্র সংকীর্তন:</strong><br />
+        হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে।<br />
+        হরে রাম হরে রাম রাম রাম হরে হরে॥<br />
+        <button type="button" class="btn-mini" style="margin-top:8px;" data-speak="হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে, হরে রাম হরে রাম রাম রাম হরে হরে।">🔊 শুনুন</button>
+      </div>
+      <div class="script-box">
+        <strong>🎵 ভজহু রে মন শ্রীনন্দনন্দন:</strong><br />
+        ভজহু রে মন শ্রীনন্দনন্দন অভয়-চরণারবিন্দ রে।<br />
+        দুর্লভ মানব-জনম লভিয়া সংসার-তরঙ্গে মাতিয়া রে॥<br />
+        <button type="button" class="btn-mini" style="margin-top:8px;" data-speak="ভজহু রে মন শ্রীনন্দনন্দন অভয় চরণারবিন্দ রে। দুর্লভ মানব জনম লভিয়া সংসার তরঙ্গে মাতিয়া রে।">🔊 শুনুন</button>
+      </div>
+      <div class="script-box">
+        <strong>🪔 জয় রাধে জয় কৃষ্ণ জয় বৃন্দাবন:</strong><br />
+        জয় রাধে জয় কৃষ্ণ জয় বৃন্দাবন।<br />
+        শ্রীগোবিন্দ গোপীনাথ মদনমোহন॥<br />
+        <button type="button" class="btn-mini" style="margin-top:8px;" data-speak="জয় রাধে জয় কৃষ্ণ জয় বৃন্দাবন, শ্রীগোবিন্দ গোপীনাথ মদনমোহন।">🔊 শুনুন</button>
+      </div>
+      <div class="script-box">
+        <strong>🙏 নিতাই গৌর হরিবোল:</strong><br />
+        জয় শচীনন্দন গৌরহরি, জয় নিত্যানন্দ রাম।<br />
+        জয় অদ্বৈতচন্দ্র, শ্রীবাসাদি ভক্তবৃন্দ॥<br />
+        <button type="button" class="btn-mini" style="margin-top:8px;" data-speak="জয় শচীনন্দন গৌরহরি, জয় নিত্যানন্দ রাম। জয় অদ্বৈতচন্দ্র, শ্রীবাসাদি ভক্তবৃন্দ।">🔊 শুনুন</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="gita-bhagavat-box" class="card">
+    <span class="badge">📖 শ্রীমদ্ভগবদ্গীতা ও শ্রীমদ্ভাগবতীয় প্রেম রস সুধা</span>
+    <h2>গীতা সারমর্ম ও ভাগবতীয় প্রেমরস পরিবেশনা</h2>
+    <div class="grid-2">
+      <div class="script-box">
+        <strong>📜 শ্রীমদ্ভগবদ্গীতা (কর্ম ও শরণাগতি):</strong><br />
+        কর্মণ্যেবাধিকারস্তে মা ফলেষু কদাচন।<br />
+        মা কর্মফলহেতুর্ভূর্মা তে সঙ্গোঽস্ত্বকর্মণি॥ (গীতা ২.৪৭)<br />
+        <span style="font-size:0.84rem;color:var(--muted);">ভাবার্থ: কর্মে তোমার অধিকার, ফলের আসক্তিতে নয়; নিষ্কাম ও ভক্তিযুক্ত হয়ে কর্তব্য কর্ম সম্পাদন করো।</span><br />
+        <button type="button" class="btn-mini" style="margin-top:8px;" data-speak="কর্মে তোমার অধিকার, ফলের আসক্তিতে নয়। নিষ্কাম ও ভক্তিযুক্ত হয়ে কর্তব্য কর্ম সম্পাদন করো।">🔊 ভাবার্থ শুনুন</button>
+      </div>
+      <div class="script-box">
+        <strong>💧 শ্রীমদ্ভাগবতীয় প্রেম রস সুধা:</strong><br />
+        স বৈ পুংসাং পরো ধর্মো যতো ভক্তিরধোক্ষজে।<br />
+        অহৈতুক্যপ্রতীহতা যয়াত্মা সুপ্রসীদতি॥ (ভাগবত ১.২.৬)<br />
+        <span style="font-size:0.84rem;color:var(--muted);">ভাবার্থ: অহৈতুকী ও অপ্রতিহতা ভক্তিই জীবের পরম ধর্ম, যার মাধ্যমে শ্রীভগবানের প্রেমরস সুধায় অন্তর প্রসন্ন হয়।</span><br />
+        <button type="button" class="btn-mini" style="margin-top:8px;" data-speak="অহৈতুকী ও অপ্রতিহতা ভক্তিই জীবের পরম ধর্ম, যার মাধ্যমে শ্রীভগবানের প্রেমরস সুধায় অন্তর প্রসন্ন হয়।">🔊 ভাবার্থ শুনুন</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sacred-links-box" class="card">
+    <span class="badge">🔗 ধর্মীয় ও সেবাকুঞ্জ লিঙ্কসমূহ</span>
+    <h2>গুরুত্বপূর্ণ ধর্মীয় পোর্টাল ও গ্রন্থ লিঙ্ক</h2>
+    <div class="grid-3">
+      <div class="track-card">
+        <div>
+          <h3>📖 শ্রীমদ্ভগবদ্গীতা ও বৈষ্ণব গ্রন্থ</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">শ্লোক, অনুবাদ ও তাৎপর্য পাঠের ডিজিটাল সংকলন।</p>
+        </div>
+        <a href="https://www.holy-bhagavad-gita.org/" target="_blank" rel="noopener" class="btn-primary">🔗 গীতা পোর্টাল খুলুন</a>
+      </div>
+      <div class="track-card">
+        <div>
+          <h3>🕉️ শ্রীমদ্ভাগবতম ও ভক্তি আর্কাইভ</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">স্কন্ধ, অধ্যায় ও শ্লোক অনুসন্ধান এবং ভক্তিমূলক গ্রন্থ।</p>
+        </div>
+        <a href="https://vedabase.io/" target="_blank" rel="noopener" class="btn-primary">🔗 বৈষ্ণব গ্রন্থ আর্কাইভ</a>
+      </div>
+      <div class="track-card">
+        <div>
+          <h3>🏛️ শ্রী শ্রী জগন্নাথ সেবাঙ্গন পোর্টাল</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">পঞ্জিকা, উৎসব, সেবা ও ব্লগার আপডেট সংযোগ।</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="index.html" class="btn-mini">🏠 মূল পোর্টাল</a>
+          <a href="https://www.blogger.com/blog/posts/5442092149499047086" target="_blank" rel="noopener" class="btn-mini">✍️ ব্লগার</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong> • <a href="index.html" style="color:var(--primary);font-weight:700;">মূল পোর্টাল</a> • <a href="weather-news-alert.html" style="color:var(--primary);font-weight:700;">আবহাওয়া ও সংবাদ</a>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const CUSTOM_TRACKS_KEY = "jsb_bhakti_custom_tracks_v1";
+  const DEFAULT_TRACKS = [
+    {
+      title: "হরে কৃষ্ণ মহামন্ত্র নাম সংকীর্তন",
+      desc: "নিত্য নামভজন ও কীর্তন আসর • হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে",
+      yt: "https://www.youtube.com/embed/5qap5aO4i9A",
+      audio: "",
+      speech: "হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে, হরে রাম হরে রাম রাম রাম হরে হরে।"
+    },
+    {
+      title: "শ্রীমদ্ভগবদ্গীতা সার ও কর্মযোগ",
+      desc: "গীতার অমৃত বাণী ও নিষ্কাম ভক্তি নির্দেশিকা",
+      yt: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      audio: "",
+      speech: "কর্মণ্যেবাধিকারস্তে মা ফলেষু কদাচন। কর্মে তোমার অধিকার, ফলের আসক্তিতে নয়।"
+    },
+    {
+      title: "শ্রীমদ্ভাগবতীয় প্রেম রস সুধা",
+      desc: "ভক্তি-প্রেম ও শরণাগতির অমৃত ধারা",
+      yt: "https://www.youtube.com/embed/5qap5aO4i9A",
+      audio: "",
+      speech: "স বৈ পুংসাং পরো ধর্মো যতো ভক্তিরধোক্ষজে। ভগবৎ প্রেমরস সুধায় অন্তর হোক পবিত্র ও আনন্দময়।"
+    }
+  ];
+
+  let tracks = DEFAULT_TRACKS.slice();
+  try {
+    const saved = JSON.parse(localStorage.getItem(CUSTOM_TRACKS_KEY) || "null");
+    if (Array.isArray(saved) && saved.length) tracks = [...saved, ...DEFAULT_TRACKS];
+  } catch (_) {}
+
+  function toYtEmbed(url) {
+    if (!url) return "";
+    if (url.includes("/embed/")) return url;
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([a-zA-Z0-9_-]{6,})/);
+    return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+  }
+
+  function speakText(txt) {
+    if ("speechSynthesis" in window && txt) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = "bn-BD";
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+  }
+
+  let currentTrack = tracks[0];
+
+  function selectTrack(idx) {
+    const t = tracks[idx];
+    if (!t) return;
+    currentTrack = t;
+    document.getElementById("activeMediaTitle").textContent = t.title;
+    document.getElementById("activeMediaDesc").textContent = t.desc;
+    const ytFrame = document.getElementById("ytPlayerFrame");
+    const aud = document.getElementById("htmlAudioPlayer");
+    if (t.yt && ytFrame) {
+      ytFrame.src = t.yt;
+    }
+    if (aud) {
+      if (t.audio) {
+        aud.src = t.audio;
+        aud.play().catch(() => {});
+      } else {
+        aud.removeAttribute("src");
+        aud.load();
+      }
+    }
+  }
+
+  function renderPlaylist() {
+    const grid = document.getElementById("mediaPlaylistGrid");
+    if (!grid) return;
+    grid.innerHTML = tracks.map((t, i) => `
+      <div class="track-card">
+        <div>
+          <span class="badge">ট্র্যাক #${i + 1}</span>
+          <h3>${t.title}</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">${t.desc}</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" data-play-idx="${i}">▶ প্লে করুন</button>
+          <button type="button" class="btn-mini" data-speak-idx="${i}">🔊 শুনুন</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("mediaPlaylistGrid")?.addEventListener("click", (e) => {
+    const pBtn = e.target.closest("[data-play-idx]");
+    const sBtn = e.target.closest("[data-speak-idx]");
+    if (pBtn) selectTrack(Number(pBtn.getAttribute("data-play-idx")));
+    if (sBtn) {
+      const tr = tracks[Number(sBtn.getAttribute("data-speak-idx"))];
+      if (tr) speakText(tr.speech || `${tr.title}। ${tr.desc}`);
+    }
+  });
+
+  document.getElementById("customMediaForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = (document.getElementById("customMediaTitle")?.value || "").trim() || "সংযুক্ত ধর্মীয় পরিবেশনা";
+    const url = (document.getElementById("customMediaUrl")?.value || "").trim();
+    if (!url) return;
+    const yt = toYtEmbed(url);
+    const isAudio = /\.(mp3|ogg|wav|m4a)(\?|$)/i.test(url);
+    const newItem = {
+      title,
+      desc: `ব্যবহারকারী সংযুক্ত লিংক: ${url}`,
+      yt: yt || currentTrack.yt,
+      audio: isAudio ? url : "",
+      speech: `${title} পরিবেশনা চলছে।`
+    };
+    tracks.unshift(newItem);
+    try { localStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(tracks.slice(0, 15))); } catch (_) {}
+    renderPlaylist();
+    selectTrack(0);
+    e.target.reset();
+  });
+
+  document.getElementById("ttsReadActiveBtn")?.addEventListener("click", () => {
+    speakText(currentTrack.speech || `${currentTrack.title}। ${currentTrack.desc}`);
+  });
+  document.getElementById("ttsStopBtn")?.addEventListener("click", () => {
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+  });
+  document.addEventListener("click", (e) => {
+    const spBtn = e.target.closest("[data-speak]");
+    if (spBtn) speakText(spBtn.getAttribute("data-speak"));
+  });
+  document.getElementById("nightToggleBtn")?.addEventListener("click", (e) => {
+    document.body.classList.toggle("night-mode");
+    const isN = document.body.classList.contains("night-mode");
+    e.target.textContent = isN ? "☀️ ডে মোড" : "🌙 নাইট মোড";
+  });
+
+  renderPlaylist();
+})();
+</script>
+</body>
+</html>
