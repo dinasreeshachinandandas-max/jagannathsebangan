@@ -1219,7 +1219,8 @@
     }
 
     .date-input-row input[type="date"],
-    .date-input-row input[type="text"] {
+    .date-input-row input[type="text"],
+    .date-input-row input[type="time"] {
       padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid #ccc;
@@ -2513,13 +2514,61 @@
       padding: 0 12px;
     }
 
-    /* নতুন যুক্তকৃত মডিউলের স্টাইল */
     .added-module-box {
       margin-top: 14px;
       padding: 12px;
       border-radius: 12px;
       background: rgba(27, 94, 32, 0.06);
       border: 1px solid rgba(27, 94, 32, 0.28);
+    }
+
+    /* নতুন সংযোজিত আবহাওয়া, রিমাইন্ডার ও ব্রত/পারণ অ্যালার্ম স্টাইল */
+    .weather-alarm-module-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(21, 101, 192, 0.06) 0%, rgba(245, 158, 11, 0.09) 100%);
+      border: 1.5px solid rgba(21, 101, 192, 0.28);
+    }
+
+    body.dark-theme .weather-alarm-module-box {
+      background: rgba(21, 101, 192, 0.12);
+      border-color: rgba(130, 177, 255, 0.3);
+    }
+
+    .alarm-row-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      margin-top: 8px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+
+    .alarm-triggered-banner {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 620px;
+      background: linear-gradient(135deg, #7f1d1d, #b91c1c);
+      color: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 14px 16px;
+      z-index: 3000;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .alarm-triggered-banner.active {
+      display: block;
     }
 
     @media (max-width: 580px) {
@@ -2541,6 +2590,17 @@
     <span id="auto-sync-banner-text">✓ স্বয়ংক্রিয় অফলাইন মোড, লোকাল/IndexedDB ব্যাকআপ ও লাইভ সিঙ্ক সক্রিয় • আন্তর্জাতিক পঞ্জিকা মানদণ্ড</span>
     <button type="button" class="sync-pill-btn" onclick="triggerGlobalAutoSync(true)">🔄 এখনই সিঙ্ক</button>
     <button type="button" class="admin-lock-pill" id="admin-lock-top-btn" onclick="toggleAdminMode()">🔒 অ্যাডমিন লক (শুধু পাঠযোগ্য)</button>
+  </div>
+
+  <!-- নতুন সংযোজিত: সক্রিয় ব্রত/পারণ/বিশেষ তিথি অ্যালার্ম অ্যালার্ট ব্যানার -->
+  <div id="panjika-alarm-alert-banner" class="alarm-triggered-banner" role="alert">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div>
+        <div style="font-weight:800;font-size:14.5px;color:#fde68a;" id="alarm-alert-title">⏰ ব্রত / পারণ / বিশেষ তিথি অ্যালার্ম</div>
+        <div style="font-size:13px;margin-top:4px;line-height:1.55;" id="alarm-alert-message"></div>
+      </div>
+      <button type="button" class="close-modal-btn" onclick="dismissActivePanjikaAlarm()">🔕 বন্ধ করুন</button>
+    </div>
   </div>
 
   <div class="apk-download-box">
@@ -2603,6 +2663,7 @@
     <div class="quick-jump-chips">
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('guide-media-section', 'tab-overview')">🎧 অডিও/ভিডিও গাইড</button>
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('tab-overview', 'tab-overview')">🕉️ দৈনিক তিথি ও পঞ্চাঙ্গ</button>
+      <button type="button" class="quick-jump-chip" onclick="jumpToSection('daily-weather-alarm-card', 'tab-overview')">🌦️ আবহাওয়া ও অ্যালার্ম</button>
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('vaishnava-live-panjika', 'tab-overview')">🔄 লাইভ পঞ্জিকা ড্যাশবোর্ড</button>
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('tab-panjika', 'tab-panjika')">📅 মাসিক ক্যালেন্ডার</button>
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('bibidh-lagn-slot-list', 'tab-bibidho')">💍 বিবাহ লগ্নসূচী</button>
@@ -2771,6 +2832,41 @@
         </p>
         <div class="barta-box" id="auto-vaishnava-daily-msg">
           <strong>🕉️ আজকের বৈষ্ণবীয় বার্তা:</strong> যত্নপূর্বক হরিনাম জপ করুন, দয়া ও বিনয় বজায় রাখুন এবং সকলের মঙ্গল কামনা করুন। রাধে রাধে।
+        </div>
+      </div>
+
+      <!-- নতুন সংযোজিত: দৈনিক আবহাওয়া বার্তা, মেসেজ রিমাইন্ডার এবং ব্রত/পারণ/বিশেষ তিথি অ্যালার্ম সিস্টেম -->
+      <div class="card weather-alarm-module-box" id="daily-weather-alarm-card" aria-label="দৈনিক আবহাওয়া বার্তা, মেসেজ রিমাইন্ডার ও ব্রত/পারণ অ্যালার্ম সিস্টেম">
+        <div class="section-heading" style="color:#1565c0;">🌦️⏰ দৈনিক আবহাওয়া বার্তা, মেসেজ রিমাইন্ডার ও ব্রত/পারণ অ্যালার্ম সিস্টেম</div>
+
+        <div class="detail-sub-box" id="daily-weather-message-box">
+          <span class="detail-sub-title">🌤️ দৈনিক আবহাওয়া বার্তা ও সেবা-যাত্রা পরামর্শ</span>
+          <div id="weather-daily-summary-text">আবহাওয়া বার্তা প্রস্তুত হচ্ছে...</div>
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" class="btn-gcal" style="margin-top:0;background:#1565c0;" onclick="refreshDailyWeatherAndSync(true)">🔄 আবহাওয়া ও সিঙ্ক আপডেট</button>
+            <button type="button" class="btn-gcal" style="margin-top:0;background:#1b5e20;" onclick="sendWeatherReminderMessageNow()">📩 আজকের আবহাওয়া ও ব্রত মেসেজ রিমাইন্ডার</button>
+            <span id="weather-reminder-msg-status" style="font-size:12px;font-weight:700;color:#1b5e20;"></span>
+          </div>
+        </div>
+
+        <div class="detail-sub-box" style="margin-top:10px;">
+          <span class="detail-sub-title">⏰ একাদশী, পারণ, পূজা-পার্বণ ও বিশেষ তিথি অ্যালার্ম সিস্টেম (অনলাইন ও অফলাইন)</span>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">
+            নির্বাচিত তারিখ ও সময়ে অ্যালার্ম সেট করুন অথবা পঞ্জিকার একাদশী/পারণ/উৎসব থেকে স্বয়ংক্রিয়ভাবে অ্যালার্ম যুক্ত করুন।
+          </div>
+          <div class="date-input-row">
+            <input type="date" id="panjikaAlarmDateInput" value="2026-12-15">
+            <input type="time" id="panjikaAlarmTimeInput" value="06:47">
+            <input type="text" id="panjikaAlarmTitleInput" style="flex:1;min-width:190px;" placeholder="যেমন: শ্রী মোক্ষদা একাদশী পারণ অ্যালার্ম">
+            <button type="button" class="btn-gcal" style="margin-top:0;background:#9e1b32;" onclick="addPanjikaEventAlarm()">+ অ্যালার্ম সেট করুন</button>
+            <button type="button" class="btn-gcal" style="margin-top:0;background:#b45309;" onclick="autoSyncPanjikaAlarmsFromCalendar()">⚡ পঞ্জিকা থেকে অটো অ্যালার্ম</button>
+          </div>
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" class="btn-outline" onclick="requestAlarmNotificationPermission()">🔔 নোটিফিকেশন অনুমতি দিন</button>
+            <button type="button" class="btn-outline" onclick="previewAlarmSound()">🔊 অ্যালার্ম সাউন্ড পরীক্ষা</button>
+            <span id="panjika-alarm-status-msg" style="font-size:12px;font-weight:700;color:#1b5e20;"></span>
+          </div>
+          <div id="panjika-alarms-list-box"></div>
         </div>
       </div>
 
@@ -2987,7 +3083,6 @@
           নির্বাচিত তারিখ ও টাইমজোন অনুযায়ী পঞ্জিকা প্রস্তুত...
         </div>
 
-        <!-- নতুন যুক্তকৃত: দ্রুত উৎসব/ব্রত যুক্তকরণ ও CSV রিপোর্ট এক্সপোর্ট -->
         <div class="added-module-box" id="quick-custom-event-box">
           <div class="section-heading" style="margin-bottom:6px;color:#1b5e20;">➕ নতুন ব্রত/উৎসব যুক্ত করুন ও CSV এক্সপোর্ট</div>
           <div class="date-input-row">
@@ -3077,7 +3172,6 @@
     </section>
 
     <section id="tab-bibidho" class="tab-pane">
-      <!-- (বিবিধ ট্যাবের মূল অংশ অপরিবর্তিত) -->
       <div class="card">
         <div class="section-heading">⭐ অটোমেটিক দৈনিক বৈষ্ণবীয় রাশিফল</div>
 
@@ -3201,7 +3295,6 @@
     </section>
 
     <section id="tab-settings" class="tab-pane">
-      <!-- (সেটিংস ট্যাবের মূল অংশ অপরিবর্তিত) -->
       <div class="card">
         <div class="section-heading">⚙️ পঞ্জিকা ও সিস্টেম সেটিংস (অ্যাডমিন সুরক্ষিত)</div>
 
@@ -3313,7 +3406,6 @@
     </section>
   </main>
 
-  <!-- (নিচের ড্যাশবোর্ড, মন্ত্র, স্থানীয় মডিউল, ফুটার ও রেটিং অংশ অপরিবর্তিত) -->
   <section id="vaishnava-live-panjika" style="font-family:'Hind Siliguri',sans-serif;border:2px solid #d97706;border-radius:16px;padding:18px;background:#fffdf7;color:#291711;max-width:960px;margin:16px auto;">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ead7c3;padding-bottom:10px;">
       <div>
@@ -3974,6 +4066,7 @@
         japaBeads,
         chirkutNotes: Array.isArray(chirkutNotes) ? chirkutNotes : [],
         reminders: getPersonalReminders(),
+        panjikaAlarms: getPanjikaAlarms(),
         customBanglaEntries: getBanglaEntriesStore(),
         updatedAt: new Date().toISOString()
       };
@@ -4041,6 +4134,10 @@
         if (Array.isArray(bundle.reminders)) {
           localStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(bundle.reminders));
           renderPersonalReminders();
+        }
+        if (Array.isArray(bundle.panjikaAlarms)) {
+          savePanjikaAlarms(bundle.panjikaAlarms);
+          renderPanjikaAlarmsList();
         }
         if (bundle.customBanglaEntries && typeof bundle.customBanglaEntries === 'object') {
           setBanglaEntriesStore(bundle.customBanglaEntries);
@@ -4280,697 +4377,918 @@
           };
           req.onsuccess = (e) => resolve(e.target.result);
           req.onerror = () => resolve(null);
-        } catch (err) {
-          resolve(null);
-        }
+        } catch (e) { resolve(null); }
       });
     }
 
     async function saveRecordToIDB(id, payload) {
       const db = await openPanjikaIDB();
-      const badge = document.getElementById('v-idb-status');
-      if (!db) {
-        if (badge) badge.textContent = 'লোকাল স্টোরেজ সক্রিয়';
-        return;
-      }
-      try {
-        const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
-        tx.objectStore(IDB_STORE_NAME).put({ id, payload, savedAt: new Date().toISOString() });
-        tx.oncomplete = () => {
-          if (badge) badge.textContent = '✓ IndexedDB সংরক্ষিত';
-        };
-      } catch (e) {}
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+          tx.objectStore(IDB_STORE_NAME).put({ id, payload, savedAt: new Date().toISOString() });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) { resolve(false); }
+      });
     }
 
-    async function restoreFromIDBIfNeeded() {
+    async function readRecordFromIDB(id) {
       const db = await openPanjikaIDB();
-      if (!db) return;
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE_NAME, 'readonly');
+          const req = tx.objectStore(IDB_STORE_NAME).get(id);
+          req.onsuccess = () => resolve(req.result ? req.result.payload : null);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function persistCompleteOfflineBundle() {
+      const bundle = {
+        ...buildCloudSettingsBundle(),
+        catalog: BUILTIN_OFFLINE_CATALOG,
+        cachedAt: new Date().toISOString()
+      };
       try {
-        const tx = db.transaction(IDB_STORE_NAME, 'readonly');
-        const store = tx.objectStore(IDB_STORE_NAME);
-        const req = store.get('user_full_bundle');
-        req.onsuccess = () => {
-          const rec = req.result;
-          if (rec && rec.payload && !localStorage.getItem(JAPA_STORAGE_KEY)) {
-            applyCloudBundleToApp(rec.payload);
-          }
-        };
+        localStorage.setItem(OFFLINE_BUNDLE_KEY, JSON.stringify(bundle));
       } catch (e) {}
+      await saveRecordToIDB('complete_offline_bundle', bundle);
+      return bundle;
     }
 
-    function ensureOfflineCatalogStored() {
-      try { localStorage.setItem(OFFLINE_BUNDLE_KEY, JSON.stringify(BUILTIN_OFFLINE_CATALOG)); } catch (e) {}
-      saveRecordToIDB('builtin_offline_catalog', BUILTIN_OFFLINE_CATALOG);
-    }
-
-    function getRealCurrentDateInTimezone(tzCode) {
-      const targetTz = tzCode || document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
+    async function hydrateFromOfflineBundleIfNeeded() {
       try {
-        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: targetTz, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-        const y = parseInt(parts.find(p => p.type === 'year')?.value || '2026', 10);
-        const m = parseInt(parts.find(p => p.type === 'month')?.value || '12', 10);
-        const d = parseInt(parts.find(p => p.type === 'day')?.value || '15', 10);
-        return new Date(y, m - 1, d);
-      } catch (e) {
-        return new Date(2026, 11, 15);
+        const raw = localStorage.getItem(OFFLINE_BUNDLE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.catalog) applyExternalCatalogOverride(parsed.catalog);
+          return parsed;
+        }
+      } catch (e) {}
+      const idbBundle = await readRecordFromIDB('complete_offline_bundle');
+      if (idbBundle && idbBundle.catalog) applyExternalCatalogOverride(idbBundle.catalog);
+      return idbBundle;
+    }
+
+    let autoSyncTimerId = null;
+
+    function updateOfflineBannerStatus(customNote) {
+      const bar = document.getElementById('offline-status-bar');
+      const textEl = document.getElementById('auto-sync-banner-text');
+      const netBadge = document.getElementById('v-net-status');
+      const syncBadge = document.getElementById('v-sync-time');
+      const online = navigator.onLine;
+      const nowTime = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+
+      if (bar) bar.classList.toggle('is-offline', !online);
+      if (textEl) {
+        textEl.innerText = online
+          ? (customNote || `✓ অনলাইন ও স্বয়ংক্রিয় অফলাইন/IndexedDB ব্যাকআপ সক্রিয় (${nowTime}) • আন্তর্জাতিক মানদণ্ড`)
+          : `⚠️ অফলাইন মোড সক্রিয় — লোকাল/IndexedDB পঞ্জিকা ও নোট সুরক্ষিত আছে (${nowTime})`;
+      }
+      if (netBadge) {
+        netBadge.innerText = online ? "অনলাইন ও অফলাইন সিঙ্ক সক্রিয়" : "অফলাইন লোকাল/IndexedDB মোড";
+      }
+      if (syncBadge) {
+        syncBadge.innerText = `সর্বশেষ সিঙ্ক: ${nowTime}`;
       }
     }
 
-    function updateTodayResetButtonLabel() {
-      const btn = document.getElementById('today-reset-btn');
-      if (!btn) return;
-      const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
-      const realToday = getRealCurrentDateInTimezone(tz);
-      const monthsShortBn = { 1: "জানু", 2: "ফেব্রু", 3: "মার্চ", 4: "এপ্রিল", 5: "মে", 6: "জুন", 7: "জুলাই", 8: "আগস্ট", 9: "সেপ্টে", 10: "অক্টো", 11: "নভে", 12: "ডিসে" };
-      const dd = toBanglaDigits(String(realToday.getDate()).padStart(2, '0'));
-      const mmShort = monthsShortBn[realToday.getMonth() + 1] || String(realToday.getMonth() + 1);
-      const yyyy = toBanglaDigits(realToday.getFullYear());
-      btn.innerText = `আজকের তারিখ (${dd} ${mmShort} ${yyyy})`;
-    }
-
-    let currentViewedDate = getRealCurrentDateInTimezone('Asia/Dhaka');
-    let lastKnownRealDateKey = `${currentViewedDate.getFullYear()}-${String(currentViewedDate.getMonth() + 1).padStart(2, '0')}-${String(currentViewedDate.getDate()).padStart(2, '0')}`;
-    let currentCalendarFilter = "all";
-    let currentCalendarViewMode = "list";
-    let chirkutNotes = JSON.parse(localStorage.getItem('panjika_chirkut_notes') || '[]');
-    let autoSyncIntervalHandle = null;
-
-    function formatIsoDateKey(dateObj) {
-      if (!dateObj || !(dateObj instanceof Date) || isNaN(dateObj.getTime())) return "2026-12-15";
-      const yyyy = dateObj.getFullYear();
-      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const dd = String(dateObj.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    function getViewedDateKey() {
-      return formatIsoDateKey(currentViewedDate);
-    }
-
-    function getBibahoEntryForDate(dateObj) {
-      const iso = formatIsoDateKey(dateObj);
-      const customStore = getBanglaEntriesStore();
-      const customEntry = customStore[iso];
-      const baseEntry = bibahoScheduleByIso[iso] || null;
-
-      if (customEntry && customEntry.bibahoTime) {
-        const monthNum = dateObj.getMonth() + 1;
-        const dayNum = dateObj.getDate();
-        const monthsBn = { 1: "জানুয়ারি", 2: "ফেব্রুয়ারি", 3: "মার্চ", 10: "অক্টোবর", 11: "নভেম্বর", 12: "ডিসেম্বর" };
-        const weekdaysBn = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
-        const bongDay = banglaDateMap[String(monthNum)]?.days?.[dayNum] || `${toBanglaDigits(dayNum)} বঙ্গাব্দ`;
-        const engLabel = `${toBanglaDigits(String(dayNum).padStart(2, '0'))} ${monthsBn[monthNum] || monthNum} ${toBanglaDigits(dateObj.getFullYear())}, ${weekdaysBn[dateObj.getDay()]}`;
-        return {
-          bongDate: customEntry.tithi || bongDay,
-          engLabel,
-          heading: `শুভ বিবাহ ও লগ্ন সময়সূচী (${bongDay})`,
-          summary: customEntry.bibahoTime,
-          detail: `${bongDay} (${engLabel}): ${customEntry.bibahoTime}`
-        };
+    async function triggerGlobalAutoSync(manualClick = false) {
+      updateOfflineBannerStatus(manualClick ? "🔄 পঞ্জিকা, আবহাওয়া ও ক্লাউড ডেটা সিঙ্ক হচ্ছে..." : undefined);
+      await hydrateFromOfflineBundleIfNeeded();
+      const gotRemote = await tryFetchExternalPanjikaData();
+      let cloudSynced = false;
+      if (navigator.onLine) {
+        await pullSettingsFromGoogleAppsScript();
+        cloudSynced = await pushSettingsToGoogleAppsScript();
       }
-      return baseEntry;
+      await persistCompleteOfflineBundle();
+      updateAllTimezonesAndPanjika();
+      refreshDailyWeatherAndSync(false);
+      checkDuePanjikaAlarms();
+
+      const statusEl = document.getElementById('external-sync-status');
+      const pjSyncEl = document.getElementById('pj-sync-status');
+      const nowBn = new Date().toLocaleTimeString('bn-BD');
+      const modeText = navigator.onLine
+        ? (gotRemote || cloudSynced ? `অনলাইন ক্যাটালগ, ক্লাউড ও অফলাইন ব্যাকআপ সিঙ্কড (${nowBn})` : `অফলাইন ক্যাটালগ + লোকাল/IndexedDB ব্যাকআপ সক্রিয় (${nowBn})`)
+        : `অফলাইন মোড — লোকাল/IndexedDB থেকে পঞ্জিকা চলছে (${nowBn})`;
+
+      if (statusEl) statusEl.innerHTML = `<strong>সিঙ্ক স্ট্যাটাস:</strong> ${escapeHtml(modeText)} • ১৪৩৩ বঙ্গাব্দ`;
+      if (pjSyncEl) pjSyncEl.innerText = modeText;
+      updateOfflineBannerStatus(`✓ সিঙ্ক সম্পন্ন (${nowBn}) • অফলাইন ব্যাকআপ সুরক্ষিত`);
+    }
+
+    function configureAutoSyncTimer() {
+      if (autoSyncTimerId) clearInterval(autoSyncTimerId);
+      const sel = document.getElementById('auto-sync-interval');
+      const ms = parseInt(sel?.value || '900000', 10) || 900000;
+      autoSyncTimerId = setInterval(() => {
+        triggerGlobalAutoSync(false);
+      }, ms);
     }
 
     function getBanglaEntriesStore() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(BANGLA_CUSTOM_STORAGE_KEY) || '{}');
-        return parsed && typeof parsed === 'object' ? parsed : {};
+        return JSON.parse(localStorage.getItem(BANGLA_CUSTOM_STORAGE_KEY) || '{}');
       } catch (e) {
         return {};
       }
     }
 
-    function setBanglaEntriesStore(storeObj) {
+    function setBanglaEntriesStore(obj) {
       try {
-        localStorage.setItem(BANGLA_CUSTOM_STORAGE_KEY, JSON.stringify(storeObj));
+        localStorage.setItem(BANGLA_CUSTOM_STORAGE_KEY, JSON.stringify(obj));
       } catch (e) {}
     }
 
-    function parseBanglaDirectText(rawText) {
+    function parseBanglaDirectText(rawText, fallbackIsoDate) {
       const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const result = { date: "", bibahoTime: "", vrat: "", paran: "", tithi: "", nakshatra: "", lagn: "", bani: "", rawText: String(rawText || '').trim() };
-      const labelMap = [
-        { keys: ["তারিখ", "date"], field: "date" },
-        { keys: ["বিবাহ", "বিবাহ সময়", "বিবাহের সময়", "wedding", "marriage"], field: "bibahoTime" },
-        { keys: ["ব্রত", "উৎসব", "পূজা", "vrat", "festival"], field: "vrat" },
-        { keys: ["পারণ", "paran"], field: "paran" },
-        { keys: ["তিথি", "tithi"], field: "tithi" },
-        { keys: ["নক্ষত্র", "nakshatra"], field: "nakshatra" },
-        { keys: ["লগ্ন", "lagna", "lagn"], field: "lagn" },
-        { keys: ["বাণী", "বার্তা", "message", "bani"], field: "bani" }
-      ];
-      let matchedAnyKey = false;
-      for (const line of lines) {
-        const sepIdx = line.indexOf(":") !== -1 ? line.indexOf(":") : line.indexOf("=");
-        if (sepIdx > 0) {
-          const left = line.slice(0, sepIdx).trim().toLowerCase();
-          const right = line.slice(sepIdx + 1).trim();
-          let matched = false;
-          for (const item of labelMap) {
-            if (item.keys.some(k => left === k || left.startsWith(k + " "))) {
-              result[item.field] = right;
-              matched = true;
-              matchedAnyKey = true;
-              break;
-            }
+      const result = {
+        date: fallbackIsoDate || getActiveIsoDate(),
+        bibaho: '',
+        vrat: '',
+        paran: '',
+        tithi: '',
+        bani: ''
+      };
+      const keyMap = {
+        'তারিখ': 'date', 'বিবাহ': 'bibaho', 'বিবাহের সময়': 'bibaho', 'বিবাহ সময়': 'bibaho',
+        'ব্রত': 'vrat', 'উৎসব': 'vrat', 'পারণ': 'paran', 'পারণের সময়': 'paran',
+        'তিথি': 'tithi', 'নক্ষত্র': 'tithi', 'বাণী': 'bani', 'বার্তা': 'bani'
+      };
+      let lastKey = null;
+      lines.forEach(line => {
+        const idx = line.indexOf(':');
+        if (idx > -1) {
+          const k = line.slice(0, idx).trim();
+          const val = line.slice(idx + 1).trim();
+          if (keyMap[k]) {
+            lastKey = keyMap[k];
+            result[lastKey] = val;
+            return;
           }
-          if (!matched) {
-            result.vrat = result.vrat ? `${result.vrat} • ${line}` : line;
-          }
-        } else {
-          result.vrat = result.vrat ? `${result.vrat} • ${line}` : line;
         }
-      }
-      if (!matchedAnyKey && !result.vrat && result.rawText) {
-        result.vrat = result.rawText;
-      }
-      const asciiDate = toAsciiDigits(result.date);
-      const isoMatch = asciiDate.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (isoMatch) {
-        const y = isoMatch[1];
-        const m = String(parseInt(isoMatch[2], 10)).padStart(2, '0');
-        const d = String(parseInt(isoMatch[3], 10)).padStart(2, '0');
-        result.date = `${y}-${m}-${d}`;
+        if (lastKey) {
+          result[lastKey] = (result[lastKey] ? result[lastKey] + ' ' : '') + line;
+        } else {
+          result.vrat = (result.vrat ? result.vrat + ' ' : '') + line;
+        }
+      });
+      const dateMatch = result.date.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (dateMatch) {
+        result.date = `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}`;
       } else {
-        result.date = getViewedDateKey();
+        result.date = fallbackIsoDate || getActiveIsoDate();
       }
       return result;
     }
 
-    function fillSampleBanglaTemplate() {
-      if (!guardAdminWrite("নমুনা বাংলা টেমপ্লেট পূরণ")) return;
-      const iso = getViewedDateKey();
-      const ta = document.getElementById('bangla-panchika-input');
-      if (ta) {
-        ta.value = `তারিখ: ${iso}\nবিবাহ: -\nব্রত: শুক্লপক্ষ ষষ্ঠী তিথি ও ধনিষ্ঠা নক্ষত্র (পরবর্তী বড় ব্রত: মোক্ষদা একাদশী ২০ ডিসেম্বর ২০২৬)\nপারণ: -\nতিথি: ২৮ অগ্রহায়ণ ১৪৩৩ (পঞ্জিকা) / ৩০ অগ্রহায়ণ ১৪৩৩ (একাডেমি) • শুক্ল ষষ্ঠী\nনক্ষত্র: ধনিষ্ঠা নক্ষত্র (পরে শতভিষা নক্ষত্র)\nলগ্ন: -\nবাণী: হরিনাম সংকীর্তনেই জীবের কল্যাণ ও পরম শান্তি নিহিত।`;
+    function applyBanglaEntryToLiveApp(entry) {
+      if (!entry) return;
+      if (entry.bibaho && entry.bibaho !== '-') {
+        bibahoScheduleByIso[entry.date] = {
+          bongDate: entry.tithi || "১৪৩৩ বঙ্গাব্দ",
+          engLabel: entry.date,
+          heading: `শুভ বিবাহ ও লগ্ন সময়সূচী (${entry.date})`,
+          summary: entry.bibaho,
+          detail: `${entry.date}: ${entry.bibaho}`
+        };
       }
-      const st = document.getElementById('bn-editor-status');
-      if (st) st.innerText = "📝 নমুনা বাংলা তথ্য লেখা হয়েছে। “সংরক্ষণ ও সাথে সাথে আপডেট করুন” চাপুন।";
+      if (entry.vrat || entry.paran || entry.tithi) {
+        const dt = new Date(`${entry.date}T12:00:00`);
+        if (!isNaN(dt.getTime())) {
+          const mKey = String(dt.getMonth() + 1);
+          const dNum = dt.getDate();
+          const list = engFestivalData[mKey] || (engFestivalData[mKey] = []);
+          const existing = list.find(item => Number(item.dayNum) === dNum);
+          if (existing) {
+            if (entry.vrat) existing.name = entry.vrat;
+            if (entry.paran) existing.paran = entry.paran;
+            if (entry.tithi) existing.b = entry.tithi;
+          } else {
+            list.push({
+              e: formatEngDateBn(dt),
+              b: entry.tithi || getBanglaDateLabel(dt),
+              bar: getBanglaWeekday(dt),
+              name: entry.vrat || "বৈষ্ণবীয় বিশেষ তিথি",
+              paran: entry.paran || "-",
+              dayNum: dNum
+            });
+          }
+        }
+      }
+      if (entry.bani) {
+        const baniEl = document.getElementById('manager-daily-bani');
+        if (baniEl) baniEl.innerText = `🙏 "${entry.bani}"`;
+        const autoMsgEl = document.getElementById('auto-vaishnava-daily-msg');
+        if (autoMsgEl) autoMsgEl.innerHTML = `<strong>🕉️ আজকের বৈষ্ণবীয় বার্তা:</strong> ${escapeHtml(entry.bani)}`;
+      }
+      updateAllTimezonesAndPanjika();
+    }
+
+    function saveBanglaPanchikaEntry() {
+      if (!guardAdminWrite("বাংলা পঞ্জিকা সেটিংস ও এন্ট্রি সংরক্ষণ")) return;
+      const ta = document.getElementById('bangla-panchika-input');
+      const statusEl = document.getElementById('bn-editor-status');
+      if (!ta) return;
+      const raw = ta.value.trim();
+      if (!raw) {
+        if (statusEl) statusEl.innerText = "⚠️ অনুগ্রহ করে প্রথমে বাংলায় তথ্য লিখুন।";
+        return;
+      }
+      const parsed = parseBanglaDirectText(raw, getActiveIsoDate());
+      const store = getBanglaEntriesStore();
+      store[parsed.date] = { ...parsed, rawText: raw, updatedAt: new Date().toISOString() };
+      setBanglaEntriesStore(store);
+      applyBanglaEntryToLiveApp(parsed);
+      renderSavedBanglaEntries();
+      persistCompleteOfflineBundle();
+      if (statusEl) {
+        statusEl.innerText = `✓ ${parsed.date} তারিখের বাংলা পঞ্জিকা তথ্য সংরক্ষিত ও স্বয়ংক্রিয়ভাবে আপডেট হয়েছে!`;
+      }
+    }
+
+    function fillSampleBanglaTemplate() {
+      if (!guardAdminWrite("নমুনা বাংলা টেমপ্লেট লেখা")) return;
+      const ta = document.getElementById('bangla-panchika-input');
+      const iso = getActiveIsoDate();
+      if (ta) {
+        ta.value = `তারিখ: ${iso}\nবিবাহ: -\nব্রত: শুক্লপক্ষ ষষ্ঠী তিথি ও ধনিষ্ঠা নক্ষত্র (পরবর্তী বড় ব্রত: মোক্ষদা একাদশী ২০ ডিসেম্বর ২০২৬)\nপারণ: -\nতিথি: ২৮ অগ্রহায়ণ ১৪৩৩ (পঞ্জিকা) / ৩০ অগ্রহায়ণ ১৪৩৩ (একাডেমি) • শুক্ল ষষ্ঠী\nবাণী: হরিনাম সংকীর্তনেই জীবের কল্যাণ ও পরম শান্তি নিহিত।`;
+      }
     }
 
     function clearBanglaEditor() {
       if (!guardAdminWrite("বাংলা এডিটর পরিষ্কার করা")) return;
       const ta = document.getElementById('bangla-panchika-input');
-      if (ta) ta.value = "";
-      const st = document.getElementById('bn-editor-status');
-      if (st) st.innerText = "";
+      const statusEl = document.getElementById('bn-editor-status');
+      if (ta) ta.value = '';
+      if (statusEl) statusEl.innerText = '';
     }
 
-    function saveBanglaPanchikaEntry() {
-      if (!guardAdminWrite("বাংলায় পঞ্জিকা তথ্য সংরক্ষণ ও আপডেট")) return;
+    function loadSavedBanglaEntry(dateKey) {
+      const store = getBanglaEntriesStore();
+      const item = store[dateKey];
       const ta = document.getElementById('bangla-panchika-input');
-      const raw = ta ? ta.value.trim() : "";
-      const st = document.getElementById('bn-editor-status');
-      if (!raw) {
-        if (st) st.innerText = "⚠️ অনুগ্রহ করে প্রথমে বাংলায় কিছু তথ্য লিখুন।";
-        return;
+      if (item && ta) {
+        ta.value = item.rawText || `তারিখ: ${item.date}\nবিবাহ: ${item.bibaho || '-'}\nব্রত: ${item.vrat || '-'}\nপারণ: ${item.paran || '-'}\nতিথি: ${item.tithi || '-'}\nবাণী: ${item.bani || '-'}`;
+        setActiveIsoDate(dateKey);
       }
-      const parsed = parseBanglaDirectText(raw);
-      const targetIso = parsed.date || getViewedDateKey();
-      const store = getBanglaEntriesStore();
-      store[targetIso] = parsed;
-      setBanglaEntriesStore(store);
-
-      const parts = targetIso.split('-').map(n => parseInt(n, 10));
-      if (parts.length === 3 && !isNaN(parts[0]) && !isNaN(parts[1]) && !isNaN(parts[2])) {
-        currentViewedDate = new Date(parts[0], parts[1] - 1, parts[2]);
-        const dp = document.getElementById('panjikaDatePicker');
-        if (dp) dp.value = targetIso;
-      }
-      updateAllViews();
-      renderSavedBanglaEntries();
-      if (st) {
-        st.innerText = `✓ ${toBanglaDigits(targetIso)} তারিখের তথ্য সংরক্ষিত ও সাথে সাথে পঞ্জিকায় আপডেট হয়েছে!`;
-      }
-      pushSettingsToGoogleAppsScript().catch(() => {});
     }
 
-    function loadBanglaEntryIntoEditor(isoKey) {
-      if (!guardAdminWrite("সংরক্ষিত এন্ট্রি সম্পাদনা")) return;
+    function deleteSavedBanglaEntry(dateKey) {
+      if (!guardAdminWrite("সংরক্ষিত বাংলা এন্ট্রি মোছা")) return;
       const store = getBanglaEntriesStore();
-      const item = store[isoKey];
-      const ta = document.getElementById('bangla-panchika-input');
-      if (!item || !ta) return;
-      if (item.rawText) {
-        ta.value = item.rawText;
-      } else {
-        ta.value = [
-          `তারিখ: ${isoKey}`,
-          `বিবাহ: ${item.bibahoTime || "-"}`,
-          `ব্রত: ${item.vrat || "-"}`,
-          `পারণ: ${item.paran || "-"}`,
-          `তিথি: ${item.tithi || "-"}`,
-          `নক্ষত্র: ${item.nakshatra || "-"}`,
-          `লগ্ন: ${item.lagn || "-"}`,
-          `বাণী: ${item.bani || ""}`
-        ].join("\n");
-      }
-      const st = document.getElementById('bn-editor-status');
-      if (st) st.innerText = `✎ ${toBanglaDigits(isoKey)} তারিখের এন্ট্রি এডিটরে লোড করা হয়েছে।`;
-    }
-
-    function deleteBanglaEntry(isoKey) {
-      if (!guardAdminWrite("সংরক্ষিত এন্ট্রি মুছে ফেলা")) return;
-      const store = getBanglaEntriesStore();
-      if (!store[isoKey]) return;
-      delete store[isoKey];
+      delete store[dateKey];
       setBanglaEntriesStore(store);
       renderSavedBanglaEntries();
-      updateAllViews();
-      const st = document.getElementById('bn-editor-status');
-      if (st) st.innerText = `🗑️ ${toBanglaDigits(isoKey)} তারিখের কাস্টম তথ্য মুছে ফেলা হয়েছে।`;
+      persistCompleteOfflineBundle();
     }
 
     function renderSavedBanglaEntries() {
       const box = document.getElementById('saved-bangla-entries');
       if (!box) return;
       const store = getBanglaEntriesStore();
-      const keys = Object.keys(store).sort();
+      const keys = Object.keys(store).sort().reverse();
       if (!keys.length) {
-        box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">এখনো কোনো কাস্টম বাংলা এন্ট্রি সংরক্ষিত হয়নি।</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">এখনও কোনো কাস্টম বাংলা পঞ্জিকা এন্ট্রি সংরক্ষিত নেই।</div>`;
         return;
       }
       box.innerHTML = keys.map(k => {
         const item = store[k];
-        const summaryText = item.vrat || item.bibahoTime || item.tithi || item.bani || "সংরক্ষিত এন্ট্রি";
+        const summary = item.vrat || item.bibaho || item.bani || 'কাস্টম এন্ট্রি';
         return `
           <div class="saved-entry-chip">
             <div>
-              <strong>📅 ${escapeHtml(toBanglaDigits(k))}</strong> — ${escapeHtml(summaryText)}
+              <strong>${escapeHtml(toBanglaDigits(k))}</strong> — <span>${escapeHtml(summary)}</span>
             </div>
             <div class="chip-btns">
-              <button type="button" class="chip-btn chip-load" onclick="loadBanglaEntryIntoEditor('${escapeHtml(k)}')">সম্পাদনা</button>
-              <button type="button" class="chip-btn chip-del" onclick="deleteBanglaEntry('${escapeHtml(k)}')">মুছুন</button>
+              <button type="button" class="chip-btn chip-load" onclick="loadSavedBanglaEntry('${escapeHtml(k)}')">দেখুন</button>
+              <button type="button" class="chip-btn chip-del admin-controlled-field" onclick="deleteSavedBanglaEntry('${escapeHtml(k)}')">মুছুন</button>
             </div>
           </div>
         `;
-      }).join("");
+      }).join('');
+      applyAdminLockUI();
     }
 
-    function getEffectiveEntryForDate(dateObj) {
-      const iso = formatIsoDateKey(dateObj);
-      const customStore = getBanglaEntriesStore();
-      const custom = customStore[iso] || null;
-      const monthNum = dateObj.getMonth() + 1;
-      const dayNum = dateObj.getDate();
-      const festList = engFestivalData[String(monthNum)] || [];
-      const dayFests = festList.filter(f => f.dayNum === dayNum);
-      const bibaho = getBibahoEntryForDate(dateObj);
-      const isDec15 = iso === "2026-12-15";
-
-      let vratText = dayFests.length ? dayFests.map(f => f.name).join(" • ") : (isDec15 ? "শুক্লপক্ষ • ষষ্ঠী তিথি • ধনিষ্ঠা নক্ষত্র • পরবর্তী বড় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)" : "বৈষ্ণব নিত্যসেবা ও হরিনাম জপ");
-      let paranText = dayFests.map(f => f.paran).filter(p => p && p !== "-").join(" • ") || "-";
-      let tithiText = isDec15
-        ? "শুক্লপক্ষ • ষষ্ঠী তিথি (সূর্যসিদ্ধান্ত পঞ্জিকা মতে ৫:০৮ PM পর্যন্ত; দৃক পঞ্চাঙ্গ/আন্তর্জাতিক গণনা মতে ৯:১৯ PM পর্যন্ত—এরপর শুক্ল সপ্তমী তিথি শুরু হবে) • ২৮ অগ্রহায়ণ ১৪৩৩ পঞ্জিকা / ৩০ অগ্রহায়ণ ১৪৩৩ একাডেমি।"
-        : (dayFests.length ? `${dayFests[0].b} ১৪৩৩ • ${dayFests[0].bar}` : "বৈষ্ণব সিদ্ধান্ত অনুযায়ী শুদ্ধ তিথি-নক্ষত্র");
-      let nakshatraText = isDec15
-        ? "ধনিষ্ঠা নক্ষত্র (পঞ্জিকা ভেদে সকাল ৯:০৫ AM থেকে ১১:৫২ AM-এর মধ্যে শেষ হয়ে এরপর শতভিষা নক্ষত্র শুরু হবে) • যোগ ও করণ সমন্বয়।"
-        : "পঞ্জিকা সিদ্ধান্ত অনুযায়ী নক্ষত্র ও যোগ";
-      let bibahoText = bibaho ? bibaho.summary : "নির্বাচিত তারিখে পঞ্জিকার নির্ধারিত বিবাহ লগ্ন নেই";
-      let baniText = "যত্নপূর্বক হরিনাম জপ করুন, দয়া ও বিনয় বজায় রাখুন এবং সকলের মঙ্গল কামনা করুন। রাধে রাধে।";
-
-      if (custom) {
-        if (custom.vrat) vratText = custom.vrat;
-        if (custom.paran) paranText = custom.paran;
-        if (custom.tithi) tithiText = custom.tithi;
-        if (custom.nakshatra) nakshatraText = custom.nakshatra;
-        if (custom.bibahoTime) bibahoText = custom.bibahoTime;
-        if (custom.bani) baniText = custom.bani;
-        else if (custom.lagn && custom.lagn !== "-") bibahoText = custom.lagn;
-      }
-
-      return { iso, vratText, paranText, tithiText, nakshatraText, bibahoText, baniText, bibaho };
+    function hydrateAllSavedBanglaEntriesOnBoot() {
+      const store = getBanglaEntriesStore();
+      Object.keys(store).sort().forEach(k => {
+        applyBanglaEntryToLiveApp(store[k]);
+      });
+      renderSavedBanglaEntries();
     }
 
-    const HERO_SUN_BY_TZ = {
-      "Asia/Dhaka": { sunrise: "০৬:২১", sunset: "১৭:০৭", label: "সেনবাগ/ঢাকা, বাংলাদেশ (BST, UTC+06:00)", shortLoc: "📍 সেনবাগ / নোয়াখালী, বাংলাদেশ" },
-      "Asia/Kolkata": { sunrise: "০৬:২৫", sunset: "১৭:০৫", label: "কলকাতা/নবদ্বীপ/মায়াপুর/পুরী/বৃন্দাবন (IST, UTC+05:30)", shortLoc: "📍 কলকাতা / নবদ্বীপ / মায়াপুর" },
-      "Asia/Riyadh": { sunrise: "০৬:৩২", sunset: "১৭:০৭", label: "রিয়াদ, সৌদি আরব (AST, UTC+03:00)", shortLoc: "📍 রিয়াদ, সৌদি আরব" },
-      "Asia/Dubai": { sunrise: "০৬:৫২", sunset: "১৭:৩৩", label: "দুবাই, সংযুক্ত আরব আমিরাত (GST, UTC+04:00)", shortLoc: "📍 দুবাই, সংযুক্ত আরব আমিরাত" },
-      "Europe/London": { sunrise: "০৮:০১", sunset: "১৫:৫১", label: "লন্ডন, যুক্তরাজ্য (GMT/BST)", shortLoc: "📍 লন্ডন, যুক্তরাজ্য" },
-      "America/New_York": { sunrise: "০৭:১৩", sunset: "১৬:৩৩", label: "নিউ ইয়র্ক, যুক্তরাষ্ট্র (EST/EDT)", shortLoc: "📍 নিউ ইয়র্ক, যুক্তরাষ্ট্র" },
-      "Australia/Sydney": { sunrise: "০৫:৪০", sunset: "২০:০২", label: "সিডনি, অস্ট্রেলিয়া (AEST/AEDT)", shortLoc: "📍 সিডনি, অস্ট্রেলিয়া" },
-      "UTC": { sunrise: "০৬:০০", sunset: "১৭:০০", label: "UTC (UTC+00:00)", shortLoc: "📍 UTC (আন্তর্জাতিক মান সময়)" }
+    const DEFAULT_ACTIVE_ISO_DATE = "2026-12-15";
+    let activeIsoDate = DEFAULT_ACTIVE_ISO_DATE;
+    let currentCalendarViewMode = "list";
+    let currentCalendarFilter = "all";
+
+    const bnMonths = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"];
+    const bnWeekdays = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+    const engMonthsBn = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+
+    const timezoneMeta = {
+      "Asia/Dhaka": { label: "সেনবাগ/ঢাকা, বাংলাদেশ (BST, UTC+06:00)", shortLoc: "📍 সেনবাগ / নোয়াখালী, বাংলাদেশ", sunrise: "০৬:২১", sunset: "১৭:০৭", sunOffsetMin: 0 },
+      "Asia/Kolkata": { label: "কলকাতা/নবদ্বীপ/মায়াপুর/পুরী/বৃন্দাবন (IST, UTC+05:30)", shortLoc: "📍 নবদ্বীপ / মায়াপুর / কলকাতা", sunrise: "০৬:০৯", sunset: "১৬:৫৬", sunOffsetMin: -11 },
+      "Asia/Riyadh": { label: "রিয়াদ, সৌদি আরব (AST, UTC+03:00)", shortLoc: "📍 রিয়াদ, সৌদি আরব", sunrise: "০৬:৩২", sunset: "১৭:০৮", sunOffsetMin: 6 },
+      "Asia/Dubai": { label: "দুবাই, সংযুক্ত আরব আমিরাত (GST, UTC+04:00)", shortLoc: "📍 দুবাই, সংযুক্ত আরব আমিরাত", sunrise: "০৬:৪৭", sunset: "১৭:২৯", sunOffsetMin: 24 },
+      "Europe/London": { label: "লন্ডন, যুক্তরাজ্য (GMT/BST)", shortLoc: "📍 লন্ডন, যুক্তরাজ্য", sunrise: "০৮:০১", sunset: "১৫:৫২", sunOffsetMin: 30 },
+      "America/New_York": { label: "নিউ ইয়র্ক, যুক্তরাষ্ট্র (EST/EDT)", shortLoc: "📍 নিউ ইয়র্ক, যুক্তরাষ্ট্র", sunrise: "০৭:১৩", sunset: "১৬:৩২", sunOffsetMin: 12 },
+      "Australia/Sydney": { label: "সিডনি, অস্ট্রেলিয়া (AEST/AEDT)", shortLoc: "📍 সিডনি, অস্ট্রেলিয়া", sunrise: "০৫:৪০", sunset: "২০:০১", sunOffsetMin: -28 },
+      "UTC": { label: "UTC (UTC+00:00)", shortLoc: "📍 UTC সময়", sunrise: "০৬:০০", sunset: "১৮:০০", sunOffsetMin: 0 }
     };
 
-    function getTzDisplayLabel(tzCode) {
-      return HERO_SUN_BY_TZ[tzCode]?.label || `${tzCode} (আন্তর্জাতিক সময়)`;
+    function getActiveIsoDate() {
+      return activeIsoDate || DEFAULT_ACTIVE_ISO_DATE;
     }
 
-    function computeSunTimesForDateAndTz(dateObj, tzCode) {
-      const base = HERO_SUN_BY_TZ[tzCode] || HERO_SUN_BY_TZ["Asia/Dhaka"];
-      const dayOfYear = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000);
-      const seasonalShiftMin = Math.round(Math.sin(((dayOfYear - 80) / 365) * 2 * Math.PI) * 32);
+    function parseIsoDateToLocal(isoStr) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || '').trim());
+      if (!m) return new Date(2026, 11, 15, 12, 0, 0);
+      return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+    }
 
-      function addMinsToBnClock(bnClockStr, deltaMin) {
-        const ascii = toAsciiDigits(bnClockStr);
-        const [hStr, mStr] = ascii.split(":");
-        let total = (parseInt(hStr, 10) || 6) * 60 + (parseInt(mStr, 10) || 0) + deltaMin;
-        total = ((total % 1440) + 1440) % 1440;
-        const hh = String(Math.floor(total / 60)).padStart(2, '0');
-        const mm = String(total % 60).padStart(2, '0');
-        return toBanglaDigits(`${hh}:${mm}`);
+    function formatDateToIso(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatEngDateBn(dt) {
+      const dStr = toBanglaDigits(String(dt.getDate()).padStart(2, '0'));
+      const mStr = engMonthsBn[dt.getMonth()] || "";
+      const yStr = toBanglaDigits(dt.getFullYear());
+      return `${dStr} ${mStr} ${yStr}`;
+    }
+
+    function getBanglaWeekday(dt) {
+      return bnWeekdays[dt.getDay()] || "মঙ্গলবার";
+    }
+
+    function getBanglaDateLabel(dt) {
+      const iso = formatDateToIso(dt);
+      if (iso === "2026-12-15") {
+        return "২৮ অগ্রহায়ণ ১৪৩৩ (পঞ্জিকা) / ৩০ অগ্রহায়ণ ১৪৩৩ (একাডেমি)";
+      }
+      const mKey = String(dt.getMonth() + 1);
+      const dNum = dt.getDate();
+      const mapped = banglaDateMap[mKey]?.days?.[dNum];
+      if (mapped) {
+        const yearNum = (dt.getFullYear() > 2027 || (dt.getFullYear() === 2027 && dt.getMonth() >= 3)) ? "১৪৩৪" : "১৪৩৩";
+        return `${mapped} ${yearNum}`;
+      }
+      const approxBangla = new Date(dt.getTime() - 14 * 86400000 - 4 * 3600000);
+      const bDay = toBanglaDigits(approxBangla.getUTCDate());
+      const bMonth = bnMonths[(approxBangla.getUTCMonth() + 8) % 12];
+      const bYear = toBanglaDigits(approxBangla.getUTCFullYear() - 593);
+      return `${bDay} ${bMonth} ${bYear}`;
+    }
+
+    function getTithiInfoForDate(dt) {
+      const iso = formatDateToIso(dt);
+      const mKey = String(dt.getMonth() + 1);
+      const dNum = dt.getDate();
+      const festList = engFestivalData[mKey] || [];
+      const dayFests = festList.filter(item => Number(item.dayNum) === dNum);
+      const bibahoObj = bibahoScheduleByIso[iso] || null;
+
+      if (iso === "2026-12-15") {
+        return {
+          ringLabel: "শুক্ল ষষ্ঠী",
+          paksha: "শুক্লপক্ষ",
+          tithiName: "ষষ্ঠী তিথি (সূর্যসিদ্ধান্ত পঞ্জিকা মতে ৫:০৮ PM পর্যন্ত; দৃক পঞ্চাঙ্গ/আন্তর্জাতিক গণনা মতে ৯:১৯ PM পর্যন্ত—এরপর শুক্ল সপ্তমী তিথি শুরু হবে)",
+          nakshatraName: "ধনিষ্ঠা নক্ষত্র (পঞ্জিকা ভেদে সকাল ৯:০৫ AM থেকে ১১:৫২ AM-এর মধ্যে শেষ হয়ে এরপর শতভিষা নক্ষত্র শুরু হবে)",
+          vratSummary: "শুক্লপক্ষ • ষষ্ঠী তিথি • ধনিষ্ঠা নক্ষত্র • পরবর্তী বড় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
+          paranSummary: "-",
+          bibahoObj,
+          dayFests
+        };
       }
 
+      const dayNames = dayFests.map(f => f.name).join(" • ");
+      const dayParans = dayFests.map(f => f.paran).filter(p => p && p !== "-").join(" • ");
+      const lowerName = dayNames.toLowerCase();
+      let ringLabel = "তিথি নির্ণয়";
+      if (dayNames.includes("একাদশী")) ringLabel = "একাদশী";
+      else if (dayNames.includes("পূর্ণিমা")) ringLabel = "পূর্ণিমা";
+      else if (dayNames.includes("অমাবস্যা")) ringLabel = "অমাবস্যা";
+      else if (bibahoObj) ringLabel = "শুভ বিবাহ";
+      else ringLabel = `${toBanglaDigits(dNum)} ${engMonthsBn[dt.getMonth()].slice(0, 3)}`;
+
+      const paksha = (dNum >= 1 && dNum <= 15) ? "শুক্ল/কৃষ্ণ পক্ষ (পঞ্জিকা অনুযায়ী)" : "কৃষ্ণ/শুক্ল পক্ষ (পঞ্জিকা অনুযায়ী)";
       return {
-        sunrise: addMinsToBnClock(base.sunrise, -Math.round(seasonalShiftMin * 0.4)),
-        sunset: addMinsToBnClock(base.sunset, Math.round(seasonalShiftMin * 0.6))
+        ringLabel,
+        paksha,
+        tithiName: dayNames ? `${dayNames} (পঞ্জিকা ও স্থানীয় সময় অনুযায়ী)` : `${getBanglaDateLabel(dt)} • বৈষ্ণব সিদ্ধান্ত তিথি`,
+        nakshatraName: lowerName.includes("নক্ষত্র") ? dayNames : "বৈষ্ণব সিদ্ধান্ত অনুযায়ী নক্ষত্র, যোগ ও করণ",
+        vratSummary: dayNames || (bibahoObj ? bibahoObj.summary : "বৈষ্ণব নিত্যসেবা ও হরিনাম জপ"),
+        paranSummary: dayParans || "-",
+        bibahoObj,
+        dayFests
       };
     }
 
-    function updateHeroAndDayDetail() {
-      const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
-      const sun = computeSunTimesForDateAndTz(currentViewedDate, tz);
-      const locInfo = HERO_SUN_BY_TZ[tz] || HERO_SUN_BY_TZ["Asia/Dhaka"];
-      const eff = getEffectiveEntryForDate(currentViewedDate);
+    function addMinutesToBnTime(hhmm, deltaMin) {
+      const m = /^(\d{2}):(\d{2})$/.exec(hhmm || "06:20");
+      if (!m) return hhmm;
+      let total = Number(m[1]) * 60 + Number(m[2]) + Number(deltaMin || 0);
+      total = ((total % 1440) + 1440) % 1440;
+      const nh = String(Math.floor(total / 60)).padStart(2, '0');
+      const nm = String(total % 60).padStart(2, '0');
+      return toBanglaDigits(`${nh}:${nm}`);
+    }
 
-      const dayNum = currentViewedDate.getDate();
-      const monthNum = currentViewedDate.getMonth() + 1;
-      const yearNum = currentViewedDate.getFullYear();
-      const weekdayIdx = currentViewedDate.getDay();
+    function renderBibahoHighlightForDate(dt, tithiInfo) {
+      const box = document.getElementById('bibaho-day-detail-box');
+      const titleEl = document.getElementById('bibaho-day-title');
+      const metaEl = document.getElementById('bibaho-day-meta');
+      const bodyEl = document.getElementById('bibaho-day-body');
+      const bibahoObj = tithiInfo.bibahoObj;
+      if (!box || !titleEl || !metaEl || !bodyEl) return;
 
-      const monthsBn = { 1: "জানুয়ারি", 2: "ফেব্রুয়ারি", 3: "মার্চ", 4: "এপ্রিল", 5: "মে", 6: "জুন", 7: "জুলাই", 8: "আগস্ট", 9: "সেপ্টেম্বর", 10: "অক্টোবর", 11: "নভেম্বর", 12: "ডিসেম্বর" };
-      const weekdaysBn = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
-
-      const bongDayStr = banglaDateMap[String(monthNum)]?.days?.[dayNum] || `${toBanglaDigits(dayNum)} বঙ্গাব্দ`;
-      const isDec15 = eff.iso === "2026-12-15";
-      const academyBongDayStr = isDec15 ? "৩০ অগ্রহায়ণ ১৪৩৩" : bongDayStr;
-      const panjikaBongDayStr = isDec15 ? "২৮ অগ্রহায়ণ ১৪৩৩" : bongDayStr;
-      const engFormatted = `${toBanglaDigits(String(dayNum).padStart(2, '0'))} ${monthsBn[monthNum] || monthNum} ${toBanglaDigits(yearNum)}`;
-      const weekdayBn = weekdaysBn[weekdayIdx] || "";
-
-      const bigDayEl = document.getElementById('hero-big-day');
-      if (bigDayEl) bigDayEl.innerText = toBanglaDigits(String(dayNum).padStart(2, '0'));
-
-      const heroBongEl = document.getElementById('hero-bangla-month');
-      if (heroBongEl) heroBongEl.innerText = isDec15 ? `${panjikaBongDayStr} / ${academyBongDayStr}` : bongDayStr;
-
-      const heroEngSubEl = document.getElementById('hero-eng-sub');
-      if (heroEngSubEl) heroEngSubEl.innerText = `${engFormatted} • ${weekdayBn}`;
-
-      const locBadge = document.getElementById('hero-location-badge');
-      if (locBadge) locBadge.innerText = locInfo.shortLoc;
-
-      const sunRiseEl = document.getElementById('sun-rise');
-      if (sunRiseEl) sunRiseEl.innerText = `সূর্যোদয় ${sun.sunrise} 🌅`;
-      const sunSetEl = document.getElementById('sun-set');
-      if (sunSetEl) sunSetEl.innerText = `সূর্যাস্ত ${sun.sunset} 🌇`;
-
-      const festStripEl = document.getElementById('hero-festival-title');
-      if (festStripEl) festStripEl.innerText = `🌙 ${eff.vratText}`;
-
-      const methodSelVal = document.getElementById('calc-method')?.value || 'বৈষ্ণব সিদ্ধান্ত';
-      const badgeEl = document.getElementById('hero-method-badge');
-      if (badgeEl) badgeEl.innerText = methodSelVal;
-
-      const shortRingBadge = isDec15 ? "শুক্ল ষষ্ঠী" : (eff.vratText.slice(0, 12));
-      const ringLabelEl = document.getElementById('ring-tithi-label');
-      if (ringLabelEl) ringLabelEl.innerText = shortRingBadge;
-      const tithiBadgeEl = document.getElementById('tithi-badge');
-      if (tithiBadgeEl) tithiBadgeEl.innerText = shortRingBadge;
-
-      const ringPct = isDec15 ? 72 : Math.min(95, Math.max(15, Math.round((dayNum / 30) * 100)));
-      const ringEl = document.getElementById('tithi-ring-progress');
-      if (ringEl) {
-        ringEl.style.background = `conic-gradient(var(--primary) 0% ${ringPct}%, #f5d0d8 ${ringPct}% 100%)`;
+      if (!bibahoObj) {
+        box.style.display = "none";
+        return;
       }
+      box.style.display = "block";
+      titleEl.innerText = `💍 ${bibahoObj.heading}`;
+      metaEl.innerText = `${bibahoObj.engLabel} • ${bibahoObj.bongDate}`;
+      bodyEl.innerHTML = `<p>${escapeHtml(bibahoObj.detail)}</p><p style="margin-top:6px;"><strong>সংক্ষিপ্ত লগ্ন:</strong> ${escapeHtml(bibahoObj.summary)}</p>`;
+    }
 
-      const statusLine = `${weekdayBn}, ${engFormatted} (${panjikaBongDayStr} পঞ্জিকা / ${academyBongDayStr} একাডেমি) • ${eff.vratText}`;
-      const autoStatusEl = document.getElementById('autoTithiStatus');
-      if (autoStatusEl) autoStatusEl.innerText = statusLine;
-      const ringDescEl = document.getElementById('ring-tithi-desc');
-      if (ringDescEl) ringDescEl.innerText = `${statusLine} • সূর্যোদয় ${sun.sunrise}, সূর্যাস্ত ${sun.sunset}।`;
-      const discEl = document.getElementById('disc-content');
-      if (discEl) discEl.innerText = `${panjikaBongDayStr} পঞ্জিকা / ${academyBongDayStr} একাডেমি (${engFormatted}, ${weekdayBn}): ${eff.vratText}। একাদশীতে পঞ্চ রবিশস্য বর্জন ও যথাবিধি পারণ এবং নিত্য বৈষ্ণব সেবা করণীয়।`;
+    function setActiveIsoDate(newIso) {
+      const dt = parseIsoDateToLocal(newIso);
+      activeIsoDate = formatDateToIso(dt);
+      const picker1 = document.getElementById('panjikaDatePicker');
+      const picker2 = document.getElementById('vpDatePicker');
+      const alarmDate = document.getElementById('panjikaAlarmDateInput');
+      const customFestDate = document.getElementById('customFestDateInput');
+      if (picker1) picker1.value = activeIsoDate;
+      if (picker2) picker2.value = activeIsoDate;
+      if (alarmDate && !alarmDate.dataset.userEdited) alarmDate.value = activeIsoDate;
+      if (customFestDate && !customFestDate.dataset.userEdited) customFestDate.value = activeIsoDate;
 
-      const msgBox = document.getElementById('auto-vaishnava-daily-msg');
-      if (msgBox) msgBox.innerHTML = `<strong>🕉️ আজকের বৈষ্ণবীয় বার্তা:</strong> ${escapeHtml(eff.baniText)}`;
-
-      const vMsgBox = document.getElementById('v-auto-vaishnava-message-box');
-      if (vMsgBox) vMsgBox.innerText = eff.baniText;
-
-      const tzDisp = document.getElementById('selectedTzDisplay');
-      if (tzDisp) tzDisp.innerText = `টাইমজোন: ${tz} (${locInfo.label})`;
-      const dynEng = document.getElementById('dynamic-eng-date');
-      if (dynEng) dynEng.innerText = `${engFormatted} খ্রীষ্টাব্দ`;
-      const dynBong = document.getElementById('dynamic-bangla-date');
-      if (dynBong) dynBong.innerText = `${weekdayBn} | ${panjikaBongDayStr} (পঞ্জিকা) / ${academyBongDayStr} (একাডেমি)`;
-
-      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-      setText('today-vrat', eff.vratText);
-      setText('today-bibaho-time', eff.bibahoText);
-      setText('today-paran', eff.paranText);
-      setText('today-tithi', eff.tithiText);
-      setText('today-nakshatra', eff.nakshatraText);
-      setText('current-method-text', methodSelVal);
-      setText('panchang-tithi-short', eff.tithiText);
-      setText('panchang-vara-short', weekdayBn);
-      setText('panchang-nakshatra-short', eff.nakshatraText);
-      setText('panchang-yoga-karana', `${methodSelVal} সমন্বিত`);
-      setText('lagna-info', eff.bibahoText);
-
-      const dayShubhaMap = {
-        0: "সূর্য/বিষ্ণু পূজা, শ্রাদ্ধ/পিতৃতর্পণ ও শান্তিমূলক কর্ম।",
-        1: "শিব/গৌর পূজা, গৃহকর্ম ও যাত্রা/নতুন উদ্যোগ।",
-        2: "নৃসিংহ/ইষ্টস্তব, জপ ও সংস্কারমূলক কাজ।",
-        3: "বিদ্যাচর্চা, গণিত/লেখালেখি, বাণিজ্য ও সেবা।",
-        4: "গুরু/বৃহস্পতি পূজা, শাস্ত্রপাঠ, ব্রত ও মাঙ্গলিক কর্ম।",
-        5: "লক্ষ্মী/শ্রীরাধিকা সেবা, সংগীত/কীর্তন ও প্রসাদ বিতরণ।",
-        6: "হরিনাম জপ, তুলসী সেবা, সৎসঙ্গ ও সংযম সাধনা।"
-      };
-      const dayDishShoolMap = {
-        0: "রবিবারে পশ্চিম দিকে দিক শূল।",
-        1: "সোমবারে পূর্ব দিকে দিক শূল।",
-        2: "মঙ্গলবারে উত্তর দিকে দিক শূল।",
-        3: "বুধবারে উত্তর দিকে দিক শূল।",
-        4: "বৃহস্পতিবারে দক্ষিণ দিকে দিক শূল।",
-        5: "শুক্রবারে পশ্চিম দিকে দিক শূল।",
-        6: "শনিবারে পূর্ব দিকে দিক শূল।"
-      };
-      const dayKhonaMap = {
-        0: "“রবির শনি, শনির রবি, অন্য সবার দিন শুভাবি।”",
-        1: "“সোমে মঙ্গল, মঙ্গলে সোম, এর মাঝে যে পায় ধন।”",
-        2: "“মঙ্গলে সোম-বুধের যোগ, ভোগে-সুখে পূর্ণ ভোগ।”",
-        3: "“বুধে শনি, বৃহস্পতি, যাত্রায় পাবে শুভ গতি।”",
-        4: "“বৃহস্পতিবারে শুভ কর্ম, ধর্ম পথে বাড়ে মর্ম।”",
-        5: "“শুক্রবারে শুদ্ধ কাজ, গৃহে বাড়ে সুখ-রাজ।”",
-        6: "“শনিবারে সংযম-ধ্যান, নামজপে বাড়ে জ্ঞান।”"
-      };
-      setText('today-shubha-karma', dayShubhaMap[weekdayIdx] || "বৈষ্ণব নিত্যকর্ম ও হরিনাম জপ।");
-      setText('dish-shool-info', dayDishShoolMap[weekdayIdx] || "পঞ্জিকা সিদ্ধান্ত অনুযায়ী দিক শূল বিবেচ্য।");
-      setText('khonar-bochon-info', dayKhonaMap[weekdayIdx] || "“শুদ্ধ তিথি ও শুদ্ধ নাম—সর্বদা কল্যাণধাম।”");
-      setText('lizard-fall-info', `${weekdayBn}ে টিকটিকি পড়লে শান্তি-স্বস্ত্যয়ন ও হরিনাম স্মরণ করুন।`);
-
-      const bibahoBox = document.getElementById('bibaho-day-detail-box');
-      const bibahoTitle = document.getElementById('bibaho-day-title');
-      const bibahoMeta = document.getElementById('bibaho-day-meta');
-      const bibahoBody = document.getElementById('bibaho-day-body');
-      if (bibahoBox && bibahoTitle && bibahoMeta && bibahoBody) {
-        if (eff.bibaho) {
-          bibahoBox.style.display = 'block';
-          bibahoTitle.innerText = `💍 ${eff.bibaho.heading}`;
-          bibahoMeta.innerText = `তারিখ: ${eff.bibaho.engLabel} • বঙ্গাব্দ: ${eff.bibaho.bongDate}`;
-          bibahoBody.innerText = eff.bibaho.detail;
-        } else {
-          bibahoBox.style.display = 'none';
+      const targetMonth = String(dt.getMonth() + 1);
+      const monthSel = document.getElementById('eng-month-select');
+      if (monthSel && [...monthSel.options].some(o => o.value === targetMonth)) {
+        if (monthSel.value !== targetMonth) {
+          monthSel.value = targetMonth;
+          renderEngCalendar(targetMonth);
+          renderFestivalTable(targetMonth);
         }
       }
-
-      const dp = document.getElementById('panjikaDatePicker');
-      if (dp) dp.value = eff.iso;
-      const vpDp = document.getElementById('vpDatePicker');
-      if (vpDp) vpDp.value = eff.iso;
-
-      updatePanjikaByDate();
-      renderLivePanjikaDashboard(eff.iso);
-      renderDigitalSuite(eff.iso);
+      updateAllTimezonesAndPanjika();
+      refreshDailyWeatherAndSync(false);
     }
 
     function shiftViewedDate(deltaDays) {
-      currentViewedDate = new Date(currentViewedDate.getFullYear(), currentViewedDate.getMonth(), currentViewedDate.getDate() + deltaDays);
-      updateAllViews();
+      const current = parseIsoDateToLocal(getActiveIsoDate());
+      current.setDate(current.getDate() + Number(deltaDays || 0));
+      setActiveIsoDate(formatDateToIso(current));
     }
 
     function resetViewedDateToToday() {
-      const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
-      currentViewedDate = getRealCurrentDateInTimezone(tz);
-      updateTodayResetButtonLabel();
-      updateAllViews();
+      setActiveIsoDate(DEFAULT_ACTIVE_ISO_DATE);
     }
 
     function updatePanjikaByDate() {
       const picker = document.getElementById('panjikaDatePicker');
-      const out = document.getElementById('panjikaCustomOutput');
-      if (!picker || !out) return;
-      const val = picker.value || getViewedDateKey();
-      const parts = val.split('-').map(n => parseInt(n, 10));
-      let dObj = currentViewedDate;
-      if (parts.length === 3 && !isNaN(parts[0]) && !isNaN(parts[1]) && !isNaN(parts[2])) {
-        dObj = new Date(parts[0], parts[1] - 1, parts[2]);
-        currentViewedDate = dObj;
+      if (picker && picker.value) {
+        setActiveIsoDate(picker.value);
       }
-      const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
-      const sun = computeSunTimesForDateAndTz(dObj, tz);
-      const eff = getEffectiveEntryForDate(dObj);
-      const mNum = dObj.getMonth() + 1;
-      const dNum = dObj.getDate();
-      const bongStr = banglaDateMap[String(mNum)]?.days?.[dNum] || `${toBanglaDigits(dNum)} বঙ্গাব্দ`;
-      const isDec15 = eff.iso === "2026-12-15";
+    }
 
-      out.innerHTML = `
-        <div><strong>📅 নির্বাচিত তারিখ:</strong> ${escapeHtml(toBanglaDigits(val))} (${escapeHtml(isDec15 ? "২৮ অগ্রহায়ণ পঞ্জিকা / ৩০ অগ্রহায়ণ একাডেমি" : bongStr)})</div>
-        <div><strong>🕒 টাইমজোন:</strong> ${escapeHtml(tz)} • <strong>সূর্যোদয়:</strong> ${escapeHtml(sun.sunrise)} • <strong>সূর্যাস্ত:</strong> ${escapeHtml(sun.sunset)}</div>
-        <div><strong>🪔 ব্রত/উৎসব:</strong> ${escapeHtml(eff.vratText)}</div>
-        <div><strong>💍 বিবাহ লগ্ন:</strong> ${escapeHtml(eff.bibahoText)}</div>
-        <div><strong>🍽️ পারণ:</strong> ${escapeHtml(eff.paranText)}</div>
-      `;
+    function updateAllTimezonesAndPanjika() {
+      const tzSelect = document.getElementById('timezoneSelect');
+      const tz = tzSelect ? tzSelect.value : 'Asia/Dhaka';
+      const meta = timezoneMeta[tz] || timezoneMeta['Asia/Dhaka'];
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
+      const engStr = formatEngDateBn(dt);
+      const varStr = getBanglaWeekday(dt);
+      const bongStr = getBanglaDateLabel(dt);
+      const tithiInfo = getTithiInfoForDate(dt);
+      const method = document.getElementById('calc-method')?.value || 'বৈষ্ণব সিদ্ধান্ত';
+
+      const bigDay = document.getElementById('hero-big-day');
+      const heroBangla = document.getElementById('hero-bangla-month');
+      const heroEng = document.getElementById('hero-eng-sub');
+      const heroLoc = document.getElementById('hero-location-badge');
+      const sunRiseEl = document.getElementById('sun-rise');
+      const sunSetEl = document.getElementById('sun-set');
+      const festTitleEl = document.getElementById('hero-festival-title');
+      const methodBadgeEl = document.getElementById('hero-method-badge');
+      const todayResetBtn = document.getElementById('today-reset-btn');
+
+      if (bigDay) bigDay.innerText = toBanglaDigits(String(dt.getDate()).padStart(2, '0'));
+      if (heroBangla) heroBangla.innerText = bongStr;
+      if (heroEng) heroEng.innerText = `${engStr} • ${varStr}`;
+      if (heroLoc) heroLoc.innerText = meta.shortLoc;
+      if (sunRiseEl) sunRiseEl.innerText = `সূর্যোদয় ${addMinutesToBnTime(meta.sunrise, meta.sunOffsetMin)} 🌅`;
+      if (sunSetEl) sunSetEl.innerText = `সূর্যাস্ত ${addMinutesToBnTime(meta.sunset, meta.sunOffsetMin)} 🌇`;
+      if (festTitleEl) festTitleEl.innerText = `🌙 ${tithiInfo.paksha} • ${tithiInfo.vratSummary}`;
+      if (methodBadgeEl) methodBadgeEl.innerText = method;
+      if (todayResetBtn) {
+        todayResetBtn.innerText = (getActiveIsoDate() === DEFAULT_ACTIVE_ISO_DATE)
+          ? "আজকের তারিখ (১৫ ডিসে ২০২৬)"
+          : `আজকে ফিরুন (${engStr})`;
+      }
+
+      const tzDisp = document.getElementById('selectedTzDisplay');
+      const dynEng = document.getElementById('dynamic-eng-date');
+      const dynBong = document.getElementById('dynamic-bangla-date');
+      const ringLbl = document.getElementById('ring-tithi-label');
+      const ringDesc = document.getElementById('ring-tithi-desc');
+      const tithiBadge = document.getElementById('tithi-badge');
+      const autoStatus = document.getElementById('autoTithiStatus');
+      const discContent = document.getElementById('disc-content');
+
+      if (tzDisp) tzDisp.innerText = `টাইমজোন: ${tz} (${meta.label})`;
+      if (dynEng) dynEng.innerText = `${engStr} খ্রীষ্টাব্দ`;
+      if (dynBong) dynBong.innerText = `${varStr} | ${bongStr}`;
+      if (ringLbl) ringLbl.innerText = tithiInfo.ringLabel;
+      if (tithiBadge) tithiBadge.innerText = tithiInfo.ringLabel;
+      if (ringDesc) ringDesc.innerText = `${varStr}, ${engStr} (${bongStr}) • ${tithiInfo.paksha} • ${tithiInfo.tithiName} • ${tithiInfo.nakshatraName}।`;
+      if (autoStatus) autoStatus.innerText = `${varStr}, ${engStr} (${bongStr}) • ${tithiInfo.paksha} • ${tithiInfo.tithiName} • ${tithiInfo.nakshatraName}।`;
+      if (discContent) discContent.innerText = `${bongStr} (${engStr}, ${varStr}): ${tithiInfo.paksha} • ${tithiInfo.tithiName} ও ${tithiInfo.nakshatraName}। একাদশীতে পঞ্চ রবিশস্য বর্জন ও যথাবিধি পারণ এবং নিত্য বৈষ্ণব সেবা করণীয়।`;
+
+      const todayVrat = document.getElementById('today-vrat');
+      const todayBibaho = document.getElementById('today-bibaho-time');
+      const todayParan = document.getElementById('today-paran');
+      const todayTithi = document.getElementById('today-tithi');
+      const todayNakshatra = document.getElementById('today-nakshatra');
+      const methodText = document.getElementById('current-method-text');
+      const lagnaInfo = document.getElementById('lagna-info');
+
+      if (todayVrat) todayVrat.innerText = tithiInfo.vratSummary;
+      const bibahoText = tithiInfo.bibahoObj ? `${tithiInfo.bibahoObj.summary}` : "নির্বাচিত তারিখে পঞ্জিকার নির্ধারিত বিবাহ লগ্ন নেই";
+      if (todayBibaho) todayBibaho.innerText = bibahoText;
+      if (lagnaInfo) lagnaInfo.innerText = bibahoText;
+      if (todayParan) todayParan.innerText = tithiInfo.paranSummary;
+      if (todayTithi) todayTithi.innerText = tithiInfo.tithiName;
+      if (todayNakshatra) todayNakshatra.innerText = tithiInfo.nakshatraName;
+      if (methodText) methodText.innerText = `${method} (${meta.label})`;
+
+      const pTithi = document.getElementById('panchang-tithi-short');
+      const pVara = document.getElementById('panchang-vara-short');
+      const pNak = document.getElementById('panchang-nakshatra-short');
+      const pYoga = document.getElementById('panchang-yoga-karana');
+      if (pTithi) pTithi.innerText = tithiInfo.tithiName;
+      if (pVara) pVara.innerText = varStr;
+      if (pNak) pNak.innerText = tithiInfo.nakshatraName;
+      if (pYoga) pYoga.innerText = `${method} সমন্বিত`;
+
+      const customOut = document.getElementById('panjikaCustomOutput');
+      if (customOut) {
+        customOut.innerHTML = `<strong>${escapeHtml(engStr)} (${escapeHtml(varStr)}) • ${escapeHtml(bongStr)}</strong><br>টাইমজোন: ${escapeHtml(meta.label)}<br>তিথি ও ব্রত: ${escapeHtml(tithiInfo.tithiName)}<br>বিবাহ লগ্ন: ${escapeHtml(bibahoText)}<br>পারণ: ${escapeHtml(tithiInfo.paranSummary)}`;
+      }
+
+      renderBibahoHighlightForDate(dt, tithiInfo);
+      renderLivePanjikaDashboard(dt, meta, tithiInfo);
+      renderVaishnavaDigitalSuite(dt, meta, tithiInfo);
+      renderAcharyaAndEclipseLists();
+      renderCalendarFilterSummary();
+      highlightActiveDayInCalendar(dt.getDate());
+    }
+
+    function renderLivePanjikaDashboard(dt, meta, tithiInfo) {
+      const grid = document.getElementById('vpCardsGrid');
+      const statusEl = document.getElementById('vpSyncStatus');
+      if (!grid) return;
+      const engStr = formatEngDateBn(dt);
+      const varStr = getBanglaWeekday(dt);
+      const bongStr = getBanglaDateLabel(dt);
+      if (statusEl) {
+        statusEl.innerText = `${engStr} (${varStr}) • ${bongStr} • ${meta.label}`;
+      }
+      const cards = [
+        { title: "🗓️ তারিখ ও বঙ্গাব্দ", body: `<strong>ইংরেজি:</strong> ${engStr} (${varStr})<br><strong>বঙ্গাব্দ:</strong> ${bongStr}<br><strong>অবস্থান:</strong> ${meta.shortLoc}` },
+        { title: "🌙 তিথি ও নক্ষত্র", body: `<strong>পক্ষ:</strong> ${tithiInfo.paksha}<br><strong>তিথি:</strong> ${tithiInfo.tithiName}<br><strong>নক্ষত্র:</strong> ${tithiInfo.nakshatraName}` },
+        { title: "🌅 সূর্যোদয় ও সূর্যাস্ত", body: `<strong>সূর্যোদয়:</strong> ${addMinutesToBnTime(meta.sunrise, meta.sunOffsetMin)}<br><strong>সূর্যাস্ত:</strong> ${addMinutesToBnTime(meta.sunset, meta.sunOffsetMin)}<br><strong>টাইমজোন:</strong> ${document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka'}` },
+        { title: "🪔 ব্রত, পারণ ও লগ্ন", body: `<strong>ব্রত/উৎসব:</strong> ${tithiInfo.vratSummary}<br><strong>পারণ:</strong> ${tithiInfo.paranSummary}<br><strong>বিবাহ লগ্ন:</strong> ${tithiInfo.bibahoObj ? tithiInfo.bibahoObj.summary : "নির্ধারিত লগ্ন নেই"}` }
+      ];
+      grid.innerHTML = cards.map(c => `<div style="background:#fff;border:1px solid #ead7c3;border-radius:12px;padding:12px;"><div style="font-weight:700;color:#9e1b32;margin-bottom:6px;">${escapeHtml(c.title)}</div><div style="font-size:13px;line-height:1.6;">${c.body}</div></div>`).join('');
+    }
+
+    function renderVaishnavaDigitalSuite(dt, meta, tithiInfo) {
+      const todayBox = document.getElementById('v-today-summary');
+      const upList = document.getElementById('v-upcoming-tithis');
+      const ausList = document.getElementById('v-auspicious-list');
+      const nextVratBody = document.getElementById('v-next-vrat-detail-body');
+      if (todayBox) {
+        todayBox.innerHTML = `<p><strong>${escapeHtml(formatEngDateBn(dt))} (${escapeHtml(getBanglaWeekday(dt))})</strong> • ${escapeHtml(getBanglaDateLabel(dt))}</p><p style="margin-top:4px;">${escapeHtml(tithiInfo.tithiName)}</p>`;
+      }
+      if (upList) {
+        upList.innerHTML = `<li><strong>শ্রী উৎপন্না একাদশী:</strong> ০৪ ডিসেম্বর ২০২৬ (পারণ: ০৮/১২ হতে ১০/১৬)</li><li><strong>পূর্ণিমা ও সাধভক্ষণ:</strong> ০৯ ডিসেম্বর ২০২৬</li><li><strong>শ্রী মোক্ষদা একাদশী ও গীতা জয়ন্তী:</strong> ২০ ডিসেম্বর ২০২৬ (পারণ: ২১ ডিসে প্রাতঃ ০৬-৪৭ হতে ১০-১৮)</li><li><strong>অমাবস্যা:</strong> ২৩ ডিসেম্বর ২০২৬</li>`;
+      }
+      if (ausList) {
+        ausList.innerHTML = `<li><strong>শুভ বিবাহ লগ্ন:</strong> ০৫, ০৯, ১১, ১২ ডিসেম্বর ২০২৬ ও ২৬, ২৮, ২৯ জানুয়ারি, ১২, ১৬, ২২, ২৪ ফেব্রুয়ারি, ০১ মার্চ ২০২৭</li><li><strong>শ্রী বীরচন্দ্র প্রভুর আবির্ভাব:</strong> ১৩ ডিসেম্বর ২০২৬</li><li><strong>শ্রীশ্রী নিত্যানন্দ জয়ন্তী:</strong> ১৯ ফেব্রুয়ারি ২০২৭</li><li><strong>শ্রীশ্রী গৌরপূর্ণিমা:</strong> ২২ মার্চ ২০২৭</li>`;
+      }
+      if (nextVratBody) {
+        nextVratBody.innerHTML = `<p><strong>আসন্ন প্রধান ব্রত ও পার্বণ:</strong> ২০ ডিসেম্বর ২০২৬ (০৪ পৌষ ১৪৩৩, রবিবার) — <strong>শ্রী মোক্ষদা একাদশী ও ৫১২৮ তম গীতা জয়ন্তী</strong>।</p><p style="margin-top:4px;"><strong>পারণ সময়:</strong> ২১ ডিসেম্বর ২০২৬ প্রাতঃ ০৬-৪৭ হতে ১০-১৮ মধ্যে (স্থানীয়/নির্বাচিত টাইমজোন অনুযায়ী সূর্যোদয় সমন্বয় করে গ্রহণ করুন)।</p>`;
+      }
+    }
+
+    function renderAcharyaAndEclipseLists() {
+      const achBox = document.getElementById('acharya-tithi-box');
+      const eclBox = document.getElementById('eclipse-list-box');
+      if (achBox) {
+        achBox.innerHTML = `<span class="detail-sub-title">🌸 বৈষ্ণব আচার্য ও মহোৎসব তিথি</span>` + acharyaTithiList.map(a => `<div class="detail-sub-box"><strong>${escapeHtml(a.name)}</strong> — <span>${escapeHtml(a.dateInfo)}</span><div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(a.note)}</div></div>`).join('');
+      }
+      if (eclBox) {
+        eclBox.innerHTML = `<span class="detail-sub-title">🌌 গ্রহণ ও সূতক বিধান</span>` + eclipseCatalog.map(e => `<div class="detail-sub-box"><strong>${escapeHtml(e.title)}</strong><div style="margin-top:2px;">${escapeHtml(e.period)}</div><div style="font-size:12px;margin-top:2px;"><strong>সূতক ও পরবর্তী বিধি:</strong> ${escapeHtml(e.sutak)} ${escapeHtml(e.aftermath)}</div></div>`).join('');
+      }
     }
 
     function setCalendarViewMode(mode) {
-      currentCalendarViewMode = mode === 'grid' ? 'grid' : 'list';
+      currentCalendarViewMode = mode === "grid" ? "grid" : "list";
       const listBtn = document.getElementById('view-btn-list');
       const gridBtn = document.getElementById('view-btn-grid');
       const listBox = document.getElementById('bong-list-view-box');
       const gridBox = document.getElementById('bong-grid-view-box');
-      if (listBtn) listBtn.classList.toggle('active', currentCalendarViewMode === 'list');
-      if (gridBtn) gridBtn.classList.toggle('active', currentCalendarViewMode === 'grid');
-      if (listBox) listBox.style.display = currentCalendarViewMode === 'list' ? 'block' : 'none';
-      if (gridBox) gridBox.style.display = currentCalendarViewMode === 'grid' ? 'block' : 'none';
-      renderEngCalendar();
+      if (listBtn) listBtn.classList.toggle('active', currentCalendarViewMode === "list");
+      if (gridBtn) gridBtn.classList.toggle('active', currentCalendarViewMode === "grid");
+      if (listBox) listBox.style.display = currentCalendarViewMode === "list" ? "block" : "none";
+      if (gridBox) gridBox.style.display = currentCalendarViewMode === "grid" ? "block" : "none";
+      renderEngCalendar(document.getElementById('eng-month-select')?.value || "12");
     }
 
     function setCalendarFilter(filterKey, btnEl) {
       currentCalendarFilter = filterKey || "all";
-      document.querySelectorAll('#calendar-filter-row .cal-filter-pill').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#calendar-filter-row .cal-filter-pill').forEach(p => p.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      renderEngCalendar();
+      renderEngCalendar(document.getElementById('eng-month-select')?.value || "12");
+      renderCalendarFilterSummary();
+    }
+
+    function matchesCalendarFilter(dayNum, monthStr, yearNum, festNames, bibahoObj) {
+      const combined = `${festNames} ${bibahoObj ? bibahoObj.summary : ""}`;
+      if (currentCalendarFilter === "all") return true;
+      if (currentCalendarFilter === "special") return Boolean(festNames || bibahoObj);
+      if (currentCalendarFilter === "bibaho") return Boolean(bibahoObj || combined.includes("বিবাহ"));
+      if (currentCalendarFilter === "annaprashan") {
+        const mInfo = bibidhEngData[String(monthStr)] || {};
+        return combined.includes("অন্নপ্রাশন") || combined.includes("সাধভক্ষণ") || String(mInfo.annaprashan || "").includes(toBanglaDigits(String(dayNum).padStart(2, '0')));
+      }
+      return true;
+    }
+
+    function renderCalendarFilterSummary() {
+      const sumEl = document.getElementById('calendar-filter-summary');
+      if (!sumEl) return;
+      const mVal = document.getElementById('eng-month-select')?.value || "12";
+      const list = engFestivalData[mVal] || [];
+      const labels = { all: "সম্পূর্ণ মাস", special: "বিশেষ দিন সমূহ", bibaho: "শুভ বিবাহ ও লগ্ন দিন", annaprashan: "অন্নপ্রাশন ও সাধভক্ষণ" };
+      const matched = list.filter(item => {
+        const iso = `${Number(mVal) >= 10 ? 2026 : 2027}-${String(mVal).padStart(2, '0')}-${String(item.dayNum).padStart(2, '0')}`;
+        return matchesCalendarFilter(item.dayNum, mVal, Number(mVal) >= 10 ? 2026 : 2027, item.name, bibahoScheduleByIso[iso]);
+      });
+      sumEl.innerHTML = `<strong>ফিল্টার (${escapeHtml(labels[currentCalendarFilter] || "সম্পূর্ণ মাস")}):</strong> এই মাসে ${escapeHtml(toBanglaDigits(matched.length))}টি নির্ধারিত পঞ্জিকা ভুক্তি পাওয়া গেছে। কোনো তারিখে ক্লিক করলে বিস্তারিত ও বিবাহ লগ্ন দেখা যাবে।`;
+    }
+
+    function renderEngCalendar(monthStr) {
+      const mNum = parseInt(monthStr, 10) || 12;
+      const yearNum = mNum >= 10 ? 2026 : 2027;
+      const daysInMonth = new Date(yearNum, mNum, 0).getDate();
+      const firstDayWeekday = new Date(yearNum, mNum - 1, 1).getDay();
+      const festList = engFestivalData[String(mNum)] || [];
+      const activeDt = parseIsoDateToLocal(getActiveIsoDate());
+      const isSameMonthAsActive = (activeDt.getFullYear() === yearNum && (activeDt.getMonth() + 1) === mNum);
+      const selectedDayNum = isSameMonthAsActive ? activeDt.getDate() : -1;
+
+      const listBox = document.getElementById('bong-list-view-box');
+      if (listBox) {
+        let rowsHtml = "";
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(yearNum, mNum - 1, d, 12, 0, 0);
+          const iso = formatDateToIso(dt);
+          const bongLabel = getBanglaDateLabel(dt);
+          const varLabel = getBanglaWeekday(dt);
+          const dayFests = festList.filter(f => Number(f.dayNum) === d);
+          const festNames = dayFests.map(f => f.name).join(" • ");
+          const festParans = dayFests.map(f => f.paran).filter(p => p && p !== "-").join(" • ");
+          const bibahoObj = bibahoScheduleByIso[iso] || null;
+
+          if (!matchesCalendarFilter(d, mNum, yearNum, festNames, bibahoObj)) continue;
+
+          const isSelected = (d === selectedDayNum);
+          rowsHtml += `
+            <div class="bong-day-row ${isSelected ? 'is-selected' : ''}" onclick="selectCalendarDay(${yearNum}, ${mNum}, ${d})">
+              <div class="bong-day-left">
+                <div class="bong-day-num">${toBanglaDigits(String(d).padStart(2, '0'))}</div>
+                <div>
+                  <div class="bong-day-title">${escapeHtml(bongLabel)} <span style="font-size:12px;font-weight:600;color:var(--text-muted);">(${escapeHtml(varLabel)})</span></div>
+                  ${festNames ? `<div class="bong-day-fest">🪔 ${escapeHtml(festNames)}</div>` : ""}
+                  ${bibahoObj ? `<div class="bong-day-bibaho">💍 <strong>বিবাহ লগ্ন:</strong> ${escapeHtml(bibahoObj.summary)}</div>` : ""}
+                  ${festParans ? `<div class="bong-day-paran">🍽️ পারণ: ${escapeHtml(festParans)}</div>` : ""}
+                </div>
+              </div>
+              <div class="bong-day-right">${escapeHtml(toBanglaDigits(String(d).padStart(2, '0')))} ${escapeHtml(engMonthsBn[mNum - 1].slice(0, 3))}</div>
+            </div>
+          `;
+        }
+        listBox.innerHTML = rowsHtml || `<div style="padding:14px;text-align:center;color:var(--text-muted);">এই ফিল্টারে নির্বাচিত মাসে কোনো ভুক্তি নেই।</div>`;
+      }
+
+      const gridBox = document.getElementById('calendar-days-box');
+      if (gridBox) {
+        let cellsHtml = "";
+        for (let i = 0; i < firstDayWeekday; i++) {
+          cellsHtml += `<div class="day-cell" style="opacity:0.25;cursor:default;"></div>`;
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(yearNum, mNum - 1, d, 12, 0, 0);
+          const iso = formatDateToIso(dt);
+          const dayFests = festList.filter(f => Number(f.dayNum) === d);
+          const festNames = dayFests.map(f => f.name).join(" • ");
+          const bibahoObj = bibahoScheduleByIso[iso] || null;
+          const isSelected = (d === selectedDayNum);
+          const isEkadashi = festNames.includes("একাদশী");
+          const classes = [
+            "day-cell",
+            isSelected ? "active-day" : "",
+            (festNames || bibahoObj) ? "has-festival" : "",
+            isEkadashi ? "is-ekadashi" : "",
+            bibahoObj ? "is-bibaho-day" : ""
+          ].filter(Boolean).join(" ");
+
+          const shortBong = (banglaDateMap[String(mNum)]?.days?.[d]) || getBanglaDateLabel(dt).split(" ")[0] + " " + (getBanglaDateLabel(dt).split(" ")[1] || "");
+          cellsHtml += `
+            <div class="${classes}" onclick="selectCalendarDay(${yearNum}, ${mNum}, ${d})">
+              <span class="eng-date">${toBanglaDigits(d)}</span>
+              <span class="bangla-date">${escapeHtml(shortBong)}</span>
+              ${bibahoObj ? `<span style="font-size:9px;font-weight:700;">💍 লগ্ন</span>` : (isEkadashi ? `<span style="font-size:9px;font-weight:700;">🪔 একাদশী</span>` : "")}
+            </div>
+          `;
+        }
+        gridBox.innerHTML = cellsHtml;
+      }
+      applyCalendarDisplayPrefs();
+    }
+
+    function highlightActiveDayInCalendar(dayNum) {
+      document.querySelectorAll('#calendar-days-box .day-cell').forEach(cell => {
+        const txt = cell.querySelector('.eng-date')?.innerText || "";
+        cell.classList.toggle('active-day', toAsciiDigits(txt).trim() === String(dayNum));
+      });
+    }
+
+    function selectCalendarDay(yearNum, monthNum, dayNum) {
+      const dt = new Date(yearNum, monthNum - 1, dayNum, 12, 0, 0);
+      setActiveIsoDate(formatDateToIso(dt));
+      renderEngCalendar(String(monthNum));
+      switchTabById('tab-overview');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function changeEngMonth() {
-      const sel = document.getElementById('eng-month-select');
-      const m = parseInt(sel?.value || "12", 10);
-      const yr = (m === 1 || m === 2 || m === 3) ? 2027 : 2026;
-      const maxDay = new Date(yr, m, 0).getDate();
-      const safeDay = Math.min(currentViewedDate.getDate(), maxDay);
-      currentViewedDate = new Date(yr, m - 1, safeDay);
-      renderEngCalendar();
-      renderFestivalTable();
+      const mVal = document.getElementById('eng-month-select')?.value || "12";
+      renderEngCalendar(mVal);
+      renderFestivalTable(mVal);
+      renderCalendarFilterSummary();
     }
 
-    function selectCalendarDay(yr, monthNum, dayNum) {
-      currentViewedDate = new Date(yr, monthNum - 1, dayNum);
-      updateAllViews();
-      renderEngCalendar();
-    }
-
-    function renderEngCalendar() {
-      const sel = document.getElementById('eng-month-select');
-      const monthNum = parseInt(sel?.value || String(currentViewedDate.getMonth() + 1), 10);
-      const yr = (monthNum === 1 || monthNum === 2 || monthNum === 3) ? 2027 : 2026;
-      const daysInMonth = new Date(yr, monthNum, 0).getDate();
-      const firstDayWeekIdx = new Date(yr, monthNum - 1, 1).getDay();
-      const festList = engFestivalData[String(monthNum)] || [];
-      const customStore = getBanglaEntriesStore();
-      const weekdaysBn = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
-
-      const activeIso = getViewedDateKey();
-      const listBox = document.getElementById('bong-list-view-box');
-      const gridBox = document.getElementById('calendar-days-box');
-      const summaryEl = document.getElementById('calendar-filter-summary');
-
-      let matchedCount = 0;
-
-      if (listBox) {
-        let listHtml = "";
-        for (let d = 1; d <= daysInMonth; d++) {
-          const iso = `${yr}-${String(monthNum).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const dObj = new Date(yr, monthNum - 1, d);
-          const wName = weekdaysBn[dObj.getDay()];
-          const bongDay = banglaDateMap[String(monthNum)]?.days?.[d] || `${toBanglaDigits(d)} বঙ্গাব্দ`;
-          const dayFests = festList.filter(f => f.dayNum === d);
-          const custom = customStore[iso];
-          const bibaho = getBibahoEntryForDate(dObj);
-
-          let festText = dayFests.map(f => f.name).join(" • ");
-          if (custom && custom.vrat) festText = custom.vrat;
-          const paranText = dayFests.map(f => f.paran).filter(p => p && p !== "-").join(" • ") || (custom?.paran && custom.paran !== "-" ? custom.paran : "");
-
-          const isSpecial = Boolean(festText || custom);
-          const isBibaho = Boolean(bibaho || (custom && custom.bibahoTime && custom.bibahoTime !== "-") || /বিবাহ|লগ্ন/i.test(festText));
-          const isAnnaprashan = /অন্নপ্রাশন|সাধভক্ষণ/i.test(festText);
-
-          if (currentCalendarFilter === "special" && !isSpecial) continue;
-          if (currentCalendarFilter === "bibaho" && !isBibaho) continue;
-          if (currentCalendarFilter === "annaprashan" && !isAnnaprashan) continue;
-
-          matchedCount++;
-          const isSelected = iso === activeIso;
-          listHtml += `
-            <div class="bong-day-row ${isSelected ? 'is-selected' : ''}" onclick="selectCalendarDay(${yr}, ${monthNum}, ${d})">
-              <div class="bong-day-left">
-                <div class="bong-day-num">${escapeHtml(toBanglaDigits(String(d).padStart(2, '0')))}</div>
-                <div>
-                  <div class="bong-day-title">${escapeHtml(bongDay)} • ${escapeHtml(wName)}</div>
-                  ${festText ? `<div class="bong-day-fest">🪔 ${escapeHtml(festText)}</div>` : ''}
-                  ${bibaho ? `<div class="bong-day-bibaho">💍 ${escapeHtml(bibaho.summary)}</div>` : ''}
-                  ${paranText ? `<div class="bong-day-paran">🍽️ পারণ/সময়: ${escapeHtml(paranText)}</div>` : ''}
-                </div>
-              </div>
-              <div class="bong-day-right">${escapeHtml(toBanglaDigits(`${d}/${monthNum}`))}</div>
-            </div>
-          `;
-        }
-        listBox.innerHTML = listHtml || `<div style="padding:12px;font-size:13px;color:var(--text-muted);">নির্বাচিত ফিল্টারে এই মাসে কোনো দিন পাওয়া যায়নি।</div>`;
-      }
-
-      if (gridBox) {
-        let gridHtml = "";
-        for (let i = 0; i < firstDayWeekIdx; i++) {
-          gridHtml += `<div class="day-cell" style="opacity:0.35;cursor:default;"></div>`;
-        }
-        for (let d = 1; d <= daysInMonth; d++) {
-          const iso = `${yr}-${String(monthNum).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const dObj = new Date(yr, monthNum - 1, d);
-          const bongDay = banglaDateMap[String(monthNum)]?.days?.[d] || `${toBanglaDigits(d)}`;
-          const hasFest = festList.some(f => f.dayNum === d) || Boolean(customStore[iso]);
-          const isEkadashi = festList.some(f => f.dayNum === d && /একাদশী/i.test(f.name));
-          const isBibaho = Boolean(getBibahoEntryForDate(dObj));
-          const isActive = iso === activeIso;
-
-          gridHtml += `
-            <div class="day-cell ${isActive ? 'active-day' : ''} ${hasFest ? 'has-festival' : ''} ${isEkadashi ? 'is-ekadashi' : ''} ${isBibaho ? 'is-bibaho-day' : ''}" onclick="selectCalendarDay(${yr}, ${monthNum}, ${d})">
-              <div class="eng-date">${escapeHtml(toBanglaDigits(d))}</div>
-              <div class="bangla-date">${escapeHtml(bongDay.split(' ')[0] || '')}</div>
-            </div>
-          `;
-        }
-        gridBox.innerHTML = gridHtml;
-      }
-
-      if (summaryEl) {
-        const filterNames = { all: "সম্পূর্ণ মাস", special: "বিশেষ দিন সমূহ", bibaho: "বিবাহ লগ্ন", annaprashan: "অন্নপ্রাশন/সাধভক্ষণ" };
-        summaryEl.innerText = `ফিল্টার: ${filterNames[currentCalendarFilter] || "সম্পূর্ণ মাস"} • প্রদর্শিত দিন: ${toBanglaDigits(matchedCount)} দিন। যেকোনো দিনে ক্লিক করে বিস্তারিত তিথি ও লগ্ন দেখুন।`;
-      }
-    }
-
-    function renderFestivalTable() {
+    function renderFestivalTable(monthStr) {
       const tbody = document.getElementById('festival-table-body');
       if (!tbody) return;
-      const monthSel = document.getElementById('eng-month-select')?.value || "12";
-      const rows = engFestivalData[monthSel] || engFestivalData["12"] || [];
-      tbody.innerHTML = rows.map(r => `
+      const list = engFestivalData[String(monthStr)] || [];
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5">এই মাসের তালিকা প্রস্তুত হচ্ছে</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(item => `
         <tr>
-          <td>${escapeHtml(r.e)}</td>
-          <td>${escapeHtml(r.b)}</td>
-          <td>${escapeHtml(r.bar)}</td>
-          <td style="text-align:left;">${escapeHtml(r.name)}</td>
-          <td>${escapeHtml(r.paran || "-")}</td>
+          <td>${escapeHtml(item.e)}</td>
+          <td>${escapeHtml(item.b)}</td>
+          <td>${escapeHtml(item.bar)}</td>
+          <td style="text-align:left;">${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.paran || "-")}</td>
         </tr>
-      `).join("");
+      `).join('');
+    }
+
+    function addCustomFestivalToMonth() {
+      if (!guardAdminWrite("নতুন ব্রত বা উৎসব যুক্ত করা")) return;
+      const dateInput = document.getElementById('customFestDateInput');
+      const nameInput = document.getElementById('customFestNameInput');
+      const paranInput = document.getElementById('customFestParanInput');
+      const statusEl = document.getElementById('custom-fest-add-status');
+      const iso = dateInput?.value || getActiveIsoDate();
+      const name = (nameInput?.value || '').trim();
+      const paran = (paranInput?.value || '').trim() || "-";
+      if (!name) {
+        if (statusEl) statusEl.innerText = "⚠️ অনুগ্রহ করে ব্রত বা উৎসবের নাম লিখুন।";
+        return;
+      }
+      const dt = parseIsoDateToLocal(iso);
+      const mKey = String(dt.getMonth() + 1);
+      const dNum = dt.getDate();
+      const arr = engFestivalData[mKey] || (engFestivalData[mKey] = []);
+      arr.push({
+        e: formatEngDateBn(dt),
+        b: getBanglaDateLabel(dt),
+        bar: getBanglaWeekday(dt),
+        name,
+        paran,
+        dayNum: dNum
+      });
+      if (nameInput) nameInput.value = "";
+      if (paranInput) paranInput.value = "";
+      renderEngCalendar(mKey);
+      renderFestivalTable(mKey);
+      updateAllTimezonesAndPanjika();
+      persistCompleteOfflineBundle();
+      if (statusEl) statusEl.innerText = `✓ "${name}" (${formatEngDateBn(dt)}) পঞ্জিকায় যুক্ত হয়েছে!`;
+    }
+
+    function exportPanjikaCsvReport() {
+      const mVal = document.getElementById('eng-month-select')?.value || "12";
+      const rows = [["খ্রীষ্টাব্দ", "বঙ্গাব্দ", "বার", "ব্রত ও উৎসব", "পারণের সময়"]];
+      (engFestivalData[String(mVal)] || []).forEach(r => {
+        rows.push([r.e, r.b, r.bar, r.name, r.paran || "-"]);
+      });
+      const csvContent = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vaishnava-panjika-1433-month-${mVal}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function changeBibidhEngMonth() {
+      const mVal = document.getElementById('bibidh-eng-month')?.value || "12";
+      const box = document.getElementById('bibidh-info-box');
+      const d = bibidhEngData[String(mVal)] || bibidhEngData["12"];
+      if (!box) return;
+      box.innerHTML = `
+        <div class="detail-sub-box"><strong>💍 শুভ বিবাহ ও লগ্ন দিনসমূহ:</strong> ${escapeHtml(d.lagn)}</div>
+        <div class="detail-sub-box"><strong>🍚 অন্নপ্রাশন:</strong> ${escapeHtml(d.annaprashan)} • <strong>🤰 সাধভক্ষণ:</strong> ${escapeHtml(d.shadbhokshon)}</div>
+        <div class="detail-sub-box"><strong>🏠 গৃহপ্রবেশ ও গো-হরমক:</strong> গৃহপ্রবেশ: ${escapeHtml(d.grihoprobesh)} • গো-হরমক: ${escapeHtml(d.goharomack)}</div>
+        <div class="detail-sub-box"><strong>🪔 দেব-প্রতিষ্ঠা, পুণ্যাহ ও যজ্ঞ:</strong> দেব-প্রতিষ্ঠা: ${escapeHtml(d.devPratishtha)} • পুণ্যাহ: ${escapeHtml(d.punyaho)} • যজ্ঞ: ${escapeHtml(d.yajna)}</div>
+        <div class="detail-sub-box"><strong>🌕 পূর্ণিমা ও অমাবস্যা:</strong> পূর্ণিমা: ${escapeHtml(d.purnima)} • অমাবস্যা: ${escapeHtml(d.amavasya)}</div>
+      `;
+    }
+
+    const nakshatraOptions = [
+      "অশ্বিনী (গণ: দেবগণ)", "ভরণী (গণ: মনুষ্যগণ)", "কৃত্তিকা (গণ: রাক্ষসগণ)", "রোহিণী (গণ: মনুষ্যগণ)",
+      "মৃগশিরা (গণ: দেবগণ)", "আর্দ্রা (গণ: মনুষ্যগণ)", "পুনর্বসু (গণ: দেবগণ)", "পুষ্যা (গণ: দেবগণ)",
+      "অশ্লেষা (গণ: রাক্ষসগণ)", "মঘা (গণ: রাক্ষসগণ)", "পূর্ব ফাল্গুনী (গণ: মনুষ্যগণ)", "উত্তর ফাল্গুনী (গণ: মনুষ্যগণ)",
+      "হস্তা (গণ: দেবগণ)", "চিত্রা (গণ: রাক্ষসগণ)", "স্বাতী (গণ: দেবগণ)", "বিশাখা (গণ: রাক্ষসগণ)",
+      "অনুরাধা (গণ: দেবগণ)", "জ্যেষ্ঠা (গণ: রাক্ষসগণ)", "মূলা (গণ: রাক্ষসগণ)", "পূর্বাষাঢ়া (গণ: মনুষ্যগণ)",
+      "উত্তরাষাঢ়া (গণ: মনুষ্যগণ)", "শ্রবণা (গণ: দেবগণ)", "ধনিষ্ঠা (গণ: রাক্ষসগণ)", "শতভিষা (গণ: রাক্ষসগণ)",
+      "পূর্ব ভাদ্রপদ (গণ: মনুষ্যগণ)", "উত্তর ভাদ্রপদ (গণ: মনুষ্যগণ)", "রেবতী (গণ: দেবগণ)"
+    ];
+
+    function populateJyotishSelectors() {
+      const rSel = document.getElementById('bibidh-rashi-select');
+      const nSel = document.getElementById('bibidh-nakshatra-select');
+      if (rSel && !rSel.options.length) {
+        Object.keys(rashiDetails).forEach(key => {
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = rashiDetails[key].name;
+          rSel.appendChild(opt);
+        });
+      }
+      if (nSel && !nSel.options.length) {
+        nakshatraOptions.forEach(n => {
+          const opt = document.createElement('option');
+          opt.value = n;
+          opt.textContent = n;
+          nSel.appendChild(opt);
+        });
+      }
+      updateExtendedJyotish();
+    }
+
+    function updateExtendedJyotish() {
+      const rKey = document.getElementById('bibidh-rashi-select')?.value || 'aries';
+      const nakVal = document.getElementById('bibidh-nakshatra-select')?.value || nakshatraOptions[0];
+      const varnaVal = document.getElementById('bibidh-varna-select')?.value || "ব্রাহ্মণ (সত্ত্বগুণ ও জ্ঞান/ধর্মপ্রবণ)";
+      const box = document.getElementById('bibidh-jyotish-detail-box');
+      if (!box) return;
+      const rObj = rashiDetails[rKey] || rashiDetails.aries;
+      box.innerHTML = `
+        <div><strong>নির্বাচিত রাশি:</strong> ${escapeHtml(rObj.name)} (${escapeHtml(rObj.meta)})</div>
+        <div style="margin-top:4px;"><strong>নির্বাচিত নক্ষত্র ও গণ:</strong> ${escapeHtml(nakVal)}</div>
+        <div style="margin-top:4px;"><strong>বর্ণ ও গুণাবলী:</strong> ${escapeHtml(varnaVal)}</div>
+        <div style="margin-top:4px;"><strong>বৈষ্ণবীয় পরামর্শ:</strong> ${escapeHtml(rObj.remedy)}</div>
+      `;
     }
 
     function selectRashi(rashiKey) {
-      const data = rashiDetails[rashiKey] || rashiDetails.aries;
+      const info = rashiDetails[rashiKey] || rashiDetails.aries;
       document.querySelectorAll('#rashiGrid .rashi-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-rashi') === rashiKey);
       });
@@ -4980,248 +5298,193 @@
       const dEl = document.getElementById('rashiDesc');
       const rEl = document.getElementById('rashiRemedy');
       const mEl = document.getElementById('rashiMeta');
-      if (tEl) tEl.innerText = data.name;
-      if (dEl) dEl.innerText = data.desc;
-      if (rEl) rEl.innerText = data.remedy;
-      if (mEl) mEl.innerText = data.meta;
+      if (tEl) tEl.innerText = info.name;
+      if (dEl) dEl.innerText = info.desc;
+      if (rEl) rEl.innerText = info.remedy;
+      if (mEl) mEl.innerText = info.meta;
     }
 
-    function populateExtendedJyotishSelectors() {
-      const rSel = document.getElementById('bibidh-rashi-select');
-      const nSel = document.getElementById('bibidh-nakshatra-select');
-      if (rSel && !rSel.options.length) {
-        const rashis = ["মেষ", "বৃষ", "মিথুন", "কর্কট", "সিংহ", "কন্যা", "তুলা", "বৃশ্চিক", "ধনু", "মকর", "কুম্ভ", "মীন"];
-        rSel.innerHTML = rashis.map(r => `<option value="${r}">${r} রাশি</option>`).join("");
-      }
-      if (nSel && !nSel.options.length) {
-        const nakshatras = ["অশ্বিনী", "ভরণী", "কৃত্তিকা", "রোহিণী", "মৃগশিরা", "আর্দ্রা", "পুনর্বসু", "পুষ্যা", "অশ্লেষা", "মঘা", "পূর্ব ফাল্গুনী", "উত্তর ফাল্গুনী", "হস্ত", "চিত্রা", "স্বাতী", "বিশাখা", "অনুরাধা", "জ্যেষ্ঠা", "মূলা", "পূর্বাষাঢ়া", "উত্তরাষাঢ়া", "শ্রবণা", "ধনিষ্ঠা", "শতভিষা", "পূর্ব ভাদ্রপদ", "উত্তর ভাদ্রপদ", "রেবতী"];
-        nSel.innerHTML = nakshatras.map(n => `<option value="${n}" ${n === "ধনিষ্ঠা" ? "selected" : ""}>${n} নক্ষত্র</option>`).join("");
-      }
-      updateExtendedJyotish();
+    function getJapaBeads() {
+      try { return Math.max(0, parseInt(localStorage.getItem(JAPA_STORAGE_KEY) || '0', 10) || 0); } catch (e) { return 0; }
+    }
+    function renderJapaCounter() {
+      const beads = getJapaBeads();
+      const malas = Math.floor(beads / 108);
+      const remBeads = beads % 108;
+      const bEl = document.getElementById('japa-bead-count');
+      const mEl = document.getElementById('japa-mala-count');
+      if (bEl) bEl.innerText = toBanglaDigits(remBeads);
+      if (mEl) mEl.innerText = toBanglaDigits(malas);
+    }
+    function incrementJapaBead() {
+      const next = getJapaBeads() + 1;
+      try { localStorage.setItem(JAPA_STORAGE_KEY, String(next)); } catch (e) {}
+      renderJapaCounter();
+      persistCompleteOfflineBundle();
+    }
+    function resetJapaCounter() {
+      try { localStorage.setItem(JAPA_STORAGE_KEY, '0'); } catch (e) {}
+      renderJapaCounter();
+      persistCompleteOfflineBundle();
     }
 
-    function updateExtendedJyotish() {
-      const rVal = document.getElementById('bibidh-rashi-select')?.value || "মেষ";
-      const nVal = document.getElementById('bibidh-nakshatra-select')?.value || "ধনিষ্ঠা";
-      const vVal = document.getElementById('bibidh-varna-select')?.value || "ব্রাহ্মণ";
-      const box = document.getElementById('bibidh-jyotish-detail-box');
-      if (!box) return;
-      box.innerHTML = `
-        <strong>নির্বাচিত রাশি:</strong> ${escapeHtml(rVal)} রাশি • <strong>নক্ষত্র:</strong> ${escapeHtml(nVal)} নক্ষত্র • <strong>বর্ণ:</strong> ${escapeHtml(vVal)}<br>
-        <strong>বৈষ্ণব সিদ্ধান্ত পরামর্শ:</strong> জন্মরাশি ও নক্ষত্রের শুভাশুভ সমন্বয়ে হরিনাম জপ, তুলসী সেবা, সৎসঙ্গ ও শাস্ত্রবিহিত নিত্যকর্ম পালনে চিত্ত শুদ্ধ ও শান্ত থাকে।
-      `;
-    }
-
-    function changeBibidhEngMonth() {
-      const sel = document.getElementById('bibidh-eng-month');
-      const m = sel?.value || "12";
-      const d = bibidhEngData[m] || bibidhEngData["12"];
-      const box = document.getElementById('bibidh-info-box');
-      if (!box) return;
-      box.innerHTML = `
-        <div><strong>💍 বিবাহ লগ্ন:</strong> ${escapeHtml(d.lagn)}</div>
-        <div><strong>🍚 অন্নপ্রাশন:</strong> ${escapeHtml(d.annaprashan)}</div>
-        <div><strong>🤰 সাধভক্ষণ:</strong> ${escapeHtml(d.shadbhokshon)}</div>
-        <div><strong>🐄 গো-হরমক / গৃহপ্রবেশ:</strong> ${escapeHtml(d.goharomack)} • গৃহপ্রবেশ: ${escapeHtml(d.grihoprobesh)}</div>
-        <div><strong>🛕 দেবপ্রতিষ্ঠা / পুণ্যাহ / যজ্ঞ:</strong> ${escapeHtml(d.devPratishtha)} • পুণ্যাহ: ${escapeHtml(d.punyaho)} • যজ্ঞ: ${escapeHtml(d.yajna)}</div>
-        <div><strong>🌑 অমাবস্যা ও 🌕 পূর্ণিমা:</strong> অমাবস্যা: ${escapeHtml(d.amavasya)} • পূর্ণিমা: ${escapeHtml(d.purnima)}</div>
-      `;
-    }
-
-    function renderAcharyaAndEclipseInfo() {
-      const aBox = document.getElementById('acharya-tithi-box');
-      if (aBox) {
-        aBox.innerHTML = `<strong>🌸 প্রধান বৈষ্ণব আচার্য তিথি:</strong><ul class="bullet-list" style="margin-top:6px;">` +
-          acharyaTithiList.map(a => `<li><strong>${escapeHtml(a.name)}</strong> (${escapeHtml(a.dateInfo)}): ${escapeHtml(a.note)}</li>`).join("") +
-          `</ul>`;
-      }
-      const eBox = document.getElementById('eclipse-list-box');
-      if (eBox) {
-        eBox.innerHTML = `<strong>🌌 গ্রহণ ও সূতক বিধান:</strong><ul class="bullet-list" style="margin-top:6px;">` +
-          eclipseCatalog.map(e => `<li><strong>${escapeHtml(e.title)}:</strong> ${escapeHtml(e.period)} সূতক—${escapeHtml(e.sutak)}</li>`).join("") +
-          `</ul>`;
-      }
-    }
-
-    function renderLivePanjikaDashboard(isoDateStr) {
-      const grid = document.getElementById('vpCardsGrid');
-      const st = document.getElementById('vpSyncStatus');
-      if (!grid) return;
-      const dObj = currentViewedDate;
-      const eff = getEffectiveEntryForDate(dObj);
-      const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
-      const sun = computeSunTimesForDateAndTz(dObj, tz);
-      const method = document.getElementById('calc-method')?.value || 'বৈষ্ণব সিদ্ধান্ত';
-
-      if (st) {
-        st.innerText = `তারিখ: ${toBanglaDigits(isoDateStr)} • টাইমজোন: ${tz} • পদ্ধতি: ${method}`;
-      }
-
-      grid.innerHTML = `
-        <div style="background:#fff;border:1px solid #ead7c3;border-radius:12px;padding:12px;">
-          <div style="font-weight:700;color:#9e1b32;margin-bottom:4px;">🌙 তিথি ও নক্ষত্র</div>
-          <div style="font-size:13px;line-height:1.55;">${escapeHtml(eff.tithiText)}<br><small>${escapeHtml(eff.nakshatraText)}</small></div>
-        </div>
-        <div style="background:#fff;border:1px solid #ead7c3;border-radius:12px;padding:12px;">
-          <div style="font-weight:700;color:#9e1b32;margin-bottom:4px;">🪔 ব্রত, পারণ ও বিবাহ</div>
-          <div style="font-size:13px;line-height:1.55;"><strong>ব্রত:</strong> ${escapeHtml(eff.vratText)}<br><strong>পারণ:</strong> ${escapeHtml(eff.paranText)}<br><strong>বিবাহ:</strong> ${escapeHtml(eff.bibahoText)}</div>
-        </div>
-        <div style="background:#fff;border:1px solid #ead7c3;border-radius:12px;padding:12px;">
-          <div style="font-weight:700;color:#9e1b32;margin-bottom:4px;">🌅 সূর্যোদয় ও সূর্যাস্ত</div>
-          <div style="font-size:13px;line-height:1.55;">সূর্যোদয়: <strong>${escapeHtml(sun.sunrise)}</strong><br>সূর্যাস্ত: <strong>${escapeHtml(sun.sunset)}</strong><br><small>স্থান: ${escapeHtml(HERO_SUN_BY_TZ[tz]?.shortLoc || tz)}</small></div>
-        </div>
-        <div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:12px;padding:12px;">
-          <div style="font-weight:700;color:#7f1d1d;margin-bottom:4px;">🕉️ আজকের বৈষ্ণবীয় বার্তা</div>
-          <div style="font-size:13px;line-height:1.55;">${escapeHtml(eff.baniText)}</div>
-        </div>
-      `;
-    }
-
-    function renderDigitalSuite(isoDateStr) {
-      const eff = getEffectiveEntryForDate(currentViewedDate);
-      const todaySum = document.getElementById('v-today-summary');
-      if (todaySum) {
-        todaySum.innerHTML = `<p><strong>তারিখ:</strong> ${escapeHtml(toBanglaDigits(isoDateStr))}</p><p><strong>ব্রত/তিথি:</strong> ${escapeHtml(eff.vratText)}</p><p><strong>বিবাহ:</strong> ${escapeHtml(eff.bibahoText)}</p>`;
-      }
-      const upList = document.getElementById('v-upcoming-tithis');
-      if (upList) {
-        upList.innerHTML = `
-          <li>০৪ ডিসেম্বর ২০২৬: শ্রী উৎপন্না একাদশী (পারণ: ০৮/১২ হতে ১০/১৬)</li>
-          <li>০৯ ডিসেম্বর ২০২৬: পূর্ণিমা ও সাধভক্ষণ</li>
-          <li>২০ ডিসেম্বর ২০২৬: শ্রী মোক্ষদা একাদশী ও গীতা জয়ন্তী (পারণ: ২১ ডিসে প্রাতঃ ০৬-৪৭ হতে ১০-১৮)</li>
-          <li>২৩ ডিসেম্বর ২০২৬: অমাবস্যা</li>
-        `;
-      }
-      const ausList = document.getElementById('v-auspicious-list');
-      if (ausList) {
-        ausList.innerHTML = `
-          <li>০৫, ০৯, ১১ ও ১২ ডিসেম্বর ২০২৬: শুভ বিবাহ লগ্ন</li>
-          <li>১৩ ডিসেম্বর ২০২৬: শ্রী বীরচন্দ্র প্রভুর আবির্ভাব তিথি</li>
-          <li>২৬, ২৮ ও ২৯ জানুয়ারি ২০২৭: সুতিহিবৃকযোগে বিবাহ</li>
-        `;
-      }
-      const nextVratBody = document.getElementById('v-next-vrat-detail-body');
-      if (nextVratBody) {
-        nextVratBody.innerHTML = `<p><strong>শ্রী মোক্ষদা একাদশী ও গীতা জয়ন্তী:</strong> ২০ ডিসেম্বর ২০২৬ (০৪ পৌষ ১৪৩৩) • <strong>পারণ সময়:</strong> ২১ ডিসেম্বর ২০২৬ প্রাতঃ ০৬-৪৭ হতে ১০-১৮ মধ্যে।</p>`;
-      }
-    }
-
-    function updateLiveClockDisplay() {
-      const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
-      const now = new Date();
-      let timeStr = "";
+    let chirkutNotes = [];
+    function loadChirkut() {
       try {
-        timeStr = new Intl.DateTimeFormat('bn-BD', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
-      } catch (e) {
-        timeStr = now.toLocaleTimeString();
+        const raw = localStorage.getItem('panjika_chirkut_notes');
+        chirkutNotes = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(chirkutNotes)) chirkutNotes = [];
+      } catch (e) { chirkutNotes = []; }
+      renderChirkut();
+    }
+    function renderChirkut() {
+      const countEl = document.getElementById('chirkutCount');
+      const listEl = document.getElementById('chirkutList');
+      if (countEl) countEl.innerText = toBanglaDigits(chirkutNotes.length);
+      if (!listEl) return;
+      if (!chirkutNotes.length) {
+        listEl.innerHTML = `<p style="font-size: 0.88rem; color: var(--text-muted);">কোনো চিরকুট সংরক্ষিত নেই। ব্রত, পারণ বা সেবার নোট যুক্ত করতে "+" বোতামে চাপ দিন।</p>`;
+        return;
       }
-      const heroClock = document.getElementById('hero-live-clock');
-      if (heroClock) heroClock.innerText = `🕒 স্থানীয় সময় (${tz}): ${timeStr}`;
-      const pjClock = document.getElementById('pj-live-clock');
-      if (pjClock) pjClock.innerText = `🕒 ${timeStr}`;
-
-      const realToday = getRealCurrentDateInTimezone(tz);
-      const realKey = formatIsoDateKey(realToday);
-      if (realKey !== lastKnownRealDateKey) {
-        lastKnownRealDateKey = realKey;
-        currentViewedDate = realToday;
-        updateTodayResetButtonLabel();
-        updateAllViews();
-      }
+      listEl.innerHTML = chirkutNotes.map((note, idx) => `
+        <div class="chirkut-item">
+          <div>
+            <div style="font-size:0.92rem;">${escapeHtml(note.text)}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(note.time || '')}</div>
+          </div>
+          <button type="button" class="chip-btn chip-del" onclick="deleteChirkut(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+    function openChirkutModal() {
+      const m = document.getElementById('chirkutModal');
+      if (m) m.classList.add('open');
+      setTimeout(() => document.getElementById('chirkutInput')?.focus(), 50);
+    }
+    function closeChirkutModal() {
+      const m = document.getElementById('chirkutModal');
+      if (m) m.classList.remove('open');
+    }
+    function handleChirkutBackdrop(e) {
+      if (e.target && e.target.id === 'chirkutModal') closeChirkutModal();
+    }
+    function saveChirkut() {
+      const ta = document.getElementById('chirkutInput');
+      const txt = (ta?.value || '').trim();
+      if (!txt) { alert("অনুগ্রহ করে চিরকুটের লেখা লিখুন।"); return; }
+      chirkutNotes.unshift({ text: txt, time: new Date().toLocaleString('bn-BD') });
+      try { localStorage.setItem('panjika_chirkut_notes', JSON.stringify(chirkutNotes)); } catch (e) {}
+      if (ta) ta.value = '';
+      closeChirkutModal();
+      renderChirkut();
+      persistCompleteOfflineBundle();
+    }
+    function deleteChirkut(idx) {
+      chirkutNotes.splice(idx, 1);
+      try { localStorage.setItem('panjika_chirkut_notes', JSON.stringify(chirkutNotes)); } catch (e) {}
+      renderChirkut();
+      persistCompleteOfflineBundle();
+    }
+    function clearAllChirkut() {
+      if (!guardAdminWrite("সব চিরকুট মোছা")) return;
+      chirkutNotes = [];
+      try { localStorage.setItem('panjika_chirkut_notes', '[]'); } catch (e) {}
+      renderChirkut();
+      persistCompleteOfflineBundle();
     }
 
-    function updateNetworkStatusBanner() {
-      const bar = document.getElementById('offline-status-bar');
-      const netPill = document.getElementById('v-net-status');
-      const online = navigator.onLine;
-      if (bar) bar.classList.toggle('is-offline', !online);
-      if (netPill) netPill.textContent = online ? "🌐 অনলাইন ও অফলাইন সিঙ্ক সক্রিয়" : "📴 অফলাইন মোড (লোকাল/IDB সক্রিয়)";
+    function getPersonalReminders() {
+      try {
+        const raw = localStorage.getItem(REMINDER_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
     }
-
-    async function triggerGlobalAutoSync(manualClick = false) {
-      updateNetworkStatusBanner();
-      ensureOfflineCatalogStored();
-      await tryFetchExternalPanjikaData();
-      if (navigator.onLine) {
-        await pullSettingsFromGoogleAppsScript();
-        await pushSettingsToGoogleAppsScript();
+    function renderPersonalReminders() {
+      const list = getPersonalReminders();
+      const cntEl = document.getElementById('reminder-list-count');
+      const box = document.getElementById('personal-reminder-list-box');
+      if (cntEl) cntEl.innerText = toBanglaDigits(list.length);
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);margin-top:6px;">কোনো ব্যক্তিগত রিমাইন্ডার নেই।</div>`;
+        return;
       }
-      const nowLabel = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const syncPill = document.getElementById('v-sync-time');
-      if (syncPill) syncPill.textContent = `সর্বশেষ সিঙ্ক: ${nowLabel}`;
-      const pjSync = document.getElementById('pj-sync-status');
-      if (pjSync) pjSync.innerText = `সিঙ্ক সম্পন্ন (${nowLabel}) • অফলাইন সুরক্ষিত`;
-      const extSync = document.getElementById('external-sync-status');
-      if (extSync) extSync.innerHTML = `<strong>সিঙ্ক স্ট্যাটাস:</strong> সর্বশেষ সিঙ্ক ${escapeHtml(nowLabel)} • ১৪৩৩ বঙ্গাব্দ`;
-      saveRecordToIDB('user_full_bundle', buildCloudSettingsBundle());
-      updateAllViews();
-      if (manualClick) {
-        alert("✓ পঞ্জিকা ও সেটিংস সিঙ্ক সম্পন্ন হয়েছে।");
-      }
+      box.innerHTML = list.map((r, i) => `
+        <div class="chirkut-item">
+          <div><strong>${escapeHtml(r.title)}</strong> <span style="font-size:11px;color:var(--text-muted);">(${escapeHtml(r.date || getActiveIsoDate())})</span></div>
+          <button type="button" class="chip-btn chip-del" onclick="deletePersonalReminder(${i})">✕</button>
+        </div>
+      `).join('');
     }
-
-    function configureAutoSyncTimer() {
-      if (autoSyncIntervalHandle) clearInterval(autoSyncIntervalHandle);
-      const ms = parseInt(document.getElementById('auto-sync-interval')?.value || "900000", 10) || 900000;
-      autoSyncIntervalHandle = setInterval(() => {
-        triggerGlobalAutoSync(false);
-      }, ms);
+    function addPersonalReminder() {
+      const title = prompt("রিমাইন্ডারের বিষয় লিখুন (যেমন: শ্রী মোক্ষদা একাদশী ব্রত / পারণ):");
+      if (!title || !title.trim()) return;
+      const list = getPersonalReminders();
+      list.unshift({ title: title.trim(), date: getActiveIsoDate() });
+      try { localStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      renderPersonalReminders();
+      persistCompleteOfflineBundle();
+    }
+    function deletePersonalReminder(idx) {
+      const list = getPersonalReminders();
+      list.splice(idx, 1);
+      try { localStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      renderPersonalReminders();
+      persistCompleteOfflineBundle();
     }
 
     function switchTab(tabId, btnEl) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      const pane = document.getElementById(tabId);
-      if (pane) pane.classList.add('active');
-      document.querySelectorAll('.bottom-nav .nav-item').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(n => {
+        n.classList.toggle('active', n.getAttribute('data-tab') === tabId);
       });
-      if (tabId === 'tab-panjika') {
-        renderEngCalendar();
-        renderFestivalTable();
-      } else if (tabId === 'tab-bibidho') {
-        changeBibidhEngMonth();
-        populateExtendedJyotishSelectors();
-        renderAcharyaAndEclipseInfo();
-      }
     }
 
     function switchTabById(tabId) {
       const btn = document.querySelector(`.bottom-nav .nav-item[data-tab="${tabId}"]`);
-      switchTab(tabId, btn);
+      switchTab(tabId, btn || null);
+    }
+
+    function toggleDarkMode() {
+      const next = !document.body.classList.contains('dark-theme');
+      document.body.classList.toggle('dark-theme', next);
+      try { localStorage.setItem('panjikaDarkTheme', next ? '1' : '0'); } catch (e) {}
+      persistCompleteOfflineBundle();
+    }
+
+    function toggleTamsikMode() {
+      if (!guardAdminWrite("তামসিক মোড পরিবর্তন")) {
+        const el = document.getElementById('tamsik-toggle');
+        if (el) el.checked = document.body.classList.contains('tamsik-mode');
+        return;
+      }
+      const checked = !!document.getElementById('tamsik-toggle')?.checked;
+      document.body.classList.toggle('tamsik-mode', checked);
+      persistCompleteOfflineBundle();
     }
 
     function setLanguage(lang) {
       ['bn', 'en', 'hi'].forEach(l => {
-        const b = document.getElementById(`btn-${l}`);
-        if (b) b.classList.toggle('active', l === lang);
+        document.getElementById(`btn-${l}`)?.classList.toggle('active', l === lang);
       });
       const titleEl = document.getElementById('app-title');
       const subEl = document.getElementById('app-subtitle');
       if (lang === 'en') {
-        if (titleEl) titleEl.innerText = "Pure Vaishnava Panjika & Daily Rashifal";
-        if (subEl) subEl.innerText = "Gaudiya / Vraja / Drik Siddhanta • 1433 Bangabda • Multi-Timezone & Offline Sync";
+        if (titleEl) titleEl.innerText = "Pure Vaishnava Panjika & Daily Horoscope";
+        if (subEl) subEl.innerText = "Gaudiya / Vraja / Drik Siddhanta • 1433 Bangabda • International Time & Offline Sync";
       } else if (lang === 'hi') {
         if (titleEl) titleEl.innerText = "विशुद्ध वैष्णव पंचांग एवं दैनिक राशिफल";
-        if (subEl) subEl.innerText = "गौड़ीय / ब्रज / दृक सिद्धांत • 1433 बंगাব্দ • अंतरराष्ट्रीय समय व ऑफ़लाइन सिंक";
+        if (subEl) subEl.innerText = "गौड़ीय / ब्रज / दृक सिद्धांत • १४३३ बंगला संवत • अंतरराष्ट्रीय समय एवं ऑफलाइन सिंक";
       } else {
         if (titleEl) titleEl.innerText = "বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা ও দৈনিক রাশিফল";
         if (subEl) subEl.innerText = "গৌড়ীয় / ব্রজ / দৃক সিদ্ধান্ত • ১৪৩৩ বঙ্গাব্দ • আন্তর্জাতিক স্থানীয় সময় ও অফলাইন সিঙ্ক";
       }
     }
 
-    function toggleDarkMode() {
-      const isDark = document.body.classList.toggle('dark-theme');
-      try { localStorage.setItem('panjikaDarkTheme', isDark ? '1' : '0'); } catch (e) {}
-    }
-
-    function toggleTamsikMode() {
-      if (!guardAdminWrite("তামসিক থিম পরিবর্তন")) return;
-      const checked = !!document.getElementById('tamsik-toggle')?.checked;
-      document.body.classList.toggle('tamsik-mode', checked);
-    }
-
     function applyCalendarDisplayPrefs() {
-      if (!guardAdminWrite("তারিখ আকার ও রঙ পরিবর্তন")) return;
       const sz = document.getElementById('date-size-select')?.value || 'normal';
       const col = document.getElementById('date-color-select')?.value || '#d92b3a';
       document.body.classList.toggle('large-date-mode', sz === 'large');
@@ -5230,283 +5493,239 @@
     }
 
     function updateCalculation() {
-      if (!guardAdminWrite("গণনা পদ্ধতি পরিবর্তন")) return;
-      updateHeroAndDayDetail();
+      updateAllTimezonesAndPanjika();
+      persistCompleteOfflineBundle();
     }
 
     function toggleVratReminder() {
-      if (!guardAdminWrite("ব্রত রিমাইন্ডার টগল")) return;
-      const on = !!document.getElementById('vrat-reminder-toggle')?.checked;
-      const txt = document.getElementById('reminder-status-text');
-      if (txt) txt.innerText = on ? "রিমাইন্ডার সক্রিয়" : "রিমাইন্ডার বন্ধ আছে";
+      const enabled = !!document.getElementById('vrat-reminder-toggle')?.checked;
+      const st = document.getElementById('reminder-status-text');
+      if (st) st.innerText = enabled ? "রিমাইন্ডার সক্রিয়" : "রিমাইন্ডার নিষ্ক্রিয়";
+      persistCompleteOfflineBundle();
     }
 
     function testVratReminder() {
-      const eff = getEffectiveEntryForDate(currentViewedDate);
-      alert(`🔔 বৈষ্ণবীয় পঞ্জিকা রিমাইন্ডার (${toBanglaDigits(eff.iso)}):\n${eff.vratText}\nপারণ: ${eff.paranText}`);
-    }
-
-    function incrementJapaBead() {
-      let count = 0;
-      try { count = parseInt(localStorage.getItem(JAPA_STORAGE_KEY) || '0', 10) || 0; } catch (e) {}
-      count += 1;
-      try { localStorage.setItem(JAPA_STORAGE_KEY, String(count)); } catch (e) {}
-      renderJapaCounter();
-    }
-
-    function resetJapaCounter() {
-      if (!confirm("জপ কাউন্টার শূন্য থেকে শুরু করতে চান?")) return;
-      try { localStorage.setItem(JAPA_STORAGE_KEY, '0'); } catch (e) {}
-      renderJapaCounter();
-    }
-
-    function renderJapaCounter() {
-      let total = 0;
-      try { total = parseInt(localStorage.getItem(JAPA_STORAGE_KEY) || '0', 10) || 0; } catch (e) {}
-      const malas = Math.floor(total / 108);
-      const beadsInCurrentMala = total % 108;
-      const beadEl = document.getElementById('japa-bead-count');
-      const malaEl = document.getElementById('japa-mala-count');
-      if (beadEl) beadEl.innerText = toBanglaDigits(beadsInCurrentMala);
-      if (malaEl) malaEl.innerText = toBanglaDigits(malas);
-    }
-
-    function openChirkutModal() {
-      const m = document.getElementById('chirkutModal');
-      if (m) m.classList.add('open');
-      setTimeout(() => document.getElementById('chirkutInput')?.focus(), 50);
-    }
-
-    function closeChirkutModal() {
-      const m = document.getElementById('chirkutModal');
-      if (m) m.classList.remove('open');
-      const inp = document.getElementById('chirkutInput');
-      if (inp) inp.value = "";
-    }
-
-    function handleChirkutBackdrop(ev) {
-      if (ev.target && ev.target.id === 'chirkutModal') closeChirkutModal();
-    }
-
-    function saveChirkut() {
-      const inp = document.getElementById('chirkutInput');
-      const text = inp ? inp.value.trim() : "";
-      if (!text) return;
-      chirkutNotes.unshift({ id: Date.now(), text, date: getViewedDateKey() });
-      try { localStorage.setItem('panjika_chirkut_notes', JSON.stringify(chirkutNotes)); } catch (e) {}
-      closeChirkutModal();
-      renderChirkut();
-    }
-
-    function deleteChirkut(id) {
-      chirkutNotes = chirkutNotes.filter(n => n.id !== id);
-      try { localStorage.setItem('panjika_chirkut_notes', JSON.stringify(chirkutNotes)); } catch (e) {}
-      renderChirkut();
-    }
-
-    function clearAllChirkut() {
-      if (!guardAdminWrite("সব চিরকুট মুছে ফেলা")) return;
-      if (!confirm("সব চিরকুট মুছে ফেলতে চান?")) return;
-      chirkutNotes = [];
-      try { localStorage.setItem('panjika_chirkut_notes', '[]'); } catch (e) {}
-      renderChirkut();
-    }
-
-    function renderChirkut() {
-      const countEl = document.getElementById('chirkutCount');
-      const listEl = document.getElementById('chirkutList');
-      if (countEl) countEl.innerText = String(chirkutNotes.length);
-      if (!listEl) return;
-      if (!chirkutNotes.length) {
-        listEl.innerHTML = `<p style="font-size: 0.88rem; color: var(--text-muted);">কোনো চিরকুট সংরক্ষিত নেই। ব্রত, পারণ বা সেবার নোট যুক্ত করতে "+" বোতামে চাপ দিন।</p>`;
-        return;
-      }
-      listEl.innerHTML = chirkutNotes.map(n => `
-        <div class="chirkut-item">
-          <div>
-            <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(toBanglaDigits(n.date || ""))}</div>
-            <div style="font-size:13px;">${escapeHtml(n.text)}</div>
-          </div>
-          <button type="button" class="chip-btn chip-del" onclick="deleteChirkut(${n.id})">✕</button>
-        </div>
-      `).join("");
-    }
-
-    function getPersonalReminders() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(REMINDER_STORAGE_KEY) || '[]');
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function addPersonalReminder() {
-      const note = prompt("রিমাইন্ডারের বিষয় লিখুন (যেমন: একাদশী পারণ বা বিবাহ লগ্ন):");
-      if (!note || !note.trim()) return;
-      const list = getPersonalReminders();
-      list.unshift({ id: Date.now(), text: note.trim(), date: getViewedDateKey() });
-      try { localStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
-      renderPersonalReminders();
-    }
-
-    function deletePersonalReminder(id) {
-      const list = getPersonalReminders().filter(r => r.id !== id);
-      try { localStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
-      renderPersonalReminders();
-    }
-
-    function renderPersonalReminders() {
-      const list = getPersonalReminders();
-      const cntEl = document.getElementById('reminder-list-count');
-      const boxEl = document.getElementById('personal-reminder-list-box');
-      if (cntEl) cntEl.innerText = toBanglaDigits(list.length);
-      if (!boxEl) return;
-      if (!list.length) {
-        boxEl.innerHTML = `<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">কোনো রিমাইন্ডার সেট করা নেই।</div>`;
-        return;
-      }
-      boxEl.innerHTML = list.map(r => `
-        <div class="chirkut-item" style="margin-top:6px;">
-          <div style="font-size:12.5px;">🔔 <strong>${escapeHtml(toBanglaDigits(r.date))}:</strong> ${escapeHtml(r.text)}</div>
-          <button type="button" class="chip-btn chip-del" onclick="deletePersonalReminder(${r.id})">মুছুন</button>
-        </div>
-      `).join("");
-    }
-
-    function searchPanjika() {
-      const q = (document.getElementById('search-input')?.value || "").trim().toLowerCase();
-      const box = document.getElementById('search-results-box');
-      if (!box) return;
-      if (!q) { box.innerHTML = ""; return; }
-      const matches = [];
-      Object.entries(engFestivalData).forEach(([m, arr]) => {
-        arr.forEach(item => {
-          if (`${item.e} ${item.b} ${item.name} ${item.paran}`.toLowerCase().includes(q)) {
-            matches.push({ title: `${item.e} (${item.b})`, sub: item.name, month: m, day: item.dayNum });
-          }
-        });
-      });
-      if (!matches.length) {
-        box.innerHTML = `<div class="search-result-item" style="font-size:12.5px;">"${escapeHtml(q)}" সম্পর্কিত কোনো ফলাফল পাওয়া যায়নি।</div>`;
-        return;
-      }
-      box.innerHTML = matches.slice(0, 6).map(hit => {
-        const yr = (parseInt(hit.month, 10) <= 3) ? 2027 : 2026;
-        return `<div class="search-result-item" onclick="selectCalendarDay(${yr}, ${hit.month}, ${hit.day || 1})">
-          <strong>🪔 ${escapeHtml(hit.title)}</strong><div style="font-size:12px;">${escapeHtml(hit.sub)}</div>
-        </div>`;
-      }).join("");
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
+      const info = getTithiInfoForDate(dt);
+      alert(`🔔 পঞ্জিকা রিমাইন্ডার (${formatEngDateBn(dt)}):\n${info.vratSummary}\nপারণ: ${info.paranSummary}`);
     }
 
     function openTodayCompletePanjika() {
       const modal = document.getElementById('today-complete-modal');
       const body = document.getElementById('today-complete-modal-body');
       if (!modal || !body) return;
-      const eff = getEffectiveEntryForDate(currentViewedDate);
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
       const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
-      const sun = computeSunTimesForDateAndTz(currentViewedDate, tz);
+      const meta = timezoneMeta[tz] || timezoneMeta['Asia/Dhaka'];
+      const info = getTithiInfoForDate(dt);
+      const weatherTxt = document.getElementById('weather-daily-summary-text')?.innerText || "আবহাওয়া তথ্য সক্রিয়";
+
       body.innerHTML = `
         <div class="summary-highlight-box">
-          <div class="summary-row"><strong>📅 তারিখ:</strong> ${escapeHtml(toBanglaDigits(eff.iso))} • <strong>টাইমজোন:</strong> ${escapeHtml(tz)}</div>
-          <div class="summary-row"><strong>🌅 সূর্যোদয় ও সূর্যাস্ত:</strong> ${escapeHtml(sun.sunrise)} — ${escapeHtml(sun.sunset)}</div>
-          <div class="summary-row"><strong>🪔 ব্রত/উৎসব:</strong> ${escapeHtml(eff.vratText)}</div>
-          <div class="summary-row"><strong>🌙 তিথি:</strong> ${escapeHtml(eff.tithiText)}</div>
-          <div class="summary-row"><strong>⭐ নক্ষত্র:</strong> ${escapeHtml(eff.nakshatraText)}</div>
-          <div class="summary-row"><strong>💍 বিবাহ লগ্ন:</strong> ${escapeHtml(eff.bibahoText)}</div>
-          <div class="summary-row"><strong>🍽️ পারণ:</strong> ${escapeHtml(eff.paranText)}</div>
-          <div class="summary-row"><strong>🕉️ বৈষ্ণবীয় বার্তা:</strong> ${escapeHtml(eff.baniText)}</div>
+          <div class="summary-row"><strong>তারিখ:</strong> ${escapeHtml(formatEngDateBn(dt))} (${escapeHtml(getBanglaWeekday(dt))}) • ${escapeHtml(getBanglaDateLabel(dt))}</div>
+          <div class="summary-row"><strong>টাইমজোন ও সূর্য সময়:</strong> ${escapeHtml(meta.label)} • সূর্যোদয়: ${escapeHtml(addMinutesToBnTime(meta.sunrise, meta.sunOffsetMin))} • সূর্যাস্ত: ${escapeHtml(addMinutesToBnTime(meta.sunset, meta.sunOffsetMin))}</div>
+          <div class="summary-row"><strong>তিথি ও নক্ষত্র:</strong> ${escapeHtml(info.tithiName)} • ${escapeHtml(info.nakshatraName)}</div>
+          <div class="summary-row"><strong>ব্রত ও উৎসব:</strong> ${escapeHtml(info.vratSummary)}</div>
+          <div class="summary-row"><strong>পারণ:</strong> ${escapeHtml(info.paranSummary)}</div>
+          <div class="summary-row"><strong>বিবাহ লগ্ন:</strong> ${escapeHtml(info.bibahoObj ? info.bibahoObj.summary : "নির্বাচিত তারিখে পঞ্জিকার নির্ধারিত বিবাহ লগ্ন নেই")}</div>
+          <div class="summary-row"><strong>দৈনিক আবহাওয়া বার্তা:</strong> ${escapeHtml(weatherTxt)}</div>
         </div>
       `;
       modal.classList.add('open');
     }
 
     function closeTodayCompletePanjika() {
-      const modal = document.getElementById('today-complete-modal');
-      if (modal) modal.classList.remove('open');
+      document.getElementById('today-complete-modal')?.classList.remove('open');
     }
 
-    function handleModalBackdropClick(ev) {
-      if (ev.target && ev.target.id === 'today-complete-modal') closeTodayCompletePanjika();
+    function handleModalBackdropClick(e) {
+      if (e.target && e.target.id === 'today-complete-modal') closeTodayCompletePanjika();
     }
 
     function addToGoogleCalendar() {
-      const eff = getEffectiveEntryForDate(currentViewedDate);
-      const compactDate = eff.iso.replace(/-/g, '');
-      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eff.vratText)}&dates=${compactDate}/${compactDate}&details=${encodeURIComponent(eff.tithiText + " • " + OFFICIAL_PANJIKA_BASE_URL)}`;
-      openSafeUrl(url);
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
+      const info = getTithiInfoForDate(dt);
+      const ymd = getActiveIsoDate().replace(/-/g, '');
+      const title = encodeURIComponent(`বৈষ্ণব পঞ্জিকা: ${info.ringLabel}`);
+      const details = encodeURIComponent(`${formatEngDateBn(dt)} (${getBanglaDateLabel(dt)}) — ${info.vratSummary}`);
+      openSafeUrl(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${ymd}/${ymd}&details=${details}`);
     }
 
     function downloadIcsFile() {
-      const eff = getEffectiveEntryForDate(currentViewedDate);
-      const compactDate = eff.iso.replace(/-/g, '');
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
+      const info = getTithiInfoForDate(dt);
+      const ymd = getActiveIsoDate().replace(/-/g, '');
       const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Jagannath Sebangan//Vaishnava Panjika 1433//BN",
-        "BEGIN:VEVENT",
-        `DTSTART;VALUE=DATE:${compactDate}`,
-        `DTEND;VALUE=DATE:${compactDate}`,
-        `SUMMARY:${eff.vratText}`,
-        `DESCRIPTION:${eff.tithiText}`,
-        "END:VEVENT",
-        "END:VCALENDAR"
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Jagannath Sebangan Panjika//1433//BN",
+        "BEGIN:VEVENT", `UID:${ymd}-panjika@jagannathsebangan.vercel.app`, `DTSTART;VALUE=DATE:${ymd}`, `DTEND;VALUE=DATE:${ymd}`,
+        `SUMMARY:${info.ringLabel} - ${info.vratSummary.replace(/[\r\n]+/g, ' ')}`,
+        `DESCRIPTION:${formatEngDateBn(dt)} (${getBanglaDateLabel(dt)})`,
+        "END:VEVENT", "END:VCALENDAR"
       ].join("\r\n");
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `panjika-${eff.iso}.ics`;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vaishnava-panjika-${getActiveIsoDate()}.ics`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function shareOnWhatsApp() {
-      const eff = getEffectiveEntryForDate(currentViewedDate);
-      const txt = `🕉️ বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা (${toBanglaDigits(eff.iso)})\n🪔 ${eff.vratText}\n💍 বিবাহ: ${eff.bibahoText}\n🌐 ${OFFICIAL_PANJIKA_BASE_URL}`;
-      openSafeUrl(`https://wa.me/?text=${encodeURIComponent(txt)}`);
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
+      const info = getTithiInfoForDate(dt);
+      const msg = `🕉️ বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা (${formatEngDateBn(dt)} • ${getBanglaDateLabel(dt)})\n${info.vratSummary}\nপারণ: ${info.paranSummary}\n${OFFICIAL_PANJIKA_BASE_URL}`;
+      openSafeUrl(`https://wa.me/?text=${encodeURIComponent(msg)}`);
     }
 
     function shareDailyCard() {
-      const eff = getEffectiveEntryForDate(currentViewedDate);
-      const cardText = `🃏 দৈনিক পঞ্জিকা কার্ড (${toBanglaDigits(eff.iso)})\n${eff.tithiText}\n${eff.vratText}\n— শ্রী শ্রী জগন্নাথ সেবাঙ্গন`;
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
+      const info = getTithiInfoForDate(dt);
+      const cardText = `🪷 দৈনিক বৈষ্ণব পঞ্জিকা কার্ড\nতারিখ: ${formatEngDateBn(dt)} (${getBanglaWeekday(dt)})\nবঙ্গাব্দ: ${getBanglaDateLabel(dt)}\nতিথি ও ব্রত: ${info.vratSummary}\nপারণ: ${info.paranSummary}\nশ্রী শ্রী জগন্নাথ সেবাঙ্গন`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cardText).then(() => alert("✓ দৈনিক কার্ড কপি হয়েছে!")).catch(() => alert(cardText));
+        navigator.clipboard.writeText(cardText).then(() => alert("✓ দৈনিক পঞ্জিকা কার্ড কপি হয়েছে!")).catch(() => prompt("দৈনিক কার্ড কপি করুন:", cardText));
       } else {
-        alert(cardText);
+        prompt("দৈনিক কার্ড কপি করুন:", cardText);
       }
     }
 
     function copySebanganPromoMessage() {
-      const msg = `🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ (উত্তর সাহাপুর, সেনবাগ, নোয়াখালী) • বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা: ${OFFICIAL_PANJIKA_BASE_URL}`;
+      const txt = "🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ (উত্তর সাহাপুর, সেনবাগ, নোয়াখালী) • বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা ও সেবা: https://jagannathsebangan.vercel.app • অনুদান ফর্ম: https://form.jotform.com/262480864636062";
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).then(() => alert("✓ প্রচারণা বার্তা কপি হয়েছে!")).catch(() => alert(msg));
-      } else {
-        alert(msg);
+        navigator.clipboard.writeText(txt).then(() => alert("✓ সেবাঙ্গন প্রচারণা বার্তা কপি হয়েছে!")).catch(() => {});
       }
     }
 
     function copySamarpanaMantra() {
       const m = "অজ্ঞান তিমিরান্ধস্য ব্রতেনানেন কেশব। প্রসীদ সুমুখো নাথ জ্ঞান দৃষ্টি প্রদোভব।।";
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(m).then(() => alert("✓ ব্রত সমর্পণ মন্ত্র কপি হয়েছে!")).catch(() => alert(m));
-      } else {
-        alert(m);
+        navigator.clipboard.writeText(m).then(() => alert("✓ ব্রত সমর্পণ মন্ত্র কপি হয়েছে!")).catch(() => {});
       }
     }
 
     function copyAllMantras() {
-      const allM = [
-        "দ্বাদশ অঙ্গে তিলক ধারণ মন্ত্র: ১. ললাট — ওঁ কেশবায় নমঃ, ২. উদর — ওঁ নারায়ণায় নমঃ, ৩. বক্ষ — ওঁ মাধবায় নমঃ, ৪. কণ্ঠ — ওঁ গোবিন্দায় নমঃ, ৫. দক্ষিণ কুক্ষি — ওঁ বিষ্ণবে নমঃ, ৬. দক্ষিণ বাহু — ওঁ মধুসূদনায় নমঃ, ৭. দক্ষিণ কণ্ঠদেশ — ওঁ ত্রিবিক্রমায় নমঃ, ৮. বাম কুক্ষি — ওঁ বামনায় নমঃ, ৯. বাম বাহু — ওঁ শ্রীধরায় নমঃ, ১০. বাম কণ্ঠদেশ — ওঁ হৃষীকেশায় নমঃ, ১১. পৃষ্ঠের নিম্নভাগ — ওঁ পদ্মনাভায় নমঃ, ১২. পৃষ্ঠের ঊর্ধ্বভাগ — ওঁ দামোদরায় নমঃ, ১৩. মস্তক — ওঁ বাসুদেবায় নমঃ।",
-        "ব্রত সমর্পণ মন্ত্র: অজ্ঞান তিমিরান্ধস্য ব্রতেনানেন কেশব। প্রসীদ সুমুখো নাথ জ্ঞান দৃষ্টি প্রদোভব।।",
-        "পারণকালের করণীয় মন্ত্র: তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া। ব্রতেনানেন সন্তুষ্টঃ স্বস্তি ভক্তিং প্রযচ্ছ মে॥"
-      ].join("\n\n");
+      const all = `দ্বাদশ অঙ্গের তিলক ধারণ মন্ত্র (মস্তকে বাসুদেব সহ):
+১. ললাট — ওঁ কেশবায় নমঃ
+২. উদর — ওঁ নারায়ণায় নমঃ
+৩. বক্ষ — ওঁ মাধবায় নমঃ
+৪. কণ্ঠ — ওঁ গোবিন্দায় নমঃ
+৫. দক্ষিণ কুক্ষি — ওঁ বিষ্ণবে নমঃ
+৬. দক্ষিণ বাহু — ওঁ মধুসূদনায় নমঃ
+৭. দক্ষিণ কণ্ঠদেশ — ওঁ ত্রিবিক্রমায় নমঃ
+৮. বাম কুক্ষি — ওঁ বামনায় নমঃ
+৯. বাম বাহু — ওঁ শ্রীধরায় নমঃ
+১০. বাম কণ্ঠদেশ — ওঁ হৃষীকেশায় নমঃ
+১১. পৃষ্ঠের নিম্নভাগ — ওঁ পদ্মনাভায় নমঃ
+১২. পৃষ্ঠের ঊর্ধ্বভাগ — ওঁ দামোদরায় নমঃ
+১৩. মস্তক — ওঁ বাসুদেবায় নমঃ
+
+ব্রত সমর্পণ মন্ত্র:
+অজ্ঞান তিমিরান্ধস্য ব্রতেনানেন কেশব। প্রসীদ সুমুখো নাথ জ্ঞান দৃষ্টি প্রদোভব।।
+
+পারণকালের করণীয় মন্ত্র:
+তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া। ব্রতেনানেন সন্তুষ্টঃ স্বস্তি ভক্তিং প্রযচ্ছ মে॥`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(allM).then(() => alert("✓ সব মন্ত্র কপি হয়েছে!")).catch(() => alert(allM));
-      } else {
-        alert(allM);
+        navigator.clipboard.writeText(all).then(() => alert("✓ সব মন্ত্র কপি হয়েছে!")).catch(() => {});
       }
     }
 
-    const PJ_REGION_MAP = {
+    function searchPanjika() {
+      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('search-results-box');
+      if (!box) return;
+      if (!q) { box.innerHTML = ""; return; }
+      const matches = [];
+      Object.keys(engFestivalData).forEach(mKey => {
+        (engFestivalData[mKey] || []).forEach(item => {
+          if (`${item.e} ${item.b} ${item.name} ${item.paran}`.toLowerCase().includes(q)) {
+            const y = Number(mKey) >= 10 ? 2026 : 2027;
+            const iso = `${y}-${String(mKey).padStart(2, '0')}-${String(item.dayNum).padStart(2, '0')}`;
+            matches.push({ iso, label: `${item.e} (${item.b}) — ${item.name}` });
+          }
+        });
+      });
+      Object.keys(bibahoScheduleByIso).forEach(iso => {
+        const b = bibahoScheduleByIso[iso];
+        if (`${iso} ${b.bongDate} ${b.engLabel} ${b.summary} ${b.detail}`.toLowerCase().includes(q)) {
+          matches.push({ iso, label: `💍 ${b.engLabel} (${b.bongDate}) — ${b.summary}` });
+        }
+      });
+      if (!matches.length) {
+        box.innerHTML = `<div class="search-result-item">কোনো মিল পাওয়া যায়নি।</div>`;
+        return;
+      }
+      box.innerHTML = matches.slice(0, 8).map(m => `<div class="search-result-item" onclick="setActiveIsoDate('${escapeHtml(m.iso)}');switchTabById('tab-overview');">${escapeHtml(m.label)}</div>`).join('');
+    }
+
+    function rateApp(starNum) {
+      try { localStorage.setItem(RATING_STORAGE_KEY, String(starNum)); } catch (e) {}
+      renderStarRating(starNum);
+    }
+    function renderStarRating(userStar = 0) {
+      const box = document.getElementById('star-rating-box');
+      if (!box) return;
+      const spans = box.querySelectorAll('span');
+      spans.forEach((sp, i) => {
+        sp.innerText = (i < userStar) ? '★' : '☆';
+      });
+      const avgEl = document.getElementById('avg-rating');
+      const votesEl = document.getElementById('total-votes');
+      if (userStar > 0) {
+        const calcAvg = ((120 * 4.9 + userStar) / 121).toFixed(1);
+        if (avgEl) avgEl.innerText = toBanglaDigits(calcAvg);
+        if (votesEl) votesEl.innerText = toBanglaDigits(121);
+      } else {
+        if (avgEl) avgEl.innerText = toBanglaDigits("4.9");
+        if (votesEl) votesEl.innerText = toBanglaDigits(120);
+      }
+    }
+    function submitCorrectionFeedback() {
+      const inp = document.getElementById('correction-note-input');
+      const st = document.getElementById('correction-feedback-status');
+      const txt = (inp?.value || '').trim();
+      if (!txt) {
+        if (st) st.innerText = "⚠️ অনুগ্রহ করে মন্তব্য বা সংশোধন পরামর্শ লিখুন।";
+        return;
+      }
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]'); } catch (e) { list = []; }
+      list.unshift({ text: txt, date: getActiveIsoDate(), savedAt: new Date().toLocaleString('bn-BD') });
+      try { localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(list.slice(0, 20))); } catch (e) {}
+      if (inp) inp.value = "";
+      if (st) st.innerText = "✓ আপনার মতামত / সংশোধন পরামর্শ সংরক্ষিত হয়েছে!";
+      renderSubmittedFeedback();
+    }
+    function renderSubmittedFeedback() {
+      const box = document.getElementById('submitted-feedback-list');
+      if (!box) return;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]'); } catch (e) { list = []; }
+      if (!list.length) { box.innerHTML = ""; return; }
+      box.innerHTML = list.slice(0, 4).map(item => `<div class="search-result-item" style="cursor:default;font-size:12px;"><strong>${escapeHtml(toBanglaDigits(item.date))}:</strong> ${escapeHtml(item.text)}</div>`).join('');
+    }
+    function contactOrganizerViaWhatsApp() {
+      openSafeUrl("https://wa.me/8801711369035?text=" + encodeURIComponent("প্রণাম। বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা প্রসঙ্গে জিজ্ঞাসা রয়েছে।"));
+    }
+
+    function pjOpenModal(title, htmlBody) {
+      const m = document.getElementById('pj-modal');
+      const t = document.getElementById('pj-modal-title');
+      const b = document.getElementById('pj-modal-body');
+      if (t) t.innerText = title || "বিবরণ";
+      if (b) b.innerHTML = htmlBody || "";
+      if (m) m.style.display = "flex";
+    }
+    function pjCloseModal() {
+      const m = document.getElementById('pj-modal');
+      if (m) m.style.display = "none";
+    }
+    function handlePjModalBackdrop(e) {
+      if (e.target && e.target.id === 'pj-modal') pjCloseModal();
+    }
+
+    const pjRegionMap = {
       noakhali: { label: "সেনবাগ / নোয়াখালী, বাংলাদেশ", tz: "Asia/Dhaka" },
       dhaka: { label: "ঢাকা, বাংলাদেশ", tz: "Asia/Dhaka" },
       chittagong: { label: "চট্টগ্রাম, বাংলাদেশ", tz: "Asia/Dhaka" },
@@ -5523,272 +5742,450 @@
     };
 
     function pjChangeRegion(key) {
-      const info = PJ_REGION_MAP[key] || PJ_REGION_MAP.noakhali;
+      const r = pjRegionMap[key] || pjRegionMap.noakhali;
       const lbl = document.getElementById('pj-region-label');
-      if (lbl) lbl.innerText = `অবস্থান: ${info.label}`;
+      if (lbl) lbl.innerText = `অবস্থান: ${r.label}`;
       const tzSel = document.getElementById('timezoneSelect');
-      if (tzSel && [...tzSel.options].some(o => o.value === info.tz)) {
-        tzSel.value = info.tz;
-        try { localStorage.setItem('panjikaTimezone', info.tz); } catch (e) {}
+      if (tzSel && [...tzSel.options].some(o => o.value === r.tz)) {
+        tzSel.value = r.tz;
+        try { localStorage.setItem('panjikaTimezone', r.tz); } catch (e) {}
       }
-      updateAllViews();
+      updateAllTimezonesAndPanjika();
+      refreshDailyWeatherAndSync(false);
     }
 
     function pjAutoDetect() {
-      const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dhaka";
+      const deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dhaka";
       const tzSel = document.getElementById('timezoneSelect');
-      if (tzSel && [...tzSel.options].some(o => o.value === detectedTz)) {
-        tzSel.value = detectedTz;
+      if (tzSel && [...tzSel.options].some(o => o.value === deviceTz)) {
+        tzSel.value = deviceTz;
+        try { localStorage.setItem('panjikaTimezone', deviceTz); } catch (e) {}
       }
       const lbl = document.getElementById('pj-region-label');
-      if (lbl) lbl.innerText = `অবস্থান: স্বয়ংক্রিয় (${detectedTz})`;
-      updateAllViews();
+      if (lbl) lbl.innerText = `অবস্থান: অটো ডিটেক্ট (${deviceTz})`;
+      updateAllTimezonesAndPanjika();
+      refreshDailyWeatherAndSync(false);
     }
 
-    function pjOpenModal(title, htmlBody) {
-      const m = document.getElementById('pj-modal');
-      const t = document.getElementById('pj-modal-title');
-      const b = document.getElementById('pj-modal-body');
-      if (t) t.innerText = title || "বিবরণ";
-      if (b) b.innerHTML = htmlBody || "";
-      if (m) m.style.display = 'flex';
-    }
+    function renderBibidhoIconGrids() {
+      const utsobItems = [
+        { icon: "🪔", label: "একাদশী সূচী", title: "শ্রী একাদশী ব্রত ও পারণ সময়", body: "<p><strong>শ্রী উৎপন্না একাদশী:</strong> ০৪ ডিসেম্বর ২০২৬ (পারণ: ০৮/১২ হতে ১০/১৬ মধ্যে)</p><p><strong>শ্রী মোক্ষদা একাদশী ও গীতা জয়ন্তী:</strong> ২০ ডিসেম্বর ২০২৬ (পারণ: ২১ ডিসে প্রাতঃ ০৬-৪৭ হতে ১০-১৮ মধ্যে)</p>" },
+        { icon: "💍", label: "বিবাহ লগ্ন", title: "শুভ বিবাহ ও লগ্ন তালিকা", body: "<p>ডিসেম্বর ২০২৬ ও জানুয়ারি-মার্চ ২০২৭-এর নির্ধারিত বিবাহ লগ্নসূচী ‘বিবিধ’ ট্যাব ও তারিখের বিবরণে দেওয়া আছে।</p>" },
+        { icon: "🌸", label: "আচার্য তিথি", title: "বৈষ্ণব আচার্য তিথি", body: acharyaTithiList.map(a => `<p><strong>${escapeHtml(a.name)}:</strong> ${escapeHtml(a.dateInfo)}</p>`).join('') },
+        { icon: "🪷", label: "তিলক ও মন্ত্র", title: "দ্বাদশ অঙ্গের তিলক মন্ত্র", body: "<p>ললাটে <strong>“ওঁ কেশবায় নমঃ”</strong> সহ দ্বাদশ অঙ্গে তিলক ধারণ ও ব্রত সমর্পণ মন্ত্র নিচের কার্ডে সংরক্ষিত রয়েছে।</p>" }
+      ];
+      const panjikaItems = [
+        { icon: "🌙", label: "তিথি ও নক্ষত্র", title: "নির্বাচিত দিনের তিথি ও নক্ষত্র", body: `<p>${escapeHtml(getTithiInfoForDate(parseIsoDateToLocal(getActiveIsoDate())).tithiName)}</p>` },
+        { icon: "🌅", label: "সূর্যোদয়-সূর্যাস্ত", title: "সূর্যোদয় ও সূর্যাস্ত সময়", body: `<p>${escapeHtml(document.getElementById('sun-rise')?.innerText || "")} • ${escapeHtml(document.getElementById('sun-set')?.innerText || "")}</p>` },
+        { icon: "⏱️", label: "অমৃত ও কালবেলা", title: "অমৃত যোগ ও কালবেলা", body: `<p><strong>অমৃত যোগ (দিন):</strong> ${escapeHtml(document.getElementById('amrita-day')?.innerText || "")}</p><p><strong>কাল বেলা:</strong> ${escapeHtml(document.getElementById('kal-bela')?.innerText || "")}</p>` },
+        { icon: "🧭", label: "যাত্রা ও দিকশূল", title: "যাত্রা ও দিকশূল বিধান", body: `<p><strong>যাত্রা:</strong> ${escapeHtml(document.getElementById('yatra-info')?.innerText || "")}</p><p><strong>দিক শূল:</strong> ${escapeHtml(document.getElementById('dish-shool-info')?.innerText || "")}</p>` }
+      ];
+      const othersItems = [
+        { icon: "🌦️", label: "আবহাওয়া বার্তা", title: "দৈনিক আবহাওয়া বার্তা", body: `<p>${escapeHtml(document.getElementById('weather-daily-summary-text')?.innerText || "")}</p>` },
+        { icon: "⏰", label: "ব্রত/পারণ অ্যালার্ম", title: "একাদশী, পারণ ও বিশেষ তিথি অ্যালার্ম", body: `<p>দৈনিক আবহাওয়া ও অ্যালার্ম সেকশন থেকে যেকোনো ব্রত বা পারণের অ্যালার্ম সেট করতে পারবেন।</p>` },
+        { icon: "📿", label: "জপ কাউন্টার", title: "১০৮ পুঁতির জপ কাউন্টার", body: `<p>বর্তমান মালা: <strong>${escapeHtml(document.getElementById('japa-mala-count')?.innerText || "০")}</strong> • পুঁতি: <strong>${escapeHtml(document.getElementById('japa-bead-count')?.innerText || "০")}</strong></p>` },
+        { icon: "🏅", label: "আন্তর্জাতিক মানদণ্ড", title: "আন্তর্জাতিক স্বীকৃতি ও সিল", body: `<p>সনদ কোড: <code>${escapeHtml(PANJIKA_INTL_CERT_ID)}</code> • সিল: <code>JS-PANJIKA-1433-VERIFIED</code></p>` }
+      ];
 
-    function pjCloseModal() {
-      const m = document.getElementById('pj-modal');
-      if (m) m.style.display = 'none';
-    }
-
-    function handlePjModalBackdrop(ev) {
-      if (ev.target && ev.target.id === 'pj-modal') pjCloseModal();
-    }
-
-    const PJ_UTSOB_ITEMS = [
-      { icon: "🪔", label: "একাদশী ও পারণ", desc: "একাদশীতে পঞ্চ রবিশস্য বর্জন ও দ্বাদশীর নির্ধারিত পারণ সময়ের মধ্যে পারণ বিধি পালন করুন।" },
-      { icon: "💍", label: "বিবাহ লগ্ন", desc: "নির্বাচিত মাস ও তারিখের লগ্ন অনুযায়ী বিবাহ ও মাঙ্গলিক সময়সূচী যাচাই করুন।" },
-      { icon: "🌸", label: "আচার্য তিথি", desc: "বৈষ্ণব আচার্যগণের আবির্ভাব ও তিরোভাব তিথিতে স্মরণ, কীর্তন ও সেবা করুন।" },
-      { icon: "🌕", label: "পূর্ণিমা ও অমাবস্যা", desc: "পূর্ণিমা ও অমাবস্যার তিথি অনুযায়ী বিশেষ পূজা, জপ ও শাস্ত্রপাঠ করণীয়।" }
-    ];
-    const PJ_PANJIKA_ITEMS = [
-      { icon: "🌙", label: "তিথি ও নক্ষত্র", desc: "শুক্ল ও কৃষ্ণ পক্ষের তিথি এবং ২৭ নক্ষত্রের সময়সূচী সিদ্ধান্ত অনুযায়ী নির্ণীত হয়।" },
-      { icon: "⏱️", label: "অমৃত ও কালবেলা", desc: "শুভ কাজের জন্য অমৃত/মাহেন্দ্র যোগ এবং সতর্কতার জন্য বারবেলা/কালবেলা দেখুন।" },
-      { icon: "🧭", label: "দিক শূল ও যাত্রা", desc: "বার অনুযায়ী দিক শূল ও শুভ দিক বিবেচনা করে যাত্রা বা উদ্যোগ নিন।" },
-      { icon: "📿", label: "হরিনাম জপ", desc: "প্রতিদিন ১০৮ পুঁতির মালায় হরে কৃষ্ণ মহামন্ত্র জপ করুন।" }
-    ];
-    const PJ_OTHER_ITEMS = [
-      { icon: "☀️", label: "সূর্যোদয়-সূর্যাস্ত", desc: "নির্বাচিত টাইমজোন ও তারিখ অনুযায়ী স্থানীয় সূর্যোদয় ও সূর্যাস্তের সময়।" },
-      { icon: "🌌", label: "গ্রহণ বিধান", desc: "সূর্যগ্রহণ ও চন্দ্রগ্রহণের সূতক ও পরবর্তী শুদ্ধিকরণ বিধি।" },
-      { icon: "🌾", label: "খনার বচন", desc: "কৃষি, আবহাওয়া ও বারের ঐতিহ্যবাহী লোকবিজ্ঞান ও বচন।" },
-      { icon: "🛕", label: "জগন্নাথ সেবাঙ্গন", desc: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী — শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও প্রেম সেবাকুঞ্জ।" }
-    ];
-
-    function renderPjIconGrids() {
-      const fill = (id, items) => {
-        const el = document.getElementById(id);
+      function fillGrid(elId, arr) {
+        const el = document.getElementById(elId);
         if (!el) return;
-        el.innerHTML = items.map(it => `
-          <button type="button" class="pj-btn" onclick="pjOpenModal('${escapeHtml(it.label)}', '<p>${escapeHtml(it.desc)}</p>')">
-            <div class="pj-circle">${it.icon}</div>
-            <div class="pj-label">${escapeHtml(it.label)}</div>
+        el.innerHTML = arr.map((item, idx) => `
+          <button type="button" class="pj-btn" onclick="openBibidhoGridModal('${elId}', ${idx})">
+            <div class="pj-circle">${item.icon}</div>
+            <div class="pj-label">${escapeHtml(item.label)}</div>
           </button>
-        `).join("");
-      };
-      fill('pj-grid-utsob', PJ_UTSOB_ITEMS);
-      fill('pj-grid-panjika', PJ_PANJIKA_ITEMS);
-      fill('pj-grid-others', PJ_OTHER_ITEMS);
-    }
-
-    function rateApp(stars) {
-      try { localStorage.setItem(RATING_STORAGE_KEY, String(stars)); } catch (e) {}
-      const box = document.getElementById('star-rating-box');
-      if (box) {
-        const spans = box.querySelectorAll('span');
-        spans.forEach((sp, idx) => {
-          sp.innerText = idx < stars ? "★" : "☆";
-        });
+        `).join('');
       }
-      const votesEl = document.getElementById('total-votes');
-      const avgEl = document.getElementById('avg-rating');
-      if (votesEl && avgEl) {
-        votesEl.innerText = toBanglaDigits(121);
-        avgEl.innerText = toBanglaDigits("4.9");
+      window.__pjGridStore = { "pj-grid-utsob": utsobItems, "pj-grid-panjika": panjikaItems, "pj-grid-others": othersItems };
+      fillGrid("pj-grid-utsob", utsobItems);
+      fillGrid("pj-grid-panjika", panjikaItems);
+      fillGrid("pj-grid-others", othersItems);
+    }
+
+    function openBibidhoGridModal(gridId, idx) {
+      const arr = window.__pjGridStore?.[gridId] || [];
+      const item = arr[idx];
+      if (!item) return;
+      pjOpenModal(item.title, item.body);
+    }
+
+    function startLiveClock() {
+      function tick() {
+        const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
+        let nowStr = "";
+        try {
+          nowStr = new Date().toLocaleTimeString('bn-BD', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } catch (e) {
+          nowStr = new Date().toLocaleTimeString('bn-BD');
+        }
+        const hClock = document.getElementById('hero-live-clock');
+        const pClock = document.getElementById('pj-live-clock');
+        if (hClock) hClock.innerText = `🕒 সময় (${tz}): ${nowStr}`;
+        if (pClock) pClock.innerText = `🕒 ${nowStr}`;
       }
-      const st = document.getElementById('correction-feedback-status');
-      if (st) st.innerText = `✓ আপনি ${toBanglaDigits(stars)} তারকা রেটিং দিয়েছেন। ধন্যবাদ!`;
-    }
-
-    function submitCorrectionFeedback() {
-      const inp = document.getElementById('correction-note-input');
-      const st = document.getElementById('correction-feedback-status');
-      const val = inp ? inp.value.trim() : "";
-      if (!val) {
-        if (st) st.innerText = "⚠️ অনুগ্রহ করে মন্তব্য বা পরামর্শ লিখুন।";
-        return;
-      }
-      let arr = [];
-      try { arr = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]'); } catch (e) {}
-      arr.unshift({ id: Date.now(), text: val, date: getViewedDateKey() });
-      try { localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
-      if (inp) inp.value = "";
-      if (st) st.innerText = "✓ আপনার মন্তব্য/পরামর্শ সংরক্ষিত হয়েছে।";
-      renderSubmittedFeedback();
-    }
-
-    function renderSubmittedFeedback() {
-      const box = document.getElementById('submitted-feedback-list');
-      if (!box) return;
-      let arr = [];
-      try { arr = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]'); } catch (e) {}
-      if (!arr.length) { box.innerHTML = ""; return; }
-      box.innerHTML = arr.slice(0, 4).map(item => `
-        <div class="chirkut-item" style="margin-top:6px;">
-          <div style="font-size:12px;">💬 <strong>${escapeHtml(toBanglaDigits(item.date))}:</strong> ${escapeHtml(item.text)}</div>
-        </div>
-      `).join("");
-    }
-
-    function contactOrganizerViaWhatsApp() {
-      const eff = getEffectiveEntryForDate(currentViewedDate);
-      const txt = `নমস্কার/রাধে রাধে। বিশুদ্ধ বৈষ্ণবীয় পঞ্জিকা (${toBanglaDigits(eff.iso)}) সম্পর্কে যোগাযোগ করছি।`;
-      openSafeUrl(`https://wa.me/8801711369035?text=${encodeURIComponent(txt)}`);
-    }
-
-    function updateAllViews() {
-      updateHeroAndDayDetail();
-      renderEngCalendar();
-      renderFestivalTable();
+      tick();
+      setInterval(tick, 1000);
     }
 
     /* =========================================================================
-       নতুন যুক্তকৃত কোড: দ্রুত ব্রত/উৎসব সংযোজন + CSV রিপোর্ট এক্সপোর্ট
+       নতুন সংযোজিত মডিউল:
+       ১. দৈনিক আবহাওয়া বার্তা ও মেসেজ রিমাইন্ডার
+       ২. একাদশী, পারণ, পূজা-পার্বণ ও বিশেষ তিথি অ্যালার্ম সিস্টেম (অনলাইন ও অফলাইন)
        ========================================================================= */
-    const CUSTOM_MONTH_EVENTS_KEY = "panjika_added_month_events_v1";
+    const PANJIKA_ALARMS_KEY = "panjikaEventAlarmsV1";
+    const WEATHER_CACHE_KEY = "panjikaDailyWeatherCacheV1";
+    let activeAlarmAudioCtx = null;
+    let activeAlarmBeepTimer = null;
 
-    function getAddedMonthEvents() {
+    const tzGeoCoords = {
+      "Asia/Dhaka": { name: "সেনবাগ / নোয়াখালী, বাংলাদেশ", lat: 22.97, lon: 91.22, baseTemp: 25, condition: "আংশিক মেঘলা ও সহনশীল তাপমাত্রা" },
+      "Asia/Kolkata": { name: "নবদ্বীপ / মায়াপুর / কলকাতা", lat: 22.57, lon: 88.36, baseTemp: 24, condition: "পরিষ্কার আকাশ ও মৃদু বাতাস" },
+      "Asia/Riyadh": { name: "রিয়াদ, সৌদি আরব", lat: 24.71, lon: 46.67, baseTemp: 21, condition: "শুকনো ও নির্মল আবহাওয়া" },
+      "Asia/Dubai": { name: "দুবাই, সংযুক্ত আরব আমিরাত", lat: 25.20, lon: 55.27, baseTemp: 25, condition: "স্বচ্ছ আকাশ ও হালকা সমুদ্র বায়ু" },
+      "Europe/London": { name: "লন্ডন, যুক্তরাজ্য", lat: 51.50, lon: -0.12, baseTemp: 9, condition: "মেঘলা ও শীতল আবহাওয়া" },
+      "America/New_York": { name: "নিউ ইয়র্ক, যুক্তরাষ্ট্র", lat: 40.71, lon: -74.00, baseTemp: 6, condition: "শীতল ও পরিষ্কার পরিবেশ" },
+      "Australia/Sydney": { name: "সিডনি, অস্ট্রেলিয়া", lat: -33.86, lon: 151.20, baseTemp: 23, condition: "রৌদ্রোজ্জ্বল ও নাতিশীতোষ্ণ" },
+      "UTC": { name: "UTC অঞ্চল", lat: 22.97, lon: 91.22, baseTemp: 24, condition: "স্বাভাবিক আবহাওয়া" }
+    };
+
+    function renderWeatherSummaryUI(payload) {
+      const box = document.getElementById('weather-daily-summary-text');
+      if (!box || !payload) return;
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
+      const info = getTithiInfoForDate(dt);
+      const isEkadashiOrVrat = /একাদশী|পূর্ণিমা|অমাবস্যা|জয়ন্তী|গৌরপূর্ণিমা|নিত্যানন্দ/.test(info.vratSummary);
+      const advice = isEkadashiOrVrat
+        ? "আজ ব্রত/বিশেষ তিথি হওয়ায় জলপান, তুলসী সেবা ও হরিনাম জপের সময় আবহাওয়া অনুযায়ী সতর্ক থাকুন।"
+        : "সকাল ও সন্ধ্যার মন্দির/সেবা-যাত্রায় আবহাওয়া অনুযায়ী প্রয়োজনীয় বস্ত্র বা ছাতা সঙ্গে রাখুন।";
+
+      box.innerHTML = `
+        <div><strong>অবস্থান ও তারিখ:</strong> ${escapeHtml(payload.placeName)} • ${escapeHtml(formatEngDateBn(dt))} (${escapeHtml(getBanglaDateLabel(dt))})</div>
+        <div style="margin-top:3px;"><strong>তাপমাত্রা ও অবস্থা:</strong> ${escapeHtml(toBanglaDigits(payload.tempC))}°C • ${escapeHtml(payload.condition)} • <span style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(payload.sourceLabel)}</span></div>
+        <div style="margin-top:4px;color:#1b5e20;font-weight:600;">💡 বৈষ্ণব সেবা ও যাত্রা পরামর্শ: ${escapeHtml(advice)}</div>
+      `;
+    }
+
+    async function refreshDailyWeatherAndSync(forceOnlineFetch = false) {
+      const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
+      const geo = tzGeoCoords[tz] || tzGeoCoords['Asia/Dhaka'];
+      const iso = getActiveIsoDate();
+      const cacheKey = `${tz}_${iso}`;
+
+      let cachedObj = null;
       try {
-        const raw = JSON.parse(localStorage.getItem(CUSTOM_MONTH_EVENTS_KEY) || "[]");
-        return Array.isArray(raw) ? raw : [];
+        const allW = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || '{}');
+        if (allW && allW[cacheKey]) cachedObj = allW[cacheKey];
+      } catch (e) {}
+
+      if (cachedObj) {
+        renderWeatherSummaryUI(cachedObj);
+      } else {
+        const dayShift = (parseIsoDateToLocal(iso).getDate() % 4) - 1;
+        const offlineFallback = {
+          placeName: geo.name,
+          tempC: (geo.baseTemp + dayShift).toFixed(1),
+          condition: geo.condition,
+          sourceLabel: navigator.onLine ? "অফলাইন/ক্যাশ মানদণ্ড" : "১০০% অফলাইন লোকাল মানদণ্ড"
+        };
+        renderWeatherSummaryUI(offlineFallback);
+      }
+
+      if (navigator.onLine && (forceOnlineFetch || !cachedObj)) {
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${geo.lat}&longitude=${geo.lon}&current_weather=true`;
+          const res = await fetchWithTimeout(url, { cache: 'no-store' }, 3500);
+          if (res && res.ok) {
+            const data = await res.json();
+            if (data && data.current_weather && typeof data.current_weather.temperature === 'number') {
+              const code = Number(data.current_weather.weathercode || 0);
+              let condBn = "পরিষ্কার ও স্বাভাবিক আবহাওয়া";
+              if (code >= 1 && code <= 3) condBn = "আংশিক মেঘলা আকাশ";
+              else if (code >= 45 && code <= 48) condBn = "হালকা কুয়াশাচ্ছন্ন আবহাওয়া";
+              else if (code >= 51 && code <= 67) condBn = "হালকা থেকে মাঝারি বৃষ্টি";
+              else if (code >= 80 && code <= 99) condBn = "বৃষ্টি ও মেঘলা আবহাওয়া";
+
+              const livePayload = {
+                placeName: geo.name,
+                tempC: Number(data.current_weather.temperature).toFixed(1),
+                condition: condBn,
+                sourceLabel: "লাইভ আবহাওয়া আপডেট"
+              };
+              renderWeatherSummaryUI(livePayload);
+              try {
+                const allW = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || '{}');
+                allW[cacheKey] = livePayload;
+                localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(allW));
+              } catch (e) {}
+              saveRecordToIDB('daily_weather_cache', { cacheKey, livePayload });
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    function sendWeatherReminderMessageNow() {
+      const statusEl = document.getElementById('weather-reminder-msg-status');
+      const dt = parseIsoDateToLocal(getActiveIsoDate());
+      const info = getTithiInfoForDate(dt);
+      const weatherTxt = document.getElementById('weather-daily-summary-text')?.innerText || "";
+      const summaryMsg = `🌤️ আবহাওয়া ও তিথি মেসেজ রিমাইন্ডার (${formatEngDateBn(dt)}): ${info.vratSummary} | ${weatherTxt}`;
+
+      if (statusEl) statusEl.innerText = `📩 মেসেজ প্রস্তুত (${new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })})`;
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification("🕉️ পঞ্জিকা ও আবহাওয়া রিমাইন্ডার", { body: `${info.vratSummary} — ${weatherTxt.slice(0, 120)}` });
+        } catch (e) {}
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryMsg).catch(() => {});
+      }
+      pjOpenModal(
+        "📩 আজকের আবহাওয়া ও তিথি রিমাইন্ডার মেসেজ",
+        `<p style="line-height:1.7;">${escapeHtml(summaryMsg)}</p><p style="font-size:12px;color:#555;margin-top:8px;">✓ মেসেজটি ক্লিপবোর্ডেও কপি করা হয়েছে যাতে সহজে হোয়াটসঅ্যাপ বা পরিচিতজনকে পাঠাতে পারেন।</p>`
+      );
+    }
+
+    function getPanjikaAlarms() {
+      try {
+        const raw = localStorage.getItem(PANJIKA_ALARMS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
         return [];
       }
     }
 
-    function saveAddedMonthEvents(list) {
+    function savePanjikaAlarms(arr) {
       try {
-        localStorage.setItem(CUSTOM_MONTH_EVENTS_KEY, JSON.stringify(list));
+        localStorage.setItem(PANJIKA_ALARMS_KEY, JSON.stringify(arr));
       } catch (e) {}
+      saveRecordToIDB('panjika_event_alarms', arr);
     }
 
-    function mergeAddedMonthEventsIntoCatalog() {
-      const added = getAddedMonthEvents();
-      added.forEach(ev => {
-        const mKey = String(ev.monthNum);
-        if (!engFestivalData[mKey]) engFestivalData[mKey] = [];
-        const exists = engFestivalData[mKey].some(
-          item => item.dayNum === ev.dayNum && item.name === ev.name
-        );
+    function addPanjikaEventAlarm() {
+      const dateEl = document.getElementById('panjikaAlarmDateInput');
+      const timeEl = document.getElementById('panjikaAlarmTimeInput');
+      const titleEl = document.getElementById('panjikaAlarmTitleInput');
+      const statusEl = document.getElementById('panjika-alarm-status-msg');
+
+      const alarmDate = (dateEl?.value || getActiveIsoDate()).trim();
+      const alarmTime = (timeEl?.value || "06:47").trim();
+      const alarmTitle = (titleEl?.value || "").trim() || "একাদশী / পারণ / বিশেষ তিথি অ্যালার্ম";
+
+      const alarms = getPanjikaAlarms();
+      alarms.unshift({
+        id: "alm_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        date: alarmDate,
+        time: alarmTime,
+        title: alarmTitle,
+        enabled: true,
+        triggeredDate: ""
+      });
+      savePanjikaAlarms(alarms);
+      if (titleEl) titleEl.value = "";
+      renderPanjikaAlarmsList();
+      persistCompleteOfflineBundle();
+      if (statusEl) statusEl.innerText = `✓ অ্যালার্ম সেট হয়েছে: ${toBanglaDigits(alarmDate)} • ${toBanglaDigits(alarmTime)} — ${alarmTitle}`;
+    }
+
+    function autoSyncPanjikaAlarmsFromCalendar() {
+      const statusEl = document.getElementById('panjika-alarm-status-msg');
+      const alarms = getPanjikaAlarms();
+      const presetAlarms = [
+        { date: "2026-12-20", time: "06:21", title: "🪔 শ্রী মোক্ষদা একাদশী ব্রত ও গীতা জয়ন্তী অ্যালার্ম" },
+        { date: "2026-12-21", time: "06:47", title: "🍽️ শ্রী মোক্ষদা একাদশী পারণ অ্যালার্ম (প্রাতঃ ০৬-৪৭ হতে ১০-১৮)" },
+        { date: "2026-12-23", time: "06:25", title: "🌑 অমাবস্যা তিথি ও বৈষ্ণব সেবা অ্যালার্ম" },
+        { date: "2027-02-19", time: "05:58", title: "🌸 শ্রীশ্রী নিত্যানন্দ জয়ন্তী মহোৎসব পারণ অ্যালার্ম" },
+        { date: "2027-03-22", time: "06:12", title: "🪷 শ্রীশ্রী গৌরপূর্ণিমা মহোৎসব পারণ অ্যালার্ম" }
+      ];
+      let addedCount = 0;
+      presetAlarms.forEach(p => {
+        const exists = alarms.some(a => a.date === p.date && a.time === p.time && a.title === p.title);
         if (!exists) {
-          engFestivalData[mKey].push({
-            e: ev.engLabel,
-            b: ev.bongLabel,
-            bar: ev.barLabel,
-            name: ev.name,
-            paran: ev.paran || "-",
-            dayNum: ev.dayNum
+          alarms.push({
+            id: "alm_" + p.date + "_" + p.time.replace(":", "") + "_" + (addedCount++),
+            date: p.date,
+            time: p.time,
+            title: p.title,
+            enabled: true,
+            triggeredDate: ""
           });
         }
       });
-    }
-
-    function addCustomFestivalToMonth() {
-      if (!guardAdminWrite("নতুন ব্রত বা উৎসব যুক্ত করা")) return;
-      const dateVal = document.getElementById("customFestDateInput")?.value || getViewedDateKey();
-      const nameVal = (document.getElementById("customFestNameInput")?.value || "").trim();
-      const paranVal = (document.getElementById("customFestParanInput")?.value || "").trim() || "-";
-      const statusEl = document.getElementById("custom-fest-add-status");
-
-      if (!nameVal) {
-        if (statusEl) statusEl.innerText = "⚠️ অনুগ্রহ করে ব্রত বা উৎসবের নাম লিখুন।";
-        return;
-      }
-
-      const parts = dateVal.split("-").map(n => parseInt(n, 10));
-      if (parts.length !== 3 || parts.some(isNaN)) {
-        if (statusEl) statusEl.innerText = "⚠️ সঠিক তারিখ নির্বাচন করুন।";
-        return;
-      }
-
-      const dObj = new Date(parts[0], parts[1] - 1, parts[2]);
-      const monthNum = parts[1];
-      const dayNum = parts[2];
-      const monthsBn = { 1: "জানুয়ারি", 2: "ফেব্রুয়ারি", 3: "মার্চ", 10: "অক্টোবর", 11: "নভেম্বর", 12: "ডিসেম্বর" };
-      const weekdaysBn = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
-      const engLabel = `${toBanglaDigits(String(dayNum).padStart(2, "0"))} ${monthsBn[monthNum] || monthNum}`;
-      const bongLabel = banglaDateMap[String(monthNum)]?.days?.[dayNum] || `${toBanglaDigits(dayNum)} বঙ্গাব্দ`;
-      const barLabel = weekdaysBn[dObj.getDay()] || "";
-
-      const list = getAddedMonthEvents();
-      list.push({
-        iso: dateVal,
-        monthNum,
-        dayNum,
-        engLabel,
-        bongLabel,
-        barLabel,
-        name: nameVal,
-        paran: paranVal
-      });
-      saveAddedMonthEvents(list);
-      mergeAddedMonthEventsIntoCatalog();
-
-      const monthSel = document.getElementById("eng-month-select");
-      if (monthSel && [...monthSel.options].some(o => o.value === String(monthNum))) {
-        monthSel.value = String(monthNum);
-      }
-
-      const nameInp = document.getElementById("customFestNameInput");
-      const paranInp = document.getElementById("customFestParanInput");
-      if (nameInp) nameInp.value = "";
-      if (paranInp) paranInp.value = "";
-
-      renderEngCalendar();
-      renderFestivalTable();
+      savePanjikaAlarms(alarms);
+      renderPanjikaAlarmsList();
+      persistCompleteOfflineBundle();
       if (statusEl) {
-        statusEl.innerText = `✓ "${nameVal}" (${toBanglaDigits(dateVal)}) তালিকায় যুক্ত হয়েছে।`;
+        statusEl.innerText = `✓ পঞ্জিকার প্রধান ব্রত ও পারণ থেকে ${toBanglaDigits(addedCount)}টি নতুন অ্যালার্ম যুক্ত হয়েছে!`;
       }
     }
 
-    function exportPanjikaCsvReport() {
-      const monthSel = document.getElementById("eng-month-select")?.value || "12";
-      const festRows = engFestivalData[monthSel] || [];
-      const lines = [
-        ["তারিখ/খ্রীষ্টাব্দ", "বঙ্গাব্দ", "বার", "ব্রত/উৎসব", "পারণ/সময়"].join(",")
-      ];
-      festRows.forEach(r => {
-        const cols = [r.e, r.b, r.bar, r.name, r.paran || "-"].map(v => `"${String(v).replace(/"/g, '""')}"`);
-        lines.push(cols.join(","));
+    function togglePanjikaAlarmItem(id) {
+      const alarms = getPanjikaAlarms().map(a => a.id === id ? { ...a, enabled: !a.enabled, triggeredDate: "" } : a);
+      savePanjikaAlarms(alarms);
+      renderPanjikaAlarmsList();
+      persistCompleteOfflineBundle();
+    }
+
+    function deletePanjikaAlarmItem(id) {
+      const alarms = getPanjikaAlarms().filter(a => a.id !== id);
+      savePanjikaAlarms(alarms);
+      renderPanjikaAlarmsList();
+      persistCompleteOfflineBundle();
+    }
+
+    function renderPanjikaAlarmsList() {
+      const box = document.getElementById('panjika-alarms-list-box');
+      if (!box) return;
+      const alarms = getPanjikaAlarms();
+      if (!alarms.length) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);margin-top:8px;">কোনো ব্রত বা পারণ অ্যালার্ম সেট করা নেই। উপরে তারিখ ও সময় দিয়ে অ্যালার্ম যুক্ত করুন অথবা “পঞ্জিকা থেকে অটো অ্যালার্ম” চাপুন।</div>`;
+        return;
+      }
+      box.innerHTML = alarms.map(a => `
+        <div class="alarm-row-chip">
+          <div>
+            <strong>${escapeHtml(toBanglaDigits(a.date))}</strong> • <strong>${escapeHtml(toBanglaDigits(a.time))}</strong> — <span>${escapeHtml(a.title)}</span>
+            <span style="font-size:11px;margin-left:6px;color:${a.enabled ? '#1b5e20' : '#b91c1c'};font-weight:700;">(${a.enabled ? "সক্রিয়" : "বন্ধ"})</span>
+          </div>
+          <div class="chip-btns">
+            <button type="button" class="chip-btn chip-load" onclick="togglePanjikaAlarmItem('${escapeHtml(a.id)}')">${a.enabled ? "বন্ধ" : "চালু"}</button>
+            <button type="button" class="chip-btn chip-del" onclick="deletePanjikaAlarmItem('${escapeHtml(a.id)}')">মুছুন</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function requestAlarmNotificationPermission() {
+      const statusEl = document.getElementById('panjika-alarm-status-msg');
+      if (!('Notification' in window)) {
+        if (statusEl) statusEl.innerText = "ℹ️ এই ব্রাউজারে সিস্টেম নোটিফিকেশন নেই; অ্যাপের ভেতরে অ্যালার্ম ব্যানার ও সাউন্ড সক্রিয় থাকবে।";
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (statusEl) {
+          statusEl.innerText = perm === 'granted'
+            ? "✓ ব্রাউজার নোটিফিকেশন অনুমতি দেওয়া হয়েছে!"
+            : "ℹ️ নোটিফিকেশন অনুমতি দেওয়া হয়নি; অ্যাপের ভেতরে অ্যালার্ম ও সাউন্ড কাজ করবে।";
+        }
+      }).catch(() => {});
+    }
+
+    function playAlarmBeepTone(cycles = 4) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!activeAlarmAudioCtx) activeAlarmAudioCtx = new AudioCtx();
+        if (activeAlarmAudioCtx.state === 'suspended') {
+          activeAlarmAudioCtx.resume().catch(() => {});
+        }
+        let count = 0;
+        if (activeAlarmBeepTimer) clearInterval(activeAlarmBeepTimer);
+        function singleBeep() {
+          const osc = activeAlarmAudioCtx.createOscillator();
+          const gain = activeAlarmAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, activeAlarmAudioCtx.currentTime);
+          gain.gain.setValueAtTime(0.15, activeAlarmAudioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, activeAlarmAudioCtx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(activeAlarmAudioCtx.destination);
+          osc.start();
+          osc.stop(activeAlarmAudioCtx.currentTime + 0.36);
+        }
+        singleBeep();
+        activeAlarmBeepTimer = setInterval(() => {
+          count++;
+          if (count >= cycles) {
+            clearInterval(activeAlarmBeepTimer);
+            activeAlarmBeepTimer = null;
+            return;
+          }
+          singleBeep();
+        }, 700);
+      } catch (e) {}
+    }
+
+    function previewAlarmSound() {
+      const statusEl = document.getElementById('panjika-alarm-status-msg');
+      playAlarmBeepTone(2);
+      if (statusEl) statusEl.innerText = "🔊 অ্যালার্ম সাউন্ড পরীক্ষা বাজানো হয়েছে।";
+    }
+
+    function triggerPanjikaAlarmAlert(alarm) {
+      const banner = document.getElementById('panjika-alarm-alert-banner');
+      const titleEl = document.getElementById('alarm-alert-title');
+      const msgEl = document.getElementById('alarm-alert-message');
+      if (titleEl) titleEl.innerText = `⏰ ${alarm.title}`;
+      if (msgEl) msgEl.innerText = `তারিখ: ${toBanglaDigits(alarm.date)} • সময়: ${toBanglaDigits(alarm.time)} • হরে কৃষ্ণ! বৈষ্ণবীয় ব্রত/পারণ/তিথি স্মরণ করুন।`;
+      if (banner) banner.classList.add('active');
+      playAlarmBeepTone(6);
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(alarm.title, { body: `${toBanglaDigits(alarm.date)} • ${toBanglaDigits(alarm.time)}` });
+        } catch (e) {}
+      }
+    }
+
+    function dismissActivePanjikaAlarm() {
+      const banner = document.getElementById('panjika-alarm-alert-banner');
+      if (banner) banner.classList.remove('active');
+      if (activeAlarmBeepTimer) {
+        clearInterval(activeAlarmBeepTimer);
+        activeAlarmBeepTimer = null;
+      }
+    }
+
+    function checkDuePanjikaAlarms() {
+      const tz = document.getElementById('timezoneSelect')?.value || 'Asia/Dhaka';
+      let nowParts;
+      try {
+        const fmt = new Intl.DateTimeFormat('en-CA', {
+          timeZone: tz,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+        const parts = fmt.formatToParts(new Date());
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        nowParts = {
+          isoDate: `${map.year}-${map.month}-${map.day}`,
+          hhmm: `${map.hour}:${map.minute}`
+        };
+      } catch (e) {
+        const d = new Date();
+        nowParts = {
+          isoDate: formatDateToIso(d),
+          hhmm: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+        };
+      }
+
+      const alarms = getPanjikaAlarms();
+      let changed = false;
+      alarms.forEach(a => {
+        if (a.enabled && a.date === nowParts.isoDate && a.time === nowParts.hhmm && a.triggeredDate !== nowParts.isoDate) {
+          a.triggeredDate = nowParts.isoDate;
+          changed = true;
+          triggerPanjikaAlarmAlert(a);
+        }
       });
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `vaishnava-panjika-month-${monthSel}.csv`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (changed) {
+        savePanjikaAlarms(alarms);
+      }
     }
 
-    function attachPanjikaEnhancements() {
-      mergeAddedMonthEventsIntoCatalog();
-      renderEngCalendar();
-      renderFestivalTable();
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
+    document.addEventListener('DOMContentLoaded', async function () {
       syncOfficialUrlsOnLoad();
       verifyOfficialOriginGuard();
       registerOfflineServiceWorker();
-      ensureOfflineCatalogStored();
-      await restoreFromIDBIfNeeded();
 
       try {
         if (localStorage.getItem('panjikaDarkTheme') === '1') {
@@ -5801,95 +6198,96 @@
         }
         const savedPrefs = JSON.parse(localStorage.getItem('panjikaDatePrefs') || 'null');
         if (savedPrefs) {
-          if (savedPrefs.sz === 'large') document.body.classList.add('large-date-mode');
-          if (savedPrefs.col) document.documentElement.style.setProperty('--date-accent', savedPrefs.col);
           const szSel = document.getElementById('date-size-select');
           const colSel = document.getElementById('date-color-select');
           if (szSel && savedPrefs.sz) szSel.value = savedPrefs.sz;
           if (colSel && savedPrefs.col) colSel.value = savedPrefs.col;
         }
+        const savedRating = parseInt(localStorage.getItem(RATING_STORAGE_KEY) || '0', 10) || 0;
+        renderStarRating(savedRating);
       } catch (e) {}
 
-      applyAdminLockUI();
-      updateTodayResetButtonLabel();
-      renderPjIconGrids();
+      await hydrateFromOfflineBundleIfNeeded();
+      hydrateAllSavedBanglaEntriesOnBoot();
+      loadChirkut();
+      renderPersonalReminders();
+      renderPanjikaAlarmsList();
+      renderJapaCounter();
+      populateJyotishSelectors();
       selectRashi('aries');
       changeBibidhEngMonth();
-      populateExtendedJyotishSelectors();
-      renderAcharyaAndEclipseInfo();
-      renderJapaCounter();
-      renderChirkut();
-      renderPersonalReminders();
-      renderSavedBanglaEntries();
+      renderEngCalendar('12');
+      renderFestivalTable('12');
+      applyCalendarDisplayPrefs();
+      applyAdminLockUI();
+      startLiveClock();
+      configureAutoSyncTimer();
       renderSubmittedFeedback();
-      attachPanjikaEnhancements();
-      updateAllViews();
-      updateLiveClockDisplay();
-      updateNetworkStatusBanner();
 
-      const tzSelectEl = document.getElementById('timezoneSelect');
-      if (tzSelectEl) {
-        tzSelectEl.addEventListener('change', () => {
-          try { localStorage.setItem('panjikaTimezone', tzSelectEl.value); } catch (e) {}
-          updateTodayResetButtonLabel();
-          updateAllViews();
-          updateLiveClockDisplay();
-          pushSettingsToGoogleAppsScript().catch(() => {});
-        });
-      }
+      setActiveIsoDate(DEFAULT_ACTIVE_ISO_DATE);
+      await refreshDailyWeatherAndSync(false);
+      checkDuePanjikaAlarms();
+      setInterval(checkDuePanjikaAlarms, 20000);
 
-      const vpDatePickerEl = document.getElementById('vpDatePicker');
-      if (vpDatePickerEl) {
-        vpDatePickerEl.addEventListener('change', () => {
-          const val = vpDatePickerEl.value;
-          const parts = val.split('-').map(n => parseInt(n, 10));
-          if (parts.length === 3 && !parts.some(isNaN)) {
-            currentViewedDate = new Date(parts[0], parts[1] - 1, parts[2]);
-            updateAllViews();
-          }
-        });
-      }
-
-      document.getElementById('vpRefreshBtn')?.addEventListener('click', () => triggerGlobalAutoSync(true));
-      document.getElementById('v-btn-sync-now')?.addEventListener('click', () => triggerGlobalAutoSync(true));
-      document.getElementById('v-btn-save-offline')?.addEventListener('click', async () => {
-        ensureOfflineCatalogStored();
-        await saveRecordToIDB('user_full_bundle', buildCloudSettingsBundle());
-        alert("✓ অফলাইনে সম্পূর্ণ পঞ্জিকা ও তথ্য সংরক্ষিত হয়েছে।");
+      document.getElementById('timezoneSelect')?.addEventListener('change', function () {
+        try { localStorage.setItem('panjikaTimezone', this.value); } catch (e) {}
+        updateAllTimezonesAndPanjika();
+        refreshDailyWeatherAndSync(false);
+        persistCompleteOfflineBundle();
       });
-      document.getElementById('v-btn-copy-shloka')?.addEventListener('click', () => {
-        const eff = getEffectiveEntryForDate(currentViewedDate);
-        const txt = `${eff.baniText}\n— শ্রী শ্রী জগন্নাথ সেবাঙ্গন`;
+
+      document.getElementById('vpDatePicker')?.addEventListener('change', function () {
+        if (this.value) setActiveIsoDate(this.value);
+      });
+
+      document.getElementById('vpRefreshBtn')?.addEventListener('click', function () {
+        triggerGlobalAutoSync(true);
+      });
+
+      document.getElementById('v-btn-sync-now')?.addEventListener('click', function () {
+        triggerGlobalAutoSync(true);
+      });
+
+      document.getElementById('v-btn-save-offline')?.addEventListener('click', async function () {
+        await persistCompleteOfflineBundle();
+        alert("✓ সম্পূর্ণ পঞ্জিকা, অ্যালার্ম, আবহাওয়া ও নোট অফলাইনে সংরক্ষিত হয়েছে!");
+      });
+
+      document.getElementById('v-btn-copy-shloka')?.addEventListener('click', function () {
+        const txt = document.getElementById('v-auto-vaishnava-message-box')?.innerText || "হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে, হরে রাম হরে রাম রাম রাম হরে হরে।";
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(() => alert("✓ দৈনিক বৈষ্ণব বার্তা কপি হয়েছে!")).catch(() => alert(txt));
-        } else {
-          alert(txt);
+          navigator.clipboard.writeText(txt).then(() => alert("✓ দৈনিক বৈষ্ণব বার্তা কপি হয়েছে!")).catch(() => {});
         }
       });
-      document.getElementById('v-btn-export-json')?.addEventListener('click', () => {
-        const dataStr = JSON.stringify(buildCloudSettingsBundle(), null, 2);
-        const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `panjika-backup-${getViewedDateKey()}.json`;
+
+      document.getElementById('v-btn-export-json')?.addEventListener('click', function () {
+        const dump = JSON.stringify(buildCloudSettingsBundle(), null, 2);
+        const blob = new Blob([dump], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `vaishnava-panjika-backup-${getActiveIsoDate()}.json`;
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
+
+      renderBibidhoIconGrids();
+      updateOfflineBannerStatus();
 
       window.addEventListener('online', () => {
-        updateNetworkStatusBanner();
+        updateOfflineBannerStatus();
         triggerGlobalAutoSync(false);
       });
-      window.addEventListener('offline', updateNetworkStatusBanner);
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
-          updateLiveClockDisplay();
-          triggerGlobalAutoSync(false);
-        }
+      window.addEventListener('offline', () => {
+        updateOfflineBannerStatus();
+        refreshDailyWeatherAndSync(false);
       });
 
-      setInterval(updateLiveClockDisplay, 1000);
-      configureAutoSyncTimer();
-      await triggerGlobalAutoSync(false);
+      setTimeout(() => {
+        triggerGlobalAutoSync(false);
+      }, 600);
     });
   </script>
 </body>
