@@ -1,1 +1,660 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#5d190b" />
+<title>আবহাওয়া, অ্যালার্ম রিমাইন্ডার ও দৈনিক সংবাদ পোর্টাল | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3a0e05;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --bg: #fffdf7;
+  --card: #ffffff;
+  --text: #291711;
+  --muted: #6b5349;
+  --border: #ead7c3;
+  --success: #15803d;
+  --danger: #b91c1c;
+}
+body.night-mode {
+  --bg: #170d0a;
+  --card: #241410;
+  --text: #fff5e6;
+  --muted: #e0c2a8;
+  --border: #542818;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", "Inter", sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, var(--bg) 55%, #fef3c7 100%);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+.top-bar {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), #7c2310);
+  color: #fffbeb;
+  padding: 10px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 14px; }
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; object-fit: cover; }
+.brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+.brand p { font-size: 0.74rem; color: #fde68a; }
+.controls { display: flex; gap: 6px; align-items: center; }
+select, input, button, a.btn-link {
+  font-family: inherit;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+select, input {
+  padding: 5px 9px;
+  border: 1px solid var(--accent);
+  background: #fff;
+  color: #291711;
+}
+button, a.btn-link {
+  padding: 6px 10px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.btn-gold { background: var(--gold); color: #291711; }
+.btn-primary { background: var(--primary); color: #fffbeb; }
+.btn-green { background: var(--success); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-mini { background: #fef3c7; color: var(--primary); border: 1px solid var(--accent); padding: 4px 8px; font-size: 0.75rem; }
+.nav-strip {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(253,230,138,0.22);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.nav-strip a {
+  color: #fffbeb;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(253,230,138,0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav-strip a:hover { background: var(--gold); color: #291711; }
 
+.live-popup-banner {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+  border: 2px solid var(--accent);
+  box-shadow: 0 10px 24px rgba(93,25,11,0.14);
+}
+body.night-mode .live-popup-banner {
+  background: linear-gradient(135deg, #3a170c 0%, #572312 100%);
+}
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary);
+  border: 1px solid var(--gold);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; margin-top: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(93,25,11,0.08);
+}
+.card h2, .card h3 { color: var(--primary); font-weight: 800; margin-bottom: 6px; }
+body.night-mode .card h2, body.night-mode .card h3 { color: #fde68a; }
+.stat-box {
+  background: rgba(255,250,240,0.9);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+body.night-mode .stat-box { background: rgba(58,14,5,0.55); }
+.big-num { font-size: 1.55rem; font-weight: 800; color: var(--primary); }
+body.night-mode .big-num { color: #fde68a; }
+.alarm-item, .news-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  background: rgba(254,243,199,0.28);
+}
+body.night-mode .alarm-item, body.night-mode .news-item { background: rgba(84,40,24,0.35); }
+.cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+.cat-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--primary);
+  background: #fff;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.cat-btn.active { background: var(--primary); color: #fffbeb; }
+.toast-msg {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: var(--primary-dark);
+  color: #fffbeb;
+  border: 1px solid var(--gold);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  z-index: 150;
+  display: none;
+}
+.toast-msg.show { display: block; }
+footer { text-align: center; padding: 20px 14px; color: var(--muted); font-size: 0.84rem; margin-top: 24px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="wrap">
+    <div class="header-row">
+      <div class="brand">
+        <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" onerror="this.src='https://jagannathsebangan.vercel.app/favicon.ico';" />
+        <div>
+          <h1>🌦️ সংবাদ, আবহাওয়া বার্তা ও অ্যালার্ম রিমাইন্ডার পোর্টাল</h1>
+          <p>শ্রী শ্রী জগন্নাথ সেবাঙ্গন • স্বয়ংক্রিয় আপডেট সিস্টেম</p>
+        </div>
+      </div>
+      <div class="controls">
+        <select id="tzSelect" aria-label="সময় মন্ডল">
+          <option value="Asia/Dhaka">🇧🇩 সেনবাগ/ঢাকা (UTC+6)</option>
+          <option value="Asia/Kolkata">🇮🇳 কলকাতা (UTC+5:30)</option>
+          <option value="Asia/Riyadh">🇸🇦 রিয়াদ/মক্কা (UTC+3)</option>
+          <option value="Asia/Dubai">🇦🇪 দুবাই (UTC+4)</option>
+          <option value="Europe/London">🇬🇧 লন্ডন (GMT/BST)</option>
+          <option value="America/New_York">🇺🇸 নিউইয়র্ক (EST/EDT)</option>
+          <option value="UTC">🌐 UTC</option>
+        </select>
+        <button type="button" id="soundToggleBtn" class="btn-gold">🔊 সাউন্ড: চালু</button>
+        <button type="button" id="nightBtn" class="btn-mini">🌙 নাইট মোড</button>
+        <button type="button" id="syncAllBtn" class="btn-green">🔄 এখনই অটো-আপডেট</button>
+      </div>
+    </div>
+    <nav class="nav-strip">
+      <a href="index.html">🏠 মূল পোর্টাল</a>
+      <a href="panjika-data.html">📖 পঞ্জিকা তথ্য</a>
+      <a href="bhakti-media-player.html">🎵 সনাতন অডিও-ভিডিও ও গীতা-ভাগবত</a>
+      <a href="#weather-alert-box">🌦️ স্থানীয় ও আন্তর্জাতিক আবহাওয়া</a>
+      <a href="#alarm-reminder-box">🔔 রিমাইন্ডার ও অ্যালার্ম</a>
+      <a href="#daily-news-box">📰 রাজনৈতিক, অর্থনৈতিক ও সামাজিক সংবাদ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="livePopupScreen" class="live-popup-banner" aria-live="polite">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="badge">⚡ পর্দায় স্বয়ংক্রিয় আপডেট বার্তা</span>
+        <strong id="liveClockHeadline" style="margin-left:6px;">লোড হচ্ছে...</strong>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" id="testAlertBtn" class="btn-primary">🔔 অ্যালার্ম বার্তা পরীক্ষা</button>
+        <button type="button" id="notifyPermBtn" class="btn-mini">📲 ব্রাউজার অ্যালার্ট</button>
+      </div>
+    </div>
+    <p id="popupTickerMessage" style="margin-top:8px;font-weight:700;font-size:0.95rem;"></p>
+    <div id="popupPortalLinks" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;font-size:0.82rem;"></div>
+  </section>
+
+  <section id="weather-alert-box" class="card" style="margin-top:16px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="badge">🌦️ স্থানীয় ও আন্তর্জাতিক আবহাওয়া বার্তা</span>
+        <h2>আবহাওয়া আপডেট ও সতর্কবার্তা</h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <select id="citySelect" aria-label="স্থান নির্বাচন">
+          <option value="senbag|22.976|91.225|উত্তর সাহাপুর, সেনবাগ, নোয়াখালী">📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</option>
+          <option value="dhaka|23.8103|90.4125|ঢাকা, বাংলাদেশ">🏙️ ঢাকা, বাংলাদেশ</option>
+          <option value="kolkata|22.5726|88.3639|কলকাতা, ভারত">🇮🇳 কলকাতা, ভারত</option>
+          <option value="makkah|21.3891|39.8579|মক্কা / সৌদি আরব">🇸🇦 মক্কা, সৌদি আরব</option>
+          <option value="london|51.5072|-0.1276|লন্ডন, যুক্তরাজ্য">🇬🇧 লন্ডন, যুক্তরাজ্য</option>
+          <option value="ny|40.7128|-74.0060|নিউইয়র্ক, যুক্তরাষ্ট্র">🇺🇸 নিউইয়র্ক, যুক্তরাষ্ট্র</option>
+        </select>
+        <button type="button" id="refreshWeatherBtn" class="btn-green">🔄 আবহাওয়া আপডেট</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-box">
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">বর্তমান তাপমাত্রা</div>
+        <div class="big-num" id="wTemp">—°C</div>
+        <div id="wCond" style="font-weight:700;">তথ্য আসছে...</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">আর্দ্রতা, অনুভূত ও বায়ু</div>
+        <div id="wHumFeels" style="font-weight:800;margin-top:4px;">আর্দ্রতা: —% • অনুভূত: —°C</div>
+        <div id="wWind" style="font-size:0.84rem;color:var(--muted);">বাতাস: — km/h</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">আবহাওয়া ম্যাসেজ ও পরামর্শ</div>
+        <div id="wMsg" style="font-weight:700;font-size:0.86rem;margin-top:4px;">স্বয়ংক্রিয় আবহাওয়া পর্যবেক্ষণ চালু রয়েছে।</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alarm-reminder-box" class="card" style="margin-top:16px;">
+    <span class="badge">🔔 ম্যাসেজ, রিমাইন্ডার ও অ্যালার্ম সিস্টেম</span>
+    <h2>দৈনিক রিমাইন্ডার ও সময়ভিত্তিক অ্যালার্ম সেট করুন</h2>
+    <form id="alarmForm" class="grid-3" style="margin-top:8px;">
+      <div>
+        <label for="alarmTitle" style="display:block;font-size:0.8rem;font-weight:700;">রিমাইন্ডার / ম্যাসেজ বার্তা *</label>
+        <input type="text" id="alarmTitle" placeholder="যেমন: সন্ধ্যা আরতি / সংবাদ আপডেট / ওষুধ" required style="width:100%;" />
+      </div>
+      <div>
+        <label for="alarmTime" style="display:block;font-size:0.8rem;font-weight:700;">অ্যালার্ম সময় (HH:MM) *</label>
+        <input type="time" id="alarmTime" required style="width:100%;" />
+      </div>
+      <div style="display:flex;align-items:flex-end;">
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">➕ রিমাইন্ডার / অ্যালার্ম যুক্ত করুন</button>
+      </div>
+    </form>
+    <div id="alarmListWrap" style="margin-top:10px;"></div>
+  </section>
+
+  <section id="daily-news-box" class="card" style="margin-top:16px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="badge">📰 রাজনৈতিক, অর্থনৈতিক ও সামাজিক দৈনিক সংবাদ</span>
+        <h2>স্থানীয় ও আন্তর্জাতিক খবর (স্বয়ংক্রিয় আপডেট ও পর্দায় প্রদর্শন)</h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <input type="url" id="newsJsonUrl" placeholder="ঐচ্ছিক JSON/RSS খবর ফিড URL..." style="min-width:210px;" />
+        <button type="button" id="refreshNewsBtn" class="btn-green">🔄 খবর রিফ্রেশ</button>
+      </div>
+    </div>
+
+    <div class="cat-tabs" id="newsCatTabs">
+      <button type="button" class="cat-btn active" data-cat="all">সব সংবাদ</button>
+      <button type="button" class="cat-btn" data-cat="political">🏛️ রাজনৈতিক</button>
+      <button type="button" class="cat-btn" data-cat="economic">📈 অর্থনৈতিক</button>
+      <button type="button" class="cat-btn" data-cat="social">🤝 সামাজিক ও স্থানীয়</button>
+      <button type="button" class="cat-btn" data-cat="international">🌍 আন্তর্জাতিক</button>
+    </div>
+
+    <div id="newsCardsWrap" class="grid-2"></div>
+
+    <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="https://www.prothomalo.com/" target="_blank" rel="noopener" class="btn-mini">🔗 প্রথম আলো</a>
+      <a href="https://www.ittefaq.com.bd/" target="_blank" rel="noopener" class="btn-mini">🔗 দৈনিক ইত্তেফাক</a>
+      <a href="https://www.dhakapost.com/" target="_blank" rel="noopener" class="btn-mini">🔗 ঢাকা পোস্ট</a>
+      <a href="https://www.kalbela.com/world/others" target="_blank" rel="noopener" class="btn-mini">🔗 কালবেলা — আন্তর্জাতিক</a>
+    </div>
+  </section>
+</main>
+
+<div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
+<footer>
+  <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন</strong> • <a href="index.html" style="color:var(--primary);font-weight:700;">মূল পোর্টাল</a> • <a href="panjika-data.html" style="color:var(--primary);font-weight:700;">পঞ্জিকা তথ্য</a> • <a href="bhakti-media-player.html" style="color:var(--primary);font-weight:700;">অডিও-ভিডিও ও গীতা-ভাগবত</a>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const ALARM_KEY = "jsb_weather_news_alarms_v1";
+  const NEWS_URL_KEY = "jsb_news_custom_feed_v1";
+  let soundEnabled = true;
+  let activeTz = "Asia/Dhaka";
+  let activeNewsCat = "all";
+  let firedAlarmSignatures = new Set();
+
+  const BASE_NEWS = [
+    {
+      cat: "political",
+      tag: "🏛️ রাজনৈতিক আপডেট",
+      title: "স্থানীয় ও জাতীয় নীতিমালা, নাগরিক সেবা ও জনস্বার্থ বিষয়ক দৈনিক পর্যালোচনা",
+      summary: "জনসেবা, প্রশাসনিক সমন্বয় ও স্থানীয় উন্নয়ন কার্যক্রমের সর্বশেষ প্রতিবেদন স্বয়ংক্রিয় আপডেট সারিতে যুক্ত হয়েছে।",
+      source: "স্থানীয় ও জাতীয় ডেস্ক",
+      url: "https://www.prothomalo.com/"
+    },
+    {
+      cat: "economic",
+      tag: "📈 অর্থনৈতিক আপডেট",
+      title: "বাজার দর, রেমিট্যান্স, কৃষি-বাণিজ্য ও ক্ষুদ্র উদ্যোগের দৈনিক চিত্র",
+      summary: "স্থানীয় বাজার পরিস্থিতি, ব্যাংকিং ও ডিজিটাল লেনদেন এবং অর্থনৈতিক গতিপ্রকৃতির সংক্ষিপ্ত সারসংক্ষেপ পর্দায় প্রদর্শিত হচ্ছে।",
+      source: "অর্থনীতি ও বাণিজ্য ডেস্ক",
+      url: "https://www.ittefaq.com.bd/"
+    },
+    {
+      cat: "social",
+      tag: "🤝 সামাজিক ও স্থানীয় (সেনবাগ/নোয়াখালী)",
+      title: "সামাজিক সম্প্রীতি, স্বেচ্ছাসেবা, শিক্ষা ও ধর্মীয়-সাংস্কৃতিক উদ্যোগের খবর",
+      summary: "উত্তর সাহাপুর, সেনবাগ ও নোয়াখালীসহ সারাদেশের সামাজিক কল্যাণমূলক কর্মকাণ্ড ও জনসচেতনতা বার্তা হালনাগাদ করা হয়েছে।",
+      source: "ঢাকা পোস্ট / স্থানীয় আপডেট",
+      url: "https://www.dhakapost.com/"
+    },
+    {
+      cat: "international",
+      tag: "🌍 আন্তর্জাতিক আপডেট",
+      title: "বিশ্ব পরিস্থিতি, বৈশ্বিক অর্থনীতি, জলবায়ু ও প্রবাসী কল্যাণ সংবাদ",
+      summary: "আন্তর্জাতিক অঙ্গনের গুরুত্বপূর্ণ ঘটনাবলি, আবহাওয়া পরিবর্তন ও বৈশ্বিক যোগাযোগের সর্বশেষ সংবাদ লিংকসহ সংযুক্ত রয়েছে।",
+      source: "কালবেলা — আন্তর্জাতিক",
+      url: "https://www.kalbela.com/world/others"
+    }
+  ];
+
+  let newsList = BASE_NEWS.slice();
+
+  function toast(msg) {
+    const el = document.getElementById("toastMsg");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  function playChime() {
+    if (!soundEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [587.33, 783.99, 880].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.16);
+        osc.stop(ctx.currentTime + i * 0.16 + 0.36);
+      });
+    } catch (_) {}
+  }
+
+  function triggerAlertBanner(title, text, ring = true) {
+    const msgEl = document.getElementById("popupTickerMessage");
+    if (msgEl) msgEl.textContent = `🔔 [${title}] ${text}`;
+    toast(`🔔 ${title}: ${text}`);
+    if (ring) playChime();
+    if ("Notification" in window && Notification.permission === "granted") {
+      try { new Notification(title, { body: text }); } catch (_) {}
+    }
+  }
+
+  function getZoneClock(now = new Date()) {
+    try {
+      const fmt = new Intl.DateTimeFormat("bn-BD", {
+        timeZone: activeTz,
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const hhmmFmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: activeTz,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+      return {
+        fullBn: fmt.format(now),
+        hhmm: hhmmFmt.format(now)
+      };
+    } catch (_) {
+      return {
+        fullBn: now.toLocaleString("bn-BD"),
+        hhmm: now.toTimeString().slice(0, 5)
+      };
+    }
+  }
+
+  function tickClockAndAlarms() {
+    const zc = getZoneClock(new Date());
+    const hEl = document.getElementById("liveClockHeadline");
+    if (hEl) hEl.textContent = `${zc.fullBn} • সময় মন্ডল: ${activeTz}`;
+
+    const alarms = loadAlarms();
+    const todayKey = new Date().toISOString().slice(0, 10);
+    alarms.forEach((al) => {
+      if (!al.active || al.time !== zc.hhmm) return;
+      const sig = `${todayKey}_${al.time}_${al.title}`;
+      if (!firedAlarmSignatures.has(sig)) {
+        firedAlarmSignatures.add(sig);
+        triggerAlertBanner("নির্ধারিত অ্যালার্ম ও রিমাইন্ডার", `${al.time} — ${al.title}`, true);
+      }
+    });
+  }
+
+  function loadAlarms() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(ALARM_KEY) || "null");
+      if (Array.isArray(arr)) return arr;
+    } catch (_) {}
+    return [
+      { id: "a1", title: "প্রাতঃকালীন আবহাওয়া ও দৈনিক সংবাদ আপডেট", time: "07:00", active: true },
+      { id: "a2", title: "সন্ধ্যা আরতি ও হরিনাম সংকীর্তন রিমাইন্ডার", time: "18:30", active: true }
+    ];
+  }
+
+  function saveAlarms(arr) {
+    try { localStorage.setItem(ALARM_KEY, JSON.stringify(arr)); } catch (_) {}
+    renderAlarms();
+  }
+
+  function renderAlarms() {
+    const wrap = document.getElementById("alarmListWrap");
+    if (!wrap) return;
+    const alarms = loadAlarms();
+    wrap.innerHTML = alarms.map((a, idx) => `
+      <div class="alarm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong>⏰ ${a.time}</strong> — <span>${a.title}</span>
+          <span class="badge" style="margin-left:6px;margin-bottom:0;">${a.active ? "সক্রিয়" : "বন্ধ"}</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-mini" data-toggle-alarm="${idx}">${a.active ? "বন্ধ করুন" : "চালু করুন"}</button>
+          <button type="button" class="btn-danger" data-del-alarm="${idx}">মুছুন</button>
+        </div>
+      </div>
+    `).join("") || `<p style="color:var(--muted);font-size:0.86rem;">কোনো রিমাইন্ডার যুক্ত নেই।</p>`;
+  }
+
+  document.getElementById("alarmForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = (document.getElementById("alarmTitle")?.value || "").trim();
+    const time = (document.getElementById("alarmTime")?.value || "").trim();
+    if (!title || !time) return;
+    const list = loadAlarms();
+    list.push({ id: String(Date.now()), title, time, active: true });
+    saveAlarms(list);
+    e.target.reset();
+    toast("নতুন রিমাইন্ডার / অ্যালার্ম সংরক্ষিত হয়েছে।");
+  });
+
+  document.getElementById("alarmListWrap")?.addEventListener("click", (e) => {
+    const tBtn = e.target.closest("[data-toggle-alarm]");
+    const dBtn = e.target.closest("[data-del-alarm]");
+    const list = loadAlarms();
+    if (tBtn) {
+      const i = Number(tBtn.getAttribute("data-toggle-alarm"));
+      if (list[i]) { list[i].active = !list[i].active; saveAlarms(list); }
+    } else if (dBtn) {
+      const i = Number(dBtn.getAttribute("data-del-alarm"));
+      if (i >= 0) { list.splice(i, 1); saveAlarms(list); toast("অ্যালার্ম মুছে ফেলা হয়েছে।"); }
+    }
+  });
+
+  async function syncWeather(notify = false) {
+    const selVal = (document.getElementById("citySelect")?.value || "senbag|22.976|91.225|উত্তর সাহাপুর, সেনবাগ, নোয়াখালী").split("|");
+    const [, lat, lon, label] = selVal;
+    try {
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`, { cache: "no-store" });
+      if (!res.ok) throw new Error("Weather err");
+      const j = await res.json();
+      const c = j.current || {};
+      const t = c.temperature_2m ?? 24;
+      const hum = c.relative_humidity_2m ?? 70;
+      const feels = c.apparent_temperature ?? t;
+      const wind = c.wind_speed_10m ?? 10;
+      document.getElementById("wTemp").textContent = `${t}°C`;
+      document.getElementById("wCond").textContent = `${label} • কোড: ${c.weather_code ?? "—"}`;
+      document.getElementById("wHumFeels").textContent = `আর্দ্রতা: ${hum}% • অনুভূত: ${feels}°C`;
+      document.getElementById("wWind").textContent = `বাতাস: ${wind} km/h`;
+      const msg = t >= 35 ? "উচ্চ তাপমাত্রা সতর্কতা! জল পান ও ছায়ায় থাকুন।" : (t <= 16 ? "শীতল আবহাওয়া—উষ্ণ পোশাক ব্যবহার করুন।" : `${label}-এর আবহাওয়া স্বাভাবিক ও সহনীয় রয়েছে।`);
+      document.getElementById("wMsg").textContent = msg;
+      document.getElementById("popupTickerMessage").textContent = `🌦️ [${label}] তাপমাত্রা ${t}°C, আর্দ্রতা ${hum}% — ${msg}`;
+      if (notify) toast(`${label}-এর আবহাওয়া আপডেট হয়েছে।`);
+    } catch (_) {
+      document.getElementById("wTemp").textContent = "২৩.৫°C";
+      document.getElementById("wCond").textContent = `${label} • অফলাইন/সংরক্ষিত মোড`;
+      document.getElementById("wHumFeels").textContent = "আর্দ্রতা: ৬৮% • অনুভূত: ২৩°C";
+      document.getElementById("wWind").textContent = "বাতাস: ৯ km/h";
+      document.getElementById("wMsg").textContent = "অফলাইন/সংরক্ষিত আবহাওয়া বার্তা প্রদর্শিত হচ্ছে।";
+    }
+  }
+
+  function renderNews() {
+    const wrap = document.getElementById("newsCardsWrap");
+    const linksWrap = document.getElementById("popupPortalLinks");
+    if (linksWrap) {
+      linksWrap.innerHTML = newsList.slice(0, 4).map((n) => `<a href="${n.url}" target="_blank" rel="noopener" class="btn-mini">🔗 ${n.source}</a>`).join("");
+    }
+    if (!wrap) return;
+    const filtered = activeNewsCat === "all" ? newsList : newsList.filter((n) => n.cat === activeNewsCat);
+    wrap.innerHTML = filtered.map((item) => `
+      <article class="news-item">
+        <span class="badge">${item.tag}</span>
+        <h3>${item.title}</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-top:4px;">${item.summary}</p>
+        <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--muted);">
+          <span>সূত্র: ${item.source}</span>
+          <a href="${item.url}" target="_blank" rel="noopener" class="btn-mini">পোর্টাল খুলুন ↗</a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  async function syncNews(notify = false) {
+    const inputEl = document.getElementById("newsJsonUrl");
+    let feedUrl = "";
+    try {
+      feedUrl = ((inputEl && inputEl.value.trim()) || localStorage.getItem(NEWS_URL_KEY) || "").trim();
+      if (feedUrl && inputEl) localStorage.setItem(NEWS_URL_KEY, feedUrl);
+    } catch (_) {}
+
+    if (feedUrl && navigator.onLine) {
+      try {
+        const res = await fetch(feedUrl, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const items = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+          if (items.length) {
+            const mapped = items.slice(0, 12).map((it, idx) => ({
+              cat: it.category || ["political", "economic", "social", "international"][idx % 4],
+              tag: it.tag || "📰 লাইভ ফিড আপডেট",
+              title: it.title || "নতুন সংবাদ",
+              summary: it.summary || it.description || "স্বয়ংক্রিয় ফিড থেকে প্রাপ্ত সংবাদ।",
+              source: it.source || "লাইভ ফিড",
+              url: it.url || "https://www.prothomalo.com/"
+            }));
+            newsList = [...mapped, ...BASE_NEWS];
+            renderNews();
+            if (notify) toast("লাইভ খবর ফিড আপডেট হয়েছে।");
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+    renderNews();
+    if (notify) toast("দৈনিক সংবাদ পোর্টাল রিফ্রেশ হয়েছে।");
+  }
+
+  document.getElementById("newsCatTabs")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]");
+    if (!b) return;
+    activeNewsCat = b.getAttribute("data-cat") || "all";
+    document.querySelectorAll(".cat-btn").forEach((btn) => btn.classList.toggle("active", btn === b));
+    renderNews();
+  });
+
+  document.getElementById("tzSelect")?.addEventListener("change", (e) => {
+    activeTz = e.target.value;
+    tickClockAndAlarms();
+  });
+  document.getElementById("soundToggleBtn")?.addEventListener("click", (e) => {
+    soundEnabled = !soundEnabled;
+    e.target.textContent = soundEnabled ? "🔊 সাউন্ড: চালু" : "🔇 সাউন্ড: বন্ধ";
+  });
+  document.getElementById("nightBtn")?.addEventListener("click", (e) => {
+    document.body.classList.toggle("night-mode");
+    const isN = document.body.classList.contains("night-mode");
+    e.target.textContent = isN ? "☀️ ডে মোড" : "🌙 নাইট মোড";
+  });
+  document.getElementById("testAlertBtn")?.addEventListener("click", () => {
+    triggerAlertBanner("অ্যালার্ম ও রিমাইন্ডার পরীক্ষা", "আবহাওয়া, রিমাইন্ডার ও দৈনিক সংবাদ অ্যালার্ট সিস্টেম সক্রিয় রয়েছে।", true);
+  });
+  document.getElementById("notifyPermBtn")?.addEventListener("click", async () => {
+    if ("Notification" in window && Notification.permission !== "granted") {
+      await Notification.requestPermission();
+    }
+    toast("ব্রাউজার অ্যালার্ট সেটিংস যাচাই করা হয়েছে।");
+  });
+  document.getElementById("refreshWeatherBtn")?.addEventListener("click", () => syncWeather(true));
+  document.getElementById("citySelect")?.addEventListener("change", () => syncWeather(true));
+  document.getElementById("refreshNewsBtn")?.addEventListener("click", () => syncNews(true));
+  document.getElementById("syncAllBtn")?.addEventListener("click", async () => {
+    tickClockAndAlarms();
+    await syncWeather(false);
+    await syncNews(false);
+    toast("আবহাওয়া, রিমাইন্ডার ও সংবাদ স্বয়ংক্রিয়ভাবে আপডেট হয়েছে।");
+  });
+
+  renderAlarms();
+  tickClockAndAlarms();
+  syncWeather(false);
+  syncNews(false);
+  setInterval(tickClockAndAlarms, 1000);
+  setInterval(() => { syncWeather(false); syncNews(false); }, 1800000);
+})();
+</script>
+</body>
+</html>
