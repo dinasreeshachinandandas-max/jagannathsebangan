@@ -488,6 +488,52 @@ body.night-mode .verse-sanskrit { color: #fde68a; }
 body.night-mode .japa-counter-box {
   background: linear-gradient(135deg, #3a170c 0%, #572312 100%);
 }
+
+/* নতুন রিমাইন্ডার, তাপমাত্রা রেকর্ড ও নিউজ পোর্টাল স্টাইল */
+.reminder-banner {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1.5px solid #b45309;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+body.night-mode .reminder-banner {
+  background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
+  color: #fffbeb;
+}
+.news-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.news-portal-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: rgba(255, 250, 240, 0.88);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+body.night-mode .news-portal-card {
+  background: rgba(58, 14, 5, 0.55);
+}
+.news-ticker-box {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--accent);
+  background: rgba(254, 243, 199, 0.45);
+  font-size: 0.86rem;
+}
 </style>
 </head>
 <body>
@@ -505,6 +551,7 @@ body.night-mode .japa-counter-box {
         <select id="siddhantaMode" aria-label="পঞ্জিকা মানদণ্ড">
           <option value="drik">🕰️ দৃক পঞ্চাঙ্গ / আন্তর্জাতিক গণনা</option>
           <option value="surya">☀️ সূর্যসিদ্ধান্ত পঞ্জিকা</option>
+          <option value="academy">🏛️ বাংলা একাডেমি পঞ্জিকা</option>
         </select>
         <select id="timezoneSelect" aria-label="স্থানীয় ও আন্তর্জাতিক সময় মন্ডল">
           <option value="Asia/Dhaka">🇧🇩 বাংলাদেশ (সেনবাগ/ঢাকা • UTC+6)</option>
@@ -535,9 +582,11 @@ body.night-mode .japa-counter-box {
     <nav class="nav-strip" aria-label="পঞ্জিকা ও পোর্টাল লিংক">
       <a href="index.html">🏠 মূল পোর্টাল (index.html)</a>
       <a href="#daily-weather-section">🌦️ দৈনিক আবহাওয়া</a>
+      <a href="#vaishnava-alarm-reminder-bar">🔔 তিথি ও ব্রত অ্যালার্ম</a>
       <a href="panjika.html">📖 বৈষ্ণবীয় পঞ্জিকা</a>
       <a href="festivals-ekadashi.html">🪔 উৎসব ও একাদশী (festivals-ekadashi.html)</a>
       <a href="#radhakunda-1433-calendar">📅 ১৪৩৩ ক্যালেন্ডার ও সমন্বয়</a>
+      <a href="#daily-news-portal-section">📰 স্থানীয় ও আন্তর্জাতিক খবর</a>
       <a href="#nrisingha-ashtakam-section">🔱 নৃসিংহ অষ্টক ও মন্ত্র</a>
       <a href="#mala-japa-section">📿 মালা জপের নিয়ম ও প্রণালী</a>
       <a href="video-showcase.html">🎬 ভিডিও শোকেস</a>
@@ -558,6 +607,20 @@ body.night-mode .japa-counter-box {
       <span class="tz-pill" id="pillLocalTz">স্থানীয়: —</span>
       <span class="tz-pill" id="pillDhakaTz">ঢাকা (UTC+6): —</span>
       <span class="tz-pill" id="pillUtcTz">আন্তর্জাতিক UTC: —</span>
+    </div>
+  </section>
+
+  <!-- পূজা-পার্বণ, ব্রত, পারণ ও বিশেষ বৈষ্ণবীয় তিথির ম্যাসেজ অ্যালার্ম ও রিমাইন্ডার প্যানেল -->
+  <section id="vaishnava-alarm-reminder-bar" class="reminder-banner" aria-label="পূজা পার্বণ ব্রত ও পারণ রিমাইন্ডার অ্যালার্ম">
+    <div>
+      <strong>🔔 পূজা-পার্বণ, ব্রত ও পারণ ম্যাসেজ অ্যালার্ম:</strong>
+      <span id="vaishnavaReminderText">আজকের তিথি ও আসন্ন বৈষ্ণবীয় পর্ব/পারণ রিমাইন্ডার সক্রিয় রয়েছে।</span>
+      <div id="vaishnavaAlarmMessageBox" style="font-size:0.82rem;font-weight:700;color:#9a3412;margin-top:2px;"></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+      <button type="button" id="toggleAlarmSoundBtn" class="btn-primary">🔊 অ্যালার্ম সাউন্ড: চালু</button>
+      <button type="button" id="testTithiAlarmBtn" class="btn-gold">⏰ তিথি/পারণ অ্যালার্ম পরীক্ষা</button>
+      <button type="button" id="browserNotifyPermBtn" class="btn-mini">📲 ব্রাউজার ম্যাসেজ অ্যালার্ট</button>
     </div>
   </section>
 
@@ -601,12 +664,12 @@ body.night-mode .japa-counter-box {
     <div id="paranWindowText" style="font-size:0.86rem;margin-top:3px;">পারণ নির্দেশিকা: একাদশী ব্রতের পরদিন দ্বাদশী তিথিতে নির্ধারিত পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে ব্রত পারণ করুন।</div>
   </section>
 
-  <!-- নতুন সেকশন: দৈনিক আবহাওয়া আপডেট সিস্টেম (অনলাইন ও অফলাইন কার্যকরী) -->
+  <!-- দৈনিক আবহাওয়া আপডেট, তাপমাত্রা রেকর্ড ও রিমাইন্ডার অ্যালার্ম সিস্টেম -->
   <section id="daily-weather-section" class="card" style="margin-top:16px;" aria-label="দৈনিক আবহাওয়া আপডেট">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
       <div>
         <span class="badge" id="weatherModeBadge">🌦️ দৈনিক আবহাওয়া আপডেট • অনলাইন ও অফলাইন</span>
-        <h2>দৈনিক আবহাওয়া ও সেবা-যাত্রা নির্দেশিকা</h2>
+        <h2>দৈনিক আবহাওয়া, তাপমাত্রা রেকর্ড ও সেবা-যাত্রা নির্দেশিকা</h2>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
         <select id="weatherCitySelect" aria-label="আবহাওয়ার স্থান নির্বাচন">
@@ -620,6 +683,7 @@ body.night-mode .japa-counter-box {
           <option value="gps">🛰️ বর্তমান GPS / ডিভাইস অবস্থান</option>
         </select>
         <button type="button" id="refreshWeatherBtn" class="btn-green">🔄 আবহাওয়া আপডেট</button>
+        <button type="button" id="recordDailyTempBtn" class="btn-gold">🌡️ তাপমাত্রা রেকর্ড</button>
         <button type="button" id="speakWeatherBtn" class="btn-primary">🔊 আবহাওয়া শুনুন</button>
         <button type="button" id="toggleOfflineWeatherFormBtn" class="btn-mini">✏️ অফলাইন/ম্যানুয়াল সেট</button>
       </div>
@@ -627,6 +691,10 @@ body.night-mode .japa-counter-box {
 
     <div id="weatherHeadlineBar" style="margin-top:8px;font-size:0.88rem;font-weight:700;color:var(--muted);">
       স্থান: উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • আপডেট তথ্য প্রস্তুত হচ্ছে...
+    </div>
+
+    <div id="weatherAlarmMessageBanner" class="script-box" style="margin-top:8px;font-weight:700;">
+      🌡️ দৈনিক আবহাওয়া বার্তা ও রিমাইন্ডার অ্যালার্ম: স্থানীয় সময় অনুযায়ী তাপমাত্রা ও আবহাওয়া পর্যবেক্ষণ সক্রিয়।
     </div>
 
     <div class="weather-hero-grid">
@@ -654,6 +722,27 @@ body.night-mode .japa-counter-box {
     </div>
 
     <div class="forecast-strip" id="weatherForecastGrid" aria-label="পরবর্তী কয়েক দিনের আবহাওয়া পূর্বাভাস"></div>
+
+    <!-- স্থানীয় সময়ানুযায়ী দৈনিক তাপমাত্রা নির্ণয় ও রেকর্ড লগ -->
+    <div class="script-box" style="margin-top:12px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <strong>📊 স্থানীয় সময়ানুযায়ী দৈনিক তাপমাত্রা রেকর্ড লগ:</strong>
+        <button type="button" id="clearTempLogBtn" class="btn-mini">🗑️ লগ সাফ করুন</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>তারিখ ও স্থানীয় সময়</th>
+              <th>স্থান</th>
+              <th>তাপমাত্রা (°C)</th>
+              <th>আবহাওয়া অবস্থা ও বার্তা</th>
+            </tr>
+          </thead>
+          <tbody id="dailyTempLogBody"></tbody>
+        </table>
+      </div>
+    </div>
 
     <!-- অফলাইন বা হাতে লেখা আবহাওয়া তথ্য সংরক্ষণের প্যানেল -->
     <div id="offlineWeatherFormWrap" class="script-box" style="display:none;margin-top:12px;">
@@ -731,12 +820,12 @@ body.night-mode .japa-counter-box {
     <strong>দ্রষ্টব্য (পঞ্জিকা মানদণ্ড):</strong> বিশুদ্ধ বৈষ্ণবীয় সিদ্ধান্ত, সূর্যসিদ্ধান্ত পঞ্জিকা, বাংলা একাডেমি ও দৃক পঞ্চাঙ্গ ভেদে সূর্যোদয়, নক্ষত্র, তিথি বা একাদশী/পারণের সমাপ্তি সময়ে কয়েক মিনিট থেকে ঘণ্টাখানেকের পার্থক্য থাকতে পারে। আপনার সেবাকুঞ্জ যে পঞ্জিকার সাথে মিলিয়ে চলবে, তার সময়সূচি অনুযায়ী সেবা ও ব্রত পালন করুন।
   </div>
 
-  <!-- নতুন পৃথক সেকশন ১: রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ ক্যালেন্ডার -->
+  <!-- রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ ক্যালেন্ডার (বাংলা + ইংরেজি + বাংলা একাডেমি সমন্বিত) -->
   <section id="radhakunda-1433-calendar" class="card" style="margin-top:20px;">
-    <span class="badge">১৪৩৩ বঙ্গাব্দ ক্যালেন্ডার • ২০২৬-২০২৭ খ্রীষ্টাব্দ (বাংলাদেশ সময় সমন্বিত)</span>
-    <h2>📅 রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ক্যালেন্ডার, বাংলা-ইংরেজি তারিখ, পূজা-পার্বণ ও পারণ সময়</h2>
+    <span class="badge">১৪৩৩ বঙ্গাব্দ ক্যালেন্ডার • ২০২৬-২০২৭ খ্রীষ্টাব্দ • বাংলা একাডেমি সমন্বিত</span>
+    <h2>📅 রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ক্যালেন্ডার, বাংলা-ইংরেজি ও বাংলা একাডেমি তারিখ, পূজা-পার্বণ ও পারণ সময়</h2>
     <p style="font-size:0.9rem;color:var(--muted);">
-      কার্তিক (শ্রী দামোদর), অগ্রহায়ণ (শ্রী কেশব), পৌষ (শ্রীনারায়ণ), মাঘ (শ্রী মাধব), ফাল্গুন (শ্রীগোবিন্দ) ও চৈত্র (শ্রী বিষ্ণু) — বাংলা ও খ্রীষ্টাব্দ তারিখ সমন্বয়, আজকের তারিখ চিহ্নিতকরণ এবং যেকোনো তারিখে ক্লিক করলে পর্দায় বিস্তারিত বিবরণ দেখার সুবিধা।
+      কার্তিক (শ্রী দামোদর), অগ্রহায়ণ (শ্রী কেশব), পৌষ (শ্রীনারায়ণ), মাঘ (শ্রী মাধব), ফাল্গুন (শ্রীগোবিন্দ) ও চৈত্র (শ্রী বিষ্ণু) — বাংলা পঞ্জিকা, ইংরেজি (খ্রীষ্টাব্দ) ক্যালেন্ডার ও বাংলা একাডেমি তারিখের সমন্বয়, আজকের তারিখ চিহ্নিতকরণ এবং যেকোনো তারিখে ক্লিক করলে পর্দায় বিস্তারিত বিবরণ দেখার সুবিধা।
     </p>
 
     <div class="month-tabs" id="monthTabBar" role="tablist" aria-label="বাংলা মাস নির্বাচন"></div>
@@ -763,7 +852,7 @@ body.night-mode .japa-counter-box {
           <table>
             <thead>
               <tr>
-                <th>বঙ্গাব্দ</th>
+                <th>বঙ্গাব্দ ও একাডেমি</th>
                 <th>খ্রীষ্টাব্দ ও বার</th>
                 <th>ব্রতসমূহ, বিশেষ বৈষ্ণবীয় উৎসব ও তিথি</th>
                 <th>পারণের সময় তৎপরদিন</th>
@@ -777,13 +866,13 @@ body.night-mode .japa-counter-box {
 
     <div class="card" style="margin-top:16px;background:rgba(255,250,240,0.65);">
       <h3>📖 সম্পূর্ণ ১৪৩৩ বঙ্গাব্দ (কার্তিক–চৈত্র / ২০২৬–২০২৭) ব্রত, তিথি ও পারণ নির্ঘণ্ট অনুসন্ধান</h3>
-      <input type="search" id="full1433SearchInput" placeholder="🔍 মাস, বাংলা/ইংরেজি তারিখ, তিথি বা পারণের সময় খুঁজুন (যেমন: মোক্ষদা, পারণ, পৌষ, নিত্যানন্দ, হোলি)..." style="width:100%;max-width:480px;margin-top:6px;" />
+      <input type="search" id="full1433SearchInput" placeholder="🔍 মাস, বাংলা/ইংরেজি/একাডেমি তারিখ, তিথি বা পারণের সময় খুঁজুন (যেমন: মোক্ষদা, পারণ, পৌষ, নিত্যানন্দ, হোলি)..." style="width:100%;max-width:520px;margin-top:6px;" />
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
               <th>মাস</th>
-              <th>বঙ্গাব্দ</th>
+              <th>বঙ্গাব্দ ও একাডেমি</th>
               <th>খ্রীষ্টাব্দ</th>
               <th>বার</th>
               <th>ব্রতসমূহ, বিশেষ বৈষ্ণবীয় উৎসব ও তিথি</th>
@@ -796,7 +885,28 @@ body.night-mode .japa-counter-box {
     </div>
   </section>
 
-  <!-- নতুন পৃথক সেকশন ২: শ্রীনৃসিংহাষ্টকম্, ব্রত সমর্পণ ও পারণ মন্ত্র -->
+  <!-- নতুন সেকশন: দৈনিক স্বয়ংক্রিয় আপডেট স্থানীয় ও আন্তর্জাতিক খবর পোর্টাল লিংক -->
+  <section id="daily-news-portal-section" class="card" style="margin-top:20px;" aria-label="স্থানীয় ও আন্তর্জাতিক খবর পোর্টাল">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <span class="badge">📰 দৈনিক স্বয়ংক্রিয় আপডেট • স্থানীয় ও আন্তর্জাতিক খবর</span>
+        <h2>স্থানীয় ও আন্তর্জাতিক খবর পোর্টাল ও লাইভ শিরোনাম</h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <input type="url" id="customNewsFeedInput" placeholder="ঐচ্ছিক JSON/RSS খবর ফিড URL..." style="min-width:220px;" />
+        <button type="button" id="refreshNewsPortalBtn" class="btn-green">🔄 খবর আপডেট</button>
+      </div>
+    </div>
+
+    <div id="liveNewsHeadlineTicker" class="news-ticker-box">
+      <strong>🕒 সর্বশেষ খবর আপডেট:</strong> <span id="newsLastSyncText">প্রস্তুত হচ্ছে...</span> —
+      <span id="newsFeaturedHeadline">প্রতিদিন ও প্রতি ঘণ্টায় পঞ্জিকা-পোর্টাল সিঙ্কের সাথে খবর ফিড ও পোর্টাল লিংক হালনাগাদ হয়।</span>
+    </div>
+
+    <div class="news-portal-grid" id="newsPortalsContainer"></div>
+  </section>
+
+  <!-- শ্রীনৃসিংহাষ্টকম্, ব্রত সমর্পণ ও পারণ মন্ত্র -->
   <section id="nrisingha-ashtakam-section" class="card" style="margin-top:20px;">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
       <div>
@@ -825,7 +935,7 @@ body.night-mode .japa-counter-box {
     <div id="nrisinghaAshtakamList"></div>
   </section>
 
-  <!-- নতুন পৃথক সেকশন ৩: মালা জপের নিয়ম ও প্রণালী (অফলাইন জপ কাউন্টারসহ) -->
+  <!-- মালা জপের নিয়ম ও প্রণালী (অফলাইন জপ কাউন্টারসহ) -->
   <section id="mala-japa-section" class="card" style="margin-top:20px;">
     <span class="badge">নামভজন বিধি ও জপ প্রণালী</span>
     <h2>📿 মালা জপের নিয়ম ও প্রণালী</h2>
@@ -1023,6 +1133,9 @@ body.night-mode .japa-counter-box {
   const WEATHER_CACHE_KEY = "jsb_daily_weather_cache_v1";
   const WEATHER_CITY_KEY = "jsb_daily_weather_city_v1";
   const WEATHER_MANUAL_KEY = "jsb_daily_weather_manual_v1";
+  const TEMP_LOG_KEY = "jsb_daily_temp_records_v1";
+  const ALARM_SOUND_KEY = "jsb_tithi_alarm_sound_v1";
+  const CUSTOM_NEWS_FEED_KEY = "jsb_custom_news_feed_v1";
 
   const TZ_META = {
     "Asia/Dhaka": { label: "বাংলাদেশ (সেনবাগ/নোয়াখালী/ঢাকা • UTC+6)", offsetMinutes: 360 },
@@ -1157,12 +1270,13 @@ body.night-mode .japa-counter-box {
     }
   };
 
-  /* ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ খ্রীষ্টাব্দ সমন্বিত মাসিক তথ্য */
+  /* ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ খ্রীষ্টাব্দ + বাংলা একাডেমি সমন্বিত মাসিক তথ্য */
   const CALENDAR_1433_MONTHS = [
     {
       id: "kartik",
       label: "কার্তিক-শ্রীদামোদর (অক্টো-নভে ২০২৬)",
-      heading: "কার্তিক (শ্রী দামোদর) মাস, ৩০ দিন, অক্টোবর-নভেম্বর ২০২৬",
+      heading: "কার্তিক (শ্রী দামোদর) মাস, ৩০ দিন, অক্টোবর-নভেম্বর ২০২৬ • বাংলা একাডেমি সমন্বিত",
+      academyMonth: "কার্তিক ১৪৩৩ (একাডেমি)",
       startYear: 2026, startMonth: 10, startDay: 19,
       startDow: 1,
       daysCount: 30,
@@ -1176,25 +1290,26 @@ body.night-mode .japa-counter-box {
         annaprashan: "০৫/২৪/২৫"
       },
       rows: [
-        { bn: "০১ কার্তিক", en: "১৯ অক্টোবর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী মহালক্ষ্মী ব্রত ও পূজা", paran: "প্রাতঃ পূর্বাহ্ণের মধ্যে" },
-        { bn: "০২ কার্তিক", en: "২০ অক্টোবর-২০২৬", dow: "মঙ্গলবার", event: "মহানবমী বিহিত পূজা", paran: "" },
-        { bn: "০৩ কার্তিক", en: "২১ অক্টোবর-২০২৬", dow: "বুধবার", event: "বিজয়া দশমী বিহিত পূজা ও বিসর্জন (দেবীর দোলায় গমন)", paran: "" },
-        { bn: "০৪ কার্তিক", en: "২২ অক্টোবর-২০২৬", dow: "বৃহস্পতিবার", event: "শ্রীশ্রী পাশাঙ্কুশা একাদশী ব্রত, নিয়মসেবা ও কার্তিক ব্রত আরম্ভ", paran: "প্রাতঃ ০৬/০৫/৪৪ হতে ০৯/০৬/১২ মধ্যে" },
-        { bn: "০৮ কার্তিক", en: "২৬ অক্টোবর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী কোজাগরী লক্ষ্মীপূজা ও লক্ষ্মীপূজা", paran: "" },
-        { bn: "১২ কার্তিক", en: "৩০ অক্টোবর-২০২৬", dow: "শুক্রবার", event: "শ্রীল নরোত্তম দাস ঠাকুর মহাশয়ের তিরোধান মহোৎসব", paran: "" },
-        { bn: "১৪ কার্তিক", en: "০১ নভেম্বর-২০২৬", dow: "রবিবার", event: "শ্রীশ্রী কুণ্ডাষ্টমী (রাত ১২টায় মহস্নান)", paran: "" },
-        { bn: "১৮ কার্তিক", en: "০৫ নভেম্বর-২০২৬", dow: "বৃহস্পতিবার", event: "শ্রীশ্রী রমা একাদশী ব্রত", paran: "প্রাতঃ ০৬/১৬/৫৩ হতে ০৯/৫৮/৪১ মধ্যে" },
-        { bn: "২১ কার্তিক", en: "০৮ নভেম্বর-২০২৬", dow: "রবিবার", event: "শ্রীশ্রী কালীপূজা, দীপাবলী, দীপদান", paran: "" },
-        { bn: "২২ কার্তিক", en: "০৯ নভেম্বর-২০২৬", dow: "সোমবার", event: "শ্রীঅন্নকূট মহোৎসব, গো-গোবর্ধন ও বলিদৈত্যরাজ পূজা (সকলে অংশগ্রহণ করুন)", paran: "" },
-        { bn: "২৪ কার্তিক", en: "১১ নভেম্বর-২০২৬", dow: "বুধবার", event: "ভ্রাতৃদ্বিতীয়া", paran: "" },
-        { bn: "২৬ কার্তিক", en: "১৩ নভেম্বর-২০২৬", dow: "শুক্রবার", event: "শ্রীশ্রী রাধাকুন্ডের ভূতপূর্ব মহান্ত পন্ডিত শ্রীমদ্ শ্রীঅনন্ত দাস বাবার ৬ষ্ঠ তিরোধান মহোৎসব", paran: "" },
-        { bn: "৩০ কার্তিক", en: "১৭ নভেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শ্রীগোপাষ্টমী", paran: "" }
+        { bn: "০১ কার্তিক (একাডেমি: ০২ কার্তিক)", en: "১৯ অক্টোবর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী মহালক্ষ্মী ব্রত ও পূজা", paran: "প্রাতঃ পূর্বাহ্ণের মধ্যে" },
+        { bn: "০২ কার্তিক (একাডেমি: ০৩ কার্তিক)", en: "২০ অক্টোবর-২০২৬", dow: "মঙ্গলবার", event: "মহানবমী বিহিত পূজা", paran: "" },
+        { bn: "০৩ কার্তিক (একাডেমি: ০৪ কার্তিক)", en: "২১ অক্টোবর-২০২৬", dow: "বুধবার", event: "বিজয়া দশমী বিহিত পূজা ও বিসর্জন (দেবীর দোলায় গমন)", paran: "" },
+        { bn: "০৪ কার্তিক (একাডেমি: ০৫ কার্তিক)", en: "২২ অক্টোবর-২০২৬", dow: "বৃহস্পতিবার", event: "শ্রীশ্রী পাশাঙ্কুশা একাদশী ব্রত, নিয়মসেবা ও কার্তিক ব্রত আরম্ভ", paran: "প্রাতঃ ০৬/০৫/৪৪ হতে ০৯/০৬/১২ মধ্যে" },
+        { bn: "০৮ কার্তিক (একাডেমি: ০৯ কার্তিক)", en: "২৬ অক্টোবর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী কোজাগরী লক্ষ্মীপূজা ও লক্ষ্মীপূজা", paran: "" },
+        { bn: "১২ কার্তিক (একাডেমি: ১৩ কার্তিক)", en: "৩০ অক্টোবর-২০২৬", dow: "শুক্রবার", event: "শ্রীল নরোত্তম দাস ঠাকুর মহাশয়ের তিরোধান মহোৎসব", paran: "" },
+        { bn: "১৪ কার্তিক (একাডেমি: ১৫ কার্তিক)", en: "০১ নভেম্বর-২০২৬", dow: "রবিবার", event: "শ্রীশ্রী কুণ্ডাষ্টমী (রাত ১২টায় মহস্নান)", paran: "" },
+        { bn: "১৮ কার্তিক (একাডেমি: ১৯ কার্তিক)", en: "০৫ নভেম্বর-২০২৬", dow: "বৃহস্পতিবার", event: "শ্রীশ্রী রমা একাদশী ব্রত", paran: "প্রাতঃ ০৬/১৬/৫৩ হতে ০৯/৫৮/৪১ মধ্যে" },
+        { bn: "২১ কার্তিক (একাডেমি: ২২ কার্তিক)", en: "০৮ নভেম্বর-২০২৬", dow: "রবিবার", event: "শ্রীশ্রী কালীপূজা, দীপাবলী, দীপদান", paran: "" },
+        { bn: "২২ কার্তিক (একাডেমি: ২৩ কার্তিক)", en: "০৯ নভেম্বর-২০২৬", dow: "সোমবার", event: "শ্রীঅন্নকূট মহোৎসব, গো-গোবর্ধন ও বলিদৈত্যরাজ পূজা (সকলে অংশগ্রহণ করুন)", paran: "" },
+        { bn: "২৪ কার্তিক (একাডেমি: ২৫ কার্তিক)", en: "১১ নভেম্বর-২০২৬", dow: "বুধবার", event: "ভ্রাতৃদ্বিতীয়া", paran: "" },
+        { bn: "২৬ কার্তিক (একাডেমি: ২৭ কার্তিক)", en: "১৩ নভেম্বর-২০২৬", dow: "শুক্রবার", event: "শ্রীশ্রী রাধাকুন্ডের ভূতপূর্ব মহান্ত পন্ডিত শ্রীমদ্ শ্রীঅনন্ত দাস বাবার ৬ষ্ঠ তিরোধান মহোৎসব", paran: "" },
+        { bn: "৩০ কার্তিক (একাডেমি: ০১ অগ্রহায়ণ)", en: "১৭ নভেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শ্রীগোপাষ্টমী", paran: "" }
       ]
     },
     {
       id: "agrahayan",
       label: "অগ্রহায়ণ-শ্রীকেশব (নভে-ডিসে ২০২৬)",
-      heading: "অগ্রহায়ণ (শ্রী কেশব) মাস, ২৯ দিন, নভেম্বর-ডিসেম্বর ২০২৬",
+      heading: "অগ্রহায়ণ (শ্রী কেশব) মাস, ২৯ দিন, নভেম্বর-ডিসেম্বর ২০২৬ • বাংলা একাডেমি সমন্বিত",
+      academyMonth: "অগ্রহায়ণ ১৪৩৩ (একাডেমি)",
       startYear: 2026, startMonth: 11, startDay: 18,
       startDow: 3,
       daysCount: 29,
@@ -1208,20 +1323,21 @@ body.night-mode .japa-counter-box {
         annaprashan: "২৭"
       },
       rows: [
-        { bn: "০১ অগ্রহায়ণ", en: "১৮ নভেম্বর-২০২৬", dow: "বুধবার", event: "শ্রীঅক্ষয় নবমী (দানদক্ষিণা ও গুরু বৈষ্ণব সেবা প্রশস্ত)", paran: "" },
-        { bn: "০৪ অগ্রহায়ণ", en: "২১ নভেম্বর-২০২৬", dow: "শনিবার", event: "শ্রীউত্থান একাদশী ব্রত, নিয়মসেবা ও চাতুর্মাস্য ব্রত সমাপন", paran: "প্রাতঃ ০৬/২৮/০২ হতে ১০/০৩/৫১ মধ্যে" },
-        { bn: "০৭ অগ্রহায়ণ", en: "২৪ নভেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শ্রীরাস পূর্ণিমা, শ্রীশ্রী রাধাকৃষ্ণের রাসযাত্রা, শ্রীমনুহাপ্রভুর বৃন্দাবন আগমন মহোৎসব", paran: "" },
-        { bn: "১৭ অগ্রহায়ণ", en: "০৪ ডিসেম্বর-২০২৬", dow: "শুক্রবার", event: "শ্রী উৎপন্না একাদশী ব্রত", paran: "প্রাতঃ ০৮/১২/০১ হতে ১০/০৯/২৬ মধ্যে" },
-        { bn: "২৫ অগ্রহায়ণ", en: "১২ ডিসেম্বর-২০২৬", dow: "শনিবার", event: "বৈষ্ণবাচার্য্য ড. শ্রীরাধাগোবিন্দ নাথজির তিরোধান তিথি", paran: "" },
-        { bn: "২৬ অগ্রহায়ণ", en: "১৩ ডিসেম্বর-২০২৬", dow: "রবিবার", event: "শ্রী বীরচন্দ্র প্রভুর আবির্ভাব তিথি", paran: "" },
-        { bn: "২৭ অগ্রহায়ণ", en: "১৪ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "সিদ্ধ মনোহর দাস বাবাজী মহারাজ্জীর (গোবিন্দকুন্ড) শুভ আবির্ভাব তিথি", paran: "" },
-        { bn: "২৮ অগ্রহায়ণ", en: "১৫ ডিসেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শুক্লপক্ষ • ষষ্ঠী • ধনিষ্ঠা নক্ষত্র → শতভিষা নক্ষত্র • নিত্য সেবা, আরতি ও সংকীর্তন", paran: "পরবর্তী বড় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬; পারণ ২১ ডিসেম্বর প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে)" }
+        { bn: "০১ অগ্রহায়ণ (একাডেমি: ০৩ অগ্রহায়ণ)", en: "১৮ নভেম্বর-২০২৬", dow: "বুধবার", event: "শ্রীঅক্ষয় নবমী (দানদক্ষিণা ও গুরু বৈষ্ণব সেবা প্রশস্ত)", paran: "" },
+        { bn: "০৪ অগ্রহায়ণ (একাডেমি: ০৬ অগ্রহায়ণ)", en: "২১ নভেম্বর-২০২৬", dow: "শনিবার", event: "শ্রীউত্থান একাদশী ব্রত, নিয়মসেবা ও চাতুর্মাস্য ব্রত সমাপন", paran: "প্রাতঃ ০৬/২৮/০২ হতে ১০/০৩/৫১ মধ্যে" },
+        { bn: "০৭ অগ্রহায়ণ (একাডেমি: ০৯ অগ্রহায়ণ)", en: "২৪ নভেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শ্রীরাস পূর্ণিমা, শ্রীশ্রী রাধাকৃষ্ণের রাসযাত্রা, শ্রীমনুহাপ্রভুর বৃন্দাবন আগমন মহোৎসব", paran: "" },
+        { bn: "১৭ অগ্রহায়ণ (একাডেমি: ১৯ অগ্রহায়ণ)", en: "০৪ ডিসেম্বর-২০২৬", dow: "শুক্রবার", event: "শ্রী উৎপন্না একাদশী ব্রত", paran: "প্রাতঃ ০৮/১২/০১ হতে ১০/০৯/২৬ মধ্যে" },
+        { bn: "২৫ অগ্রহায়ণ (একাডেমি: ২৭ অগ্রহায়ণ)", en: "১২ ডিসেম্বর-২০২৬", dow: "শনিবার", event: "বৈষ্ণবাচার্য্য ড. শ্রীরাধাগোবিন্দ নাথজির তিরোধান তিথি", paran: "" },
+        { bn: "২৬ অগ্রহায়ণ (একাডেমি: ২৮ অগ্রহায়ণ)", en: "১৩ ডিসেম্বর-২০২৬", dow: "রবিবার", event: "শ্রী বীরচন্দ্র প্রভুর আবির্ভাব তিথি", paran: "" },
+        { bn: "২৭ অগ্রহায়ণ (একাডেমি: ২৯ অগ্রহায়ণ)", en: "১৪ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "সিদ্ধ মনোহর দাস বাবাজী মহারাজ্জীর (গোবিন্দকুন্ড) শুভ আবির্ভাব তিথি", paran: "" },
+        { bn: "২৮ অগ্রহায়ণ (একাডেমি: ৩০ অগ্রহায়ণ)", en: "১৫ ডিসেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শুক্লপক্ষ • ষষ্ঠী • ধনিষ্ঠা নক্ষত্র → শতভিষা নক্ষত্র • নিত্য সেবা, আরতি ও সংকীর্তন", paran: "পরবর্তী বড় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬; পারণ ২১ ডিসেম্বর প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে)" }
       ]
     },
     {
       id: "poush",
       label: "পৌষ-শ্রীনারায়ণ (ডিসে ২০২৬-জানু ২০২৭)",
-      heading: "পৌষ (শ্রীনারায়ণ) মাস, ৩০ দিন, ডিসেম্বর ২০২৬-জানুয়ারি ২০২৭",
+      heading: "পৌষ (শ্রীনারায়ণ) মাস, ৩০ দিন, ডিসেম্বর ২০২৬-জানুয়ারি ২০২৭ • বাংলা একাডেমি সমন্বিত",
+      academyMonth: "পৌষ ১৪৩৩ (একাডেমি)",
       startYear: 2026, startMonth: 12, startDay: 17,
       startDow: 4,
       daysCount: 30,
@@ -1235,15 +1351,16 @@ body.night-mode .japa-counter-box {
         annaprashan: "২৫"
       },
       rows: [
-        { bn: "০৪ পৌষ", en: "২০ ডিসেম্বর-২০২৬", dow: "রবিবার", event: "শ্রী মোক্ষদা একাদশী ব্রত, (৫১২৮ তম শ্রীমদ্ভগবত গীতা জয়ন্তী)", paran: "প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে" },
-        { bn: "১২ পৌষ", en: "২৮ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী হরিমোহন গোস্বামীর তিরোধান দিবস", paran: "" },
-        { bn: "১৮ পৌষ", en: "০৩ জানুয়ারী-২০২৭", dow: "রবিবার", event: "শ্রী সফলা একাদশী ব্রত", paran: "প্রাতঃ ০৫/৫১/৫৬ হতে ১০/২৪/১৬ মধ্যে" }
+        { bn: "০৪ পৌষ (একাডেমি: ০৫ পৌষ)", en: "২০ ডিসেম্বর-২০২৬", dow: "রবিবার", event: "শ্রী মোক্ষদা একাদশী ব্রত, (৫১২৮ তম শ্রীমদ্ভগবত গীতা জয়ন্তী)", paran: "প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে" },
+        { bn: "১২ পৌষ (একাডেমি: ১৩ পৌষ)", en: "২৮ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী হরিমোহন গোস্বামীর তিরোধান দিবস", paran: "" },
+        { bn: "১৮ পৌষ (একাডেমি: ১৯ পৌষ)", en: "০৩ জানুয়ারী-২০২৭", dow: "রবিবার", event: "শ্রী সফলা একাদশী ব্রত", paran: "প্রাতঃ ০৫/৫১/৫৬ হতে ১০/২৪/১৬ মধ্যে" }
       ]
     },
     {
       id: "magh",
       label: "মাঘ-শ্রীমাধব (জানু-ফেব্রু ২০২৭)",
-      heading: "মাঘ (শ্রী মাধব) মাস, ৩০ দিন, জানুয়ারি-ফেব্রুয়ারি ২০২৭",
+      heading: "মাঘ (শ্রী মাধব) মাস, ৩০ দিন, জানুয়ারি-ফেব্রুয়ারি ২০২৭ • বাংলা একাডেমি সমন্বিত",
+      academyMonth: "মাঘ ১৪৩৩ (একাডেমি)",
       startYear: 2027, startMonth: 1, startDay: 16,
       startDow: 6,
       daysCount: 30,
@@ -1257,18 +1374,19 @@ body.night-mode .japa-counter-box {
         annaprashan: "০৫/২৪/২৭"
       },
       rows: [
-        { bn: "০৪ মাঘ", en: "১৯ জানুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "শ্রী কুর্ম্মদ্বাদশী", paran: "প্রাতঃ ০৬/৫৪/২৪ হতে ১০/২৯/১৮ মধ্যে" },
-        { bn: "১৮ মাঘ", en: "০২ ফেব্রুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "শ্রী ষটতিলা একাদশী ব্রত", paran: "প্রাতঃ ০৬/৫০/০৯ হতে ১০/২৯/৫৫ মধ্যে" },
-        { bn: "২১ মাঘ", en: "০৫ ফেব্রুয়ারি-২০২৭", dow: "শুক্রবার", event: "বৈষ্ণবাচার্য্য ড. শ্রীরাধাগোবিন্দ নাথজির স্মরণমঙ্গল উৎসব ও বৈষ্ণব সম্মেলন, চন্দ্রগঞ্জ, লক্ষ্মীপুর।", paran: "" },
-        { bn: "২৫ মাঘ", en: "০৯ ফেব্রুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "বৃন্দাবনস্থিত কেশীঘাট শ্রীশ্রী মুরারীমোহন কুঞ্জের বর্তমান মহান্ত শ্রীশ্রী জগৎগুরু নিত্যানন্দ দ্বারাচার্য্য শ্রীশ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্যজি মহারাজ্জীর শুভ আবির্ভাব তিথি", paran: "" },
-        { bn: "২৭ মাঘ", en: "১১ ফেব্রুয়ারি-২০২৭", dow: "বৃহস্পতিবার", event: "শ্রীবসন্ত পঞ্চমী, শ্রীশ্রী গৌরপ্রিয়া শ্রীমতী বিষ্ণুপ্রিয়াদেবীর আবির্ভাব তিথি", paran: "" },
-        { bn: "২৯ মাঘ", en: "১৩ ফেব্রুয়ারি-২০২৭", dow: "শনিবার", event: "শ্রী শ্রী অদ্বৈত জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক", paran: "প্রাতঃ ০৬/৪৪/২৩ হতে ১০/২৮/১৯ মধ্যে" }
+        { bn: "০৪ মাঘ (একাডেমি: ০৫ মাঘ)", en: "১৯ জানুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "শ্রী কুর্ম্মদ্বাদশী", paran: "প্রাতঃ ০৬/৫৪/২৪ হতে ১০/২৯/১৮ মধ্যে" },
+        { bn: "১৮ মাঘ (একাডেমি: ১৯ মাঘ)", en: "০২ ফেব্রুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "শ্রী ষটতিলা একাদশী ব্রত", paran: "প্রাতঃ ০৬/৫০/০৯ হতে ১০/২৯/৫৫ মধ্যে" },
+        { bn: "২১ মাঘ (একাডেমি: ২২ মাঘ)", en: "০৫ ফেব্রুয়ারি-২০২৭", dow: "শুক্রবার", event: "বৈষ্ণবাচার্য্য ড. শ্রীরাধাগোবিন্দ নাথজির স্মরণমঙ্গল উৎসব ও বৈষ্ণব সম্মেলন, চন্দ্রগঞ্জ, লক্ষ্মীপুর।", paran: "" },
+        { bn: "২৫ মাঘ (একাডেমি: ২৬ মাঘ)", en: "০৯ ফেব্রুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "বৃন্দাবনস্থিত কেশীঘাট শ্রীশ্রী মুরারীমোহন কুঞ্জের বর্তমান মহান্ত শ্রীশ্রী জগৎগুরু নিত্যানন্দ দ্বারাচার্য্য শ্রীশ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্যজি মহারাজ্জীর শুভ আবির্ভাব তিথি", paran: "" },
+        { bn: "২৭ মাঘ (একাডেমি: ২৮ মাঘ)", en: "১১ ফেব্রুয়ারি-২০২৭", dow: "বৃহস্পতিবার", event: "শ্রীবসন্ত পঞ্চমী, শ্রীশ্রী গৌরপ্রিয়া শ্রীমতী বিষ্ণুপ্রিয়াদেবীর আবির্ভাব তিথি", paran: "" },
+        { bn: "২৯ মাঘ (একাডেমি: ৩০ মাঘ)", en: "১৩ ফেব্রুয়ারি-২০২৭", dow: "শনিবার", event: "শ্রী শ্রী অদ্বৈত জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক", paran: "প্রাতঃ ০৬/৪৪/২৩ হতে ১০/২৮/১৯ মধ্যে" }
       ]
     },
     {
       id: "falgun",
       label: "ফাল্গুন-শ্রীগোবিন্দ (ফেব্রু-মার্চ ২০২৭)",
-      heading: "ফাল্গুন (শ্রী গোবিন্দ) মাস, ৩০ দিন, ফেব্রুয়ারি-মার্চ ২০২৭",
+      heading: "ফাল্গুন (শ্রী গোবিন্দ) মাস, ৩০ দিন, ফেব্রুয়ারি-মার্চ ২০২৭ • বাংলা একাডেমি সমন্বিত",
+      academyMonth: "ফাল্গুন ১৪৩৩ (একাডেমি)",
       startYear: 2027, startMonth: 2, startDay: 15,
       startDow: 1,
       daysCount: 30,
@@ -1282,19 +1400,20 @@ body.night-mode .japa-counter-box {
         annaprashan: "০৫/০৬/২৫/২৬"
       },
       rows: [
-        { bn: "০১ ফাল্গুন", en: "১৪ ফেব্রুয়ারি-২০২৭", dow: "রবিবার", event: "শ্রীশ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ-গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ মন্দিরের ৩য় প্রতিষ্ঠাবার্ষিকী উপলক্ষে ৬৪ মহান্তের ভোগ আরাধনা ও মহোৎসব, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।", paran: "" },
-        { bn: "০৪ ফাল্গুন", en: "১৭ ফেব্রুয়ারি-২০২৭", dow: "বুধবার", event: "শ্রীভৈমী একাদশী ব্রত", paran: "প্রাতঃ ০৬/৪১/৫৪ হতে ১০/২৭/২২ মধ্যে" },
-        { bn: "০৬ ফাল্গুন", en: "১৯ ফেব্রুয়ারি-২০২৭", dow: "শুক্রবার", event: "৫৫৪ তম শ্রীশ্রী নিত্যানন্দ জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক", paran: "প্রাতঃ ০৬/৪০/৩৬ হতে ০৭/৫১/২৬ মধ্যে" },
-        { bn: "০৭ ফাল্গুন", en: "২০ ফেব্রুয়ারি-২০২৭", dow: "শনিবার", event: "মাঘী পূর্ণিমা, প্রভুপাদ ১০৮ শ্রীশ্রী তিনকড়ি গোস্বামী মহারাজ্জীর শুভ আবির্ভাব।", paran: "" },
-        { bn: "১৬ ফাল্গুন", en: "০১ মার্চ-২০২৭", dow: "সোমবার", event: "প্রভুপাদ ১০৮ শ্রীশ্রী তিনকড়ি গোস্বামী মহারাজ্জীর তিরোভাব মহোৎসব", paran: "" },
-        { bn: "১৯ ফাল্গুন", en: "০৪ মার্চ-২০২৭", dow: "বৃহস্পতিবার", event: "শ্রী উন্মীলনী মহাদ্বাদশী ব্রত", paran: "প্রাতঃ ০৬/২৯/৩১ হতে ১০/২১/৪৩ মধ্যে" },
-        { bn: "২২ ফাল্গুন", en: "০৭ মার্চ-২০২৭", dow: "রবিবার", event: "শ্রীশিব চতুর্দশী, মহাশিবরাত্রি ব্রত (বৃন্দাবনস্থিত কেশীঘাট শ্রীশ্রী মুরারীমোহন কুঞ্জের ভূতপূর্ব মহান্ত ১০৮ শ্রীশ্রী মুরারীদাস বাবাজী মহারাজ্জীর আবির্ভাব তিথি)", paran: "প্রাতঃ ০৬/২৬/৪৬ হতে ১০/২০/২০ মধ্যে" }
+        { bn: "০১ ফাল্গুন (একাডেমি: ০১ ফাল্গুন)", en: "১৪ ফেব্রুয়ারি-২০২৭", dow: "রবিবার", event: "শ্রীশ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ-গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ মন্দিরের ৩য় প্রতিষ্ঠাবার্ষিকী উপলক্ষে ৬৪ মহান্তের ভোগ আরাধনা ও মহোৎসব, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।", paran: "" },
+        { bn: "০৪ ফাল্গুন (একাডেমি: ০৪ ফাল্গুন)", en: "১৭ ফেব্রুয়ারি-২০২৭", dow: "বুধবার", event: "শ্রীভৈমী একাদশী ব্রত", paran: "প্রাতঃ ০৬/৪১/৫৪ হতে ১০/২৭/২২ মধ্যে" },
+        { bn: "০৬ ফাল্গুন (একাডেমি: ০৬ ফাল্গুন)", en: "১৯ ফেব্রুয়ারি-২০২৭", dow: "শুক্রবার", event: "৫৫৪ তম শ্রীশ্রী নিত্যানন্দ জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক", paran: "প্রাতঃ ০৬/৪০/৩৬ হতে ০৭/৫১/২৬ মধ্যে" },
+        { bn: "০৭ ফাল্গুন (একাডেমি: ০৭ ফাল্গুন)", en: "২০ ফেব্রুয়ারি-২০২৭", dow: "শনিবার", event: "মাঘী পূর্ণিমা, প্রভুপাদ ১০৮ শ্রীশ্রী তিনকড়ি গোস্বামী মহারাজ্জীর শুভ আবির্ভাব।", paran: "" },
+        { bn: "১৬ ফাল্গুন (একাডেমি: ১৬ ফাল্গুন)", en: "০১ মার্চ-২০২৭", dow: "সোমবার", event: "প্রভুপাদ ১০৮ শ্রীশ্রী তিনকড়ি গোস্বামী মহারাজ্জীর তিরোভাব মহোৎসব", paran: "" },
+        { bn: "১৯ ফাল্গুন (একাডেমি: ১৯ ফাল্গুন)", en: "০৪ মার্চ-২০২৭", dow: "বৃহস্পতিবার", event: "শ্রী উন্মীলনী মহাদ্বাদশী ব্রত", paran: "প্রাতঃ ০৬/২৯/৩১ হতে ১০/২১/৪৩ মধ্যে" },
+        { bn: "২২ ফাল্গুন (একাডেমি: ২২ ফাল্গুন)", en: "০৭ মার্চ-২০২৭", dow: "রবিবার", event: "শ্রীশিব চতুর্দশী, মহাশিবরাত্রি ব্রত (বৃন্দাবনস্থিত কেশীঘাট শ্রীশ্রী মুরারীমোহন কুঞ্জের ভূতপূর্ব মহান্ত ১০৮ শ্রীশ্রী মুরারীদাস বাবাজী মহারাজ্জীর আবির্ভাব তিথি)", paran: "প্রাতঃ ০৬/২৬/৪৬ হতে ১০/২০/২০ মধ্যে" }
       ]
     },
     {
       id: "chaitra",
       label: "চৈত্র-শ্রীবিষ্ণু (মার্চ-এপ্রিল ২০২৭)",
-      heading: "চৈত্র (শ্রী বিষ্ণু) মাস, ৩০ দিন, মার্চ-এপ্রিল ২০২৭",
+      heading: "চৈত্র (শ্রী বিষ্ণু) মাস, ৩০ দিন, মার্চ-এপ্রিল ২০২৭ • বাংলা একাডেমি সমন্বিত",
+      academyMonth: "চৈত্র ১৪৩৩ (একাডেমি)",
       startYear: 2027, startMonth: 3, startDay: 17,
       startDow: 3,
       daysCount: 30,
@@ -1308,14 +1427,14 @@ body.night-mode .japa-counter-box {
         annaprashan: "০২/২৪/২৭"
       },
       rows: [
-        { bn: "০১ চৈত্র", en: "১৬ মার্চ-২০২৭", dow: "মঙ্গলবার", event: "শ্রীবর্ষানাতে রঙ্গোলী হোলি", paran: "" },
-        { bn: "০৪ চৈত্র", en: "১৯ মার্চ-২০২৭", dow: "শুক্রবার", event: "শ্রী আমলকী একাদশী ব্রত", paran: "প্রাতঃ ০৬/১৫/১৪ হতে ১০/১৪/১৮ মধ্যে" },
-        { bn: "০৭ চৈত্র", en: "২২ মার্চ-২০২৭", dow: "সোমবার", event: "৫৪২তম শ্রীশ্রী গৌরপূর্ণিমা-সন্ধ্যায় অভিষেক, শ্রীশ্রী গৌরাঙ্গ মহাপ্রভুর জন্ম-জয়ন্তী ব্রত, শ্রীশ্রী রাধাকৃষ্ণের দোলাযাত্রা, হোলি উৎসব", paran: "প্রাতঃ ০৬/১২/১৯ হতে ১০/১২/৪৫ মধ্যে" },
-        { bn: "১২ চৈত্র", en: "২৭ মার্চ-২০২৭", dow: "শনিবার", event: "শ্রীপুষ্পমদোল", paran: "" },
-        { bn: "১৮ চৈত্র", en: "০২ এপ্রিল-২০২৭", dow: "শুক্রবার", event: "শ্রী পাপমোচনী একাদশী ব্রত", paran: "প্রাতঃ ০৮/৩৯/২৬ হতে ১০/০৬/৫৮ মধ্যে" },
-        { bn: "২০ চৈত্র", en: "০৪ এপ্রিল-২০২৭", dow: "রবিবার", event: "শ্রী মধুকৃষ্ণা ত্রয়োদশী, বারুণী স্নান", paran: "" },
-        { bn: "২৬ চৈত্র", en: "১০ এপ্রিল-২০২৭", dow: "শনিবার", event: "শ্রীশ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেমসেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী- মন্দিরের ভূমিদাতা ও বিশিষ্ট দানবীর নিত্যধামগত শ্রী ননী গোপাল সাহা এর ১ম তিরোধান দিবস", paran: "" },
-        { bn: "৩০ চৈত্র", en: "১৪ এপ্রিল-২০২৭", dow: "বুধবার", event: "মহাবিষুব সংক্রান্তি / বর্ষ সমাপন", paran: "" }
+        { bn: "০১ চৈত্র (একাডেমি: ০২ চৈত্র)", en: "১৬ মার্চ-২০২৭", dow: "মঙ্গলবার", event: "শ্রীবর্ষানাতে রঙ্গোলী হোলি", paran: "" },
+        { bn: "০৪ চৈত্র (একাডেমি: ০৫ চৈত্র)", en: "১৯ মার্চ-২০২৭", dow: "শুক্রবার", event: "শ্রী আমলকী একাদশী ব্রত", paran: "প্রাতঃ ০৬/১৫/১৪ হতে ১০/১৪/১৮ মধ্যে" },
+        { bn: "০৭ চৈত্র (একাডেমি: ০৮ চৈত্র)", en: "২২ মার্চ-২০২৭", dow: "সোমবার", event: "৫৪২তম শ্রীশ্রী গৌরপূর্ণিমা-সন্ধ্যায় অভিষেক, শ্রীশ্রী গৌরাঙ্গ মহাপ্রভুর জন্ম-জয়ন্তী ব্রত, শ্রীশ্রী রাধাকৃষ্ণের দোলাযাত্রা, হোলি উৎসব", paran: "প্রাতঃ ০৬/১২/১৯ হতে ১০/১২/৪৫ মধ্যে" },
+        { bn: "১২ চৈত্র (একাডেমি: ১৩ চৈত্র)", en: "২৭ মার্চ-২০২৭", dow: "শনিবার", event: "শ্রীপুষ্পমদোল", paran: "" },
+        { bn: "১৮ চৈত্র (একাডেমি: ১৯ চৈত্র)", en: "০২ এপ্রিল-২০২৭", dow: "শুক্রবার", event: "শ্রী পাপমোচনী একাদশী ব্রত", paran: "প্রাতঃ ০৮/৩৯/২৬ হতে ১০/০৬/৫৮ মধ্যে" },
+        { bn: "২০ চৈত্র (একাডেমি: ২১ চৈত্র)", en: "০৪ এপ্রিল-২০২৭", dow: "রবিবার", event: "শ্রী মধুকৃষ্ণা ত্রয়োদশী, বারুণী স্নান", paran: "" },
+        { bn: "২৬ চৈত্র (একাডেমি: ২৭ চৈত্র)", en: "১০ এপ্রিল-২০২৭", dow: "শনিবার", event: "শ্রীশ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেমসেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী- মন্দিরের ভূমিদাতা ও বিশিষ্ট দানবীর নিত্যধামগত শ্রী ননী গোপাল সাহা এর ১ম তিরোধান দিবস", paran: "" },
+        { bn: "৩০ চৈত্র (একাডেমি: ৩১ চৈত্র)", en: "১৪ এপ্রিল-২০২৭", dow: "বুধবার", event: "মহাবিষুব সংক্রান্তি / বর্ষ সমাপন", paran: "" }
       ]
     }
   ];
@@ -1370,7 +1489,85 @@ body.night-mode .japa-counter-box {
     el.textContent = text;
     el.classList.add("show");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  /* অ্যালার্ম সাউন্ড ও ব্রাউজার রিমাইন্ডার ম্যাসেজ */
+  let alarmSoundEnabled = true;
+  try {
+    const savedAlarm = localStorage.getItem(ALARM_SOUND_KEY);
+    if (savedAlarm === "0") alarmSoundEnabled = false;
+  } catch (_) {}
+
+  const toggleAlarmSoundBtn = document.getElementById("toggleAlarmSoundBtn");
+  function refreshAlarmSoundBtnLabel() {
+    if (toggleAlarmSoundBtn) {
+      toggleAlarmSoundBtn.textContent = alarmSoundEnabled ? "🔊 অ্যালার্ম সাউন্ড: চালু" : "🔇 অ্যালার্ম সাউন্ড: বন্ধ";
+    }
+  }
+  refreshAlarmSoundBtnLabel();
+
+  function playReminderChime() {
+    if (!alarmSoundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.18);
+        osc.stop(ctx.currentTime + i * 0.18 + 0.38);
+      });
+    } catch (_) {}
+  }
+
+  function triggerAlarmNotification(title, bodyText, playTone = true) {
+    const msgBox = document.getElementById("vaishnavaAlarmMessageBox");
+    if (msgBox) {
+      msgBox.textContent = `⏰ রিমাইন্ডার বার্তা (${title}): ${bodyText}`;
+    }
+    showToast(`🔔 ${title}: ${bodyText}`);
+    if (playTone) playReminderChime();
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification(title, { body: bodyText });
+      } catch (_) {}
+    }
+  }
+
+  if (toggleAlarmSoundBtn) {
+    toggleAlarmSoundBtn.addEventListener("click", () => {
+      alarmSoundEnabled = !alarmSoundEnabled;
+      try { localStorage.setItem(ALARM_SOUND_KEY, alarmSoundEnabled ? "1" : "0"); } catch (_) {}
+      refreshAlarmSoundBtnLabel();
+      showToast(alarmSoundEnabled ? "অ্যালার্ম সাউন্ড চালু করা হয়েছে।" : "অ্যালার্ম সাউন্ড বন্ধ করা হয়েছে।");
+    });
+  }
+
+  const browserNotifyPermBtn = document.getElementById("browserNotifyPermBtn");
+  if (browserNotifyPermBtn) {
+    browserNotifyPermBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        showToast("এই ব্রাউজারে নোটিফিকেশন সমর্থিত নয়; পর্দার রিমাইন্ডার চালু আছে।");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        showToast("ব্রাউজার ম্যাসেজ অ্যালার্ট ইতিমধ্যেই চালু আছে।");
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        showToast(perm === "granted" ? "ব্রাউজার ম্যাসেজ অ্যালার্ট চালু হয়েছে!" : "অনুমতি না দিলেও পর্দা ও সাউন্ড রিমাইন্ডার সক্রিয় আছে।");
+      } catch (_) {}
+    });
   }
 
   const timezoneSelect = document.getElementById("timezoneSelect");
@@ -1443,7 +1640,7 @@ body.night-mode .japa-counter-box {
     });
   }
 
-  /* দৈনিক আবহাওয়া আপডেট সিস্টেম */
+  /* দৈনিক আবহাওয়া আপডেট, তাপমাত্রা নির্ণয় ও রেকর্ড সিস্টেম */
   const WEATHER_PRESETS = {
     senbag: { name: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", lat: 22.976, lon: 91.225 },
     dhaka: { name: "ঢাকা, বাংলাদেশ", lat: 23.8103, lon: 90.4125 },
@@ -1544,11 +1741,70 @@ body.night-mode .japa-counter-box {
     } catch (_) {}
   }
 
-  let currentWeatherDisplayData = null;
+  function loadTempRecords() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(TEMP_LOG_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
 
-  function renderWeatherCard(data) {
+  function saveTempRecord(entry) {
+    const list = loadTempRecords();
+    const dedupKey = `${entry.date}_${entry.cityName}_${entry.timeStr.slice(0, 5)}`;
+    const filtered = list.filter((r) => `${r.date}_${r.cityName}_${(r.timeStr || "").slice(0, 5)}` !== dedupKey);
+    filtered.unshift(entry);
+    const trimmed = filtered.slice(0, 30);
+    try { localStorage.setItem(TEMP_LOG_KEY, JSON.stringify(trimmed)); } catch (_) {}
+    renderTempRecordsTable();
+  }
+
+  function renderTempRecordsTable() {
+    const bodyEl = document.getElementById("dailyTempLogBody");
+    if (!bodyEl) return;
+    const recs = loadTempRecords();
+    bodyEl.innerHTML = recs.map((r) => `
+      <tr>
+        <td><strong>${esc(r.date)}</strong> <span style="font-size:0.78rem;color:var(--muted);">(${esc(r.timeStr)} • ${esc(r.zoneName)})</span></td>
+        <td>${esc(r.cityName)}</td>
+        <td><strong>${esc(toBanglaDigits(r.tempC))}°C</strong></td>
+        <td>${esc(r.condition)} — <span style="color:var(--muted);">${esc(r.message)}</span></td>
+      </tr>
+    `).join("") || `<tr><td colspan="4" style="text-align:center;">এখনো কোনো তাপমাত্রা রেকর্ড নেই; আপডেটে স্বয়ংক্রিয়ভাবে বা বোতামে ক্লিক করে রেকর্ড যুক্ত হবে।</td></tr>`;
+  }
+
+  function evaluateWeatherMessageAndAlarm(tempNum, condStr, cityName, zoneName) {
+    const num = Number(tempNum);
+    let levelMsg = `স্বাভাবিক তাপমাত্রা (${toBanglaDigits(tempNum)}°C) — ${condStr}।`;
+    let shouldAlert = false;
+    if (!Number.isNaN(num)) {
+      if (num <= 16) {
+        levelMsg = `❄️ শীতল তাপমাত্রা সতর্কতা (${toBanglaDigits(tempNum)}°C)! ভোর ও সন্ধ্যা সেবায় উষ্ণ পোশাক ব্যবহার করুন।`;
+        shouldAlert = true;
+      } else if (num >= 35) {
+        levelMsg = `☀️ উচ্চ তাপমাত্রা রিমাইন্ডার (${toBanglaDigits(tempNum)}°C)! পর্যাপ্ত জল পান ও ছায়ায় সেবা/যাত্রা করুন।`;
+        shouldAlert = true;
+      }
+    }
+    if (/বৃষ্টি|বজ্র|কুয়াশা/i.test(condStr)) {
+      levelMsg += ` 🌧️ আবহাওয়া বার্তা: ${condStr} — যাতায়াতে সতর্ক থাকুন।`;
+      shouldAlert = true;
+    }
+    const alarmBanner = document.getElementById("weatherAlarmMessageBanner");
+    if (alarmBanner) {
+      alarmBanner.textContent = `🌡️ [${cityName} • ${zoneName}] দৈনিক আবহাওয়া বার্তা ও রিমাইন্ডার: ${levelMsg}`;
+    }
+    return { levelMsg, shouldAlert };
+  }
+
+  let currentWeatherDisplayData = null;
+  let lastWeatherAlertSignature = "";
+
+  function renderWeatherCard(data, autoRecordTemp = false) {
     currentWeatherDisplayData = data;
     const manual = loadManualWeather();
+    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
 
     const modeBadgeEl = document.getElementById("weatherModeBadge");
     const headlineEl = document.getElementById("weatherHeadlineBar");
@@ -1573,7 +1829,7 @@ body.night-mode .japa-counter-box {
 
     if (modeBadgeEl) modeBadgeEl.textContent = badgeText;
     if (headlineEl) {
-      headlineEl.textContent = `স্থান: ${data.cityName} • আপডেট: ${data.updatedAtLabel}`;
+      headlineEl.textContent = `স্থান: ${data.cityName} • স্থানীয় সময়: ${tzInfo.iso} ${tzInfo.timeStr} (${tzInfo.zoneName}) • আপডেট: ${data.updatedAtLabel}`;
     }
     if (tempEl) tempEl.textContent = `${data.icon || "🌤️"} ${toBanglaDigits(finalTemp)}°C`;
     if (condEl) condEl.textContent = finalCond;
@@ -1596,6 +1852,24 @@ body.night-mode .japa-counter-box {
           <div style="font-size:0.74rem;color:#15803d;font-weight:700;margin-top:2px;">বৃষ্টি: ${esc(f.precip)}</div>
         </div>
       `).join("");
+    }
+
+    const evalRes = evaluateWeatherMessageAndAlarm(finalTemp, finalCond, data.cityName, tzInfo.zoneName);
+    if (autoRecordTemp) {
+      saveTempRecord({
+        date: tzInfo.iso,
+        timeStr: tzInfo.timeStr,
+        zoneName: tzInfo.zoneName,
+        cityName: data.cityName,
+        tempC: finalTemp,
+        condition: finalCond,
+        message: evalRes.levelMsg
+      });
+    }
+    const sig = `${tzInfo.iso}_${data.cityName}_${finalTemp}_${evalRes.levelMsg}`;
+    if (evalRes.shouldAlert && sig !== lastWeatherAlertSignature) {
+      lastWeatherAlertSignature = sig;
+      triggerAlarmNotification("আবহাওয়া বার্তা ও রিমাইন্ডার", evalRes.levelMsg, false);
     }
   }
 
@@ -1627,7 +1901,7 @@ body.night-mode .japa-counter-box {
       const offlinePack = cached
         ? { ...cached, sourceMode: "offline-cache" }
         : buildOfflineSeasonalWeather(loc.name, monthNum);
-      renderWeatherCard(offlinePack);
+      renderWeatherCard(offlinePack, notifyUser);
       if (notifyUser) showToast("অফলাইন মোডে সংরক্ষিত/ঋতুভিত্তিক আবহাওয়া দেখানো হচ্ছে।");
       return;
     }
@@ -1684,15 +1958,48 @@ body.night-mode .japa-counter-box {
       };
 
       saveCachedWeather(activeWeatherCity, pack);
-      renderWeatherCard(pack);
-      if (notifyUser) showToast(`${loc.name}-এর দৈনিক আবহাওয়া আপডেট হয়েছে।`);
+      renderWeatherCard(pack, notifyUser);
+      if (notifyUser) showToast(`${loc.name}-এর দৈনিক আবহাওয়া আপডেট ও রেকর্ড হয়েছে।`);
     } catch (_) {
       const fallback = cached
         ? { ...cached, sourceMode: "offline-cache" }
         : buildOfflineSeasonalWeather(loc.name, monthNum);
-      renderWeatherCard(fallback);
+      renderWeatherCard(fallback, notifyUser);
       if (notifyUser) showToast("সংরক্ষিত/অফলাইন আবহাওয়া তথ্য দেখানো হচ্ছে।");
     }
+  }
+
+  renderTempRecordsTable();
+
+  const recordDailyTempBtn = document.getElementById("recordDailyTempBtn");
+  if (recordDailyTempBtn) {
+    recordDailyTempBtn.addEventListener("click", () => {
+      if (!currentWeatherDisplayData) return;
+      const manual = loadManualWeather();
+      const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
+      const t = manual && manual.temp ? manual.temp : currentWeatherDisplayData.tempC;
+      const c = manual && manual.condition ? manual.condition : currentWeatherDisplayData.conditionLabel;
+      const ev = evaluateWeatherMessageAndAlarm(t, c, currentWeatherDisplayData.cityName, tzInfo.zoneName);
+      saveTempRecord({
+        date: tzInfo.iso,
+        timeStr: tzInfo.timeStr,
+        zoneName: tzInfo.zoneName,
+        cityName: currentWeatherDisplayData.cityName,
+        tempC: t,
+        condition: c,
+        message: ev.levelMsg
+      });
+      showToast(`স্থানীয় সময় (${tzInfo.timeStr}) অনুযায়ী তাপমাত্রা ${toBanglaDigits(t)}°C রেকর্ড হয়েছে।`);
+    });
+  }
+
+  const clearTempLogBtn = document.getElementById("clearTempLogBtn");
+  if (clearTempLogBtn) {
+    clearTempLogBtn.addEventListener("click", () => {
+      try { localStorage.removeItem(TEMP_LOG_KEY); } catch (_) {}
+      renderTempRecordsTable();
+      showToast("তাপমাত্রা রেকর্ড লগ সাফ করা হয়েছে।");
+    });
   }
 
   if (weatherCitySelect) {
@@ -1757,7 +2064,7 @@ body.night-mode .japa-counter-box {
       try {
         localStorage.setItem(WEATHER_MANUAL_KEY, JSON.stringify({ temp: tempVal, condition: condVal, note: noteVal }));
       } catch (_) {}
-      if (currentWeatherDisplayData) renderWeatherCard(currentWeatherDisplayData);
+      if (currentWeatherDisplayData) renderWeatherCard(currentWeatherDisplayData, true);
       showToast("অফলাইন/ম্যানুয়াল আবহাওয়া তথ্য সংরক্ষিত হয়েছে।");
     });
   }
@@ -1771,7 +2078,7 @@ body.night-mode .japa-counter-box {
       if (tInp) tInp.value = "";
       if (cInp) cInp.value = "";
       if (nInp) nInp.value = "";
-      if (currentWeatherDisplayData) renderWeatherCard(currentWeatherDisplayData);
+      if (currentWeatherDisplayData) renderWeatherCard(currentWeatherDisplayData, false);
       syncDailyWeather(false);
       showToast("স্বয়ংক্রিয় আবহাওয়া মোড পুনরায় চালু হয়েছে।");
     });
@@ -1998,15 +2305,19 @@ body.night-mode .japa-counter-box {
 
     if (todayISO === "2026-12-15") {
       const isSurya = currentSiddhanta === "surya";
+      const isAcademy = currentSiddhanta === "academy";
       const tithiEndText = isSurya
         ? "আজ বিকেল ৫:০৮ PM পর্যন্ত শুক্ল ষষ্ঠী তিথি—এরপর শুক্ল সপ্তমী শুরু হবে।"
-        : "আজ রাত ২১:১৯ (০৯:১৯ PM) পর্যন্ত শুক্ল ষষ্ঠী তিথি—এরপর শুক্ল সপ্তমী তিথি শুরু হবে।";
+        : (isAcademy
+          ? "বাংলা একাডেমি সমন্বয়: ৩০ অগ্রহায়ণ ১৪৩৩ • আজ রাত ২১:১৯ পর্যন্ত শুক্ল ষষ্ঠী তিথি।"
+          : "আজ রাত ২১:১৯ (০৯:১৯ PM) পর্যন্ত শুক্ল ষষ্ঠী তিথি—এরপর শুক্ল সপ্তমী তিথি শুরু হবে।");
       const nakshatraText = isSurya
         ? "ধনিষ্ঠা নক্ষত্র (সকাল ৯:০৫ AM-এর দিকে শেষ হয়ে শতভিষা নক্ষত্র)"
         : "ধনিষ্ঠা নক্ষত্র (১১:৫২ AM-এর দিকে শেষ হয়ে শতভিষা নক্ষত্র)";
       const ekAlert = (matched && matched.ekadashiAlert) || "পরবর্তী বড় বৈষ্ণবীয় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)";
       const pWindow = (matched && matched.paranWindow) || "মোক্ষদা একাদশীর পরদিন (২১ ডিসেম্বর ২০২৬) প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে দ্বাদশী পারণ করুন।";
 
+      const modeName = isSurya ? "সূর্যসিদ্ধান্ত" : (isAcademy ? "বাংলা একাডেমি সমন্বিত" : "দৃক পঞ্চাঙ্গ");
       return {
         matched,
         dateLabel: `মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩ (একাডেমি: ৩০ অগ্রহায়ণ) • ${tzNow.zoneName} (${tzNow.timeStr})`,
@@ -2016,7 +2327,7 @@ body.night-mode .japa-counter-box {
         nextFestival: "মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
         ekadashiAlert: ekAlert,
         paranWindow: pWindow,
-        summary: `আজ মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ (${isSurya ? "সূর্যসিদ্ধান্ত" : "দৃক পঞ্চাঙ্গ"} • ${tzNow.zoneName}): শুক্ল ষষ্ঠী তিথি ও ${nakshatraText}। ${tithiEndText} পরবর্তী বড় পর্ব: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)।`
+        summary: `আজ মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ (${modeName} • ${tzNow.zoneName}): শুক্ল ষষ্ঠী তিথি ও ${nakshatraText}। ${tithiEndText} পরবর্তী বড় পর্ব: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)।`
       };
     }
 
@@ -2040,6 +2351,36 @@ body.night-mode .japa-counter-box {
     };
   }
 
+  let lastTithiAlarmDayKey = "";
+
+  function updateTithiParanReminderBar(todayISO, info) {
+    const remTextEl = document.getElementById("vaishnavaReminderText");
+    const specialMatch = entries.find((e) => e.date >= todayISO && (e.ekadashiAlert || /একাদশী|পূর্ণিমা|অমাবস্যা|জয়ন্তী|উৎসব|পূজা|পারণ/i.test(e.event)));
+    const combinedMsg = specialMatch
+      ? `${specialMatch.date}: ${specialMatch.event}${specialMatch.paranWindow ? ` • পারণ: ${specialMatch.paranWindow}` : ""}`
+      : `${info.tithiTitle} • ${info.ekadashiAlert} • ${info.paranWindow}`;
+
+    if (remTextEl) remTextEl.textContent = combinedMsg;
+
+    const isSpecialToday = Boolean(
+      (info.matched && (info.matched.ekadashiAlert || /একাদশী|পূর্ণিমা|অমাবস্যা|জয়ন্তী|উৎসব|পূজা/i.test(info.matched.event)))
+      || /একাদশী|পূর্ণিমা|অমাবস্যা/i.test(info.tithiTitle)
+    );
+    const alarmKey = `${todayISO}_${combinedMsg}`;
+    if (isSpecialToday && alarmKey !== lastTithiAlarmDayKey) {
+      lastTithiAlarmDayKey = alarmKey;
+      triggerAlarmNotification("বিশেষ বৈষ্ণবীয় তিথি / ব্রত / পারণ রিমাইন্ডার", combinedMsg, false);
+    }
+  }
+
+  const testTithiAlarmBtn = document.getElementById("testTithiAlarmBtn");
+  if (testTithiAlarmBtn) {
+    testTithiAlarmBtn.addEventListener("click", () => {
+      const info = getComputedTodayInfo(getActiveTodayISO());
+      triggerAlarmNotification("তিথি, ব্রত ও পারণ রিমাইন্ডার", `${info.tithiTitle} — ${info.ekadashiAlert} | ${info.paranWindow}`, true);
+    });
+  }
+
   function updateScreenAndPopup(todayISO, forceShowPopup = false) {
     ensureTodayEntry(todayISO);
     const info = getComputedTodayInfo(todayISO);
@@ -2058,6 +2399,7 @@ body.night-mode .japa-counter-box {
     if (ekadashiAlertText) ekadashiAlertText.textContent = info.ekadashiAlert;
     if (paranWindowText) paranWindowText.textContent = info.paranWindow;
     renderTodayMediaAndNotes(info.matched);
+    updateTithiParanReminderBar(todayISO, info);
 
     const seenKey = `${LAST_SEEN_DAY_KEY}_${currentTimezoneChoice}`;
     let lastSeenDay = "";
@@ -2068,7 +2410,7 @@ body.night-mode .japa-counter-box {
     }
   }
 
-  /* ১৪৩৩ ক্যালেন্ডার রেন্ডারিং + দৈনিক চিহ্নিতকরণ + ক্লিকে বিস্তারিত পপ-আপ */
+  /* ১৪৩৩ ক্যালেন্ডার রেন্ডারিং (বাংলা + ইংরেজি + বাংলা একাডেমি সমন্বিত) + ক্লিকে বিস্তারিত পপ-আপ */
   const monthTabBar = document.getElementById("monthTabBar");
   const selectedMonthCalendarHeading = document.getElementById("selectedMonthCalendarHeading");
   const selectedMonthGrid = document.getElementById("selectedMonthGrid");
@@ -2095,19 +2437,20 @@ body.night-mode .japa-counter-box {
 
   function openDayDetailPopup(payload) {
     const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
-    lastOpenedDayShareText = `📅 *${payload.bnDateLabel}* (${payload.enDateLabel} • ${payload.dow})\n🕒 সময় মন্ডল: ${tzInfo.zoneName} (${tzInfo.timeStr})\n🪔 ${payload.eventText}\n🍛 পারণ: ${payload.paranText}\n📍 শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
+    lastOpenedDayShareText = `📅 *${payload.bnDateLabel}* (${payload.enDateLabel} • ${payload.dow})\n🏛️ একাডেমি সমন্বয়: ${payload.academyLabel}\n🕒 সময় মন্ডল: ${tzInfo.zoneName} (${tzInfo.timeStr})\n🪔 ${payload.eventText}\n🍛 পারণ: ${payload.paranText}\n📍 শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
     if (dayModalBadge) {
       dayModalBadge.textContent = payload.isToday ? `আজকের চিহ্নিত তারিখ (${tzInfo.zoneName})` : "তারিখের বিস্তারিত বিবরণ";
     }
     if (dayModalTitle) dayModalTitle.textContent = `${payload.bnDateLabel} • ${payload.dow}`;
-    if (dayModalSubDates) dayModalSubDates.textContent = `খ্রীষ্টাব্দ তারিখ: ${payload.enDateLabel} (${payload.iso}) • সময় মন্ডল: ${tzInfo.zoneName}`;
+    if (dayModalSubDates) dayModalSubDates.textContent = `খ্রীষ্টাব্দ তারিখ: ${payload.enDateLabel} (${payload.iso}) • একাডেমি: ${payload.academyLabel}`;
     if (dayModalEventDesc) dayModalEventDesc.textContent = payload.eventText;
     if (dayModalParanDesc) dayModalParanDesc.textContent = payload.paranText;
     if (dayModalExtraMeta) {
       dayModalExtraMeta.innerHTML = `
         <strong>মাস:</strong> ${esc(payload.monthHeading)}<br />
+        <strong>বাংলা একাডেমি সমন্বিত তারিখ:</strong> ${esc(payload.academyLabel)}<br />
         <strong>সক্রিয় সময় মন্ডল:</strong> ${esc(tzInfo.zoneName)} (${esc(tzInfo.timeStr)})<br />
-        <strong>তথ্যসূত্র:</strong> রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ পঞ্জিকা ও লোকাল ডায়েরি
+        <strong>তথ্যসূত্র:</strong> রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ, ইংরেজি ও বাংলা একাডেমি পঞ্জিকা
       `;
     }
     if (dayDetailModal) dayDetailModal.classList.add("open");
@@ -2139,12 +2482,18 @@ body.night-mode .japa-counter-box {
 
   function buildDayInfoForCell(monthObj, bnDayNum, gregInfo, todayISO) {
     const bnDayStr = toBanglaDigits(pad2(bnDayNum));
-    const bnDateLabel = `${bnDayStr} ${monthObj.label.split("-")[0]}`;
+    const bnMonthName = monthObj.label.split("-")[0];
+    const bnDateLabel = `${bnDayStr} ${bnMonthName}`;
     const matchedRow = monthObj.rows.find((r) => {
       const m = r.bn.match(/(\d+)/);
       return m && Number(m[1]) === bnDayNum;
     });
     const localEntry = entries.find((e) => e.date === gregInfo.iso);
+
+    const acadDayNum = bnDayNum <= 28 ? bnDayNum + 2 : bnDayNum;
+    const academyLabel = matchedRow && matchedRow.bn.includes("একাডেমি:")
+      ? matchedRow.bn.split("একাডেমি:")[1].replace(")", "").trim()
+      : `${toBanglaDigits(pad2(acadDayNum))} ${bnMonthName} (একাডেমি সমন্বিত)`;
 
     let eventParts = [];
     if (matchedRow && matchedRow.event) eventParts.push(matchedRow.event);
@@ -2171,6 +2520,7 @@ body.night-mode .japa-counter-box {
     return {
       iso: gregInfo.iso,
       bnDateLabel,
+      academyLabel,
       enDateLabel: gregInfo.fullEn,
       dow: gregInfo.dow,
       eventText: eventParts.join(" • "),
@@ -2296,6 +2646,98 @@ body.night-mode .japa-counter-box {
   }
   if (full1433SearchInput) {
     full1433SearchInput.addEventListener("input", renderFull1433AllEvents);
+  }
+
+  /* দৈনিক স্বয়ংক্রিয় আপডেট স্থানীয় ও আন্তর্জাতিক খবর পোর্টাল লিংক */
+  const NEWS_PORTALS = [
+    {
+      category: "🇧🇩 জাতীয় ও স্থানীয় খবর",
+      name: "প্রথম আলো",
+      url: "https://www.prothomalo.com/",
+      desc: "বাংলাদেশের জাতীয়, স্থানীয় ও সাম্প্রতিক সংবাদ পোর্টাল।"
+    },
+    {
+      category: "🇧🇩 জাতীয় ও স্থানীয় খবর",
+      name: "দৈনিক ইত্তেফাক",
+      url: "https://www.ittefaq.com.bd/",
+      desc: "দেশ-বিদেশের সংবাদ, মতামত ও আবহাওয়া আপডেট।"
+    },
+    {
+      category: "🇧🇩 সারাদিনের খবর",
+      name: "ঢাকা পোস্ট",
+      url: "https://www.dhakapost.com/",
+      desc: "২৪ ঘণ্টার অনলাইন নিউজ পোর্টাল ও তাৎক্ষণিক আপডেট।"
+    },
+    {
+      category: "🌍 আন্তর্জাতিক খবর",
+      name: "কালবেলা — আন্তর্জাতিক খবর",
+      url: "https://www.kalbela.com/world/others",
+      desc: "বিশ্ব রাজনীতি, প্রবাসী ও আন্তর্জাতিক সংবাদ বিভাগ।"
+    }
+  ];
+
+  const newsPortalsContainer = document.getElementById("newsPortalsContainer");
+  const newsLastSyncText = document.getElementById("newsLastSyncText");
+  const newsFeaturedHeadline = document.getElementById("newsFeaturedHeadline");
+  const customNewsFeedInput = document.getElementById("customNewsFeedInput");
+  const refreshNewsPortalBtn = document.getElementById("refreshNewsPortalBtn");
+
+  try {
+    const savedNewsFeed = localStorage.getItem(CUSTOM_NEWS_FEED_KEY) || "";
+    if (customNewsFeedInput && savedNewsFeed) customNewsFeedInput.value = savedNewsFeed;
+  } catch (_) {}
+
+  function renderNewsPortals() {
+    if (!newsPortalsContainer) return;
+    newsPortalsContainer.innerHTML = NEWS_PORTALS.map((p) => `
+      <div class="news-portal-card">
+        <div>
+          <span class="badge">${esc(p.category)}</span>
+          <h3 style="margin-bottom:4px;">${esc(p.name)}</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">${esc(p.desc)}</p>
+        </div>
+        <div>
+          <a href="${esc(p.url)}" target="_blank" rel="noopener" class="btn-primary">🔗 পোর্টাল খুলুন</a>
+        </div>
+      </div>
+    `).join("");
+  }
+  renderNewsPortals();
+
+  async function syncDailyNewsFeed(notifyUser = false) {
+    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
+    if (newsLastSyncText) {
+      newsLastSyncText.textContent = `${tzInfo.iso} ${tzInfo.timeStr} (${tzInfo.zoneName})`;
+    }
+    let customUrl = "";
+    try {
+      customUrl = ((customNewsFeedInput && customNewsFeedInput.value.trim()) || localStorage.getItem(CUSTOM_NEWS_FEED_KEY) || "").trim();
+      if (customNewsFeedInput && customUrl) localStorage.setItem(CUSTOM_NEWS_FEED_KEY, customUrl);
+    } catch (_) {}
+
+    if (customUrl && navigator.onLine) {
+      try {
+        const res = await fetch(customUrl, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const firstTitle = (Array.isArray(data) ? data[0]?.title : (data.headlines?.[0] || data.items?.[0]?.title)) || "";
+          if (firstTitle && newsFeaturedHeadline) {
+            newsFeaturedHeadline.textContent = `সর্বশেষ শিরোনাম: ${firstTitle}`;
+            if (notifyUser) showToast("কাস্টম খবর ফিড আপডেট হয়েছে।");
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (newsFeaturedHeadline) {
+      newsFeaturedHeadline.textContent = `আজকের (${tzInfo.iso}) স্থানীয় ও আন্তর্জাতিক পোর্টাল লিংক প্রস্তুত—প্রথম আলো, ইত্তেফাক, ঢাকা পোস্ট ও কালবেলা থেকে সর্বশেষ খবর দেখুন।`;
+    }
+    if (notifyUser) showToast("স্থানীয় ও আন্তর্জাতিক খবর পোর্টাল আপডেট হয়েছে।");
+  }
+
+  if (refreshNewsPortalBtn) {
+    refreshNewsPortalBtn.addEventListener("click", () => syncDailyNewsFeed(true));
   }
 
   /* নৃসিংহ অষ্টক রেন্ডার ও পাঠ */
@@ -2671,12 +3113,13 @@ body.night-mode .japa-counter-box {
     await fetchRemoteFeedIfConfigured();
     saveAndRefresh(forcePopup);
     await syncDailyWeather(false);
+    await syncDailyNewsFeed(false);
   }
 
   if (autoSyncBtn) {
     autoSyncBtn.addEventListener("click", async () => {
       await runAutoSync(true);
-      showToast("পঞ্জিকা ও দৈনিক আবহাওয়া স্বয়ংক্রিয়ভাবে সিঙ্ক হয়েছে।");
+      showToast("পঞ্জিকা, আবহাওয়া ও খবর স্বয়ংক্রিয়ভাবে সিঙ্ক হয়েছে।");
     });
   }
 
@@ -2684,6 +3127,7 @@ body.night-mode .japa-counter-box {
   window.addEventListener("offline", () => {
     saveAndRefresh(false);
     syncDailyWeather(false);
+    syncDailyNewsFeed(false);
   });
 
   updateWorldTimezonesUI();
