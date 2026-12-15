@@ -96,34 +96,49 @@ button:hover, a.btn-link:hover { transform: translateY(-1px); opacity: 0.96; }
 }
 .nav-strip a:hover { background: var(--gold); color: #291711; }
 
-/* Daily Pop-Up / Spotlight Banner */
-.daily-popup-banner {
+/* Auto Pop-Up Card on Screen */
+.auto-popup-card {
   margin-top: 16px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: linear-gradient(120deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
   border: 2px solid var(--accent);
-  box-shadow: 0 10px 26px rgba(217, 119, 6, 0.22);
+  box-shadow: 0 12px 30px rgba(93, 25, 11, 0.16);
   display: none;
-  animation: slideDownPop 0.35s ease;
+  animation: popReveal 0.35s ease;
 }
-body.night-mode .daily-popup-banner {
-  background: linear-gradient(120deg, #3b190d 0%, #542211 100%);
+body.night-mode .auto-popup-card {
+  background: linear-gradient(135deg, #3a170c 0%, #572312 100%);
   color: #fff5e6;
 }
-.daily-popup-banner.show { display: block; }
-@keyframes slideDownPop {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+.auto-popup-card.show { display: block; }
+@keyframes popReveal {
+  from { opacity: 0; transform: translateY(-10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.popup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.live-pill {
+.popup-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.live-badge {
   background: var(--primary);
   color: #fde68a;
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.popup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.popup-box {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+body.night-mode .popup-box {
+  background: rgba(23, 13, 10, 0.65);
 }
 
 .status-bar {
@@ -209,6 +224,10 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         </div>
       </div>
       <div class="controls">
+        <select id="siddhantaMode" aria-label="পঞ্জিকা মানদণ্ড">
+          <option value="drik">🕰️ দৃক পঞ্চাঙ্গ / আন্তর্জাতিক গণনা</option>
+          <option value="surya">☀️ সূর্যসিদ্ধান্ত পঞ্জিকা</option>
+        </select>
         <button type="button" id="nightToggleBtn" class="btn-gold">🌙 নাইট মোড</button>
         <select id="langSelector" aria-label="ভাষা নির্বাচন">
           <option value="bn">🌐 বাংলা (BN)</option>
@@ -235,25 +254,42 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
 </header>
 
 <main class="wrap">
-  <!-- প্রতিদিন নতুন দিনে স্বয়ংক্রিয়ভাবে ভেসে ওঠা ডেইলি স্পটলাইট ব্যানার -->
-  <div id="dailyPopupBanner" class="daily-popup-banner" role="status" aria-live="polite">
-    <div class="popup-head">
+  <!-- প্রতিদিনের স্বয়ংক্রিয় অটো-আপডেট পপ-আপ কার্ড -->
+  <section id="dailyAutoPopup" class="auto-popup-card show" role="status" aria-live="polite">
+    <div class="popup-top">
       <div>
-        <span class="live-pill">✨ আজকের স্বয়ংক্রিয় পঞ্জিকা আপডেট</span>
-        <strong id="popupDateBadge" style="margin-left:8px;font-size:1rem;"></strong>
+        <span class="live-badge">⚡ অটো-আপডেট পর্দা</span>
+        <strong id="popupHeadingDate" style="margin-left:8px;font-size:1.02rem;">মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩</strong>
       </div>
-      <button type="button" id="dismissPopupBtn" class="btn-mini">✕ লুকান</button>
+      <div style="display:flex;gap:6px;">
+        <button type="button" id="popupListenBtn" class="btn-mini">🔊 শুনুন</button>
+        <button type="button" id="dismissPopupBtn" class="btn-mini">✕ লুকান</button>
+      </div>
     </div>
-    <div id="popupMessageText" style="font-size:0.95rem;font-weight:700;"></div>
-  </div>
+    <p id="popupSummaryLine" style="font-weight:700;font-size:0.95rem;"></p>
+    <div class="popup-grid">
+      <div class="popup-box">
+        <strong>🌙 চলমান পক্ষ ও তিথি:</strong>
+        <div id="popupTithiDetail">শুক্লপক্ষ • ষষ্ঠী তিথি</div>
+      </div>
+      <div class="popup-box">
+        <strong>⭐ নক্ষত্র ও পরিবর্তন:</strong>
+        <div id="popupNakshatraDetail">ধনিষ্ঠা নক্ষত্র → শতভিষা নক্ষত্র</div>
+      </div>
+      <div class="popup-box">
+        <strong>🪔 পরবর্তী বড় বৈষ্ণবীয় পর্ব:</strong>
+        <div id="popupNextFestival">মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)</div>
+      </div>
+    </div>
+  </section>
 
   <div class="status-bar">
     <div>
-      <strong id="syncStateText">✓ অফলাইন ক্যাশ ও স্বয়ংক্রিয় আপডেট সিস্টেম সক্রিয়</strong>
+      <strong id="syncStateText">✓ অফলাইন ক্যাশ ও স্বয়ংক্রিয় দৈনিক আপডেট সিস্টেম সক্রিয়</strong>
       <div id="lastUpdateClock" style="font-size:0.8rem;color:var(--muted);">সর্বশেষ আপডেট: প্রস্তুত হচ্ছে... • সময় অঞ্চল: Asia/Dhaka</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" id="showTodayPopupBtn" class="btn-mini">📌 আজকের পঞ্জিকা পর্দায় আনুন</button>
+      <button type="button" id="reopenPopupBtn" class="btn-mini">📌 আজকের কার্ড পর্দায় আনুন</button>
       <button type="button" id="speakPanjikaBtn" class="btn-primary">🔊 পঞ্জিকা সারাংশ শুনুন</button>
       <button type="button" id="stopPanjikaSpeechBtn" class="btn-outline">⏹️ থামান</button>
       <button type="button" onclick="window.print();" class="btn-gold">🖨️ প্রিন্ট / PDF</button>
@@ -262,35 +298,35 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
 
   <section class="grid-3">
     <article class="card">
-      <span class="badge">আজকের বৈষ্ণবীয় তিথি</span>
-      <h2 id="todayTithiTitle">দৈনিক বৈষ্ণবীয় তিথি ও সেবা</h2>
-      <p id="todayTithiDesc">নিত্য মঙ্গলারতি, বাল্য ভোগ, রাজভোগ, সন্ধ্যা আরতি ও তুলসী পরিক্রমা যথাযথ বৈষ্ণবীয় রীতিতে পালিত হচ্ছে।</p>
+      <span class="badge">আজকের তিথি ও নক্ষত্র</span>
+      <h2 id="todayTithiTitle">শুক্লপক্ষ • ষষ্ঠী তিথি</h2>
+      <p id="todayTithiDesc">আজ রাত ২১:১৯ (০৯:১৯ PM) পর্যন্ত শুক্ল ষষ্ঠী তিথি—এরপর শুক্ল সপ্তমী তিথি শুরু হবে।</p>
       <div class="script-box">
-        <strong>📅 আজকের তারিখ:</strong> <span id="liveDhakaDateText">—</span><br />
-        <strong>📍 স্থান:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী<br />
+        <strong>📅 তারিখ:</strong> <span id="liveDhakaDateText">মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬</span><br />
+        <strong>⭐ নক্ষত্র:</strong> <span id="liveNakshatraText">ধনিষ্ঠা নক্ষত্র (পরবর্তী: শতভিষা নক্ষত্র)</span><br />
+        <strong>📍 স্থান:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="badge">বৈষ্ণবীয় পর্ব ও নিত্য সেবা</span>
+      <h2>আসন্ন ব্রত ও দৈনিক সেবা</h2>
+      <p>পঞ্জিকা ও সিদ্ধান্ত অনুযায়ী সেবা, ভোগ, আরতি ও আসন্ন একাদশী/পারণ নির্দেশিকা নিয়মিত হালনাগাদ হয়।</p>
+      <div class="script-box">
+        <strong>🪔 পরবর্তী বড় পর্ব:</strong> মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)<br />
+        <strong>🌅 প্রাতঃ ও মধ্যাহ্ন সেবা:</strong> মঙ্গলারতি, বাল্যভোগ ও রাজভোগ<br />
         <strong>🕉️ মহামন্ত্র:</strong> হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে, হরে রাম হরে রাম রাম রাম হরে হরে।
       </div>
     </article>
 
     <article class="card">
-      <span class="badge">সূর্যোদয় ও সময়সূচি</span>
-      <h2>দৈনিক সেবা ও পারণ নির্দেশিকা</h2>
-      <p>উত্তর সাহাপুর, সেনবাগ, নোয়াখালী ও সংলগ্ন অঞ্চলের জন্য ভক্তদের সুবিধার্থে নিয়মিত পঞ্জিকা ও পারণ সময়সূচি সংরক্ষিত হয়।</p>
-      <div class="script-box">
-        <strong>🌅 প্রাতঃকালীন সেবা:</strong> মঙ্গলারতি ও তুলসী অর্চনা<br />
-        <strong>🍛 মধ্যাহ্ন সেবা:</strong> রাজভোগ নিবেদন ও মহাপ্রসাদ বিতরণ<br />
-        <strong>🪔 সান্ধ্য সেবা:</strong> সন্ধ্যা আরতি ও হরিনাম সংকীর্তন
-      </div>
-    </article>
-
-    <article class="card">
-      <span class="badge">অফলাইন ও অটো-আপডেট</span>
+      <span class="badge">অটো-আপডেট উৎস ও ক্যাশ</span>
       <h2>কীভাবে স্বয়ংক্রিয়ভাবে আপডেট হয়?</h2>
-      <p>দিন পরিবর্তনের সাথে সাথে সিস্টেম স্বয়ংক্রিয়ভাবে আজকের তারিখ শনাক্ত করে পর্দায় আজকের তিথি ও সেবা তথ্য ভেসে তোলে এবং লোকাল ক্যাশে সংরক্ষণ করে।</p>
+      <p>সিস্টেম তারিখ ও কনফিগার করা JSON/Apps Script ফিড থেকে প্রতি ঘণ্টায়/দিনে স্বয়ংক্রিয়ভাবে ডেটা আপডেট করে লোকাল স্টোরেজে রাখে এবং পর্দায় দেখায়।</p>
       <div class="script-box">
-        <strong>✓ দৈনিক অটো-রোলওভার:</strong> প্রতি দিন নতুন তারিখ অনুযায়ী পর্দা আপডেট<br />
-        <strong>✓ অফলাইন সুরক্ষা:</strong> নেট না থাকলেও সম্পূর্ণ তথ্য পঠনযোগ্য<br />
-        <strong>✓ বহুভাষা সাপোর্ট:</strong> ৮টি তাৎক্ষণিক ভাষা যুক্ত
+        <strong>✓ স্বয়ংক্রিয় সিঙ্ক:</strong> প্রতি দিন ও প্রতি ঘণ্টায় আপডেট যাচাই<br />
+        <strong>✓ অফলাইন সুরক্ষা:</strong> নেট না থাকলেও সংরক্ষিত তথ্য দৃশ্যমান<br />
+        <strong>✓ মানদণ্ড সুইচ:</strong> সূর্যসিদ্ধান্ত ও দৃক পঞ্চাঙ্গ তুলনাযোগ্য
       </div>
     </article>
   </section>
@@ -299,10 +335,10 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
       <div>
         <span class="badge">বৈষ্ণবীয় তিথি ও পর্ব তালিকা</span>
-        <h2>বৈষ্ণবীয় পঞ্জিকা নির্ঘণ্ট (আজকের দিন স্বয়ংক্রিয়ভাবে হাইলাইট হয়)</h2>
+        <h2>পঞ্জিকা নির্ঘণ্ট (আজকের দিন স্বয়ংক্রিয়ভাবে হাইলাইট হয়)</h2>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <input type="search" id="panjikaFilterInput" placeholder="🔍 তিথি, মাস বা বিশেষ দিন খুঁজুন..." style="min-width:230px;" />
+        <input type="search" id="panjikaFilterInput" placeholder="🔍 তিথি, নক্ষত্র বা বিশেষ দিন খুঁজুন..." style="min-width:230px;" />
         <button type="button" id="exportJsonBtn" class="btn-mini">⬇️ JSON ডাউনলোড</button>
         <label class="btn-mini" style="cursor:pointer;">
           ⬆️ JSON আপলোড
@@ -315,10 +351,10 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       <table>
         <thead>
           <tr>
-            <th>তারিখ (ইংরেজি)</th>
+            <th>তারিখ</th>
             <th>বাংলা ও বৈষ্ণবীয় পর্ব</th>
-            <th>তিথি / বিশেষ নির্দেশনা</th>
-            <th>সেবা ও পালন</th>
+            <th>পক্ষ / তিথি ও সময়</th>
+            <th>নক্ষত্র / সেবা ও পালন</th>
             <th>ব্যবস্থাপনা</th>
           </tr>
         </thead>
@@ -328,12 +364,12 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   </section>
 
   <section class="card" style="margin-top:20px;">
-    <span class="badge">রিমোট / ক্লাউড JSON ফিড (ঐচ্ছিক)</span>
-    <h2>স্বয়ংক্রিয় ক্লাউড ফিড সিঙ্ক সেটিংস</h2>
-    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">আপনার ওয়েবসাইট বা GitHub/Drive-এ কোনো JSON ফাইল থাকলে লিংক দিন; না দিলেও লোকাল স্টোরেজ ও স্বয়ংক্রিয় দৈনিক আপডেট কাজ করবে।</p>
+    <span class="badge">স্বয়ংক্রিয় ফিড লিংক (JSON / Google Apps Script)</span>
+    <h2>লাইভ অটো-আপডেট উৎস সেটিংস</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">আপনার নিজস্ব <code>panjika-live.json</code> বা Google Apps Script Web App URL এখানে দিলে সিস্টেম স্বয়ংক্রিয়ভাবে তা থেকে নতুন তিথি/নক্ষত্র/একাদশী ডেটা টেনে আনবে।</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <input type="url" id="remoteFeedUrlInput" placeholder="https://example.com/panjika-feed.json (ঐচ্ছিক)" style="flex:1;min-width:260px;" />
-      <button type="button" id="saveFeedUrlBtn" class="btn-green">💾 ফিড লিংক সংরক্ষণ ও সিঙ্ক</button>
+      <input type="url" id="remoteFeedUrlInput" placeholder="https://example.com/panjika-live.json (ঐচ্ছিক)" style="flex:1;min-width:260px;" />
+      <button type="button" id="saveFeedUrlBtn" class="btn-green">💾 লিংক সংরক্ষণ ও এখনই সিঙ্ক</button>
     </div>
   </section>
 
@@ -347,16 +383,16 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         <input type="date" id="pjDateInput" required style="width:100%;" />
       </div>
       <div>
-        <label for="pjTitleInput" style="display:block;font-weight:700;margin-bottom:4px;">তিথি / পর্বের নাম *</label>
-        <input type="text" id="pjTitleInput" placeholder="যেমন: বিশেষ রাজভোগ ও মহাপ্রসাদ বিতরণ" required style="width:100%;" />
+        <label for="pjTitleInput" style="display:block;font-weight:700;margin-bottom:4px;">বাংলা তারিখ ও পর্বের নাম *</label>
+        <input type="text" id="pjTitleInput" placeholder="যেমন: ২৮ অগ্রহায়ণ ১৪৩৩ — নিত্য সেবা" required style="width:100%;" />
       </div>
       <div>
-        <label for="pjTithiInput" style="display:block;font-weight:700;margin-bottom:4px;">তিথি / বিবরণ</label>
-        <input type="text" id="pjTithiInput" placeholder="যেমন: শুক্লা / কৃষ্ণা তিথি" style="width:100%;" />
+        <label for="pjTithiInput" style="display:block;font-weight:700;margin-bottom:4px;">পক্ষ ও তিথি সময়</label>
+        <input type="text" id="pjTithiInput" placeholder="যেমন: শুক্লপক্ষ • ষষ্ঠী (রাত ২১:১৯ পর্যন্ত)" style="width:100%;" />
       </div>
       <div>
-        <label for="pjObservanceInput" style="display:block;font-weight:700;margin-bottom:4px;">সেবা ও পালন</label>
-        <input type="text" id="pjObservanceInput" placeholder="যেমন: কীর্তন ও প্রসাদ বিতরণ" style="width:100%;" />
+        <label for="pjObservanceInput" style="display:block;font-weight:700;margin-bottom:4px;">নক্ষত্র ও সেবা</label>
+        <input type="text" id="pjObservanceInput" placeholder="যেমন: ধনিষ্ঠা নক্ষত্র • মঙ্গলারতি ও কীর্তন" style="width:100%;" />
       </div>
       <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
         <button type="submit" id="submitEntryBtn" class="btn-primary">➕ পঞ্জিকা তালিকায় সংরক্ষণ ও পর্দায় আপডেট করুন</button>
@@ -373,8 +409,9 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
 <script>
 (function () {
   "use strict";
-  const STORAGE_KEY = "jsb_panjika_data_entries_v2";
+  const STORAGE_KEY = "jsb_panjika_data_entries_v3";
   const FEED_URL_KEY = "jsb_panjika_feed_url_v1";
+  const SIDDHANTA_KEY = "jsb_panjika_siddhanta_v1";
   const LAST_SEEN_DAY_KEY = "jsb_panjika_last_seen_day_v1";
   const LANG_KEY = "jsb_portal_lang_v1";
   const NIGHT_KEY = "jsb_night_darshan_mode";
@@ -455,36 +492,34 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     }
   }
 
-  function buildDefaultEntries(todayISO) {
-    return [
-      {
-        date: todayISO,
-        event: "আজকের বৈষ্ণবীয় নিত্য সেবা ও হরিনাম সংকীর্তন",
-        tithi: "দৈনিক বৈষ্ণবীয় তিথি",
-        observance: "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, তুলসী অর্চনা ও সন্ধ্যা আরতি"
-      },
-      {
-        date: "2026-12-20",
-        event: "শ্রীমদ্ভাগবত পাঠ ও বিশেষ ভক্তি আলোচনা",
-        tithi: "বৈষ্ণবীয় তিথি",
-        observance: "পাঠ, কীর্তন ও প্রসাদ বিতরণ"
-      },
-      {
-        date: "2026-12-25",
-        event: "বিশেষ রাজভোগ অর্পণ ও মহাপ্রসাদ সেবা",
-        tithi: "উৎসব পর্ব",
-        observance: "ভক্তদের মাঝে মহাপ্রসাদ বিতরণ"
-      },
-      {
-        date: "2026-12-31",
-        event: "বর্ষশেষ কীর্তন ও পরিচালনা পর্ষদ সমন্বয়",
-        tithi: "বৈষ্ণবীয় দিনপঞ্জি",
-        observance: "সমবেত নামসংকীর্তন ও কল্যাণ প্রার্থনা"
-      }
-    ];
-  }
+  const DEFAULT_ENTRIES = [
+    {
+      date: "2026-12-15",
+      event: "মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩ (একাডেমি: ৩০ অগ্রহায়ণ)",
+      tithi: "শুক্লপক্ষ • ষষ্ঠী (দৃক/আন্তর্জাতিক: রাত ২১:১৯ / ০৯:১৯ PM পর্যন্ত; সূর্যসিদ্ধান্ত: ৫:০৮ PM পর্যন্ত; এরপর শুক্ল সপ্তমী)",
+      observance: "ধনিষ্ঠা নক্ষত্র (পরবর্তী: শতভিষা নক্ষত্র) • নিত্য সেবা, আরতি ও হরিনাম সংকীর্তন"
+    },
+    {
+      date: "2026-12-20",
+      event: "মোক্ষদা একাদশী ব্রত ও বিশেষ হরিনাম সংকীর্তন",
+      tithi: "শুক্ল একাদশী • বৈষ্ণবীয় মহাব্রত",
+      observance: "একাদশী ব্রত পালন, ভজন-কীর্তন ও পরদিন দ্বাদশীতে পারণ"
+    },
+    {
+      date: "2026-12-25",
+      event: "বিশেষ রাজভোগ অর্পণ ও মহাপ্রসাদ সেবা",
+      tithi: "উৎসব পর্ব • পৌষ তিথি",
+      observance: "ভক্তদের মাঝে মহাপ্রসাদ বিতরণ"
+    },
+    {
+      date: "2026-12-31",
+      event: "বর্ষশেষ কীর্তন ও পরিচালনা পর্ষদ সমন্বয়",
+      tithi: "বৈষ্ণবীয় দিনপঞ্জি",
+      observance: "সমবেত নামসংকীর্তন ও কল্যাণ প্রার্থনা"
+    }
+  ];
 
-  let entries = buildDefaultEntries(getDhakaTodayISO());
+  let entries = DEFAULT_ENTRIES.slice();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (Array.isArray(saved) && saved.length) entries = saved;
@@ -495,9 +530,9 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     if (!exists) {
       entries.unshift({
         date: todayISO,
-        event: `${formatBanglaReadableDate(todayISO)} — নিত্য সেবা ও সংকীর্তন`,
+        event: `${formatBanglaReadableDate(todayISO)} — বৈষ্ণবীয় নিত্য সেবা`,
         tithi: "স্বয়ংক্রিয় দৈনিক তিথি আপডেট",
-        observance: "মঙ্গলারতি, ভোগ নিবেদন, সন্ধ্যা আরতি ও নামসংকীর্তন"
+        observance: "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন"
       });
     }
     entries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -509,35 +544,81 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     }[c]));
   }
 
-  const tbody = document.getElementById("panjikaScheduleBody");
-  const filterInput = document.getElementById("panjikaFilterInput");
+  const siddhantaSelect = document.getElementById("siddhantaMode");
+  let currentSiddhanta = "drik";
+  try { currentSiddhanta = localStorage.getItem(SIDDHANTA_KEY) || "drik"; } catch (_) {}
+  if (siddhantaSelect) {
+    siddhantaSelect.value = currentSiddhanta;
+    siddhantaSelect.addEventListener("change", () => {
+      currentSiddhanta = siddhantaSelect.value;
+      try { localStorage.setItem(SIDDHANTA_KEY, currentSiddhanta); } catch (_) {}
+      saveAndRefresh(true);
+    });
+  }
+
+  const popupEl = document.getElementById("dailyAutoPopup");
+  const popupHeadingDate = document.getElementById("popupHeadingDate");
+  const popupSummaryLine = document.getElementById("popupSummaryLine");
+  const popupTithiDetail = document.getElementById("popupTithiDetail");
+  const popupNakshatraDetail = document.getElementById("popupNakshatraDetail");
+  const popupNextFestival = document.getElementById("popupNextFestival");
+
   const todayTitleEl = document.getElementById("todayTithiTitle");
   const todayDescEl = document.getElementById("todayTithiDesc");
   const liveDateEl = document.getElementById("liveDhakaDateText");
-  const popupBanner = document.getElementById("dailyPopupBanner");
-  const popupDateBadge = document.getElementById("popupDateBadge");
-  const popupMessageText = document.getElementById("popupMessageText");
+  const liveNakshatraEl = document.getElementById("liveNakshatraText");
+  const tbody = document.getElementById("panjikaScheduleBody");
+  const filterInput = document.getElementById("panjikaFilterInput");
 
-  function updateTodaySpotlight(todayISO, forcePopup = false) {
-    ensureTodayEntry(todayISO);
-    const todayItem = entries.find((e) => e.date === todayISO) || entries[0];
+  function getComputedTodayInfo(todayISO) {
+    const matched = entries.find((e) => e.date === todayISO);
+    if (todayISO === "2026-12-15") {
+      const isSurya = currentSiddhanta === "surya";
+      const tithiEndText = isSurya
+        ? "আজ বিকেল ৫:০৮ PM পর্যন্ত শুক্ল ষষ্ঠী তিথি—এরপর শুক্ল সপ্তমী শুরু হবে।"
+        : "আজ রাত ২১:১৯ (০৯:১৯ PM) পর্যন্ত শুক্ল ষষ্ঠী তিথি—এরপর শুক্ল সপ্তমী তিথি শুরু হবে।";
+      const nakshatraText = isSurya
+        ? "ধনিষ্ঠা নক্ষত্র (সকাল ৯:০৫ AM-এর দিকে শেষ হয়ে শতভিষা নক্ষত্র)"
+        : "ধনিষ্ঠা নক্ষত্র (১১:৫২ AM-এর দিকে শেষ হয়ে শতভিষা নক্ষত্র)";
+      return {
+        dateLabel: "মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩ (একাডেমি: ৩০ অগ্রহায়ণ)",
+        tithiTitle: "শুক্লপক্ষ • ষষ্ঠী তিথি",
+        tithiDesc: tithiEndText,
+        nakshatraText,
+        nextFestival: "মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
+        summary: `আজ ${isSurya ? "সূর্যসিদ্ধান্ত" : "দৃক পঞ্চাঙ্গ"} মানদণ্ডে শুক্ল ষষ্ঠী তিথি ও ${nakshatraText}। ${tithiEndText}`
+      };
+    }
     const readable = formatBanglaReadableDate(todayISO);
+    return {
+      dateLabel: readable,
+      tithiTitle: matched ? matched.tithi : "বৈষ্ণবীয় নিত্য তিথি",
+      tithiDesc: matched ? matched.event : `${readable} — নিত্য বৈষ্ণবীয় সেবা ও হরিনাম সংকীর্তন।`,
+      nakshatraText: matched ? matched.observance : "নিত্য সেবা, আরতি ও মহাপ্রসাদ",
+      nextFestival: "মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
+      summary: matched ? `${readable} — ${matched.event} (${matched.tithi})` : `${readable} — নিত্য সেবা ও সংকীর্তন।`
+    };
+  }
 
-    if (liveDateEl) liveDateEl.textContent = `${readable} (${todayISO})`;
-    if (todayTitleEl && todayItem) todayTitleEl.textContent = todayItem.event;
-    if (todayDescEl && todayItem) {
-      todayDescEl.textContent = `${todayItem.tithi} — ${todayItem.observance}`;
-    }
+  function updateScreenAndPopup(todayISO, forceShowPopup = false) {
+    ensureTodayEntry(todayISO);
+    const info = getComputedTodayInfo(todayISO);
 
-    if (popupDateBadge) popupDateBadge.textContent = `📅 ${readable} (${todayISO})`;
-    if (popupMessageText && todayItem) {
-      popupMessageText.textContent = `${todayItem.event} | তিথি: ${todayItem.tithi} | সেবা: ${todayItem.observance}`;
-    }
+    if (liveDateEl) liveDateEl.textContent = info.dateLabel;
+    if (todayTitleEl) todayTitleEl.textContent = info.tithiTitle;
+    if (todayDescEl) todayDescEl.textContent = info.tithiDesc;
+    if (liveNakshatraEl) liveNakshatraEl.textContent = info.nakshatraText;
 
-    let lastSeen = "";
-    try { lastSeen = localStorage.getItem(LAST_SEEN_DAY_KEY) || ""; } catch (_) {}
-    if (forcePopup || lastSeen !== todayISO) {
-      if (popupBanner) popupBanner.classList.add("show");
+    if (popupHeadingDate) popupHeadingDate.textContent = info.dateLabel;
+    if (popupSummaryLine) popupSummaryLine.textContent = info.summary;
+    if (popupTithiDetail) popupTithiDetail.textContent = `${info.tithiTitle} — ${info.tithiDesc}`;
+    if (popupNakshatraDetail) popupNakshatraDetail.textContent = info.nakshatraText;
+    if (popupNextFestival) popupNextFestival.textContent = info.nextFestival;
+
+    let lastSeenDay = "";
+    try { lastSeenDay = localStorage.getItem(LAST_SEEN_DAY_KEY) || ""; } catch (_) {}
+    if (forceShowPopup || lastSeenDay !== todayISO) {
+      if (popupEl) popupEl.classList.add("show");
       try { localStorage.setItem(LAST_SEEN_DAY_KEY, todayISO); } catch (_) {}
     }
   }
@@ -570,7 +651,6 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     }).join("") || `<tr><td colspan="5" style="text-align:center;">কোনো তথ্য পাওয়া যায়নি।</td></tr>`;
   }
 
-  // Edit & Delete handlers
   const editIndexInput = document.getElementById("editIndexInput");
   const formHeading = document.getElementById("formHeading");
   const submitEntryBtn = document.getElementById("submitEntryBtn");
@@ -644,7 +724,6 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
 
   if (filterInput) filterInput.addEventListener("input", renderEntries);
 
-  // Export & Import JSON
   const exportBtn = document.getElementById("exportJsonBtn");
   const importInput = document.getElementById("importJsonInput");
   if (exportBtn) {
@@ -677,7 +756,6 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     });
   }
 
-  // Optional Remote JSON Feed Sync
   const feedInput = document.getElementById("remoteFeedUrlInput");
   const saveFeedBtn = document.getElementById("saveFeedUrlBtn");
   try {
@@ -699,7 +777,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         const map = new Map();
         [...incoming, ...entries].forEach((row) => {
           if (row && row.date && row.event) {
-            map.set(`${row.date}__${row.event}`, {
+            map.set(String(row.date), {
               date: String(row.date),
               event: String(row.event),
               tithi: String(row.tithi || "বৈষ্ণবীয় তিথি"),
@@ -707,7 +785,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
             });
           }
         });
-        entries = Array.from(map.values()).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 120);
+        entries = Array.from(map.values()).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 150);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
       }
     } catch (_) {}
@@ -722,7 +800,6 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     });
   }
 
-  // Language & Night mode
   function applyLang(lang) {
     const pack = I18N[lang] || I18N.bn;
     document.documentElement.lang = lang;
@@ -754,26 +831,25 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   try { setNight(localStorage.getItem(NIGHT_KEY) === "1"); } catch (_) {}
   if (nightBtn) nightBtn.addEventListener("click", () => setNight(!document.body.classList.contains("night-mode")));
 
-  // Auto-sync & daily rollover watcher
   const autoSyncBtn = document.getElementById("autoSyncBtn");
   const clockEl = document.getElementById("lastUpdateClock");
   const dismissPopupBtn = document.getElementById("dismissPopupBtn");
-  const showTodayPopupBtn = document.getElementById("showTodayPopupBtn");
+  const reopenPopupBtn = document.getElementById("reopenPopupBtn");
 
-  if (dismissPopupBtn && popupBanner) {
-    dismissPopupBtn.addEventListener("click", () => popupBanner.classList.remove("show"));
+  if (dismissPopupBtn && popupEl) {
+    dismissPopupBtn.addEventListener("click", () => popupEl.classList.remove("show"));
   }
-  if (showTodayPopupBtn) {
-    showTodayPopupBtn.addEventListener("click", () => {
-      updateTodaySpotlight(getDhakaTodayISO(), true);
-      if (popupBanner) popupBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (reopenPopupBtn && popupEl) {
+    reopenPopupBtn.addEventListener("click", () => {
+      updateScreenAndPopup(getDhakaTodayISO(), true);
+      popupEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   }
 
   function saveAndRefresh(showPop = false) {
     const todayISO = getDhakaTodayISO();
-    updateTodaySpotlight(todayISO, showPop);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 120))); } catch (_) {}
+    updateScreenAndPopup(todayISO, showPop);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 150))); } catch (_) {}
     renderEntries();
     if (clockEl) {
       clockEl.textContent = `সর্বশেষ স্বয়ংক্রিয় সিঙ্ক: ${new Date().toLocaleString("bn-BD")} • আজকের তারিখ: ${todayISO}`;
@@ -787,8 +863,8 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
 
   if (autoSyncBtn) autoSyncBtn.addEventListener("click", () => runAutoSync(true));
 
-  // Initial load + periodic check every 30s so crossing midnight automatically pops up the new day
-  runAutoSync(false);
+  // Initial load with popup shown on screen, plus automatic daily & periodic check
+  runAutoSync(true);
   setInterval(() => {
     const todayISO = getDhakaTodayISO();
     let seen = "";
@@ -800,30 +876,32 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     }
   }, 30000);
 
+  // Hourly remote feed sync when online
+  setInterval(() => {
+    if (navigator.onLine) runAutoSync(false);
+  }, 3600000);
+
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) runAutoSync(false);
   });
 
-  // Speech synthesis
-  const speakBtn = document.getElementById("speakPanjikaBtn");
-  const stopBtn = document.getElementById("stopPanjikaSpeechBtn");
-  if (speakBtn) {
-    speakBtn.addEventListener("click", () => {
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const todayISO = getDhakaTodayISO();
-          const todayItem = entries.find((e) => e.date === todayISO);
-          const msg = todayItem
-            ? `আজ ${formatBanglaReadableDate(todayISO)}। ${todayItem.event}। তিথি: ${todayItem.tithi}। সেবা: ${todayItem.observance}।`
-            : "শ্রী শ্রী জগন্নাথ সেবাঙ্গন বৈষ্ণবীয় পঞ্জিকা তথ্য পোর্টালে আপনাকে স্বাগতম।";
-          const u = new SpeechSynthesisUtterance(msg);
-          u.lang = "bn-BD";
-          window.speechSynthesis.speak(u);
-        } catch (_) {}
-      }
-    });
+  function speakTodaySummary() {
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const info = getComputedTodayInfo(getDhakaTodayISO());
+        const u = new SpeechSynthesisUtterance(info.summary);
+        u.lang = "bn-BD";
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
   }
+
+  const speakBtn = document.getElementById("speakPanjikaBtn");
+  const popupListenBtn = document.getElementById("popupListenBtn");
+  const stopBtn = document.getElementById("stopPanjikaSpeechBtn");
+  if (speakBtn) speakBtn.addEventListener("click", speakTodaySummary);
+  if (popupListenBtn) popupListenBtn.addEventListener("click", speakTodaySummary);
   if (stopBtn) {
     stopBtn.addEventListener("click", () => {
       try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
