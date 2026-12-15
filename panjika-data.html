@@ -255,6 +255,100 @@ body.night-mode .disclaimer-note {
 }
 .toast-msg.show { display: block; }
 footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 28px; border-top: 1px solid var(--border); }
+
+/* Dedicated 1433 Calendar, Nrisingha Ashtakam & Mala Japa Styles */
+.month-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.month-tab-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--primary);
+  background: #fff;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+body.night-mode .month-tab-btn {
+  background: #2f1914;
+  color: #fde68a;
+  border-color: var(--gold);
+}
+.month-tab-btn.active {
+  background: var(--primary);
+  color: #fffbeb;
+}
+.mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+.cal-dow {
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 6px 2px;
+  background: var(--primary);
+  color: #fffbeb;
+  border-radius: 6px;
+}
+.cal-cell {
+  min-height: 54px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 5px;
+  background: rgba(255,255,255,0.85);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+body.night-mode .cal-cell {
+  background: rgba(36, 20, 16, 0.85);
+}
+.cal-cell.empty {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.45;
+}
+.cal-cell .bn-num { font-weight: 800; color: var(--primary); font-size: 0.86rem; }
+body.night-mode .cal-cell .bn-num { color: #fde68a; }
+.cal-cell .en-num { float: right; color: var(--muted); font-size: 0.74rem; font-weight: 700; }
+.cal-tag-ek { display: inline-block; background: #15803d; color: #fff; font-size: 0.66rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
+.cal-tag-pu { display: inline-block; background: #0284c7; color: #fff; font-size: 0.66rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
+.cal-tag-am { display: inline-block; background: #1f2937; color: #fff; font-size: 0.66rem; padding: 1px 4px; border-radius: 4px; margin-top: 2px; font-weight: 700; }
+.cal-cell.is-today-cell {
+  outline: 2px solid var(--success);
+  background: #dcfce7 !important;
+}
+body.night-mode .cal-cell.is-today-cell {
+  background: rgba(21, 128, 61, 0.35) !important;
+}
+.sloka-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: rgba(255, 250, 240, 0.75);
+  margin-top: 10px;
+}
+body.night-mode .sloka-card {
+  background: rgba(58, 14, 5, 0.45);
+}
+.verse-sanskrit { font-weight: 800; color: var(--primary); font-size: 0.96rem; margin-bottom: 4px; }
+body.night-mode .verse-sanskrit { color: #fde68a; }
+.verse-meaning { font-size: 0.86rem; color: var(--muted); }
+.japa-counter-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid var(--accent);
+  margin-top: 12px;
+}
+body.night-mode .japa-counter-box {
+  background: linear-gradient(135deg, #3a170c 0%, #572312 100%);
+}
 </style>
 </head>
 <body>
@@ -291,6 +385,9 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       <a href="index.html">🏠 মূল পোর্টাল (index.html)</a>
       <a href="panjika.html">📖 বৈষ্ণবীয় পঞ্জিকা</a>
       <a href="festivals-ekadashi.html">🪔 উৎসব ও একাদশী (festivals-ekadashi.html)</a>
+      <a href="#radhakunda-1433-calendar">📅 ১৪৩৩ ক্যালেন্ডার ও সমন্বয়</a>
+      <a href="#nrisingha-ashtakam-section">🔱 নৃসিংহ অষ্টক ও মন্ত্র</a>
+      <a href="#mala-japa-section">📿 মালা জপের নিয়ম ও প্রণালী</a>
       <a href="video-showcase.html">🎬 ভিডিও শোকেস</a>
       <a href="index.html#donation-section">💝 অনলাইন ডোনেশন ও Bangla QR</a>
       <a href="https://www.blogger.com/blog/posts/5442092149499047086" target="_blank" rel="noopener">✍️ ব্লগার ড্যাশবোর্ড</a>
@@ -391,6 +488,151 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     <strong>দ্রষ্টব্য (পঞ্জিকা মানদণ্ড):</strong> বিশুদ্ধ বৈষ্ণবীয় সিদ্ধান্ত, সূর্যসিদ্ধান্ত পঞ্জিকা, বাংলা একাডেমি ও দৃক পঞ্চাঙ্গ ভেদে সূর্যোদয়, নক্ষত্র, তিথি বা একাদশী/পারণের সমাপ্তি সময়ে কয়েক মিনিট থেকে ঘণ্টাখানেকের পার্থক্য থাকতে পারে। আপনার সেবাকুঞ্জ যে পঞ্জিকার সাথে মিলিয়ে চলবে, তার সময়সূচি অনুযায়ী সেবা ও ব্রত পালন করুন।
   </div>
 
+  <!-- নতুন পৃথক সেকশন ১: রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ ক্যালেন্ডার -->
+  <section id="radhakunda-1433-calendar" class="card" style="margin-top:20px;">
+    <span class="badge">১৪৩৩ বঙ্গাব্দ ক্যালেন্ডার • ২০২৬-২০২৭ খ্রীষ্টাব্দ (বাংলাদেশ সময় সমন্বিত)</span>
+    <h2>📅 রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ক্যালেন্ডার, বাংলা-ইংরেজি তারিখ, পূজা-পার্বণ ও পারণ সময়</h2>
+    <p style="font-size:0.9rem;color:var(--muted);">
+      কার্তিক (শ্রী দামোদর), অগ্রহায়ণ (শ্রী কেশব), পৌষ (শ্রীনারায়ণ), মাঘ (শ্রী মাধব), ফাল্গুন (শ্রীগোবিন্দ) ও চৈত্র (শ্রী বিষ্ণু) — বাংলা ও খ্রীষ্টাব্দ তারিখ সমন্বয়, বার, বিশেষ বৈষ্ণবীয় উৎসব/ব্রত/তিথি এবং তৎপরদিন পারণের সময়সূচি অফলাইন ও অনলাইনে সম্পূর্ণ কার্যকর।
+    </p>
+
+    <div class="month-tabs" id="monthTabBar" role="tablist" aria-label="বাংলা মাস নির্বাচন"></div>
+
+    <div class="grid-2" style="margin-top:12px;align-items:start;">
+      <div>
+        <h3 id="selectedMonthCalendarHeading">কার্তিক-শ্রীদামোদর • অক্টোবর-নভেম্বর ২০২৬</h3>
+        <div class="mini-cal-grid" id="selectedMonthGrid"></div>
+        <div style="margin-top:8px;font-size:0.78rem;color:var(--muted);">
+          <span class="cal-tag-ek">একাদশী / ব্রত</span>
+          <span class="cal-tag-pu">পূর্ণিমা</span>
+          <span class="cal-tag-am">অমাবস্যা</span>
+          <span style="margin-left:6px;">• সবুজ বর্ডার = আজকের তারিখ (Asia/Dhaka)</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 id="selectedMonthEventsHeading">কার্তিক (শ্রী দামোদর) মাস — ব্রতসমূহ, বিশেষ বৈষ্ণবীয় উৎসব, তিথি ও পারণের সময়</h3>
+        <div id="selectedMonthMetaBar" class="script-box" style="margin-top:6px;"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>বঙ্গাব্দ</th>
+                <th>খ্রীষ্টাব্দ ও বার</th>
+                <th>ব্রতসমূহ, বিশেষ বৈষ্ণবীয় উৎসব ও তিথি</th>
+                <th>পারণের সময় তৎপরদিন</th>
+              </tr>
+            </thead>
+            <tbody id="selectedMonthEventsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;background:rgba(255,250,240,0.65);">
+      <h3>📖 সম্পূর্ণ ১৪৩৩ বঙ্গাব্দ (কার্তিক–চৈত্র / ২০২৬–২০২৭) ব্রত, তিথি ও পারণ নির্ঘণ্ট অনুসন্ধান</h3>
+      <input type="search" id="full1433SearchInput" placeholder="🔍 মাস, বাংলা/ইংরেজি তারিখ, তিথি বা পারণের সময় খুঁজুন (যেমন: মোক্ষদা, পারণ, পৌষ, নিত্যানন্দ, হোলি)..." style="width:100%;max-width:480px;margin-top:6px;" />
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>মাস</th>
+              <th>বঙ্গাব্দ</th>
+              <th>খ্রীষ্টাব্দ</th>
+              <th>বার</th>
+              <th>ব্রতসমূহ, বিশেষ বৈষ্ণবীয় উৎসব ও তিথি</th>
+              <th>পারণের সময় তৎপরদিন</th>
+            </tr>
+          </thead>
+          <tbody id="full1433AllEventsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- নতুন পৃথক সেকশন ২: শ্রীনৃসিংহাষ্টকম্, ব্রত সমর্পণ ও পারণ মন্ত্র -->
+  <section id="nrisingha-ashtakam-section" class="card" style="margin-top:20px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <span class="badge">স্তোত্র ও ব্রত-পারণ মন্ত্র</span>
+        <h2>🔱 শ্রীনৃসিংহাষ্টকম্, ব্রত সমর্পণ ও পারণ মন্ত্র</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="speakNrisinghaBtn" class="btn-primary">🔊 নৃসিংহ অষ্টক পাঠ শুনুন</button>
+        <button type="button" id="stopNrisinghaBtn" class="btn-outline">⏹️ থামান</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:12px;">
+      <div class="script-box">
+        <strong>🙏 ব্রত সমর্পণ মন্ত্র:</strong><br />
+        অজ্ঞানতিমিরান্ধস্য ব্রতেনানেন কেশব।<br />
+        প্রসীদ সুমুখো নাথ জ্ঞানদৃষ্টি প্রদোভব (প্রদীয়তাম্)॥
+      </div>
+      <div class="script-box">
+        <strong>🍛 পারণকালে উচ্চারণীয় মন্ত্র:</strong><br />
+        তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া।<br />
+        ব্রতেনানেন সন্তুষ্টঃ স্বস্তি ভক্তিং প্রযচ্ছ মে॥
+      </div>
+    </div>
+
+    <div id="nrisinghaAshtakamList"></div>
+  </section>
+
+  <!-- নতুন পৃথক সেকশন ৩: মালা জপের নিয়ম ও প্রণালী (অফলাইন জপ কাউন্টারসহ) -->
+  <section id="mala-japa-section" class="card" style="margin-top:20px;">
+    <span class="badge">নামভজন বিধি ও জপ প্রণালী</span>
+    <h2>📿 মালা জপের নিয়ম ও প্রণালী</h2>
+    <p style="font-size:0.92rem;color:var(--muted);">
+      <strong>মা = মুক্তি / লা = দান • মালা = সর্বাবীষ্ট ফল দাতা ভগবান।</strong><br />
+      <strong>নিয়ম নয় — ভক্তিই আসল; নামে নামীর সঙ্গে মিলন।</strong>
+    </p>
+
+    <div class="grid-3">
+      <div class="script-box">
+        <strong>জপের আগে স্মরণীয়:</strong>
+        <ul style="margin-left:18px;margin-top:6px;">
+          <li>দীক্ষা গুরুদেবের নির্দেশ অপরিহার্য</li>
+          <li>তর্জনী দিয়ে মালা স্পর্শ নয়</li>
+          <li>সুমেরু লঙ্ঘন নয়</li>
+        </ul>
+      </div>
+      <div class="script-box">
+        <strong>জপের প্রণালী:</strong>
+        <ul style="margin-left:18px;margin-top:6px;">
+          <li>১০৮ দানা = ১ ফেরা</li>
+          <li>৪ ফেরা = ১ গ্রন্থি</li>
+          <li>ডান হাতে, মধ্যমা ও অঙ্গুষ্ঠ দ্বারা জপ</li>
+          <li>সুমেরু ঘুরিয়ে পুনরায় জপ</li>
+        </ul>
+      </div>
+      <div class="script-box">
+        <strong>মালা দানা ও গ্রন্থি গণনা সহায়িকা:</strong>
+        <ul style="margin-left:18px;margin-top:6px;">
+          <li>১ মালা (১ ফেরা) = ১০৮ দানা</li>
+          <li>অর্ধ মালা = ৫৪ দানা • ১/৪ মালা = ২৭ দানা</li>
+          <li>৪ ফেরা = ১ গ্রন্থি (৪৩২ দানা)</li>
+          <li>১৬ ফেরা = ৪ গ্রন্থি (১,৭২৮ দানা)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="japa-counter-box" aria-label="অফলাইন মালা জপ কাউন্টার">
+      <div>
+        <strong style="font-size:1rem;">📿 অফলাইন মালা জপ কাউন্টার (স্বয়ংক্রিয় সংরক্ষিত):</strong>
+        <div id="japaStatsText" style="font-size:0.9rem;font-weight:700;margin-top:4px;">
+          দানা: ০ / ১০৮ • ফেরা (মালা): ০ • গ্রন্থি (৪ ফেরা = ১ গ্রন্থি): ০
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="japaPlusBeadBtn" class="btn-green">➕ ১ দানা (+১)</button>
+        <button type="button" id="japaPlusMalaBtn" class="btn-primary">📿 ১ ফেরা / ১০৮ দানা (+১০৮)</button>
+        <button type="button" id="japaResetBtn" class="btn-danger">↺ রিসেট</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- আগের মূল পঞ্জিকা নির্ঘণ্ট টেবিল -->
   <section class="card" style="margin-top:20px;">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
       <div>
@@ -498,6 +740,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   const LAST_SEEN_DAY_KEY = "jsb_panjika_last_seen_day_v1";
   const LANG_KEY = "jsb_portal_lang_v1";
   const NIGHT_KEY = "jsb_night_darshan_mode";
+  const JAPA_COUNT_KEY = "jsb_mala_japa_beads_v1";
 
   const I18N = {
     bn: {
@@ -541,6 +784,206 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       syncOk: "✓ オフラインキャッシュと毎日自動更新が有効です"
     }
   };
+
+  /* ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ খ্রীষ্টাব্দ সমন্বিত মাসিক তথ্য */
+  const CALENDAR_1433_MONTHS = [
+    {
+      id: "kartik",
+      label: "কার্তিক-শ্রীদামোদর (অক্টো-নভে ২০২৬)",
+      heading: "কার্তিক (শ্রী দামোদর) মাস, ৩০ দিন, অক্টোবর-নভেম্বর ২০২৬",
+      startDow: 1, // সোম
+      daysCount: 30,
+      purnimaBn: [17],
+      amavasyaBn: [2],
+      ekadashiBn: [10, 25],
+      meta: {
+        bibaho: "০৬/০৭/০৮/১১/২০/২৭",
+        panchamrita: "নাই",
+        satabhakshan: "০৫/০৮/২৪/২৫/২৯",
+        annaprashan: "০৫/২৪/২৫"
+      },
+      rows: [
+        { bn: "০১ কার্তিক", en: "১৯ অক্টোবর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী মহালক্ষ্মী ব্রত ও পূজা", paran: "প্রাতঃ পূর্বাহ্ণের মধ্যে" },
+        { bn: "০২ কার্তিক", en: "২০ অক্টোবর-২০২৬", dow: "মঙ্গলবার", event: "মহানবমী বিহিত পূজা", paran: "" },
+        { bn: "০৩ কার্তিক", en: "২১ অক্টোবর-২০২৬", dow: "বুধবার", event: "বিজয়া দশমী বিহিত পূজা ও বিসর্জন (দেবীর দোলায় গমন)", paran: "" },
+        { bn: "০৪ কার্তিক", en: "২২ অক্টোবর-২০২৬", dow: "বৃহস্পতিবার", event: "শ্রীশ্রী পাশাঙ্কুশা একাদশী ব্রত, নিয়মসেবা ও কার্তিক ব্রত আরম্ভ", paran: "প্রাতঃ ০৬/০৫/৪৪ হতে ০৯/০৬/১২ মধ্যে" },
+        { bn: "০৮ কার্তিক", en: "২৬ অক্টোবর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী কোজাগরী লক্ষ্মীপূজা ও লক্ষ্মীপূজা", paran: "" },
+        { bn: "১২ কার্তিক", en: "৩০ অক্টোবর-২০২৬", dow: "শুক্রবার", event: "শ্রীল নরোত্তম দাস ঠাকুর মহাশয়ের তিরোধান মহোৎসব", paran: "" },
+        { bn: "১৪ কার্তিক", en: "০১ নভেম্বর-২০২৬", dow: "রবিবার", event: "শ্রীশ্রী কুণ্ডাষ্টমী (রাত ১২টায় মহস্নান)", paran: "" },
+        { bn: "১৮ কার্তিক", en: "০৫ নভেম্বর-২০২৬", dow: "বৃহস্পতিবার", event: "শ্রীশ্রী রমা একাদশী ব্রত", paran: "প্রাতঃ ০৬/১৬/৫৩ হতে ০৯/৫৮/৪১ মধ্যে" },
+        { bn: "২১ কার্তিক", en: "০৮ নভেম্বর-২০২৬", dow: "রবিবার", event: "শ্রীশ্রী কালীপূজা, দীপাবলী, দীপদান", paran: "" },
+        { bn: "২২ কার্তিক", en: "০৯ নভেম্বর-২০২৬", dow: "সোমবার", event: "শ্রীঅন্নকূট মহোৎসব, গো-গোবর্ধন ও বলিদৈত্যরাজ পূজা (সকলে অংশগ্রহণ করুন)", paran: "" },
+        { bn: "২৪ কার্তিক", en: "১১ নভেম্বর-২০২৬", dow: "বুধবার", event: "ভ্রাতৃদ্বিতীয়া", paran: "" },
+        { bn: "২৬ কার্তিক", en: "১৩ নভেম্বর-২০২৬", dow: "শুক্রবার", event: "শ্রীশ্রী রাধাকুন্ডের ভূতপূর্ব মহান্ত পন্ডিত শ্রীমদ্ শ্রীঅনন্ত দাস বাবার ৬ষ্ঠ তিরোধান মহোৎসব", paran: "" },
+        { bn: "৩০ কার্তিক", en: "১৭ নভেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শ্রীগোপাষ্টমী", paran: "" }
+      ]
+    },
+    {
+      id: "agrahayan",
+      label: "অগ্রহায়ণ-শ্রীকেশব (নভে-ডিসে ২০২৬)",
+      heading: "অগ্রহায়ণ (শ্রী কেশব) মাস, ২৯ দিন, নভেম্বর-ডিসেম্বর ২০২৬",
+      startDow: 3, // বুধ
+      daysCount: 29,
+      purnimaBn: [7],
+      amavasyaBn: [22],
+      ekadashiBn: [4, 17],
+      meta: {
+        bibaho: "০৪/০৭/০৮/০৯/১৮/২২/২৪/২৫/২৬",
+        panchamrita: "নাই",
+        satabhakshan: "২২/২৬/২৭",
+        annaprashan: "২৭"
+      },
+      rows: [
+        { bn: "০১ অগ্রহায়ণ", en: "১৮ নভেম্বর-২০২৬", dow: "বুধবার", event: "শ্রীঅক্ষয় নবমী (দানদক্ষিণা ও গুরু বৈষ্ণব সেবা প্রশস্ত)", paran: "" },
+        { bn: "০৪ অগ্রহায়ণ", en: "২১ নভেম্বর-২০২৬", dow: "শনিবার", event: "শ্রীউত্থান একাদশী ব্রত, নিয়মসেবা ও চাতুর্মাস্য ব্রত সমাপন", paran: "প্রাতঃ ০৬/২৮/০২ হতে ১০/০৩/৫১ মধ্যে" },
+        { bn: "০৭ অগ্রহায়ণ", en: "২৪ নভেম্বর-২০২৬", dow: "মঙ্গলবার", event: "শ্রীরাস পূর্ণিমা, শ্রীশ্রী রাধাকৃষ্ণের রাসযাত্রা, শ্রীমনুহাপ্রভুর বৃন্দাবন আগমন মহোৎসব", paran: "" },
+        { bn: "১৭ অগ্রহায়ণ", en: "০৪ ডিসেম্বর-২০২৬", dow: "শুক্রবার", event: "শ্রী উৎপন্না একাদশী ব্রত", paran: "প্রাতঃ ০৮/১২/০১ হতে ১০/০৯/২৬ মধ্যে" },
+        { bn: "২৫ অগ্রহায়ণ", en: "১২ ডিসেম্বর-২০২৬", dow: "শনিবার", event: "বৈষ্ণবাচার্য্য ড. শ্রীরাধাগোবিন্দ নাথজির তিরোধান তিথি", paran: "" },
+        { bn: "২৬ অগ্রহায়ণ", en: "১৩ ডিসেম্বর-২০২৬", dow: "রবিবার", event: "শ্রী বীরচন্দ্র প্রভুর আবির্ভাব তিথি", paran: "" },
+        { bn: "২৭ অগ্রহায়ণ", en: "১৪ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "সিদ্ধ মনোহর দাস বাবাজী মহারাজ্জীর (গোবিন্দকুন্ড) শুভ আবির্ভাব তিথি", paran: "" }
+      ]
+    },
+    {
+      id: "poush",
+      label: "পৌষ-শ্রীনারায়ণ (ডিসে ২০২৬-জানু ২০২৭)",
+      heading: "পৌষ (শ্রীনারায়ণ) মাস, ৩০ দিন, ডিসেম্বর ২০২৬-জানুয়ারি ২০২৭",
+      startDow: 4, // বৃহস্পতি
+      daysCount: 30,
+      purnimaBn: [7],
+      amavasyaBn: [22],
+      ekadashiBn: [4, 18],
+      meta: {
+        bibaho: "নাই",
+        panchamrita: "নাই",
+        satabhakshan: "২৫",
+        annaprashan: "২৫"
+      },
+      rows: [
+        { bn: "০৪ পৌষ", en: "২০ ডিসেম্বর-২০২৬", dow: "রবিবার", event: "শ্রী মোক্ষদা একাদশী ব্রত, (৫১২৮ তম শ্রীমদ্ভগবত গীতা জয়ন্তী)", paran: "প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে" },
+        { bn: "১২ পৌষ", en: "২৮ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী হরিমোহন গোস্বামীর তিরোধান দিবস", paran: "" },
+        { bn: "১৮ পৌষ", en: "০৩ জানুয়ারী-২০২৭", dow: "রবিবার", event: "শ্রী সফলা একাদশী ব্রত", paran: "প্রাতঃ ০৫/৫১/৫৬ হতে ১০/২৪/১৬ মধ্যে" }
+      ]
+    },
+    {
+      id: "magh",
+      label: "মাঘ-শ্রীমাধব (জানু-ফেব্রু ২০২৭)",
+      heading: "মাঘ (শ্রী মাধব) মাস, ৩০ দিন, জানুয়ারি-ফেব্রুয়ারি ২০২৭",
+      startDow: 6, // শনি
+      daysCount: 30,
+      purnimaBn: [6],
+      amavasyaBn: [21],
+      ekadashiBn: [4, 18],
+      meta: {
+        bibaho: "০৩/১১/১৩/১৪/২৭/২৮",
+        panchamrita: "১/২৭",
+        satabhakshan: "০১/২৩/২৪/২৭",
+        annaprashan: "০৫/২৪/২৭"
+      },
+      rows: [
+        { bn: "০৪ মাঘ", en: "১৯ জানুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "শ্রী কুর্ম্মদ্বাদশী", paran: "প্রাতঃ ০৬/৫৪/২৪ হতে ১০/২৯/১৮ মধ্যে" },
+        { bn: "১৮ মাঘ", en: "০২ ফেব্রুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "শ্রী ষটতিলা একাদশী ব্রত", paran: "প্রাতঃ ০৬/৫০/০৯ হতে ১০/২৯/৫৫ মধ্যে" },
+        { bn: "২১ মাঘ", en: "০৫ ফেব্রুয়ারি-২০২৭", dow: "শুক্রবার", event: "বৈষ্ণবাচার্য্য ড. শ্রীরাধাগোবিন্দ নাথজির স্মরণমঙ্গল উৎসব ও বৈষ্ণব সম্মেলন, চন্দ্রগঞ্জ, লক্ষ্মীপুর।", paran: "" },
+        { bn: "২৫ মাঘ", en: "০৯ ফেব্রুয়ারি-২০২৭", dow: "মঙ্গলবার", event: "বৃন্দাবনস্থিত কেশীঘাট শ্রীশ্রী মুরারীমোহন কুঞ্জের বর্তমান মহান্ত শ্রীশ্রী জগৎগুরু নিত্যানন্দ দ্বারাচার্য্য শ্রীশ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্যজি মহারাজ্জীর শুভ আবির্ভাব তিথি", paran: "" },
+        { bn: "২৭ মাঘ", en: "১১ ফেব্রুয়ারি-২০২৭", dow: "বৃহস্পতিবার", event: "শ্রীবসন্ত পঞ্চমী, শ্রীশ্রী গৌরপ্রিয়া শ্রীমতী বিষ্ণুপ্রিয়াদেবীর আবির্ভাব তিথি", paran: "" },
+        { bn: "২৯ মাঘ", en: "১৩ ফেব্রুয়ারি-২০২৭", dow: "শনিবার", event: "শ্রী শ্রী অদ্বৈত জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক", paran: "প্রাতঃ ০৬/৪৪/২৩ হতে ১০/২৮/১৯ মধ্যে" }
+      ]
+    },
+    {
+      id: "falgun",
+      label: "ফাল্গুন-শ্রীগোবিন্দ (ফেব্রু-মার্চ ২০২৭)",
+      heading: "ফাল্গুন (শ্রী গোবিন্দ) মাস, ৩০ দিন, ফেব্রুয়ারি-মার্চ ২০২৭",
+      startDow: 0, // রবি
+      daysCount: 30,
+      purnimaBn: [6],
+      amavasyaBn: [22],
+      ekadashiBn: [4, 19],
+      meta: {
+        bibaho: "০৩/০৯/১১/১৬/২৮/২৯",
+        panchamrita: "০৫/০৬/২৬",
+        satabhakshan: "০৫/০৬/২৫/২৬/২৯",
+        annaprashan: "০৫/০৬/২৫/২৬"
+      },
+      rows: [
+        { bn: "০১ ফাল্গুন", en: "১৪ ফেব্রুয়ারি-২০২৭", dow: "রবিবার", event: "শ্রীশ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ-গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ মন্দিরের ৩য় প্রতিষ্ঠাবার্ষিকী উপলক্ষে ৬৪ মহান্তের ভোগ আরাধনা ও মহোৎসব, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।", paran: "" },
+        { bn: "০৪ ফাল্গুন", en: "১৭ ফেব্রুয়ারি-২০২৭", dow: "বুধবার", event: "শ্রীভৈমী একাদশী ব্রত", paran: "প্রাতঃ ০৬/৪১/৫৪ হতে ১০/২৭/২২ মধ্যে" },
+        { bn: "০৬ ফাল্গুন", en: "১৯ ফেব্রুয়ারি-২০২৭", dow: "শুক্রবার", event: "৫৫৪ তম শ্রীশ্রী নিত্যানন্দ জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক", paran: "প্রাতঃ ০৬/৪০/৩৬ হতে ০৭/৫১/২৬ মধ্যে" },
+        { bn: "০৭ ফাল্গুন", en: "২০ ফেব্রুয়ারি-২০২৭", dow: "শনিবার", event: "মাঘী পূর্ণিমা, প্রভুপাদ ১০৮ শ্রীশ্রী তিনকড়ি গোস্বামী মহারাজ্জীর শুভ আবির্ভাব।", paran: "" },
+        { bn: "১৬ ফাল্গুন", en: "০১ মার্চ-২০২৭", dow: "সোমবার", event: "প্রভুপাদ ১০৮ শ্রীশ্রী তিনকড়ি গোস্বামী মহারাজ্জীর তিরোভাব মহোৎসব", paran: "" },
+        { bn: "১৯ ফাল্গুন", en: "০৪ মার্চ-২০২৭", dow: "বৃহস্পতিবার", event: "শ্রী উন্মীলনী মহাদ্বাদশী ব্রত", paran: "প্রাতঃ ০৬/২৯/৩১ হতে ১০/২১/৪৩ মধ্যে" },
+        { bn: "২২ ফাল্গুন", en: "০৭ মার্চ-২০২৭", dow: "রবিবার", event: "শ্রীশিব চতুর্দশী, মহাশিবরাত্রি ব্রত (বৃন্দাবনস্থিত কেশীঘাট শ্রীশ্রী মুরারীমোহন কুঞ্জের ভূতপূর্ব মহান্ত ১০৮ শ্রীশ্রী মুরারীদাস বাবাজী মহারাজ্জীর আবির্ভাব তিথি)", paran: "প্রাতঃ ০৬/২৬/৪৬ হতে ১০/২০/২০ মধ্যে" }
+      ]
+    },
+    {
+      id: "chaitra",
+      label: "চৈত্র-শ্রীবিষ্ণু (মার্চ-এপ্রিল ২০২৭)",
+      heading: "চৈত্র (শ্রী বিষ্ণু) মাস, ৩০ দিন, মার্চ-এপ্রিল ২০২৭",
+      startDow: 2, // মঙ্গল
+      daysCount: 30,
+      purnimaBn: [6],
+      amavasyaBn: [21],
+      ekadashiBn: [4, 18],
+      meta: {
+        bibaho: "নাই",
+        panchamrita: "০৩/২৪",
+        satabhakshan: "০২/০৩/০৭/২৩/২৭",
+        annaprashan: "০২/২৪/২৭"
+      },
+      rows: [
+        { bn: "০১ চৈত্র", en: "১৬ মার্চ-২০২৭", dow: "মঙ্গলবার", event: "শ্রীবর্ষানাতে রঙ্গোলী হোলি", paran: "" },
+        { bn: "০৪ চৈত্র", en: "১৯ মার্চ-২০২৭", dow: "শুক্রবার", event: "শ্রী আমলকী একাদশী ব্রত", paran: "প্রাতঃ ০৬/১৫/১৪ হতে ১০/১৪/১৮ মধ্যে" },
+        { bn: "০৭ চৈত্র", en: "২২ মার্চ-২০২৭", dow: "সোমবার", event: "৫৪২তম শ্রীশ্রী গৌরপূর্ণিমা-সন্ধ্যায় অভিষেক, শ্রীশ্রী গৌরাঙ্গ মহাপ্রভুর জন্ম-জয়ন্তী ব্রত, শ্রীশ্রী রাধাকৃষ্ণের দোলাযাত্রা, হোলি উৎসব", paran: "প্রাতঃ ০৬/১২/১৯ হতে ১০/১২/৪৫ মধ্যে" },
+        { bn: "১২ চৈত্র", en: "২৭ মার্চ-২০২৭", dow: "শনিবার", event: "শ্রীপুষ্পমদোল", paran: "" },
+        { bn: "১৮ চৈত্র", en: "০২ এপ্রিল-২০২৭", dow: "শুক্রবার", event: "শ্রী পাপমোচনী একাদশী ব্রত", paran: "প্রাতঃ ০৮/৩৯/২৬ হতে ১০/০৬/৫৮ মধ্যে" },
+        { bn: "২০ চৈত্র", en: "০৪ এপ্রিল-২০২৭", dow: "রবিবার", event: "শ্রী মধুকৃষ্ণা ত্রয়োদশী, বারুণী স্নান", paran: "" },
+        { bn: "২৬ চৈত্র", en: "১০ এপ্রিল-২০২৭", dow: "শনিবার", event: "শ্রীশ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেমসেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী- মন্দিরের ভূমিদাতা ও বিশিষ্ট দানবীর নিত্যধামগত শ্রী ননী গোপাল সাহা এর ১ম তিরোধান দিবস", paran: "" },
+        { bn: "৩০ চৈত্র", en: "১৪ এপ্রিল-২০২৭", dow: "বুধবার", event: "মহাবিষুব সংক্রান্তি / বর্ষ সমাপন", paran: "" }
+      ]
+    }
+  ];
+
+  /* শ্রীনৃসিংহাষ্টকম্ শ্লোকসমূহ */
+  const NRISINGHA_ASHTAKAM_VERSES = [
+    {
+      title: "১ম শ্লোক",
+      sanskrit: "শ্রীমন্নৃসিংহ বিভো করুণাবতার লক্ষ্মীপতে কমলনানভবাপদাব্জ।<br />ভক্তার্তিভঞ্জন পরেশ ভবাব্দিপোত বন্দে নৃসিংহচরণং শরণং প্রপদ্যে॥",
+      meaning: "হে করুণাবতার, লক্ষ্মীপতি প্রভু নৃসিংহদেব, আপনি ভক্তদের দুঃখ নাশকারী ও সংসার-সাগর পার হওয়ার একমাত্র নৌকা; আমি আপনার চরণকমলে বন্দনা করি ও শরণ লই।"
+    },
+    {
+      title: "২য় শ্লোক",
+      sanskrit: "দীপ্তপ্রতাপ ভয়ভঞ্জন দৈত্যহন্তা প্রহ্লাদপাল ভগবন্নখচক্রবজ্র।<br />বিশ্বেশ্বর প্রভু বিভো জগদেকনাথ বন্দে নৃসিংহচরণং শরণং প্রপদ্যে॥",
+      meaning: "হে প্রবল প্রতাপশালী, দৈত্যবিনাশী, প্রহ্লাদ-রক্ষক ভগবান নৃসিংহ, আপনার তীক্ষ্ণ নখ চক্র ও বজ্রের মতো অজেয়; হে জগৎপতি, আমি আপনার চরণে শরণ লই।"
+    },
+    {
+      title: "৩য় শ্লোক",
+      sanskrit: "সংসারঘোরগহনে পতিতস্য জন্তোঃ তদ্ভীতভীতহৃদয়স্য ভবপ্রমেয়।<br />কারুণ্যবার্ধিভগবন্নখচক্রধর বন্দে নৃসিংহচরণং শরণং প্রপদ্যে॥",
+      meaning: "সংসারের ভয়াবহ অরণ্যে পতিত ভীত জীবের হৃদয়ে করুণাবর্ষী হে ভগবান নৃসিংহ, আমি আপনার চরণে বন্দনা ও শরণ প্রার্থনা করি।"
+    },
+    {
+      title: "৪র্থ শ্লোক",
+      sanskrit: "বজ্রাধিকাগ্রনখপাতবিদারিতারে হিরণ্যকশিপুতনুভৃৎপ্রবর প্রচণ্ড।<br />বীরেন্দ্র শৌর্যনিধিয়ে ভবনাশনায় বন্দে নৃসিংহচরণং শরণং প্রপদ্যে॥",
+      meaning: "বজ্রের চেয়েও তীক্ষ্ণ নখ দ্বারা হিরণ্যকশিপুকে বিদীর্ণকারী প্রচণ্ড বীরশ্রেষ্ঠ হে নৃসিংহদেব, সংসার-বন্ধন নাশকারী আপনার চরণে শরণ লই।"
+    },
+    {
+      title: "৫ম শ্লোক",
+      sanskrit: "যোগীন্দ্রহৃৎপদ্মমধুব্রত যোগিশেত্য ভক্তপ্রিয়ায় ভবদুঃখবিনাশনায়।<br />বৈকুণ্ঠনাথ ভগবন্নখচক্ররাজ বন্দে নৃসিংহচরণং শরণং প্রপদ্যে॥",
+      meaning: "যোগীশ্রেষ্ঠদের হৃদয়-পদ্মে মধুকরস্বরূপ, ভক্তবৎসল ও ভবদুঃখবিনাশী বৈকুণ্ঠনাথ হে নৃসিংহ, আপনার চরণে বন্দনা ও শরণ লই।"
+    },
+    {
+      title: "৬ষ্ঠ শ্লোক",
+      sanskrit: "মায়াবলাখিলজগৎপরিমোহনায় তদ্বিস্মৃতিপ্রদভবামৃতবর্ষনায়।<br />সচ্চিদ্বিবোধঘনমূর্তয়ে শঙ্করেশ বন্দে নৃসিংহচরণং শরণং প্রপদ্যে॥",
+      meaning: "মায়ার মোহ নাশকারী, ভব-অমৃত বর্ষণকারী ও সচ্চিদানন্দঘন মূর্তি হে নৃসিংহদেব, আমি আপনার চরণে শরণ প্রার্থনা করি।"
+    },
+    {
+      title: "৭ম শ্লোক",
+      sanskrit: "দৃষ্ট্বা মুখং তব উগ্রমতীন্দ্রিয়ৈস্তু ত্রাসং গতাঃ সুরগণাশ্চ মুণীন্দ্রমুখ্যাঃ।<br />দান্তাঃ শান্তাঃ তব দয়ার্দ্রদৃশা প্রহৃষ্ট বন্দে নৃসিংহচরণং শরণং প্রপদ্যে॥",
+      meaning: "আপনার উগ্ররূপ দর্শনে দেব ও মুনিগণ ভীত হলেও আপনার করুণাদৃষ্টিতে তাঁরা শান্ত ও আনন্দিত হন; হে নৃসিংহ, আপনার চরণে শরণ লই।"
+    },
+    {
+      title: "৮ম শ্লোক",
+      sanskrit: "নৃসিংহাষ্টকমিতৎ পুণ্যং যঃ পঠেৎ ভক্তিসংযুতঃ।<br />সর্বপাপবিনির্মুক্তঃ বিষ্ণুলোকং স গচ্ছতি॥",
+      meaning: "যে ভক্তিসহকারে এই পবিত্র নৃসিংহাষ্টকম্ পাঠ করেন, তিনি সর্বপাপমুক্ত হয়ে ভগবান শ্রীবিষ্ণুর ধাম প্রাপ্ত হন।"
+    }
+  ];
 
   function showToast(text) {
     const el = document.getElementById("toastMsg");
@@ -615,7 +1058,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       tithi: "শুক্ল একাদশী • বৈষ্ণবীয় মহাব্রত",
       observance: "একাদশী ব্রত পালন, শ্রীমদ্ভাগবত পাঠ, হরিনাম সংকীর্তন ও ভজন",
       ekadashiAlert: "আজ মোক্ষদা একাদশী ব্রত! যথাযথ নিষ্ঠা ও হরিনাম জপে ব্রত পালন করুন।",
-      paranWindow: "পরদিন (২১ ডিসেম্বর ২০২৬) সূর্যোদয়ের পর নির্ধারিত দ্বাদশী পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে পারণ করুন।",
+      paranWindow: "পরদিন (২১ ডিসেম্বর ২০২৬) প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে দ্বাদশী পারণ করুন।",
       photoUrl: "",
       videoUrl: "",
       notes: "একাদশী ও পারণ রিমাইন্ডার"
@@ -697,6 +1140,11 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     return String(v || "").replace(/[&<>"']/g, (c) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
+  }
+
+  function toBanglaDigits(num) {
+    const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    return String(num).replace(/\d/g, (d) => map[Number(d)]);
   }
 
   const siddhantaSelect = document.getElementById("siddhantaMode");
@@ -786,7 +1234,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         ? "ধনিষ্ঠা নক্ষত্র (সকাল ৯:০৫ AM-এর দিকে শেষ হয়ে শতভিষা নক্ষত্র)"
         : "ধনিষ্ঠা নক্ষত্র (১১:৫২ AM-এর দিকে শেষ হয়ে শতভিষা নক্ষত্র)";
       const ekAlert = (matched && matched.ekadashiAlert) || "পরবর্তী বড় বৈষ্ণবীয় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)";
-      const pWindow = (matched && matched.paranWindow) || "মোক্ষদা একাদশীর পরদিন (২১ ডিসেম্বর ২০২৬) সূর্যোদয়ের পর নির্ধারিত দ্বাদশী পারণ সময়ে ব্রত পারণ করুন।";
+      const pWindow = (matched && matched.paranWindow) || "মোক্ষদা একাদশীর পরদিন (২১ ডিসেম্বর ২০২৬) প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে দ্বাদশী পারণ করুন।";
 
       return {
         matched,
@@ -846,6 +1294,194 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       if (popupEl) popupEl.classList.add("show");
       try { localStorage.setItem(LAST_SEEN_DAY_KEY, todayISO); } catch (_) {}
     }
+  }
+
+  /* ১৪৩৩ ক্যালেন্ডার রেন্ডারিং */
+  const monthTabBar = document.getElementById("monthTabBar");
+  const selectedMonthCalendarHeading = document.getElementById("selectedMonthCalendarHeading");
+  const selectedMonthGrid = document.getElementById("selectedMonthGrid");
+  const selectedMonthEventsHeading = document.getElementById("selectedMonthEventsHeading");
+  const selectedMonthMetaBar = document.getElementById("selectedMonthMetaBar");
+  const selectedMonthEventsBody = document.getElementById("selectedMonthEventsBody");
+  const full1433SearchInput = document.getElementById("full1433SearchInput");
+  const full1433AllEventsBody = document.getElementById("full1433AllEventsBody");
+  let activeMonthId = "poush";
+
+  function render1433CalendarSection() {
+    const todayISO = getDhakaTodayISO();
+    const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[0];
+
+    if (monthTabBar) {
+      monthTabBar.innerHTML = CALENDAR_1433_MONTHS.map((m) => `
+        <button type="button" class="month-tab-btn ${m.id === activeMonth.id ? "active" : ""}" data-month-id="${esc(m.id)}">
+          ${esc(m.label)}
+        </button>
+      `).join("");
+    }
+
+    if (selectedMonthCalendarHeading) selectedMonthCalendarHeading.textContent = activeMonth.heading;
+    if (selectedMonthEventsHeading) selectedMonthEventsHeading.textContent = `${activeMonth.heading} — ব্রত, উৎসব, তিথি ও পারণ`;
+
+    if (selectedMonthMetaBar) {
+      selectedMonthMetaBar.innerHTML = `
+        <strong>বিবাহ:</strong> ${esc(activeMonth.meta.bibaho)} &nbsp;|&nbsp;
+        <strong>পঞ্চামৃত:</strong> ${esc(activeMonth.meta.panchamrita)} &nbsp;|&nbsp;
+        <strong>সাতভক্ষণ:</strong> ${esc(activeMonth.meta.satabhakshan)} &nbsp;|&nbsp;
+        <strong>অন্নপ্রাশন:</strong> ${esc(activeMonth.meta.annaprashan)}
+      `;
+    }
+
+    if (selectedMonthGrid) {
+      const dows = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি"];
+      let html = dows.map((d) => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < activeMonth.startDow; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+      for (let d = 1; d <= activeMonth.daysCount; d++) {
+        const matchedRow = activeMonth.rows.find((r) => {
+          const numMatch = r.bn.match(/(\d+)/);
+          return numMatch && Number(numMatch[1]) === d;
+        });
+        const isTodayCell = matchedRow && matchedRow.en.includes("১৫ ডিসেম্বর-২০২৬") && todayISO === "2026-12-15";
+        let tagHtml = "";
+        if (activeMonth.ekadashiBn.includes(d)) tagHtml += `<span class="cal-tag-ek">একাদশী</span>`;
+        if (activeMonth.purnimaBn.includes(d)) tagHtml += `<span class="cal-tag-pu">পূর্ণিমা</span>`;
+        if (activeMonth.amavasyaBn.includes(d)) tagHtml += `<span class="cal-tag-am">অমাবস্যা</span>`;
+        const enShort = matchedRow ? esc(matchedRow.en.split("-")[0]) : "";
+        html += `
+          <div class="cal-cell ${isTodayCell ? "is-today-cell" : ""}">
+            <span class="bn-num">${toBanglaDigits(d)}</span>
+            <span class="en-num">${enShort}</span>
+            <div>${tagHtml}</div>
+          </div>
+        `;
+      }
+      selectedMonthGrid.innerHTML = html;
+    }
+
+    if (selectedMonthEventsBody) {
+      selectedMonthEventsBody.innerHTML = activeMonth.rows.map((r) => `
+        <tr>
+          <td><strong>${esc(r.bn)}</strong></td>
+          <td>${esc(r.en)}<br /><span style="font-size:0.78rem;color:var(--muted);">${esc(r.dow)}</span></td>
+          <td>${esc(r.event)}</td>
+          <td>${r.paran ? `<strong style="color:#9a3412;">${esc(r.paran)}</strong>` : `<span style="color:var(--muted);">—</span>`}</td>
+        </tr>
+      `).join("");
+    }
+
+    renderFull1433AllEvents();
+  }
+
+  function renderFull1433AllEvents() {
+    if (!full1433AllEventsBody) return;
+    const q = (full1433SearchInput && full1433SearchInput.value.trim().toLowerCase()) || "";
+    const flat = [];
+    CALENDAR_1433_MONTHS.forEach((m) => {
+      m.rows.forEach((r) => {
+        flat.push({ monthLabel: m.label, ...r });
+      });
+    });
+    const filtered = q
+      ? flat.filter((item) => (
+          item.monthLabel + " " + item.bn + " " + item.en + " " + item.dow + " " + item.event + " " + item.paran
+        ).toLowerCase().includes(q))
+      : flat;
+
+    full1433AllEventsBody.innerHTML = filtered.map((item) => `
+      <tr>
+        <td>${esc(item.monthLabel)}</td>
+        <td><strong>${esc(item.bn)}</strong></td>
+        <td>${esc(item.en)}</td>
+        <td>${esc(item.dow)}</td>
+        <td>${esc(item.event)}</td>
+        <td>${item.paran ? `<strong>${esc(item.paran)}</strong>` : "—"}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="6" style="text-align:center;">কোনো তথ্য পাওয়া যায়নি।</td></tr>`;
+  }
+
+  if (monthTabBar) {
+    monthTabBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-month-id]");
+      if (!btn) return;
+      activeMonthId = btn.getAttribute("data-month-id") || "poush";
+      render1433CalendarSection();
+    });
+  }
+  if (full1433SearchInput) {
+    full1433SearchInput.addEventListener("input", renderFull1433AllEvents);
+  }
+
+  /* নৃসিংহ অষ্টক রেন্ডার ও পাঠ */
+  const nrisinghaListEl = document.getElementById("nrisinghaAshtakamList");
+  if (nrisinghaListEl) {
+    nrisinghaListEl.innerHTML = `<div class="grid-2">${NRISINGHA_ASHTAKAM_VERSES.map((v) => `
+      <div class="sloka-card">
+        <span class="badge">${esc(v.title)}</span>
+        <div class="verse-sanskrit">${v.sanskrit}</div>
+        <div class="verse-meaning"><strong>ভাবার্থ:</strong> ${esc(v.meaning)}</div>
+      </div>
+    `).join("")}</div>`;
+  }
+
+  const speakNrisinghaBtn = document.getElementById("speakNrisinghaBtn");
+  const stopNrisinghaBtn = document.getElementById("stopNrisinghaBtn");
+  if (speakNrisinghaBtn) {
+    speakNrisinghaBtn.addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const fullText = NRISINGHA_ASHTAKAM_VERSES.map((v) => `${v.title}। ${v.meaning}`).join(" ");
+          const u = new SpeechSynthesisUtterance(fullText);
+          u.lang = "bn-BD";
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+    });
+  }
+  if (stopNrisinghaBtn) {
+    stopNrisinghaBtn.addEventListener("click", () => {
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+    });
+  }
+
+  /* অফলাইন মালা জপ কাউন্টার */
+  let japaBeads = 0;
+  try { japaBeads = Math.max(0, Number(localStorage.getItem(JAPA_COUNT_KEY) || "0") || 0); } catch (_) {}
+  const japaStatsText = document.getElementById("japaStatsText");
+  function updateJapaDisplay() {
+    const beadInCurrentMala = japaBeads % 108;
+    const completedMalas = Math.floor(japaBeads / 108);
+    const completedGranthi = Math.floor(completedMalas / 4);
+    if (japaStatsText) {
+      japaStatsText.textContent = `দানা: ${toBanglaDigits(beadInCurrentMala)} / ১০৮ (মোট: ${toBanglaDigits(japaBeads)}) • ফেরা (মালা): ${toBanglaDigits(completedMalas)} • গ্রন্থি (৪ ফেরা = ১ গ্রন্থি): ${toBanglaDigits(completedGranthi)}`;
+    }
+    try { localStorage.setItem(JAPA_COUNT_KEY, String(japaBeads)); } catch (_) {}
+  }
+  updateJapaDisplay();
+
+  const japaPlusBeadBtn = document.getElementById("japaPlusBeadBtn");
+  const japaPlusMalaBtn = document.getElementById("japaPlusMalaBtn");
+  const japaResetBtn = document.getElementById("japaResetBtn");
+  if (japaPlusBeadBtn) {
+    japaPlusBeadBtn.addEventListener("click", () => {
+      japaBeads += 1;
+      updateJapaDisplay();
+    });
+  }
+  if (japaPlusMalaBtn) {
+    japaPlusMalaBtn.addEventListener("click", () => {
+      japaBeads += 108;
+      updateJapaDisplay();
+      showToast("১ ফেরা (১০৮ দানা) জপ যুক্ত হয়েছে।");
+    });
+  }
+  if (japaResetBtn) {
+    japaResetBtn.addEventListener("click", () => {
+      japaBeads = 0;
+      updateJapaDisplay();
+      showToast("জপ কাউন্টার রিসেট করা হয়েছে।");
+    });
   }
 
   function renderEntries() {
@@ -1055,7 +1691,6 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     });
   }
 
-  // Share & Copy helpers
   function buildShareText() {
     const info = getComputedTodayInfo(getDhakaTodayISO());
     const notePart = info.matched && info.matched.notes ? `\n📝 ${info.matched.notes}` : "";
@@ -1083,7 +1718,6 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     });
   }
 
-  // Language & Night mode
   function applyLang(lang) {
     const pack = I18N[lang] || I18N.bn;
     document.documentElement.lang = lang;
@@ -1135,6 +1769,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     updateScreenAndPopup(todayISO, showPop);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 200))); } catch (_) {}
     renderEntries();
+    render1433CalendarSection();
     if (clockEl) {
       const modeLabel = navigator.onLine ? "অনলাইন + অফলাইন ক্যাশ" : "অফলাইন ক্যাশ মোড";
       clockEl.textContent = `সর্বশেষ স্বয়ংক্রিয় সিঙ্ক: ${new Date().toLocaleString("bn-BD")} • আজকের তারিখ: ${todayISO} • ${modeLabel}`;
