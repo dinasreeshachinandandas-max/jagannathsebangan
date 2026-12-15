@@ -6,7 +6,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#5d190b" />
 <title>বৈষ্ণবীয় পঞ্জিকা তথ্য (panjika-data.html) | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
-<meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — বৈষ্ণবীয় পঞ্জিকা তথ্য, তিথি, নক্ষত্র, সূর্যোদয়-সূর্যাস্ত ও স্বয়ংক্রিয় আপডেট পোর্টাল।" />
+<meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — বৈষ্ণবীয় পঞ্জিকা তথ্য, তিথি, নক্ষত্র, একাদশী ও পারণ এবং স্বয়ংক্রিয় আপডেট পোর্টাল।" />
 <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
@@ -80,6 +80,7 @@ button:hover, a.btn-link:hover { transform: translateY(-1px); opacity: 0.96; }
 .btn-gold { background: var(--gold); color: #291711; }
 .btn-primary { background: var(--primary); color: #fffbeb; }
 .btn-green { background: var(--success); color: #ffffff; }
+.btn-whatsapp { background: #16a34a; color: #ffffff; }
 .btn-danger { background: var(--danger); color: #ffffff; padding: 5px 10px; font-size: 0.78rem; }
 .btn-mini { background: #fef3c7; color: var(--primary); border: 1px solid var(--accent); padding: 5px 10px; font-size: 0.78rem; }
 .btn-outline { background: #ffffff; color: var(--primary); border: 1.5px solid var(--primary); }
@@ -132,7 +133,7 @@ body.night-mode .auto-popup-card {
   margin-top: 10px;
 }
 .popup-box {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid rgba(217, 119, 6, 0.45);
   border-radius: 12px;
   padding: 10px 12px;
@@ -140,6 +141,22 @@ body.night-mode .auto-popup-card {
 body.night-mode .popup-box {
   background: rgba(23, 13, 10, 0.65);
 }
+
+/* Ekadashi & Paran Spotlight Banner */
+.ekadashi-banner {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border: 2px solid #ea580c;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.14);
+}
+body.night-mode .ekadashi-banner {
+  background: linear-gradient(135deg, #431407 0%, #6c220c 100%);
+  color: #fff7ed;
+}
+.ekadashi-banner h3 { color: #9a3412; font-weight: 800; margin-bottom: 4px; }
+body.night-mode .ekadashi-banner h3 { color: #fed7aa; }
 
 .status-bar {
   margin: 14px auto;
@@ -208,7 +225,35 @@ body.night-mode tr.today-row {
 body.night-mode .script-box {
   background: rgba(58, 14, 5, 0.55);
 }
+.disclaimer-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(254, 243, 199, 0.55);
+  border-left: 4px solid var(--primary);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+body.night-mode .disclaimer-note {
+  background: rgba(84, 40, 24, 0.45);
+}
 .action-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.toast-msg {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: var(--primary-dark);
+  color: #fffbeb;
+  border: 1px solid var(--gold);
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  z-index: 120;
+  display: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.toast-msg.show { display: block; }
 footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 28px; border-top: 1px solid var(--border); }
 </style>
 </head>
@@ -261,7 +306,9 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         <span class="live-badge">⚡ অটো-আপডেট পর্দা</span>
         <strong id="popupHeadingDate" style="margin-left:8px;font-size:1.02rem;">মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩</strong>
       </div>
-      <div style="display:flex;gap:6px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" id="shareWhatsAppBtn" class="btn-whatsapp">📲 WhatsApp শেয়ার</button>
+        <button type="button" id="copySummaryBtn" class="btn-mini">📋 কপি</button>
         <button type="button" id="popupListenBtn" class="btn-mini">🔊 শুনুন</button>
         <button type="button" id="dismissPopupBtn" class="btn-mini">✕ লুকান</button>
       </div>
@@ -281,6 +328,13 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         <div id="popupNextFestival">মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)</div>
       </div>
     </div>
+  </section>
+
+  <!-- একাদশী ও পারণ রিমাইন্ডার ব্যানার -->
+  <section id="ekadashiParanBanner" class="ekadashi-banner" aria-label="একাদশী ও পারণ তথ্য">
+    <h3>🪔 একাদশী ও পারণ নির্দেশিকা</h3>
+    <div id="ekadashiAlertText" style="font-weight:700;font-size:0.92rem;">পরবর্তী বড় বৈষ্ণবীয় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)।</div>
+    <div id="paranWindowText" style="font-size:0.86rem;margin-top:3px;">পারণ নির্দেশিকা: একাদশী ব্রতের পরদিন দ্বাদশী তিথিতে নির্ধারিত পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে ব্রত পারণ করুন।</div>
   </section>
 
   <div class="status-bar">
@@ -322,14 +376,18 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     <article class="card">
       <span class="badge">অটো-আপডেট উৎস ও ক্যাশ</span>
       <h2>কীভাবে স্বয়ংক্রিয়ভাবে আপডেট হয়?</h2>
-      <p>সিস্টেম তারিখ ও কনফিগার করা JSON/Apps Script ফিড থেকে প্রতি ঘণ্টায়/দিনে স্বয়ংক্রিয়ভাবে ডেটা আপডেট করে লোকাল স্টোরেজে রাখে এবং পর্দায় দেখায়।</p>
+      <p>সিস্টেম তারিখ ও কনফিগার করা JSON/Apps Script ফিড থেকে প্রতি ঘণ্টায়/দিনে স্বয়ংক্রিয়ভাবে ডেটা আপডেট করে লোকাল স্টোরেজে নিরাপদে মার্জ রাখে এবং পর্দায় দেখায়।</p>
       <div class="script-box">
         <strong>✓ স্বয়ংক্রিয় সিঙ্ক:</strong> প্রতি দিন ও প্রতি ঘণ্টায় আপডেট যাচাই<br />
-        <strong>✓ অফলাইন সুরক্ষা:</strong> নেট না থাকলেও সংরক্ষিত তথ্য দৃশ্যমান<br />
-        <strong>✓ মানদণ্ড সুইচ:</strong> সূর্যসিদ্ধান্ত ও দৃক পঞ্চাঙ্গ তুলনাযোগ্য
+        <strong>✓ নিরাপদ ক্যাশ মার্জ:</strong> পুরনো ডেটা না হারিয়ে নতুন তথ্য যুক্ত হয়<br />
+        <strong>✓ বহুভাষা সাপোর্ট:</strong> ৮টি তাৎক্ষণিক ভাষা যুক্ত
       </div>
     </article>
   </section>
+
+  <div class="disclaimer-note">
+    <strong>দ্রষ্টব্য (পঞ্জিকা মানদণ্ড):</strong> বিশুদ্ধ বৈষ্ণবীয় সিদ্ধান্ত, সূর্যসিদ্ধান্ত পঞ্জিকা, বাংলা একাডেমি ও দৃক পঞ্চাঙ্গ ভেদে সূর্যোদয়, নক্ষত্র, তিথি বা একাদশী/পারণের সমাপ্তি সময়ে কয়েক মিনিট থেকে ঘণ্টাখানেকের পার্থক্য থাকতে পারে। আপনার সেবাকুঞ্জ যে পঞ্জিকার সাথে মিলিয়ে চলবে, তার সময়সূচি অনুযায়ী সেবা ও ব্রত পালন করুন।
+  </div>
 
   <section class="card" style="margin-top:20px;">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
@@ -366,7 +424,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   <section class="card" style="margin-top:20px;">
     <span class="badge">স্বয়ংক্রিয় ফিড লিংক (JSON / Google Apps Script)</span>
     <h2>লাইভ অটো-আপডেট উৎস সেটিংস</h2>
-    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">আপনার নিজস্ব <code>panjika-live.json</code> বা Google Apps Script Web App URL এখানে দিলে সিস্টেম স্বয়ংক্রিয়ভাবে তা থেকে নতুন তিথি/নক্ষত্র/একাদশী ডেটা টেনে আনবে।</p>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">আপনার নিজস্ব <code>panjika-live.json</code> বা Google Apps Script Web App URL এখানে দিলে সিস্টেম স্বয়ংক্রিয়ভাবে তা থেকে নতুন তিথি/নক্ষত্র/একাদশী/পারণ ডেটা টেনে আনবে।</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <input type="url" id="remoteFeedUrlInput" placeholder="https://example.com/panjika-live.json (ঐচ্ছিক)" style="flex:1;min-width:260px;" />
       <button type="button" id="saveFeedUrlBtn" class="btn-green">💾 লিংক সংরক্ষণ ও এখনই সিঙ্ক</button>
@@ -394,6 +452,14 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         <label for="pjObservanceInput" style="display:block;font-weight:700;margin-bottom:4px;">নক্ষত্র ও সেবা</label>
         <input type="text" id="pjObservanceInput" placeholder="যেমন: ধনিষ্ঠা নক্ষত্র • মঙ্গলারতি ও কীর্তন" style="width:100%;" />
       </div>
+      <div>
+        <label for="pjEkadashiInput" style="display:block;font-weight:700;margin-bottom:4px;">একাদশী / বিশেষ সতর্কবার্তা (ঐচ্ছিক)</label>
+        <input type="text" id="pjEkadashiInput" placeholder="যেমন: আজ মোক্ষদা একাদশী ব্রত!" style="width:100%;" />
+      </div>
+      <div>
+        <label for="pjParanInput" style="display:block;font-weight:700;margin-bottom:4px;">পারণ নির্দেশিকা (ঐচ্ছিক)</label>
+        <input type="text" id="pjParanInput" placeholder="যেমন: পরদিন সূর্যোদয়ের পর দ্বাদশী পারণ" style="width:100%;" />
+      </div>
       <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
         <button type="submit" id="submitEntryBtn" class="btn-primary">➕ পঞ্জিকা তালিকায় সংরক্ষণ ও পর্দায় আপডেট করুন</button>
         <button type="button" id="cancelEditBtn" class="btn-outline" style="display:none;">বাতিল করুন</button>
@@ -402,6 +468,8 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   </section>
 </main>
 
+<div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
 <footer>
   <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong> • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • <a href="index.html" style="color:var(--primary);font-weight:700;">মূল পোর্টালে ফিরুন</a>
 </footer>
@@ -409,7 +477,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
 <script>
 (function () {
   "use strict";
-  const STORAGE_KEY = "jsb_panjika_data_entries_v3";
+  const STORAGE_KEY = "jsb_panjika_data_entries_v4";
   const FEED_URL_KEY = "jsb_panjika_feed_url_v1";
   const SIDDHANTA_KEY = "jsb_panjika_siddhanta_v1";
   const LAST_SEEN_DAY_KEY = "jsb_panjika_last_seen_day_v1";
@@ -459,6 +527,15 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     }
   };
 
+  function showToast(text) {
+    const el = document.getElementById("toastMsg");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
   function getDhakaTodayISO() {
     try {
       const parts = new Intl.DateTimeFormat("en-CA", {
@@ -497,32 +574,62 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       date: "2026-12-15",
       event: "মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩ (একাডেমি: ৩০ অগ্রহায়ণ)",
       tithi: "শুক্লপক্ষ • ষষ্ঠী (দৃক/আন্তর্জাতিক: রাত ২১:১৯ / ০৯:১৯ PM পর্যন্ত; সূর্যসিদ্ধান্ত: ৫:০৮ PM পর্যন্ত; এরপর শুক্ল সপ্তমী)",
-      observance: "ধনিষ্ঠা নক্ষত্র (পরবর্তী: শতভিষা নক্ষত্র) • নিত্য সেবা, আরতি ও হরিনাম সংকীর্তন"
+      observance: "ধনিষ্ঠা নক্ষত্র (পরবর্তী: শতভিষা নক্ষত্র) • নিত্য সেবা, আরতি ও হরিনাম সংকীর্তন",
+      ekadashiAlert: "পরবর্তী বড় বৈষ্ণবীয় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
+      paranWindow: "মোক্ষদা একাদশীর পরদিন (২১ ডিসেম্বর ২০২৬) সূর্যোদয়ের পর নির্ধারিত দ্বাদশী পারণ সময়ে ব্রত পারণ করুন।"
     },
     {
       date: "2026-12-20",
-      event: "মোক্ষদা একাদশী ব্রত ও বিশেষ হরিনাম সংকীর্তন",
+      event: "রবিবার, ২০ ডিসেম্বর ২০২৬ • মোক্ষদা একাদশী মহাব্রত",
       tithi: "শুক্ল একাদশী • বৈষ্ণবীয় মহাব্রত",
-      observance: "একাদশী ব্রত পালন, ভজন-কীর্তন ও পরদিন দ্বাদশীতে পারণ"
+      observance: "একাদশী ব্রত পালন, শ্রীমদ্ভাগবত পাঠ, হরিনাম সংকীর্তন ও ভজন",
+      ekadashiAlert: "আজ মোক্ষদা একাদশী ব্রত! যথাযথ নিষ্ঠা ও হরিনাম জপে ব্রত পালন করুন।",
+      paranWindow: "পরদিন (২১ ডিসেম্বর ২০২৬) সূর্যোদয়ের পর নির্ধারিত দ্বাদশী পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে পারণ করুন।"
     },
     {
       date: "2026-12-25",
-      event: "বিশেষ রাজভোগ অর্পণ ও মহাপ্রসাদ সেবা",
-      tithi: "উৎসব পর্ব • পৌষ তিথি",
-      observance: "ভক্তদের মাঝে মহাপ্রসাদ বিতরণ"
+      event: "শুক্রবার, ২৫ ডিসেম্বর ২০২৬ • বিশেষ রাজভোগ ও মহাপ্রসাদ বিতরণ",
+      tithi: "পৌষ তিথি • বিশেষ সেবা",
+      observance: "বিশেষ রাজভোগ অর্পণ, সন্ধ্যা আরতি ও ভক্তদের মাঝে মহাপ্রসাদ বিতরণ",
+      ekadashiAlert: "",
+      paranWindow: ""
     },
     {
       date: "2026-12-31",
-      event: "বর্ষশেষ কীর্তন ও পরিচালনা পর্ষদ সমন্বয়",
+      event: "বৃহস্পতিবার, ৩১ ডিসেম্বর ২০২৬ • বর্ষশেষ কীর্তন ও সমন্বয়",
       tithi: "বৈষ্ণবীয় দিনপঞ্জি",
-      observance: "সমবেত নামসংকীর্তন ও কল্যাণ প্রার্থনা"
+      observance: "সমবেত নামসংকীর্তন ও বিশ্বকল্যাণ প্রার্থনা",
+      ekadashiAlert: "",
+      paranWindow: ""
     }
   ];
+
+  function mergeEntriesSafely(incomingList, baseList) {
+    const map = new Map();
+    [...(baseList || []), ...(incomingList || [])].forEach((row) => {
+      if (!row || !row.date || !row.event) return;
+      const key = String(row.date).trim();
+      const prev = map.get(key) || {};
+      map.set(key, {
+        date: key,
+        event: String(row.event || prev.event || "").trim(),
+        tithi: String(row.tithi || prev.tithi || "বৈষ্ণবীয় তিথি").trim(),
+        observance: String(row.observance || prev.observance || "নিত্য সেবা ও কীর্তন").trim(),
+        ekadashiAlert: String(row.ekadashiAlert !== undefined ? row.ekadashiAlert : (prev.ekadashiAlert || "")).trim(),
+        paranWindow: String(row.paranWindow !== undefined ? row.paranWindow : (prev.paranWindow || "")).trim()
+      });
+    });
+    return Array.from(map.values())
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .slice(0, 200);
+  }
 
   let entries = DEFAULT_ENTRIES.slice();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (Array.isArray(saved) && saved.length) entries = saved;
+    if (Array.isArray(saved) && saved.length) {
+      entries = mergeEntriesSafely(saved, DEFAULT_ENTRIES);
+    }
   } catch (_) {}
 
   function ensureTodayEntry(todayISO) {
@@ -532,7 +639,9 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         date: todayISO,
         event: `${formatBanglaReadableDate(todayISO)} — বৈষ্ণবীয় নিত্য সেবা`,
         tithi: "স্বয়ংক্রিয় দৈনিক তিথি আপডেট",
-        observance: "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন"
+        observance: "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন",
+        ekadashiAlert: "",
+        paranWindow: ""
       });
     }
     entries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -562,6 +671,8 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   const popupTithiDetail = document.getElementById("popupTithiDetail");
   const popupNakshatraDetail = document.getElementById("popupNakshatraDetail");
   const popupNextFestival = document.getElementById("popupNextFestival");
+  const ekadashiAlertText = document.getElementById("ekadashiAlertText");
+  const paranWindowText = document.getElementById("paranWindowText");
 
   const todayTitleEl = document.getElementById("todayTithiTitle");
   const todayDescEl = document.getElementById("todayTithiDesc");
@@ -572,6 +683,8 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
 
   function getComputedTodayInfo(todayISO) {
     const matched = entries.find((e) => e.date === todayISO);
+    const upcomingEkadashi = entries.find((e) => e.date >= todayISO && e.ekadashiAlert);
+
     if (todayISO === "2026-12-15") {
       const isSurya = currentSiddhanta === "surya";
       const tithiEndText = isSurya
@@ -580,22 +693,36 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       const nakshatraText = isSurya
         ? "ধনিষ্ঠা নক্ষত্র (সকাল ৯:০৫ AM-এর দিকে শেষ হয়ে শতভিষা নক্ষত্র)"
         : "ধনিষ্ঠা নক্ষত্র (১১:৫২ AM-এর দিকে শেষ হয়ে শতভিষা নক্ষত্র)";
+      const ekAlert = (matched && matched.ekadashiAlert) || "পরবর্তী বড় বৈষ্ণবীয় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)";
+      const pWindow = (matched && matched.paranWindow) || "মোক্ষদা একাদশীর পরদিন (২১ ডিসেম্বর ২০২৬) সূর্যোদয়ের পর নির্ধারিত দ্বাদশী পারণ সময়ে ব্রত পারণ করুন।";
+
       return {
         dateLabel: "মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩ (একাডেমি: ৩০ অগ্রহায়ণ)",
         tithiTitle: "শুক্লপক্ষ • ষষ্ঠী তিথি",
         tithiDesc: tithiEndText,
         nakshatraText,
         nextFestival: "মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
-        summary: `আজ ${isSurya ? "সূর্যসিদ্ধান্ত" : "দৃক পঞ্চাঙ্গ"} মানদণ্ডে শুক্ল ষষ্ঠী তিথি ও ${nakshatraText}। ${tithiEndText}`
+        ekadashiAlert: ekAlert,
+        paranWindow: pWindow,
+        summary: `আজ মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ (${isSurya ? "সূর্যসিদ্ধান্ত" : "দৃক পঞ্চাঙ্গ"}): শুক্ল ষষ্ঠী তিথি ও ${nakshatraText}। ${tithiEndText} পরবর্তী বড় পর্ব: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)।`
       };
     }
+
     const readable = formatBanglaReadableDate(todayISO);
+    const ekAlert = (matched && matched.ekadashiAlert)
+      || (upcomingEkadashi ? `${upcomingEkadashi.ekadashiAlert} (${upcomingEkadashi.date})` : "নিয়মিত বৈষ্ণবীয় নিত্য সেবা ও নামসংকীর্তন।");
+    const pWindow = (matched && matched.paranWindow)
+      || (upcomingEkadashi && upcomingEkadashi.paranWindow)
+      || "একাদশী ব্রতের পরদিন দ্বাদশী তিথিতে নির্ধারিত পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে পারণ করুন।";
+
     return {
       dateLabel: readable,
       tithiTitle: matched ? matched.tithi : "বৈষ্ণবীয় নিত্য তিথি",
       tithiDesc: matched ? matched.event : `${readable} — নিত্য বৈষ্ণবীয় সেবা ও হরিনাম সংকীর্তন।`,
       nakshatraText: matched ? matched.observance : "নিত্য সেবা, আরতি ও মহাপ্রসাদ",
-      nextFestival: "মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
+      nextFestival: upcomingEkadashi ? `${upcomingEkadashi.event} (${upcomingEkadashi.date})` : "বৈষ্ণবীয় উৎসব ও সেবা",
+      ekadashiAlert: ekAlert,
+      paranWindow: pWindow,
       summary: matched ? `${readable} — ${matched.event} (${matched.tithi})` : `${readable} — নিত্য সেবা ও সংকীর্তন।`
     };
   }
@@ -615,6 +742,9 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     if (popupNakshatraDetail) popupNakshatraDetail.textContent = info.nakshatraText;
     if (popupNextFestival) popupNextFestival.textContent = info.nextFestival;
 
+    if (ekadashiAlertText) ekadashiAlertText.textContent = info.ekadashiAlert;
+    if (paranWindowText) paranWindowText.textContent = info.paranWindow;
+
     let lastSeenDay = "";
     try { lastSeenDay = localStorage.getItem(LAST_SEEN_DAY_KEY) || ""; } catch (_) {}
     if (forceShowPopup || lastSeenDay !== todayISO) {
@@ -628,16 +758,22 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     const todayISO = getDhakaTodayISO();
     const q = (filterInput && filterInput.value.trim().toLowerCase()) || "";
     const list = q
-      ? entries.filter((e) => (e.date + " " + e.event + " " + e.tithi + " " + e.observance).toLowerCase().includes(q))
+      ? entries.filter((e) => (
+          e.date + " " + e.event + " " + e.tithi + " " + e.observance + " " + (e.ekadashiAlert || "") + " " + (e.paranWindow || "")
+        ).toLowerCase().includes(q))
       : entries;
 
     tbody.innerHTML = list.map((item) => {
       const realIndex = entries.indexOf(item);
       const isToday = item.date === todayISO;
+      const extraNote = [item.ekadashiAlert, item.paranWindow].filter(Boolean).join(" • ");
       return `
         <tr class="${isToday ? "today-row" : ""}">
           <td><strong>${esc(item.date)}</strong>${isToday ? `<span class="today-tag">আজ</span>` : ""}</td>
-          <td><strong>${esc(item.event)}</strong></td>
+          <td>
+            <strong>${esc(item.event)}</strong>
+            ${extraNote ? `<div style="font-size:0.8rem;color:#9a3412;font-weight:700;margin-top:3px;">🪔 ${esc(extraNote)}</div>` : ""}
+          </td>
           <td>${esc(item.tithi)}</td>
           <td>${esc(item.observance)}</td>
           <td>
@@ -683,6 +819,8 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         document.getElementById("pjTitleInput").value = item.event;
         document.getElementById("pjTithiInput").value = item.tithi;
         document.getElementById("pjObservanceInput").value = item.observance;
+        document.getElementById("pjEkadashiInput").value = item.ekadashiAlert || "";
+        document.getElementById("pjParanInput").value = item.paranWindow || "";
         editIndexInput.value = String(idx);
         formHeading.textContent = "পঞ্জিকা তথ্য সম্পাদনা করুন";
         submitEntryBtn.textContent = "💾 পরিবর্তন সংরক্ষণ করুন";
@@ -693,6 +831,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         if (idx >= 0 && idx < entries.length) {
           entries.splice(idx, 1);
           saveAndRefresh(false);
+          showToast("তথ্য মুছে ফেলা হয়েছে।");
         }
       }
     });
@@ -708,17 +847,20 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       const event = document.getElementById("pjTitleInput").value.trim();
       const tithi = document.getElementById("pjTithiInput").value.trim() || "বৈষ্ণবীয় তিথি";
       const observance = document.getElementById("pjObservanceInput").value.trim() || "নিত্য সেবা ও কীর্তন";
+      const ekadashiAlert = document.getElementById("pjEkadashiInput").value.trim();
+      const paranWindow = document.getElementById("pjParanInput").value.trim();
       if (!date || !event) return;
 
       const editIdx = Number(editIndexInput.value);
-      const newObj = { date, event, tithi, observance };
+      const newObj = { date, event, tithi, observance, ekadashiAlert, paranWindow };
       if (editIdx >= 0 && editIdx < entries.length) {
         entries[editIdx] = newObj;
       } else {
-        entries.unshift(newObj);
+        entries = mergeEntriesSafely([newObj], entries);
       }
       saveAndRefresh(date === getDhakaTodayISO());
       resetFormMode();
+      showToast("পঞ্জিকা তথ্য সংরক্ষণ ও পর্দায় আপডেট হয়েছে।");
     });
   }
 
@@ -728,13 +870,20 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   const importInput = document.getElementById("importJsonInput");
   if (exportBtn) {
     exportBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" });
+      const payload = {
+        source: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+        timezone: "Asia/Dhaka",
+        updatedAt: new Date().toISOString(),
+        entries
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `panjika-data-${getDhakaTodayISO()}.json`;
+      a.download = `panjika-live-${getDhakaTodayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
+      showToast("JSON ফাইল ডাউনলোড হয়েছে।");
     });
   }
   if (importInput) {
@@ -744,10 +893,12 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(String(reader.result || "[]"));
-          if (Array.isArray(parsed) && parsed.length) {
-            entries = parsed.filter((x) => x && x.date && x.event);
+          const raw = JSON.parse(String(reader.result || "[]"));
+          const list = Array.isArray(raw) ? raw : (Array.isArray(raw.entries) ? raw.entries : []);
+          if (list.length) {
+            entries = mergeEntriesSafely(list, entries);
             saveAndRefresh(true);
+            showToast("JSON ডেটা সফলভাবে মার্জ ও আপডেট হয়েছে।");
           }
         } catch (_) {}
       };
@@ -766,40 +917,59 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   async function fetchRemoteFeedIfConfigured() {
     let url = "";
     try { url = (localStorage.getItem(FEED_URL_KEY) || "").trim(); } catch (_) {}
-    if (!url || !navigator.onLine) return;
+    if (!url || !navigator.onLine) return false;
     try {
       const sep = url.includes("?") ? "&" : "?";
       const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return;
+      if (!res.ok) return false;
       const data = await res.json();
       const incoming = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : null);
       if (incoming && incoming.length) {
-        const map = new Map();
-        [...incoming, ...entries].forEach((row) => {
-          if (row && row.date && row.event) {
-            map.set(String(row.date), {
-              date: String(row.date),
-              event: String(row.event),
-              tithi: String(row.tithi || "বৈষ্ণবীয় তিথি"),
-              observance: String(row.observance || "নিত্য সেবা ও কীর্তন")
-            });
-          }
-        });
-        entries = Array.from(map.values()).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 150);
+        entries = mergeEntriesSafely(incoming, entries);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
+        return true;
       }
     } catch (_) {}
+    return false;
   }
 
   if (saveFeedBtn) {
     saveFeedBtn.addEventListener("click", async () => {
       const val = (feedInput && feedInput.value.trim()) || "";
       try { localStorage.setItem(FEED_URL_KEY, val); } catch (_) {}
-      await fetchRemoteFeedIfConfigured();
-      runAutoSync(true);
+      const synced = await fetchRemoteFeedIfConfigured();
+      saveAndRefresh(true);
+      showToast(synced ? "লাইভ ফিড থেকে ডেটা সিঙ্ক হয়েছে।" : "সেটিংস সংরক্ষিত হয়েছে।");
     });
   }
 
+  // Share & Copy helpers
+  function buildShareText() {
+    const info = getComputedTodayInfo(getDhakaTodayISO());
+    return `📖 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন বৈষ্ণবীয় পঞ্জিকা*\n📅 ${info.dateLabel}\n🌙 ${info.tithiTitle} — ${info.tithiDesc}\n⭐ ${info.nakshatraText}\n🪔 ${info.ekadashiAlert}\n🍛 ${info.paranWindow}\n📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
+  }
+
+  const shareWaBtn = document.getElementById("shareWhatsAppBtn");
+  const copySumBtn = document.getElementById("copySummaryBtn");
+  if (shareWaBtn) {
+    shareWaBtn.addEventListener("click", () => {
+      const text = encodeURIComponent(buildShareText());
+      window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
+    });
+  }
+  if (copySumBtn) {
+    copySumBtn.addEventListener("click", async () => {
+      const txt = buildShareText();
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("আজকের পঞ্জিকা সারাংশ কপি হয়েছে।");
+      } catch (_) {
+        showToast("কপি করা সম্ভব হয়নি।");
+      }
+    });
+  }
+
+  // Language & Night mode
   function applyLang(lang) {
     const pack = I18N[lang] || I18N.bn;
     document.documentElement.lang = lang;
@@ -849,7 +1019,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   function saveAndRefresh(showPop = false) {
     const todayISO = getDhakaTodayISO();
     updateScreenAndPopup(todayISO, showPop);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 150))); } catch (_) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 200))); } catch (_) {}
     renderEntries();
     if (clockEl) {
       clockEl.textContent = `সর্বশেষ স্বয়ংক্রিয় সিঙ্ক: ${new Date().toLocaleString("bn-BD")} • আজকের তারিখ: ${todayISO}`;
@@ -861,9 +1031,13 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     saveAndRefresh(forcePopup);
   }
 
-  if (autoSyncBtn) autoSyncBtn.addEventListener("click", () => runAutoSync(true));
+  if (autoSyncBtn) {
+    autoSyncBtn.addEventListener("click", async () => {
+      await runAutoSync(true);
+      showToast("পঞ্জিকা স্বয়ংক্রিয়ভাবে সিঙ্ক ও আপডেট হয়েছে।");
+    });
+  }
 
-  // Initial load with popup shown on screen, plus automatic daily & periodic check
   runAutoSync(true);
   setInterval(() => {
     const todayISO = getDhakaTodayISO();
@@ -876,7 +1050,6 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     }
   }, 30000);
 
-  // Hourly remote feed sync when online
   setInterval(() => {
     if (navigator.onLine) runAutoSync(false);
   }, 3600000);
@@ -890,7 +1063,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       try {
         window.speechSynthesis.cancel();
         const info = getComputedTodayInfo(getDhakaTodayISO());
-        const u = new SpeechSynthesisUtterance(info.summary);
+        const u = new SpeechSynthesisUtterance(`${info.summary} ${info.ekadashiAlert}`);
         u.lang = "bn-BD";
         window.speechSynthesis.speak(u);
       } catch (_) {}
