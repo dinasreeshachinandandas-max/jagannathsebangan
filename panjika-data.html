@@ -121,6 +121,33 @@ button:hover, a.btn-link:hover { transform: translateY(-1px); opacity: 0.96; }
 }
 .nav-strip a:hover { background: var(--gold); color: #291711; }
 
+/* স্থানীয় ও আন্তর্জাতিক সময় মন্ডল বার */
+.tz-world-bar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  box-shadow: 0 4px 14px rgba(93,25,11,0.06);
+}
+.tz-pill {
+  background: rgba(254, 243, 199, 0.75);
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+body.night-mode .tz-pill {
+  background: rgba(84, 40, 24, 0.55);
+}
+
 /* Auto Pop-Up Card on Screen */
 .auto-popup-card {
   margin-top: 16px;
@@ -437,6 +464,18 @@ body.night-mode .japa-counter-box {
           <option value="drik">🕰️ দৃক পঞ্চাঙ্গ / আন্তর্জাতিক গণনা</option>
           <option value="surya">☀️ সূর্যসিদ্ধান্ত পঞ্জিকা</option>
         </select>
+        <select id="timezoneSelect" aria-label="স্থানীয় ও আন্তর্জাতিক সময় মন্ডল">
+          <option value="Asia/Dhaka">🇧🇩 বাংলাদেশ (সেনবাগ/ঢাকা • UTC+6)</option>
+          <option value="LOCAL_DEVICE">📍 ডিভাইসের স্থানীয় সময় মন্ডল</option>
+          <option value="UTC">🌐 আন্তর্জাতিক মান সময় (UTC • +00:00)</option>
+          <option value="Asia/Kolkata">🇮🇳 ভারত / কলকাতা (IST • UTC+5:30)</option>
+          <option value="Asia/Riyadh">🇸🇦 সৌদি আরব / মক্কা (AST • UTC+3)</option>
+          <option value="Asia/Dubai">🇦🇪 সংযুক্ত আরব আমিরাত (GST • UTC+4)</option>
+          <option value="Europe/London">🇬🇧 যুক্তরাজ্য / লন্ডন (GMT/BST)</option>
+          <option value="America/New_York">🇺🇸 যুক্তরাষ্ট্র পূর্ব (EST/EDT)</option>
+          <option value="America/Los_Angeles">🇺🇸 যুক্তরাষ্ট্র পশ্চিম (PST/PDT)</option>
+          <option value="Asia/Tokyo">🇯🇵 জাপান / টোকিও (JST • UTC+9)</option>
+        </select>
         <button type="button" id="nightToggleBtn" class="btn-gold">🌙 নাইট মোড</button>
         <select id="langSelector" aria-label="ভাষা নির্বাচন">
           <option value="bn">🌐 বাংলা (BN)</option>
@@ -466,6 +505,19 @@ body.night-mode .japa-counter-box {
 </header>
 
 <main class="wrap">
+  <!-- স্থানীয় ও আন্তর্জাতিক সময় মন্ডল লাইভ প্যানেল -->
+  <section id="worldTzClockBar" class="tz-world-bar" aria-label="স্থানীয় ও আন্তর্জাতিক সময় মন্ডল">
+    <div>
+      <strong>🕒 সক্রিয় সময় মন্ডল:</strong> <span id="activeTzLabel">বাংলাদেশ (সেনবাগ/নোয়াখালী/ঢাকা • UTC+6)</span> —
+      <strong id="activeTzClockText">লোড হচ্ছে...</strong>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+      <span class="tz-pill" id="pillLocalTz">স্থানীয়: —</span>
+      <span class="tz-pill" id="pillDhakaTz">ঢাকা (UTC+6): —</span>
+      <span class="tz-pill" id="pillUtcTz">আন্তর্জাতিক UTC: —</span>
+    </div>
+  </section>
+
   <!-- প্রতিদিনের স্বয়ংক্রিয় অটো-আপডেট পপ-আপ কার্ড -->
   <section id="dailyAutoPopup" class="auto-popup-card show" role="status" aria-live="polite">
     <div class="popup-top">
@@ -841,10 +893,102 @@ body.night-mode .japa-counter-box {
   const DEFAULT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz3rrcvG_fTLsPZnvitphcmZd9o_Rk26VPAvijCsJGRaw-3QPErZjtQc8J_HEHkaAPf/exec";
   const FEED_URL_KEY = "jsb_panjika_feed_url_v1";
   const SIDDHANTA_KEY = "jsb_panjika_siddhanta_v1";
+  const TIMEZONE_KEY = "jsb_panjika_timezone_v1";
   const LAST_SEEN_DAY_KEY = "jsb_panjika_last_seen_day_v1";
   const LANG_KEY = "jsb_portal_lang_v1";
   const NIGHT_KEY = "jsb_night_darshan_mode";
   const JAPA_COUNT_KEY = "jsb_mala_japa_beads_v1";
+
+  const TZ_META = {
+    "Asia/Dhaka": { label: "বাংলাদেশ (সেনবাগ/নোয়াখালী/ঢাকা • UTC+6)", offsetMinutes: 360 },
+    "LOCAL_DEVICE": { label: "ডিভাইসের স্থানীয় সময় মন্ডল", offsetMinutes: null },
+    "UTC": { label: "আন্তর্জাতিক মান সময় (UTC • +00:00)", offsetMinutes: 0 },
+    "Asia/Kolkata": { label: "ভারত / কলকাতা (IST • UTC+5:30)", offsetMinutes: 330 },
+    "Asia/Riyadh": { label: "সৌদি আরব / মক্কা (AST • UTC+3)", offsetMinutes: 180 },
+    "Asia/Dubai": { label: "সংযুক্ত আরব আমিরাত (GST • UTC+4)", offsetMinutes: 240 },
+    "Europe/London": { label: "যুক্তরাজ্য / লন্ডন (GMT/BST)", offsetMinutes: 0 },
+    "America/New_York": { label: "যুক্তরাষ্ট্র পূর্ব (EST/EDT)", offsetMinutes: -300 },
+    "America/Los_Angeles": { label: "যুক্তরাষ্ট্র পশ্চিম (PST/PDT)", offsetMinutes: -480 },
+    "Asia/Tokyo": { label: "জাপান / টোকিও (JST • UTC+9)", offsetMinutes: 540 }
+  };
+
+  function getDeviceTimeZoneName() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      return tz || "Local";
+    } catch (_) {
+      return "Local";
+    }
+  }
+
+  function resolveEffectiveTimeZone(modeVal) {
+    if (modeVal === "LOCAL_DEVICE") {
+      return getDeviceTimeZoneName();
+    }
+    return TZ_META[modeVal] ? modeVal : "Asia/Dhaka";
+  }
+
+  function formatOffsetFromMinutes(mins) {
+    const sign = mins >= 0 ? "+" : "-";
+    const abs = Math.abs(Math.round(mins));
+    const h = String(Math.floor(abs / 60)).padStart(2, "0");
+    const m = String(abs % 60).padStart(2, "0");
+    return `UTC${sign}${h}:${m}`;
+  }
+
+  function getPartsInZone(nowDate, tzChoice) {
+    const resolvedTz = resolveEffectiveTimeZone(tzChoice);
+    try {
+      const fmt = new Intl.DateTimeFormat("en-CA", {
+        timeZone: resolvedTz,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      const parts = fmt.formatToParts(nowDate);
+      const y = parts.find((p) => p.type === "year")?.value;
+      const m = parts.find((p) => p.type === "month")?.value;
+      const d = parts.find((p) => p.type === "day")?.value;
+      const hh = parts.find((p) => p.type === "hour")?.value;
+      const mm = parts.find((p) => p.type === "minute")?.value;
+      const ss = parts.find((p) => p.type === "second")?.value;
+      if (y && m && d) {
+        return {
+          iso: `${y}-${m}-${d}`,
+          timeStr: `${hh || "00"}:${mm || "00"}:${ss || "00"}`,
+          zoneName: resolvedTz,
+          isOfflineFallback: false
+        };
+      }
+    } catch (_) {}
+
+    /* অফলাইন বা পুরনো ব্রাউজার ফলব্যাক */
+    let offsetMin = 0;
+    if (tzChoice === "LOCAL_DEVICE") {
+      offsetMin = -nowDate.getTimezoneOffset();
+    } else if (TZ_META[tzChoice] && typeof TZ_META[tzChoice].offsetMinutes === "number") {
+      offsetMin = TZ_META[tzChoice].offsetMinutes;
+    } else {
+      offsetMin = 360;
+    }
+    const shifted = new Date(nowDate.getTime() + offsetMin * 60000);
+    const y = shifted.getUTCFullYear();
+    const m = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+    const d = String(shifted.getUTCDate()).padStart(2, "0");
+    const hh = String(shifted.getUTCHours()).padStart(2, "0");
+    const mm = String(shifted.getUTCMinutes()).padStart(2, "0");
+    const ss = String(shifted.getUTCSeconds()).padStart(2, "0");
+    return {
+      iso: `${y}-${m}-${d}`,
+      timeStr: `${hh}:${mm}:${ss}`,
+      zoneName: `${resolvedTz} (${formatOffsetFromMinutes(offsetMin)})`,
+      isOfflineFallback: true
+    };
+  }
 
   const I18N = {
     bn: {
@@ -1105,29 +1249,26 @@ body.night-mode .japa-counter-box {
     showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
-  function getDhakaTodayISO() {
-    try {
-      const parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Dhaka",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).formatToParts(new Date());
-      const y = parts.find((p) => p.type === "year")?.value;
-      const m = parts.find((p) => p.type === "month")?.value;
-      const d = parts.find((p) => p.type === "day")?.value;
-      if (y && m && d) return `${y}-${m}-${d}`;
-    } catch (_) {}
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const timezoneSelect = document.getElementById("timezoneSelect");
+  let currentTimezoneChoice = "Asia/Dhaka";
+  try {
+    const savedTz = localStorage.getItem(TIMEZONE_KEY);
+    if (savedTz && (savedTz === "LOCAL_DEVICE" || TZ_META[savedTz])) {
+      currentTimezoneChoice = savedTz;
+    }
+  } catch (_) {}
+
+  function getActiveTodayISO() {
+    return getPartsInZone(new Date(), currentTimezoneChoice).iso;
   }
 
-  function formatBanglaReadableDate(isoDate) {
+  function formatReadableDateInZone(isoDate, tzChoice) {
+    const resolvedTz = resolveEffectiveTimeZone(tzChoice || currentTimezoneChoice);
     try {
       const [y, m, d] = isoDate.split("-").map(Number);
       const dt = new Date(Date.UTC(y, m - 1, d, 6, 0, 0));
       return dt.toLocaleDateString("bn-BD", {
-        timeZone: "Asia/Dhaka",
+        timeZone: resolvedTz,
         weekday: "long",
         year: "numeric",
         month: "long",
@@ -1138,10 +1279,50 @@ body.night-mode .japa-counter-box {
     }
   }
 
+  function updateWorldTimezonesUI() {
+    const now = new Date();
+    const activeInfo = getPartsInZone(now, currentTimezoneChoice);
+    const localInfo = getPartsInZone(now, "LOCAL_DEVICE");
+    const dhakaInfo = getPartsInZone(now, "Asia/Dhaka");
+    const utcInfo = getPartsInZone(now, "UTC");
+
+    const activeTzLabelEl = document.getElementById("activeTzLabel");
+    const activeTzClockEl = document.getElementById("activeTzClockText");
+    const pillLocalEl = document.getElementById("pillLocalTz");
+    const pillDhakaEl = document.getElementById("pillDhakaTz");
+    const pillUtcEl = document.getElementById("pillUtcTz");
+
+    const metaDesc = currentTimezoneChoice === "LOCAL_DEVICE"
+      ? `ডিভাইসের স্থানীয় সময় (${activeInfo.zoneName})`
+      : (TZ_META[currentTimezoneChoice]?.label || activeInfo.zoneName);
+
+    if (activeTzLabelEl) activeTzLabelEl.textContent = metaDesc;
+    if (activeTzClockEl) {
+      activeTzClockEl.textContent = `${activeInfo.iso} • ${activeInfo.timeStr}${activeInfo.isOfflineFallback ? " (অফলাইন অফসেট)" : ""}`;
+    }
+    if (pillLocalEl) pillLocalEl.textContent = `স্থানীয় (${localInfo.zoneName}): ${localInfo.iso} ${localInfo.timeStr}`;
+    if (pillDhakaEl) pillDhakaEl.textContent = `ঢাকা (UTC+6): ${dhakaInfo.iso} ${dhakaInfo.timeStr}`;
+    if (pillUtcEl) pillUtcEl.textContent = `আন্তর্জাতিক UTC: ${utcInfo.iso} ${utcInfo.timeStr}`;
+  }
+
+  if (timezoneSelect) {
+    timezoneSelect.value = currentTimezoneChoice;
+    timezoneSelect.addEventListener("change", () => {
+      currentTimezoneChoice = timezoneSelect.value;
+      try { localStorage.setItem(TIMEZONE_KEY, currentTimezoneChoice); } catch (_) {}
+      updateWorldTimezonesUI();
+      saveAndRefresh(true);
+      const labelTxt = currentTimezoneChoice === "LOCAL_DEVICE"
+        ? `ডিভাইসের স্থানীয় সময় (${getDeviceTimeZoneName()})`
+        : (TZ_META[currentTimezoneChoice]?.label || currentTimezoneChoice);
+      showToast(`সময় মন্ডল পরিবর্তিত হয়েছে: ${labelTxt}`);
+    });
+  }
+
   function toDirectImageUrl(url) {
     if (!url) return "";
     const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-    if (driveMatch) return `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+    if (driveMatch) return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
     return url;
   }
 
@@ -1234,7 +1415,7 @@ body.night-mode .japa-counter-box {
     if (!exists) {
       entries.unshift({
         date: todayISO,
-        event: `${formatBanglaReadableDate(todayISO)} — বৈষ্ণবীয় নিত্য সেবা`,
+        event: `${formatReadableDateInZone(todayISO, currentTimezoneChoice)} — বৈষ্ণবীয় নিত্য সেবা`,
         tithi: "স্বয়ংক্রিয় দৈনিক তিথি আপডেট",
         observance: "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন",
         ekadashiAlert: "",
@@ -1355,6 +1536,7 @@ body.night-mode .japa-counter-box {
   function getComputedTodayInfo(todayISO) {
     const matched = entries.find((e) => e.date === todayISO);
     const upcomingEkadashi = entries.find((e) => e.date >= todayISO && e.ekadashiAlert);
+    const tzNow = getPartsInZone(new Date(), currentTimezoneChoice);
 
     if (todayISO === "2026-12-15") {
       const isSurya = currentSiddhanta === "surya";
@@ -1369,18 +1551,18 @@ body.night-mode .japa-counter-box {
 
       return {
         matched,
-        dateLabel: "মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩ (একাডেমি: ৩০ অগ্রহায়ণ)",
+        dateLabel: `মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ • ২৮ অগ্রহায়ণ ১৪৩৩ (একাডেমি: ৩০ অগ্রহায়ণ) • ${tzNow.zoneName} (${tzNow.timeStr})`,
         tithiTitle: "শুক্লপক্ষ • ষষ্ঠী তিথি",
         tithiDesc: tithiEndText,
         nakshatraText,
         nextFestival: "মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)",
         ekadashiAlert: ekAlert,
         paranWindow: pWindow,
-        summary: `আজ মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ (${isSurya ? "সূর্যসিদ্ধান্ত" : "দৃক পঞ্চাঙ্গ"}): শুক্ল ষষ্ঠী তিথি ও ${nakshatraText}। ${tithiEndText} পরবর্তী বড় পর্ব: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)।`
+        summary: `আজ মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ (${isSurya ? "সূর্যসিদ্ধান্ত" : "দৃক পঞ্চাঙ্গ"} • ${tzNow.zoneName}): শুক্ল ষষ্ঠী তিথি ও ${nakshatraText}। ${tithiEndText} পরবর্তী বড় পর্ব: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)।`
       };
     }
 
-    const readable = formatBanglaReadableDate(todayISO);
+    const readable = `${formatReadableDateInZone(todayISO, currentTimezoneChoice)} • ${tzNow.zoneName} (${tzNow.timeStr})`;
     const ekAlert = (matched && matched.ekadashiAlert)
       || (upcomingEkadashi ? `${upcomingEkadashi.ekadashiAlert} (${upcomingEkadashi.date})` : "নিয়মিত বৈষ্ণবীয় নিত্য সেবা ও নামসংকীর্তন।");
     const pWindow = (matched && matched.paranWindow)
@@ -1419,11 +1601,12 @@ body.night-mode .japa-counter-box {
     if (paranWindowText) paranWindowText.textContent = info.paranWindow;
     renderTodayMediaAndNotes(info.matched);
 
+    const seenKey = `${LAST_SEEN_DAY_KEY}_${currentTimezoneChoice}`;
     let lastSeenDay = "";
-    try { lastSeenDay = localStorage.getItem(LAST_SEEN_DAY_KEY) || ""; } catch (_) {}
+    try { lastSeenDay = localStorage.getItem(seenKey) || ""; } catch (_) {}
     if (forceShowPopup || lastSeenDay !== todayISO) {
       if (popupEl) popupEl.classList.add("show");
-      try { localStorage.setItem(LAST_SEEN_DAY_KEY, todayISO); } catch (_) {}
+      try { localStorage.setItem(seenKey, todayISO); } catch (_) {}
     }
   }
 
@@ -1453,17 +1636,19 @@ body.night-mode .japa-counter-box {
   let lastOpenedDayShareText = "";
 
   function openDayDetailPopup(payload) {
-    lastOpenedDayShareText = `📅 *${payload.bnDateLabel}* (${payload.enDateLabel} • ${payload.dow})\n🪔 ${payload.eventText}\n🍛 পারণ: ${payload.paranText}\n📍 শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
+    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
+    lastOpenedDayShareText = `📅 *${payload.bnDateLabel}* (${payload.enDateLabel} • ${payload.dow})\n🕒 সময় মন্ডল: ${tzInfo.zoneName} (${tzInfo.timeStr})\n🪔 ${payload.eventText}\n🍛 পারণ: ${payload.paranText}\n📍 শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
     if (dayModalBadge) {
-      dayModalBadge.textContent = payload.isToday ? "আজকের চিহ্নিত তারিখ (Asia/Dhaka)" : "তারিখের বিস্তারিত বিবরণ";
+      dayModalBadge.textContent = payload.isToday ? `আজকের চিহ্নিত তারিখ (${tzInfo.zoneName})` : "তারিখের বিস্তারিত বিবরণ";
     }
     if (dayModalTitle) dayModalTitle.textContent = `${payload.bnDateLabel} • ${payload.dow}`;
-    if (dayModalSubDates) dayModalSubDates.textContent = `খ্রীষ্টাব্দ তারিখ: ${payload.enDateLabel} (${payload.iso})`;
+    if (dayModalSubDates) dayModalSubDates.textContent = `খ্রীষ্টাব্দ তারিখ: ${payload.enDateLabel} (${payload.iso}) • সময় মন্ডল: ${tzInfo.zoneName}`;
     if (dayModalEventDesc) dayModalEventDesc.textContent = payload.eventText;
     if (dayModalParanDesc) dayModalParanDesc.textContent = payload.paranText;
     if (dayModalExtraMeta) {
       dayModalExtraMeta.innerHTML = `
         <strong>মাস:</strong> ${esc(payload.monthHeading)}<br />
+        <strong>সক্রিয় সময় মন্ডল:</strong> ${esc(tzInfo.zoneName)} (${esc(tzInfo.timeStr)})<br />
         <strong>তথ্যসূত্র:</strong> রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ পঞ্জিকা ও লোকাল ডায়েরি
       `;
     }
@@ -1538,7 +1723,7 @@ body.night-mode .japa-counter-box {
   }
 
   function render1433CalendarSection() {
-    const todayISO = getDhakaTodayISO();
+    const todayISO = getActiveTodayISO();
     const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[1];
 
     if (monthTabBar) {
@@ -1611,7 +1796,7 @@ body.night-mode .japa-counter-box {
       const gregInfo = addDaysToGregorian(activeMonth.startYear, activeMonth.startMonth, activeMonth.startDay, bnDayNum - 1);
       selectedCellIso = gregInfo.iso;
       render1433CalendarSection();
-      const detailPayload = buildDayInfoForCell(activeMonth, bnDayNum, gregInfo, getDhakaTodayISO());
+      const detailPayload = buildDayInfoForCell(activeMonth, bnDayNum, gregInfo, getActiveTodayISO());
       openDayDetailPopup(detailPayload);
     });
   }
@@ -1729,7 +1914,7 @@ body.night-mode .japa-counter-box {
 
   function renderEntries() {
     if (!tbody) return;
-    const todayISO = getDhakaTodayISO();
+    const todayISO = getActiveTodayISO();
     const q = (filterInput && filterInput.value.trim().toLowerCase()) || "";
     const list = q
       ? entries.filter((e) => (
@@ -1778,7 +1963,7 @@ body.night-mode .japa-counter-box {
     if (form) {
       form.reset();
       const dateInput = document.getElementById("pjDateInput");
-      if (dateInput) dateInput.value = getDhakaTodayISO();
+      if (dateInput) dateInput.value = getActiveTodayISO();
     }
   }
 
@@ -1819,7 +2004,7 @@ body.night-mode .japa-counter-box {
 
   if (form) {
     const dateInput = document.getElementById("pjDateInput");
-    if (dateInput) dateInput.value = getDhakaTodayISO();
+    if (dateInput) dateInput.value = getActiveTodayISO();
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1841,7 +2026,7 @@ body.night-mode .japa-counter-box {
       } else {
         entries = mergeEntriesSafely([newObj], entries);
       }
-      saveAndRefresh(date === getDhakaTodayISO());
+      saveAndRefresh(date === getActiveTodayISO());
       resetFormMode();
       showToast("পঞ্জিকা তথ্য সংরক্ষণ ও পর্দায় আপডেট হয়েছে।");
     });
@@ -1853,9 +2038,10 @@ body.night-mode .japa-counter-box {
   const importInput = document.getElementById("importJsonInput");
   if (exportBtn) {
     exportBtn.addEventListener("click", () => {
+      const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
       const payload = {
         source: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
-        timezone: "Asia/Dhaka",
+        timezone: tzInfo.zoneName,
         updatedAt: new Date().toISOString(),
         entries
       };
@@ -1863,7 +2049,7 @@ body.night-mode .japa-counter-box {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `panjika-live-${getDhakaTodayISO()}.json`;
+      a.download = `panjika-live-${getActiveTodayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("JSON ফাইল ডাউনলোড হয়েছে।");
@@ -1935,7 +2121,7 @@ body.night-mode .japa-counter-box {
   }
 
   function buildShareText() {
-    const info = getComputedTodayInfo(getDhakaTodayISO());
+    const info = getComputedTodayInfo(getActiveTodayISO());
     const notePart = info.matched && info.matched.notes ? `\n📝 ${info.matched.notes}` : "";
     const vidPart = info.matched && info.matched.videoUrl ? `\n🎬 ${info.matched.videoUrl}` : "";
     return `📖 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন বৈষ্ণবীয় পঞ্জিকা*\n📅 ${info.dateLabel}\n🌙 ${info.tithiTitle} — ${info.tithiDesc}\n⭐ ${info.nakshatraText}\n🪔 ${info.ekadashiAlert}\n🍛 ${info.paranWindow}${notePart}${vidPart}\n📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
@@ -2002,20 +2188,21 @@ body.night-mode .japa-counter-box {
   }
   if (reopenPopupBtn && popupEl) {
     reopenPopupBtn.addEventListener("click", () => {
-      updateScreenAndPopup(getDhakaTodayISO(), true);
+      updateScreenAndPopup(getActiveTodayISO(), true);
       popupEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   }
 
   function saveAndRefresh(showPop = false) {
-    const todayISO = getDhakaTodayISO();
+    const todayISO = getActiveTodayISO();
+    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
     updateScreenAndPopup(todayISO, showPop);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 200))); } catch (_) {}
     renderEntries();
     render1433CalendarSection();
     if (clockEl) {
       const modeLabel = navigator.onLine ? "অনলাইন + অফলাইন ক্যাশ" : "অফলাইন ক্যাশ মোড";
-      clockEl.textContent = `সর্বশেষ স্বয়ংক্রিয় সিঙ্ক: ${new Date().toLocaleString("bn-BD")} • আজকের তারিখ: ${todayISO} • ${modeLabel}`;
+      clockEl.textContent = `সর্বশেষ স্বয়ংক্রিয় সিঙ্ক: ${new Date().toLocaleString("bn-BD")} • তারিখ: ${todayISO} • সময় মন্ডল: ${tzInfo.zoneName} • ${modeLabel}`;
     }
   }
 
@@ -2034,11 +2221,15 @@ body.night-mode .japa-counter-box {
   window.addEventListener("online", () => runAutoSync(false));
   window.addEventListener("offline", () => saveAndRefresh(false));
 
+  updateWorldTimezonesUI();
+  setInterval(updateWorldTimezonesUI, 1000);
+
   runAutoSync(true);
   setInterval(() => {
-    const todayISO = getDhakaTodayISO();
+    const todayISO = getActiveTodayISO();
+    const seenKey = `${LAST_SEEN_DAY_KEY}_${currentTimezoneChoice}`;
     let seen = "";
-    try { seen = localStorage.getItem(LAST_SEEN_DAY_KEY) || ""; } catch (_) {}
+    try { seen = localStorage.getItem(seenKey) || ""; } catch (_) {}
     if (seen && seen !== todayISO) {
       runAutoSync(true);
     } else {
@@ -2058,7 +2249,7 @@ body.night-mode .japa-counter-box {
     if ("speechSynthesis" in window) {
       try {
         window.speechSynthesis.cancel();
-        const info = getComputedTodayInfo(getDhakaTodayISO());
+        const info = getComputedTodayInfo(getActiveTodayISO());
         const u = new SpeechSynthesisUtterance(`${info.summary} ${info.ekadashiAlert}`);
         u.lang = "bn-BD";
         window.speechSynthesis.speak(u);
