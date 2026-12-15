@@ -6,7 +6,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#5d190b" />
 <title>উৎসব ও একাদশী (festivals-ekadashi.html) | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
-<meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — বৈষ্ণবীয় উৎসব, একাদশী ব্রত, মহোৎসব ও স্বয়ংক্রিয় আপডেট পোর্টাল।" />
+<meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — বৈষ্ণবীয় উৎসব, একাদশী ব্রত, পারণ নির্দেশিকা ও স্বয়ংক্রিয় আপডেট পোর্টাল।" />
 <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
@@ -46,7 +46,7 @@ body {
   z-index: 90;
   box-shadow: 0 4px 16px rgba(0,0,0,0.18);
 }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 .header-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; object-fit: cover; }
@@ -127,6 +127,15 @@ button:hover, a.btn-link:hover { transform: translateY(-1px); }
   font-size: 0.75rem;
   font-weight: 800;
 }
+.paran-box {
+  background: rgba(254, 243, 199, 0.45);
+  border-left: 4px solid var(--accent);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  margin-top: 8px;
+}
+body.night-mode .paran-box { background: rgba(255, 255, 255, 0.06); }
 .meta { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
 footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 28px; border-top: 1px solid var(--border); }
 </style>
@@ -160,7 +169,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     <nav class="nav-strip" aria-label="উৎসব ও পোর্টাল লিংক">
       <a href="index.html">🏠 মূল পোর্টাল (index.html)</a>
       <a href="panjika.html">📖 বৈষ্ণবীয় পঞ্জিকা</a>
-      <a href="panjika-data.html">📄 পঞ্জিকা ডেটা (panjika-data.html)</a>
+      <a href="panjika-data.html">📄 পঞ্জিকা ও তিথি ক্যালকুলেটর (panjika-data.html)</a>
       <a href="video-showcase.html">🎬 ভিডিও শোকেস</a>
       <a href="index.html#festival-accounts-section">📊 আয়-ব্যয় হিসাব</a>
       <a href="index.html#donation-section">💝 অনলাইন ডোনেশন ও Bangla QR</a>
@@ -172,11 +181,12 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   <div class="filter-bar">
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       <button type="button" class="btn-primary" data-filter="all">সব উৎসব ও একাদশী</button>
-      <button type="button" class="btn-gold" data-filter="ekadashi">🌙 একাদশী ব্রত</button>
+      <button type="button" class="btn-gold" data-filter="ekadashi">🌙 একাদশী ব্রত ও পারণ</button>
       <button type="button" class="btn-gold" data-filter="festival">🎉 মহোৎসব ও তিথি</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
       <input type="search" id="searchFestInput" placeholder="🔍 উৎসব বা একাদশীর নাম খুঁজুন..." />
+      <button type="button" id="exportFestJsonBtn" class="btn-green">⬇️ JSON ব্যাকআপ</button>
       <span id="lastSyncBadge" class="meta">✓ অফলাইন ক্যাশ ও অটো-সিঙ্ক সক্রিয়</span>
     </div>
   </div>
@@ -186,7 +196,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   <section class="card" style="margin-top:22px;">
     <div>
       <span class="badge">নতুন উৎসব বা একাদশী যুক্ত করুন</span>
-      <h3 style="margin-top:6px;">উৎসব / একাদশী তালিকা সংযোজন ও লোকাল/ক্লাউড সিঙ্ক</h3>
+      <h3 style="margin-top:6px;">উৎসব / একাদশী / পারণ তালিকা সংযোজন ও লোকাল/ক্লাউড সিঙ্ক</h3>
     </div>
     <form id="addFestForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
       <div>
@@ -201,10 +211,14 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
         <input type="text" id="festNameInput" placeholder="যেমন: মোক্ষদা একাদশী / রথযাত্রা মহোৎসব" required style="width:100%;" />
       </div>
       <div>
-        <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:4px;">সময়কাল / পর্ব</label>
+        <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:4px;">সময়কাল / তিথি</label>
         <input type="text" id="festTimingInput" placeholder="যেমন: পৌষ শুক্লা একাদশী" style="width:100%;" />
       </div>
       <div>
+        <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:4px;">পারণ / বিশেষ সেবা নির্দেশনা</label>
+        <input type="text" id="festParanInput" placeholder="যেমন: পরদিন দ্বাদশীতে নির্ধারিত পারণ সময়ে ব্রত ভঙ্গ" style="width:100%;" />
+      </div>
+      <div style="grid-column:1/-1;">
         <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:4px;">বিবরণ</label>
         <input type="text" id="festDescInput" placeholder="ব্রত, হরিনাম ও প্রসাদ সেবার বিবরণ" style="width:100%;" />
       </div>
@@ -238,12 +252,12 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   };
 
   let items = [
-    { type: "festival", name: "প্রতিষ্ঠা বার্ষিকী মহোৎসব", timing: "বৈষ্ণবীয় পর্ব", desc: "বিশেষ অভিষেক, ভোগ নিবেদন, হরিনাম সংকীর্তন ও মহাপ্রসাদ বিতরণ।" },
-    { type: "festival", name: "হরিদাস নির্যাণ তিথি", timing: "নামাচার্য স্মরণ", desc: "অখণ্ড নামকীর্তন, ভক্ত সম্মিলন ও প্রসাদ সেবা।" },
-    { type: "festival", name: "অন্নকূট মহোৎসব", timing: "শরৎ / হেমন্ত পর্ব", desc: "বিচিত্র ভোগ নিবেদন ও ভক্তদের মাঝে মহাপ্রসাদ বিতরণ।" },
-    { type: "festival", name: "শ্রী শ্রী রথযাত্রা মহোৎসব", timing: "আষাঢ় শুক্লা দ্বিতীয়া", desc: "শ্রী জগন্নাথ, বলদেব ও সুভদ্রা দেবীর রথযাত্রা ও নামসংকীর্তন।" },
-    { type: "ekadashi", name: "উৎপন্না ও মোক্ষদা একাদশী ব্রত", timing: "মার্গশীর্ষ কৃষ্ণা / শুক্লা একাদশী", desc: "ভক্তিপূর্ণ উপবাস, হরিনাম জপ, শ্রীমদ্ভাগবত শ্রবণ ও পরদিন দ্বাদশীতে পারণ।" },
-    { type: "ekadashi", name: "সফলা ও পুত্রদা একাদশী ব্রত", timing: "পৌষ কৃষ্ণা / শুক্লা একাদশী", desc: "শ্রীবিগ্রহের বিশেষ অর্চনা, সংকীর্তন ও বৈষ্ণব সেবা।" }
+    { type: "festival", name: "প্রতিষ্ঠা বার্ষিকী মহোৎসব", timing: "বৈষ্ণবীয় পর্ব", paran: "মহাপ্রসাদ বিতরণ ও ভক্ত সম্মিলন", desc: "বিশেষ অভিষেক, ভোগ নিবেদন, হরিনাম সংকীর্তন ও মহাপ্রসাদ বিতরণ।" },
+    { type: "festival", name: "হরিদাস নির্যাণ তিথি", timing: "নামাচার্য স্মরণ", paran: "অখণ্ড সংকীর্তন সমাপনান্তে প্রসাদ সেবা", desc: "অখণ্ড নামকীর্তন, ভক্ত সম্মিলন ও প্রসাদ সেবা।" },
+    { type: "festival", name: "অন্নকূট মহোৎসব", timing: "শরৎ / হেমন্ত পর্ব", paran: "রাজভোগ ও অন্নকূট প্রসাদ বিতরণ", desc: "বিচিত্র ভোগ নিবেদন ও ভক্তদের মাঝে মহাপ্রসাদ বিতরণ।" },
+    { type: "festival", name: "শ্রী শ্রী রথযাত্রা মহোৎসব", timing: "আষাঢ় শুক্লা দ্বিতীয়া", paran: "রথযাত্রা ও নামসংকীর্তন শেষে প্রসাদ", desc: "শ্রী জগন্নাথ, বলদেব ও সুভদ্রা দেবীর রথযাত্রা ও নামসংকীর্তন।" },
+    { type: "ekadashi", name: "উৎপন্না ও মোক্ষদা একাদশী ব্রত", timing: "মার্গশীর্ষ কৃষ্ণা / শুক্লা একাদশী", paran: "পরদিন দ্বাদশীতে নির্ধারিত পারণ সময়ে ব্রত ভঙ্গ", desc: "ভক্তিপূর্ণ উপবাস, হরিনাম জপ, শ্রীমদ্ভাগবত শ্রবণ ও পারণ।" },
+    { type: "ekadashi", name: "সফলা ও পুত্রদা একাদশী ব্রত", timing: "পৌষ কৃষ্ণা / শুক্লা একাদশী", paran: "পরদিন দ্বাদশীতে পঞ্জিকা-নির্ধারিত সময়ে পারণ", desc: "শ্রীবিগ্রহের বিশেষ অর্চনা, সংকীর্তন ও বৈষ্ণব সেবা।" }
   ];
 
   try {
@@ -265,7 +279,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
     const filtered = items.filter((it) => {
       if (activeFilter !== "all" && it.type !== activeFilter) return false;
       if (!q) return true;
-      return (it.name + " " + it.timing + " " + it.desc).toLowerCase().includes(q);
+      return (it.name + " " + it.timing + " " + (it.paran || "") + " " + it.desc).toLowerCase().includes(q);
     });
 
     grid.innerHTML = filtered.map((it) => `
@@ -275,8 +289,10 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
           <h3 style="margin-top:8px;">${esc(it.name)}</h3>
           <div class="meta" style="margin-top:4px;">📅 ${esc(it.timing)}</div>
           <p style="margin-top:8px;font-size:0.9rem;">${esc(it.desc)}</p>
+          ${it.paran ? `<div class="paran-box"><strong>🕰️ পারণ / সেবা নির্দেশনা:</strong> ${esc(it.paran)}</div>` : ""}
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+          <a href="panjika-data.html" class="btn-primary" style="font-size:0.78rem;">🗓️ তিথি ক্যালকুলেটর</a>
           <a href="index.html#booking-calendar-section" class="btn-gold" style="font-size:0.78rem;">📅 সেবা বুকিং</a>
           <a href="index.html#donation-section" class="btn-green" style="font-size:0.78rem;">💝 অনুদান</a>
         </div>
@@ -302,12 +318,28 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
       const type = document.getElementById("festTypeSelect").value;
       const name = document.getElementById("festNameInput").value.trim();
       const timing = document.getElementById("festTimingInput").value.trim() || "বৈষ্ণবীয় তিথি";
+      const paran = document.getElementById("festParanInput").value.trim() || "নির্ধারিত সেবা ও প্রসাদ বিতরণ";
       const desc = document.getElementById("festDescInput").value.trim() || "হরিনাম সংকীর্তন ও প্রসাদ সেবা।";
       if (!name) return;
-      items.unshift({ type, name, timing, desc });
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 60))); } catch (_) {}
+      items.unshift({ type, name, timing, paran, desc });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 80))); } catch (_) {}
       renderGrid();
       addForm.reset();
+    });
+  }
+
+  const exportFestBtn = document.getElementById("exportFestJsonBtn");
+  if (exportFestBtn) {
+    exportFestBtn.addEventListener("click", () => {
+      try {
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), items }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "festivals-ekadashi-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (_) {}
     });
   }
 
@@ -344,7 +376,7 @@ footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size:
   const syncBadge = document.getElementById("lastSyncBadge");
   function runSync() {
     renderGrid();
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 60))); } catch (_) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 80))); } catch (_) {}
     if (syncBadge) syncBadge.textContent = `✓ সিঙ্ক সম্পন্ন (${new Date().toLocaleTimeString("bn-BD")})`;
   }
   if (syncBtn) syncBtn.addEventListener("click", runSync);
