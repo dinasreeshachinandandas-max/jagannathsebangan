@@ -148,6 +148,48 @@ body.night-mode .tz-pill {
   background: rgba(84, 40, 24, 0.55);
 }
 
+/* দৈনিক আবহাওয়া আপডেট স্টাইলসমূহ */
+.weather-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.weather-stat-box {
+  background: rgba(255, 250, 240, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+body.night-mode .weather-stat-box {
+  background: rgba(58, 14, 5, 0.55);
+}
+.weather-temp-big {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+}
+body.night-mode .weather-temp-big {
+  color: #fde68a;
+}
+.forecast-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.forecast-day-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+  background: rgba(254, 243, 199, 0.32);
+  font-size: 0.82rem;
+}
+body.night-mode .forecast-day-card {
+  background: rgba(84, 40, 24, 0.35);
+}
+
 /* Auto Pop-Up Card on Screen */
 .auto-popup-card {
   margin-top: 16px;
@@ -492,6 +534,7 @@ body.night-mode .japa-counter-box {
     </div>
     <nav class="nav-strip" aria-label="পঞ্জিকা ও পোর্টাল লিংক">
       <a href="index.html">🏠 মূল পোর্টাল (index.html)</a>
+      <a href="#daily-weather-section">🌦️ দৈনিক আবহাওয়া</a>
       <a href="panjika.html">📖 বৈষ্ণবীয় পঞ্জিকা</a>
       <a href="festivals-ekadashi.html">🪔 উৎসব ও একাদশী (festivals-ekadashi.html)</a>
       <a href="#radhakunda-1433-calendar">📅 ১৪৩৩ ক্যালেন্ডার ও সমন্বয়</a>
@@ -556,6 +599,84 @@ body.night-mode .japa-counter-box {
     <h3>🪔 একাদশী ও পারণ নির্দেশিকা</h3>
     <div id="ekadashiAlertText" style="font-weight:700;font-size:0.92rem;">পরবর্তী বড় বৈষ্ণবীয় ব্রত: মোক্ষদা একাদশী (২০ ডিসেম্বর ২০২৬)।</div>
     <div id="paranWindowText" style="font-size:0.86rem;margin-top:3px;">পারণ নির্দেশিকা: একাদশী ব্রতের পরদিন দ্বাদশী তিথিতে নির্ধারিত পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে ব্রত পারণ করুন।</div>
+  </section>
+
+  <!-- নতুন সেকশন: দৈনিক আবহাওয়া আপডেট সিস্টেম (অনলাইন ও অফলাইন কার্যকরী) -->
+  <section id="daily-weather-section" class="card" style="margin-top:16px;" aria-label="দৈনিক আবহাওয়া আপডেট">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <span class="badge" id="weatherModeBadge">🌦️ দৈনিক আবহাওয়া আপডেট • অনলাইন ও অফলাইন</span>
+        <h2>দৈনিক আবহাওয়া ও সেবা-যাত্রা নির্দেশিকা</h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <select id="weatherCitySelect" aria-label="আবহাওয়ার স্থান নির্বাচন">
+          <option value="senbag">📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</option>
+          <option value="dhaka">🏙️ ঢাকা, বাংলাদেশ</option>
+          <option value="chattogram">🌊 চট্টগ্রাম, বাংলাদেশ</option>
+          <option value="sylhet">🍃 সিলেট, বাংলাদেশ</option>
+          <option value="rajshahi">☀️ রাজশাহী, বাংলাদেশ</option>
+          <option value="khulna">🌿 খুলনা, বাংলাদেশ</option>
+          <option value="coxsbazar">🏖️ কক্সবাজার, বাংলাদেশ</option>
+          <option value="gps">🛰️ বর্তমান GPS / ডিভাইস অবস্থান</option>
+        </select>
+        <button type="button" id="refreshWeatherBtn" class="btn-green">🔄 আবহাওয়া আপডেট</button>
+        <button type="button" id="speakWeatherBtn" class="btn-primary">🔊 আবহাওয়া শুনুন</button>
+        <button type="button" id="toggleOfflineWeatherFormBtn" class="btn-mini">✏️ অফলাইন/ম্যানুয়াল সেট</button>
+      </div>
+    </div>
+
+    <div id="weatherHeadlineBar" style="margin-top:8px;font-size:0.88rem;font-weight:700;color:var(--muted);">
+      স্থান: উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • আপডেট তথ্য প্রস্তুত হচ্ছে...
+    </div>
+
+    <div class="weather-hero-grid">
+      <div class="weather-stat-box">
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">বর্তমান তাপমাত্রা ও অবস্থা</div>
+        <div class="weather-temp-big" id="weatherTempDisplay">—°C</div>
+        <div id="weatherConditionDisplay" style="font-weight:700;font-size:0.9rem;">তথ্য লোড হচ্ছে...</div>
+      </div>
+      <div class="weather-stat-box">
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">অনুভূত তাপমাত্রা ও আর্দ্রতা</div>
+        <div id="weatherFeelsHumidityDisplay" style="font-weight:800;font-size:0.95rem;margin-top:4px;">অনুভূত: —°C • আর্দ্রতা: —%</div>
+        <div id="weatherWindDisplay" style="font-size:0.84rem;color:var(--muted);margin-top:2px;">বাতাসের গতি: — km/h</div>
+      </div>
+      <div class="weather-stat-box">
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">দৈনিক সর্বোচ্চ / সর্বনিম্ন ও বৃষ্টি</div>
+        <div id="weatherMinMaxDisplay" style="font-weight:800;font-size:0.95rem;margin-top:4px;">সর্বোচ্চ: —°C • সর্বনিম্ন: —°C</div>
+        <div id="weatherRainDisplay" style="font-size:0.84rem;color:var(--muted);margin-top:2px;">বৃষ্টির সম্ভাবনা/পরিমাণ: —</div>
+      </div>
+      <div class="weather-stat-box">
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">সেবা ও যাত্রা পরামর্শ</div>
+        <div id="weatherAdvisoryDisplay" style="font-weight:700;font-size:0.86rem;margin-top:4px;">
+          নিত্য আরতি, সংকীর্তন ও যাতায়াতের জন্য আবহাওয়া অনুযায়ী প্রস্তুতি নিন।
+        </div>
+      </div>
+    </div>
+
+    <div class="forecast-strip" id="weatherForecastGrid" aria-label="পরবর্তী কয়েক দিনের আবহাওয়া পূর্বাভাস"></div>
+
+    <!-- অফলাইন বা হাতে লেখা আবহাওয়া তথ্য সংরক্ষণের প্যানেল -->
+    <div id="offlineWeatherFormWrap" class="script-box" style="display:none;margin-top:12px;">
+      <strong>✏️ অফলাইন / ম্যানুয়াল দৈনিক আবহাওয়া আপডেট (অফলাইনেও সংরক্ষিত থাকবে):</strong>
+      <div class="grid-3" style="margin-top:8px;">
+        <div>
+          <label for="mwTempInput" style="display:block;font-size:0.8rem;font-weight:700;">তাপমাত্রা (°C)</label>
+          <input type="number" step="0.1" id="mwTempInput" placeholder="যেমন: ২৪.5" style="width:100%;" />
+        </div>
+        <div>
+          <label for="mwCondInput" style="display:block;font-size:0.8rem;font-weight:700;">আবহাওয়ার অবস্থা</label>
+          <input type="text" id="mwCondInput" placeholder="যেমন: পরিষ্কার আকাশ / হালকা কুয়াশা" style="width:100%;" />
+        </div>
+        <div>
+          <label for="mwNoteInput" style="display:block;font-size:0.8rem;font-weight:700;">বিশেষ নির্দেশনা / নোট</label>
+          <input type="text" id="mwNoteInput" placeholder="যেমন: সকালে কুয়াশা থাকতে পারে" style="width:100%;" />
+        </div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="saveManualWeatherBtn" class="btn-green">💾 অফলাইন আবহাওয়া সংরক্ষণ</button>
+        <button type="button" id="clearManualWeatherBtn" class="btn-mini">↺ স্বয়ংক্রিয় মোডে ফিরুন</button>
+      </div>
+    </div>
   </section>
 
   <div class="status-bar">
@@ -899,6 +1020,10 @@ body.night-mode .japa-counter-box {
   const NIGHT_KEY = "jsb_night_darshan_mode";
   const JAPA_COUNT_KEY = "jsb_mala_japa_beads_v1";
 
+  const WEATHER_CACHE_KEY = "jsb_daily_weather_cache_v1";
+  const WEATHER_CITY_KEY = "jsb_daily_weather_city_v1";
+  const WEATHER_MANUAL_KEY = "jsb_daily_weather_manual_v1";
+
   const TZ_META = {
     "Asia/Dhaka": { label: "বাংলাদেশ (সেনবাগ/নোয়াখালী/ঢাকা • UTC+6)", offsetMinutes: 360 },
     "LOCAL_DEVICE": { label: "ডিভাইসের স্থানীয় সময় মন্ডল", offsetMinutes: null },
@@ -966,7 +1091,6 @@ body.night-mode .japa-counter-box {
       }
     } catch (_) {}
 
-    /* অফলাইন বা পুরনো ব্রাউজার ফলব্যাক */
     let offsetMin = 0;
     if (tzChoice === "LOCAL_DEVICE") {
       offsetMin = -nowDate.getTimezoneOffset();
@@ -1316,6 +1440,340 @@ body.night-mode .japa-counter-box {
         ? `ডিভাইসের স্থানীয় সময় (${getDeviceTimeZoneName()})`
         : (TZ_META[currentTimezoneChoice]?.label || currentTimezoneChoice);
       showToast(`সময় মন্ডল পরিবর্তিত হয়েছে: ${labelTxt}`);
+    });
+  }
+
+  /* দৈনিক আবহাওয়া আপডেট সিস্টেম */
+  const WEATHER_PRESETS = {
+    senbag: { name: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী", lat: 22.976, lon: 91.225 },
+    dhaka: { name: "ঢাকা, বাংলাদেশ", lat: 23.8103, lon: 90.4125 },
+    chattogram: { name: "চট্টগ্রাম, বাংলাদেশ", lat: 22.3569, lon: 91.7832 },
+    sylhet: { name: "সিলেট, বাংলাদেশ", lat: 24.8949, lon: 91.8687 },
+    rajshahi: { name: "রাজশাহী, বাংলাদেশ", lat: 24.3745, lon: 88.6042 },
+    khulna: { name: "খুলনা, বাংলাদেশ", lat: 22.8456, lon: 89.5403 },
+    coxsbazar: { name: "কক্সবাজার, বাংলাদেশ", lat: 21.4272, lon: 92.0058 }
+  };
+
+  function describeWmoCode(code) {
+    const c = Number(code);
+    if (c === 0) return { label: "পরিষ্কার আকাশ", icon: "☀️" };
+    if (c === 1) return { label: "প্রধানত পরিষ্কার", icon: "🌤️" };
+    if (c === 2) return { label: "আংশিক মেঘলা", icon: "⛅" };
+    if (c === 3) return { label: "মেঘলা আকাশ", icon: "☁️" };
+    if (c === 45 || c === 48) return { label: "কুয়াশাচ্ছন্ন", icon: "🌫️" };
+    if (c >= 51 && c <= 57) return { label: "গুঁড়ি গুঁড়ি বৃষ্টি", icon: "🌦️" };
+    if (c >= 61 && c <= 67) return { label: "বৃষ্টিপাত", icon: "🌧️" };
+    if (c >= 71 && c <= 77) return { label: "তুষার/শীতল বর্ষণ", icon: "❄️" };
+    if (c >= 80 && c <= 82) return { label: "হালকা/মাঝারি বর্ষণ", icon: "🌦️" };
+    if (c >= 95) return { label: "বজ্রসহ বৃষ্টি", icon: "⛈️" };
+    return { label: "স্বাভাবিক আবহাওয়া", icon: "🌤️" };
+  }
+
+  function buildOfflineSeasonalWeather(cityName, monthNum) {
+    const isWinter = monthNum === 12 || monthNum === 1 || monthNum === 2;
+    const isMonsoon = monthNum >= 6 && monthNum <= 9;
+    const tempNow = isWinter ? 22.5 : (isMonsoon ? 29.0 : 27.5);
+    const cond = isWinter ? "শীতল ও শুষ্ক আবহাওয়া (হালকা কুয়াশা)" : (isMonsoon ? "মেঘলা ও হালকা বর্ষণ" : "আংশিক মেঘলা ও সহনীয়");
+    const forecast = [];
+    for (let i = 0; i < 5; i++) {
+      const d = addDaysToGregorian(2026, 12, 15, i);
+      forecast.push({
+        date: d.iso,
+        shortDate: d.shortEn,
+        dow: d.dow,
+        icon: isWinter ? "🌫️" : "⛅",
+        cond: cond,
+        maxTemp: (tempNow + 4.5).toFixed(1),
+        minTemp: (tempNow - 5.5).toFixed(1),
+        precip: isWinter ? "০.০ mm" : "২.০ mm"
+      });
+    }
+    return {
+      cityName,
+      tempC: tempNow.toFixed(1),
+      feelsLikeC: (tempNow - 0.5).toFixed(1),
+      humidity: isWinter ? 68 : 78,
+      windKmh: isWinter ? 9 : 14,
+      conditionLabel: cond,
+      icon: isWinter ? "🌫️" : "⛅",
+      maxTemp: (tempNow + 4.5).toFixed(1),
+      minTemp: (tempNow - 5.5).toFixed(1),
+      precipText: isWinter ? "০.০ mm (শুষ্ক)" : "হালকা বর্ষণ সম্ভবনা",
+      advisory: isWinter
+        ? "সকাল ও সন্ধ্যার আরতি/সংকীর্তনে হালকা শীতবস্ত্র রাখুন; ভোরবেলা কুয়াশায় যাতায়াতে সতর্ক থাকুন।"
+        : "দৈনিক সেবা ও যাতায়াতের সময় আবহাওয়া অনুযায়ী ছাতা বা হালকা পোশাক সঙ্গে রাখুন।",
+      updatedAtLabel: "অফলাইন/ঋতুভিত্তিক নির্ঘণ্ট",
+      sourceMode: "offline-seasonal",
+      forecast
+    };
+  }
+
+  const weatherCitySelect = document.getElementById("weatherCitySelect");
+  let activeWeatherCity = "senbag";
+  try {
+    const savedCity = localStorage.getItem(WEATHER_CITY_KEY);
+    if (savedCity) activeWeatherCity = savedCity;
+  } catch (_) {}
+  if (weatherCitySelect) weatherCitySelect.value = activeWeatherCity;
+
+  function loadManualWeather() {
+    try {
+      const raw = localStorage.getItem(WEATHER_MANUAL_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return obj && (obj.temp || obj.condition || obj.note) ? obj : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function loadCachedWeather(cityKey) {
+    try {
+      const all = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || "{}");
+      return all && all[cityKey] ? all[cityKey] : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveCachedWeather(cityKey, payload) {
+    try {
+      const all = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || "{}");
+      all[cityKey] = payload;
+      localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+
+  let currentWeatherDisplayData = null;
+
+  function renderWeatherCard(data) {
+    currentWeatherDisplayData = data;
+    const manual = loadManualWeather();
+
+    const modeBadgeEl = document.getElementById("weatherModeBadge");
+    const headlineEl = document.getElementById("weatherHeadlineBar");
+    const tempEl = document.getElementById("weatherTempDisplay");
+    const condEl = document.getElementById("weatherConditionDisplay");
+    const feelsHumEl = document.getElementById("weatherFeelsHumidityDisplay");
+    const windEl = document.getElementById("weatherWindDisplay");
+    const minMaxEl = document.getElementById("weatherMinMaxDisplay");
+    const rainEl = document.getElementById("weatherRainDisplay");
+    const advEl = document.getElementById("weatherAdvisoryDisplay");
+    const fcGridEl = document.getElementById("weatherForecastGrid");
+
+    const finalTemp = manual && manual.temp ? manual.temp : data.tempC;
+    const finalCond = manual && manual.condition ? manual.condition : data.conditionLabel;
+    const finalAdv = manual && manual.note ? `${manual.note} • ${data.advisory}` : data.advisory;
+
+    const badgeText = manual
+      ? "✏️ অফলাইন/ম্যানুয়াল আবহাওয়া সক্রিয়"
+      : (data.sourceMode === "live"
+        ? "🌐 লাইভ আবহাওয়া + অফলাইন ক্যাশ"
+        : "📴 অফলাইন আবহাওয়া মোড (১০০% কার্যকরী)");
+
+    if (modeBadgeEl) modeBadgeEl.textContent = badgeText;
+    if (headlineEl) {
+      headlineEl.textContent = `স্থান: ${data.cityName} • আপডেট: ${data.updatedAtLabel}`;
+    }
+    if (tempEl) tempEl.textContent = `${data.icon || "🌤️"} ${toBanglaDigits(finalTemp)}°C`;
+    if (condEl) condEl.textContent = finalCond;
+    if (feelsHumEl) {
+      feelsHumEl.textContent = `অনুভূত: ${toBanglaDigits(data.feelsLikeC)}°C • আর্দ্রতা: ${toBanglaDigits(data.humidity)}%`;
+    }
+    if (windEl) windEl.textContent = `বাতাসের গতি: ${toBanglaDigits(data.windKmh)} km/h`;
+    if (minMaxEl) {
+      minMaxEl.textContent = `সর্বোচ্চ: ${toBanglaDigits(data.maxTemp)}°C • সর্বনিম্ন: ${toBanglaDigits(data.minTemp)}°C`;
+    }
+    if (rainEl) rainEl.textContent = `বৃষ্টি/আর্দ্রতা তথ্য: ${data.precipText}`;
+    if (advEl) advEl.textContent = finalAdv;
+
+    if (fcGridEl && Array.isArray(data.forecast)) {
+      fcGridEl.innerHTML = data.forecast.map((f) => `
+        <div class="forecast-day-card">
+          <strong>${esc(f.shortDate)}</strong> <span style="color:var(--muted);">(${esc(f.dow)})</span>
+          <div style="font-size:0.95rem;font-weight:800;margin:3px 0;">${esc(f.icon)} ${esc(toBanglaDigits(f.maxTemp))}° / ${esc(toBanglaDigits(f.minTemp))}°C</div>
+          <div style="font-size:0.76rem;color:var(--muted);">${esc(f.cond)}</div>
+          <div style="font-size:0.74rem;color:#15803d;font-weight:700;margin-top:2px;">বৃষ্টি: ${esc(f.precip)}</div>
+        </div>
+      `).join("");
+    }
+  }
+
+  function getCoordsForActiveCity() {
+    return new Promise((resolve) => {
+      if (activeWeatherCity === "gps" && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({
+            name: `বর্তমান অবস্থান (${pos.coords.latitude.toFixed(2)}°N, ${pos.coords.longitude.toFixed(2)}°E)`,
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude
+          }),
+          () => resolve(WEATHER_PRESETS.senbag),
+          { timeout: 5000 }
+        );
+        return;
+      }
+      resolve(WEATHER_PRESETS[activeWeatherCity] || WEATHER_PRESETS.senbag);
+    });
+  }
+
+  async function syncDailyWeather(notifyUser = false) {
+    const loc = await getCoordsForActiveCity();
+    const todayISO = getActiveTodayISO();
+    const monthNum = Number(todayISO.split("-")[1] || 12);
+    const cached = loadCachedWeather(activeWeatherCity);
+
+    if (!navigator.onLine) {
+      const offlinePack = cached
+        ? { ...cached, sourceMode: "offline-cache" }
+        : buildOfflineSeasonalWeather(loc.name, monthNum);
+      renderWeatherCard(offlinePack);
+      if (notifyUser) showToast("অফলাইন মোডে সংরক্ষিত/ঋতুভিত্তিক আবহাওয়া দেখানো হচ্ছে।");
+      return;
+    }
+
+    try {
+      const tzParam = resolveEffectiveTimeZone(currentTimezoneChoice);
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lon)}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=${encodeURIComponent(tzParam)}&forecast_days=5`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("Weather HTTP");
+      const json = await res.json();
+      const cur = json.current || {};
+      const daily = json.daily || {};
+      const wmo = describeWmoCode(cur.weather_code);
+      const bnMonths = ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
+      const dowNames = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+
+      const forecast = (daily.time || []).slice(0, 5).map((isoStr, idx) => {
+        const [yy, mm, dd] = isoStr.split("-").map(Number);
+        const dt = new Date(Date.UTC(yy, mm - 1, dd, 6, 0, 0));
+        const dMeta = describeWmoCode((daily.weather_code || [])[idx]);
+        const pSum = Number((daily.precipitation_sum || [])[idx] || 0);
+        return {
+          date: isoStr,
+          shortDate: `${toBanglaDigits(pad2(dd))} ${bnMonths[(mm || 1) - 1]}`,
+          dow: dowNames[dt.getUTCDay()],
+          icon: dMeta.icon,
+          cond: dMeta.label,
+          maxTemp: ((daily.temperature_2m_max || [])[idx] ?? cur.temperature_2m ?? 25).toFixed(1),
+          minTemp: ((daily.temperature_2m_min || [])[idx] ?? 16).toFixed(1),
+          precip: `${toBanglaDigits(pSum.toFixed(1))} mm`
+        };
+      });
+
+      const rainToday = Number(cur.precipitation || 0);
+      const pack = {
+        cityName: loc.name,
+        tempC: Number(cur.temperature_2m ?? 24).toFixed(1),
+        feelsLikeC: Number(cur.apparent_temperature ?? cur.temperature_2m ?? 24).toFixed(1),
+        humidity: Math.round(Number(cur.relative_humidity_2m ?? 70)),
+        windKmh: Number(cur.wind_speed_10m ?? 10).toFixed(1),
+        conditionLabel: wmo.label,
+        icon: wmo.icon,
+        maxTemp: forecast[0] ? forecast[0].maxTemp : Number(cur.temperature_2m ?? 26).toFixed(1),
+        minTemp: forecast[0] ? forecast[0].minTemp : Number(cur.temperature_2m ?? 16).toFixed(1),
+        precipText: rainToday > 0 ? `${toBanglaDigits(rainToday.toFixed(1))} mm বৃষ্টি` : "০.০ mm (বৃষ্টি নেই)",
+        advisory: rainToday > 0
+          ? "আজ বৃষ্টির সম্ভাবনা রয়েছে—মন্দির সেবা ও যাতায়াতে ছাতা/সতর্কতা অবলম্বন করুন।"
+          : (Number(cur.temperature_2m ?? 24) <= 18
+            ? "আজ শীতল আবহাওয়া বিরাজ করছে—প্রাতঃ ও সন্ধ্যা সেবায় উষ্ণ পোশাক ব্যবহার করুন।"
+            : "দৈনিক সেবা, আরতি ও যাতায়াতের জন্য আবহাওয়া অনুকূল রয়েছে।"),
+        updatedAtLabel: new Date().toLocaleString("bn-BD"),
+        sourceMode: "live",
+        forecast
+      };
+
+      saveCachedWeather(activeWeatherCity, pack);
+      renderWeatherCard(pack);
+      if (notifyUser) showToast(`${loc.name}-এর দৈনিক আবহাওয়া আপডেট হয়েছে।`);
+    } catch (_) {
+      const fallback = cached
+        ? { ...cached, sourceMode: "offline-cache" }
+        : buildOfflineSeasonalWeather(loc.name, monthNum);
+      renderWeatherCard(fallback);
+      if (notifyUser) showToast("সংরক্ষিত/অফলাইন আবহাওয়া তথ্য দেখানো হচ্ছে।");
+    }
+  }
+
+  if (weatherCitySelect) {
+    weatherCitySelect.addEventListener("change", () => {
+      activeWeatherCity = weatherCitySelect.value;
+      try { localStorage.setItem(WEATHER_CITY_KEY, activeWeatherCity); } catch (_) {}
+      syncDailyWeather(true);
+    });
+  }
+
+  const refreshWeatherBtn = document.getElementById("refreshWeatherBtn");
+  if (refreshWeatherBtn) {
+    refreshWeatherBtn.addEventListener("click", () => syncDailyWeather(true));
+  }
+
+  const speakWeatherBtn = document.getElementById("speakWeatherBtn");
+  if (speakWeatherBtn) {
+    speakWeatherBtn.addEventListener("click", () => {
+      if (!currentWeatherDisplayData) return;
+      const d = currentWeatherDisplayData;
+      const manual = loadManualWeather();
+      const t = manual && manual.temp ? manual.temp : d.tempC;
+      const c = manual && manual.condition ? manual.condition : d.conditionLabel;
+      const txt = `${d.cityName}-এর দৈনিক আবহাওয়া: তাপমাত্রা ${t} ডিগ্রি সেলসিয়াস, অবস্থা ${c}, আর্দ্রতা ${d.humidity} শতাংশ। ${d.advisory}`;
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt);
+          u.lang = "bn-BD";
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+    });
+  }
+
+  const toggleOfflineWeatherFormBtn = document.getElementById("toggleOfflineWeatherFormBtn");
+  const offlineWeatherFormWrap = document.getElementById("offlineWeatherFormWrap");
+  const saveManualWeatherBtn = document.getElementById("saveManualWeatherBtn");
+  const clearManualWeatherBtn = document.getElementById("clearManualWeatherBtn");
+
+  if (toggleOfflineWeatherFormBtn && offlineWeatherFormWrap) {
+    toggleOfflineWeatherFormBtn.addEventListener("click", () => {
+      const isOpen = offlineWeatherFormWrap.style.display !== "none";
+      offlineWeatherFormWrap.style.display = isOpen ? "none" : "block";
+      const existing = loadManualWeather();
+      if (!isOpen && existing) {
+        const tInp = document.getElementById("mwTempInput");
+        const cInp = document.getElementById("mwCondInput");
+        const nInp = document.getElementById("mwNoteInput");
+        if (tInp && existing.temp) tInp.value = existing.temp;
+        if (cInp && existing.condition) cInp.value = existing.condition;
+        if (nInp && existing.note) nInp.value = existing.note;
+      }
+    });
+  }
+
+  if (saveManualWeatherBtn) {
+    saveManualWeatherBtn.addEventListener("click", () => {
+      const tempVal = (document.getElementById("mwTempInput")?.value || "").trim();
+      const condVal = (document.getElementById("mwCondInput")?.value || "").trim();
+      const noteVal = (document.getElementById("mwNoteInput")?.value || "").trim();
+      try {
+        localStorage.setItem(WEATHER_MANUAL_KEY, JSON.stringify({ temp: tempVal, condition: condVal, note: noteVal }));
+      } catch (_) {}
+      if (currentWeatherDisplayData) renderWeatherCard(currentWeatherDisplayData);
+      showToast("অফলাইন/ম্যানুয়াল আবহাওয়া তথ্য সংরক্ষিত হয়েছে।");
+    });
+  }
+
+  if (clearManualWeatherBtn) {
+    clearManualWeatherBtn.addEventListener("click", () => {
+      try { localStorage.removeItem(WEATHER_MANUAL_KEY); } catch (_) {}
+      const tInp = document.getElementById("mwTempInput");
+      const cInp = document.getElementById("mwCondInput");
+      const nInp = document.getElementById("mwNoteInput");
+      if (tInp) tInp.value = "";
+      if (cInp) cInp.value = "";
+      if (nInp) nInp.value = "";
+      if (currentWeatherDisplayData) renderWeatherCard(currentWeatherDisplayData);
+      syncDailyWeather(false);
+      showToast("স্বয়ংক্রিয় আবহাওয়া মোড পুনরায় চালু হয়েছে।");
     });
   }
 
@@ -2124,7 +2582,10 @@ body.night-mode .japa-counter-box {
     const info = getComputedTodayInfo(getActiveTodayISO());
     const notePart = info.matched && info.matched.notes ? `\n📝 ${info.matched.notes}` : "";
     const vidPart = info.matched && info.matched.videoUrl ? `\n🎬 ${info.matched.videoUrl}` : "";
-    return `📖 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন বৈষ্ণবীয় পঞ্জিকা*\n📅 ${info.dateLabel}\n🌙 ${info.tithiTitle} — ${info.tithiDesc}\n⭐ ${info.nakshatraText}\n🪔 ${info.ekadashiAlert}\n🍛 ${info.paranWindow}${notePart}${vidPart}\n📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
+    const wPart = currentWeatherDisplayData
+      ? `\n🌦️ আবহাওয়া (${currentWeatherDisplayData.cityName}): ${currentWeatherDisplayData.tempC}°C, ${currentWeatherDisplayData.conditionLabel}`
+      : "";
+    return `📖 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন বৈষ্ণবীয় পঞ্জিকা*\n📅 ${info.dateLabel}\n🌙 ${info.tithiTitle} — ${info.tithiDesc}\n⭐ ${info.nakshatraText}\n🪔 ${info.ekadashiAlert}\n🍛 ${info.paranWindow}${wPart}${notePart}${vidPart}\n📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
   }
 
   const shareWaBtn = document.getElementById("shareWhatsAppBtn");
@@ -2209,17 +2670,21 @@ body.night-mode .japa-counter-box {
   async function runAutoSync(forcePopup = false) {
     await fetchRemoteFeedIfConfigured();
     saveAndRefresh(forcePopup);
+    await syncDailyWeather(false);
   }
 
   if (autoSyncBtn) {
     autoSyncBtn.addEventListener("click", async () => {
       await runAutoSync(true);
-      showToast("পঞ্জিকা স্বয়ংক্রিয়ভাবে সিঙ্ক ও আপডেট হয়েছে।");
+      showToast("পঞ্জিকা ও দৈনিক আবহাওয়া স্বয়ংক্রিয়ভাবে সিঙ্ক হয়েছে।");
     });
   }
 
   window.addEventListener("online", () => runAutoSync(false));
-  window.addEventListener("offline", () => saveAndRefresh(false));
+  window.addEventListener("offline", () => {
+    saveAndRefresh(false);
+    syncDailyWeather(false);
+  });
 
   updateWorldTimezonesUI();
   setInterval(updateWorldTimezonesUI, 1000);
