@@ -65,18 +65,23 @@ body {
 .brand h1 { font-size: 0.98rem; font-weight: 800; line-height: 1.2; }
 .brand p { font-size: 0.72rem; color: #fde68a; line-height: 1.15; }
 .controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-select, input, button, a.btn-link {
+select, input, textarea, button, a.btn-link {
   font-family: inherit;
   border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 700;
   flex-shrink: 0;
 }
-select, input {
-  padding: 4px 8px;
+select, input, textarea {
+  padding: 5px 8px;
   border: 1px solid #d97706;
   background: #fff;
   color: #291711;
+}
+body.night-mode select, body.night-mode input, body.night-mode textarea {
+  background: #1d100c;
+  color: #fff5e6;
+  border-color: #b45309;
 }
 button, a.btn-link {
   padding: 5px 9px;
@@ -534,6 +539,26 @@ body.night-mode .news-portal-card {
   background: rgba(254, 243, 199, 0.45);
   font-size: 0.86rem;
 }
+
+/* নতুন স্টুডিও, লাইভ ব্রডকাস্ট, তিথি-নক্ষত্র-শুভদিন ও অ্যালার্ম শিডিউলার স্টাইল */
+.studio-post-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255, 250, 240, 0.92);
+  margin-top: 10px;
+}
+body.night-mode .studio-post-card {
+  background: rgba(58, 14, 5, 0.52);
+}
+.live-pill-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dc2626;
+  margin-right: 6px;
+}
 </style>
 </head>
 <body>
@@ -581,8 +606,11 @@ body.night-mode .news-portal-card {
     </div>
     <nav class="nav-strip" aria-label="পঞ্জিকা ও পোর্টাল লিংক">
       <a href="index.html">🏠 মূল পোর্টাল (index.html)</a>
+      <a href="#publish-studio-section">✍️ প্রকাশের স্টুডিও</a>
+      <a href="#live-broadcast-section">📡 সরাসরি লাইভ ব্রডকাস্ট</a>
+      <a href="#tithi-nakshatra-shubh-section">🌙 তিথি, নক্ষত্র ও শুভদিন</a>
+      <a href="#vaishnava-alarm-reminder-bar">🔔 অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ</a>
       <a href="#daily-weather-section">🌦️ দৈনিক আবহাওয়া</a>
-      <a href="#vaishnava-alarm-reminder-bar">🔔 তিথি ও ব্রত অ্যালার্ম</a>
       <a href="panjika.html">📖 বৈষ্ণবীয় পঞ্জিকা</a>
       <a href="festivals-ekadashi.html">🪔 উৎসব ও একাদশী (festivals-ekadashi.html)</a>
       <a href="#radhakunda-1433-calendar">📅 ১৪৩৩ ক্যালেন্ডার ও সমন্বয়</a>
@@ -662,6 +690,210 @@ body.night-mode .news-portal-card {
     <h3>🪔 একাদশী ও পারণ নির্দেশিকা</h3>
     <div id="ekadashiAlertText" style="font-weight:700;font-size:0.92rem;">পরবর্তী বড় বৈষ্ণবীয় ব্রত: শ্রী মোক্ষদা একাদশী ব্রত (২০ ডিসেম্বর ২০২৬)।</div>
     <div id="paranWindowText" style="font-size:0.86rem;margin-top:3px;">পারণ নির্দেশিকা: একাদশী ব্রতের পরদিন দ্বাদশী তিথিতে নির্ধারিত পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে ব্রত পারণ করুন।</div>
+  </section>
+
+  <!-- নতুন সুবিধা ১: হাতে লেখা, কপি-পেস্ট ও লিংক দিয়ে প্রকাশের স্টুডিও -->
+  <section id="publish-studio-section" class="card" style="margin-top:16px;" aria-label="হাতে লেখা কপি-পেস্ট ও লিংক দিয়ে প্রকাশের স্টুডিও">
+    <span class="badge">✍️ প্রকাশের স্টুডিও • টেক্সট, ছবি, অডিও ও ভিডিও</span>
+    <h2>হাতে লেখা, কপি-পেস্ট ও লিংক দিয়ে প্রকাশের স্টুডিও</h2>
+    <p style="font-size:0.88rem;color:var(--muted);">
+      যেকোনো হাতে লেখা বা কপি-পেস্ট বার্তা, ছবি (ফাইল বা লিংক/Google Drive), অডিও (ফাইল বা লিংক/.mp3/.ogg/.wav) ও ভিডিও (ফাইল বা লিংক/YouTube/.mp4) প্রকাশ করুন। লোকাল ফাইল ব্রাউজার সেশন/অফলাইনে তাৎক্ষণিক প্লে/প্রিভিউ হবে এবং অন্য ডিভাইস বা WhatsApp-এ শেয়ার করতে লিংক যুক্ত করতে পারবেন।
+    </p>
+
+    <form id="studioPublishForm" class="grid-2" style="margin-top:12px;">
+      <div>
+        <label for="studioTitleInput" style="display:block;font-weight:700;margin-bottom:4px;">শিরোনাম / বিষয় (ঐচ্ছিক)</label>
+        <input type="text" id="studioTitleInput" placeholder="যেমন: আজকের বিশেষ সেবা বা ভজন বার্তা" style="width:100%;" />
+      </div>
+      <div>
+        <label for="studioCategorySelect" style="display:block;font-weight:700;margin-bottom:4px;">প্রকাশের ধরন</label>
+        <select id="studioCategorySelect" style="width:100%;">
+          <option value="text">📝 হাতে লেখা / কপি-পেস্ট বার্তা</option>
+          <option value="photo">🖼️ ছবি (ফাইল বা লিংক / Google Drive)</option>
+          <option value="audio">🎵 অডিও (ফাইল বা লিংক / .mp3 / .ogg / .wav)</option>
+          <option value="video">🎬 ভিডিও (ফাইল বা লিংক / YouTube / .mp4)</option>
+        </select>
+      </div>
+
+      <div style="grid-column:1/-1;">
+        <label for="studioTextInput" style="display:block;font-weight:700;margin-bottom:4px;">হাতে লেখা বা কপি-পেস্ট বার্তা *</label>
+        <textarea id="studioTextInput" rows="3" placeholder="এখানে হাতে লিখুন বা যেকোনো বার্তা/শ্লোক/ঘোষণা কপি-পেস্ট করুন..." required style="width:100%;"></textarea>
+      </div>
+
+      <div class="script-box">
+        <strong>🖼️ ছবি যুক্ত করুন (লোকাল ফাইল বা লিংক/Google Drive):</strong>
+        <div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">
+          <input type="file" id="studioPhotoFile" accept="image/*" />
+          <input type="url" id="studioPhotoUrl" placeholder="https://... (ছবি বা Google Drive শেয়ার লিংক)" />
+        </div>
+      </div>
+
+      <div class="script-box">
+        <strong>🎵 অডিও যুক্ত করুন (লোকাল ফাইল বা লিংক):</strong>
+        <div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">
+          <input type="file" id="studioAudioFile" accept="audio/*,.mp3,.ogg,.wav" />
+          <input type="url" id="studioAudioUrl" placeholder="https://... (.mp3 / .ogg / .wav অডিও লিংক)" />
+        </div>
+      </div>
+
+      <div class="script-box" style="grid-column:1/-1;">
+        <strong>🎬 ভিডিও যুক্ত করুন (লোকাল ফাইল বা YouTube / .mp4 লিংক):</strong>
+        <div class="grid-2" style="margin-top:6px;gap:8px;">
+          <input type="file" id="studioVideoFile" accept="video/*,.mp4,.webm,.ogg" />
+          <input type="url" id="studioVideoUrl" placeholder="https://youtu.be/... বা https://... (.mp4 ভিডিও লিংক)" />
+        </div>
+      </div>
+
+      <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="submit" class="btn-primary">🚀 এখনই প্রকাশ করুন</button>
+        <button type="button" id="studioPreviewLiveBtn" class="btn-gold">👁️ ফর্ম প্রিভিউ দেখুন</button>
+        <button type="button" id="studioClearFormBtn" class="btn-mini">↺ ফর্ম পরিষ্কার</button>
+      </div>
+    </form>
+
+    <div id="studioLivePreviewArea" class="script-box" style="display:none;margin-top:12px;"></div>
+
+    <div style="margin-top:14px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <strong>📚 প্রকাশিত স্টুডিও বার্তা ও মিডিয়া তালিকা (অফলাইন ক্যাশে সংরক্ষিত):</strong>
+        <button type="button" id="clearAllStudioPostsBtn" class="btn-mini">🗑️ সব স্টুডিও পোস্ট মুছুন</button>
+      </div>
+      <div id="studioPostsContainer"></div>
+    </div>
+  </section>
+
+  <!-- নতুন সুবিধা ২: সরাসরি লাইভ ব্রডকাস্ট / লাইভ স্ট্রিম কার্ড -->
+  <section id="live-broadcast-section" class="card" style="margin-top:16px;" aria-label="সরাসরি লাইভ ব্রডকাস্ট ও লাইভ স্ট্রিম কার্ড">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <span class="badge"><span class="live-pill-dot"></span>সরাসরি লাইভ ব্রডকাস্ট / লাইভ স্ট্রিম কার্ড</span>
+        <h2>সরাসরি লাইভ ব্রডকাস্ট ও স্ট্রিম নিয়ন্ত্রণ</h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" id="startCameraMicLiveBtn" class="btn-green">📹 ক্যামেরা/মাইক্রোফোন লাইভ প্রিভিউ</button>
+        <button type="button" id="stopCameraMicLiveBtn" class="btn-danger">⏹️ ক্যামেরা/মাইক্রোফোন বন্ধ</button>
+        <button type="button" id="shareLiveCardWaBtn" class="btn-whatsapp">📲 লাইভ কার্ড WhatsApp শেয়ার</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:12px;">
+      <div>
+        <label for="liveAnnouncementInput" style="display:block;font-weight:700;margin-bottom:4px;">হাতে লেখা বা কপি-পেস্ট লাইভ ঘোষণা</label>
+        <textarea id="liveAnnouncementInput" rows="2" placeholder="যেমন: এখন সরাসরি সন্ধ্যা আরতি ও হরিনাম সংকীর্তন সম্প্রচার চলছে..." style="width:100%;"></textarea>
+      </div>
+      <div>
+        <label for="liveStreamUrlInput" style="display:block;font-weight:700;margin-bottom:4px;">সরাসরি লাইভ ভিডিও / অডিও স্ট্রিম লিংক (YouTube Live / .m3u8 / .mp3 / .mp4)</label>
+        <input type="url" id="liveStreamUrlInput" placeholder="https://youtube.com/live/... বা https://.../stream.mp3" style="width:100%;" />
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="saveLiveBroadcastBtn" class="btn-primary">📡 লাইভ কার্ড আপডেট ও চালু করুন</button>
+          <button type="button" id="copyLiveShareLinkBtn" class="btn-mini">📋 লাইভ তথ্য কপি</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="liveBroadcastActiveCard" class="script-box" style="margin-top:12px;">
+      <strong>🔴 লাইভ স্ট্যাটাস:</strong> <span id="liveCardStatusBadge">প্রস্তুত</span><br />
+      <strong>📢 লাইভ ঘোষণা:</strong> <span id="liveCardAnnouncementDisplay">নিত্য সেবা ও সংকীর্তন লাইভ ব্রডকাস্ট কার্ড প্রস্তুত রয়েছে।</span><br />
+      <strong>🔗 স্ট্রিম লিংক:</strong> <span id="liveCardUrlDisplay">কোনো লিংক যুক্ত হয়নি (ক্যামেরা/মাইক্রোফোন প্রিভিউ বা ঘোষণা ব্যবহার করতে পারেন)</span>
+      <div id="liveStreamEmbedWrap" style="margin-top:10px;"></div>
+      <div id="localCameraLiveWrap" style="margin-top:10px;display:none;">
+        <video id="localCameraVideoEl" autoplay playsinline controls style="max-width:100%;width:360px;border-radius:12px;border:2px solid var(--accent);"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- নতুন সুবিধা ৩: দৈনিক তিথি, নক্ষত্র ও শুভদিন -->
+  <section id="tithi-nakshatra-shubh-section" class="card" style="margin-top:16px;" aria-label="দৈনিক তিথি নক্ষত্র ও শুভদিন">
+    <span class="badge">🌙 দৈনিক তিথি, নক্ষত্র ও শুভদিন • বাংলা/ইংরেজি/একাডেমি সমন্বিত</span>
+    <h2>দৈনিক তিথি, নক্ষত্র ও শুভদিন/শুভক্ষণ</h2>
+    <p style="font-size:0.88rem;color:var(--muted);">
+      যেকোনো তারিখের জন্য বাংলা, ইংরেজি ও বাংলা একাডেমি তারিখের সাথে দৈনিক তিথি, নক্ষত্র ও শুভদিন/শুভক্ষণ তথ্য সহজে প্রকাশ ও সম্পাদনা করুন।
+    </p>
+
+    <div class="grid-3" style="margin-top:10px;">
+      <div class="script-box">
+        <strong>📅 সমন্বিত তারিখ:</strong>
+        <div id="shubhDateTripleDisplay" style="margin-top:4px;font-weight:700;">লোড হচ্ছে...</div>
+      </div>
+      <div class="script-box">
+        <strong>🌙 দৈনিক তিথি ও ⭐ নক্ষত্র:</strong>
+        <div id="shubhTithiNakshatraDisplay" style="margin-top:4px;font-weight:700;">লোড হচ্ছে...</div>
+      </div>
+      <div class="script-box">
+        <strong>✨ শুভদিন / শুভক্ষণ নির্দেশনা:</strong>
+        <div id="shubhDayTimeDisplay" style="margin-top:4px;font-weight:700;">লোড হচ্ছে...</div>
+      </div>
+    </div>
+
+    <form id="tithiNakshatraShubhForm" class="grid-2" style="margin-top:12px;">
+      <div>
+        <label for="shubhTargetDateInput" style="display:block;font-weight:700;margin-bottom:4px;">তারিখ (YYYY-MM-DD)</label>
+        <input type="date" id="shubhTargetDateInput" required style="width:100%;" />
+      </div>
+      <div>
+        <label for="shubhTithiInput" style="display:block;font-weight:700;margin-bottom:4px;">দৈনিক তিথি</label>
+        <input type="text" id="shubhTithiInput" placeholder="যেমন: শুক্লা অষ্টমী তিথি" style="width:100%;" />
+      </div>
+      <div>
+        <label for="shubhNakshatraInput" style="display:block;font-weight:700;margin-bottom:4px;">দৈনিক নক্ষত্র</label>
+        <input type="text" id="shubhNakshatraInput" placeholder="যেমন: রোহিণী নক্ষত্র" style="width:100%;" />
+      </div>
+      <div>
+        <label for="shubhDayTimeInput" style="display:block;font-weight:700;margin-bottom:4px;">শুভদিন / শুভক্ষণ</label>
+        <input type="text" id="shubhDayTimeInput" placeholder="যেমন: শুভদিন • প্রাতঃ ও সন্ধ্যা সেবা শুভক্ষণ" style="width:100%;" />
+      </div>
+      <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="submit" class="btn-green">💾 তিথি, নক্ষত্র ও শুভদিন সংরক্ষণ ও প্রকাশ করুন</button>
+        <button type="button" id="loadTodayShubhBtn" class="btn-mini">📅 আজকের তথ্য ফর্মে আনুন</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- নতুন সুবিধা ৪: বিশেষ সময়ে অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ শিডিউলার -->
+  <section id="custom-alarm-scheduler-section" class="card" style="margin-top:16px;" aria-label="বিশেষ সময়ে অ্যালার্ম রিমাইন্ডার ও ম্যাসেজ শিডিউলার">
+    <span class="badge">⏰ বিশেষ সময়ে অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ • অফলাইন লোকাল টাইম</span>
+    <h2>বিশেষ সময়ে অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ সেট করুন</h2>
+    <p style="font-size:0.88rem;color:var(--muted);">
+      নির্দিষ্ট সময় (`HH:MM`) সেট করে বা তিথি/শুভদিন/ব্রত অনুযায়ী নির্দিষ্ট সময়ে সাউন্ড অ্যালার্ম, পর্দার ম্যাসেজ রিমাইন্ডার ও ব্রাউজার নোটিফিকেশন স্বয়ংক্রিয়ভাবে বাজবে—অফলাইনেও লোকাল টাইম অনুযায়ী কাজ করবে।
+    </p>
+
+    <form id="customAlarmForm" class="grid-3" style="margin-top:10px;">
+      <div>
+        <label for="alarmTimeInput" style="display:block;font-weight:700;margin-bottom:4px;">সময় (HH:MM — লোকাল টাইম) *</label>
+        <input type="time" id="alarmTimeInput" required style="width:100%;" />
+      </div>
+      <div>
+        <label for="alarmBasisSelect" style="display:block;font-weight:700;margin-bottom:4px;">ভিত্তি / ধরন</label>
+        <select id="alarmBasisSelect" style="width:100%;">
+          <option value="নির্দিষ্ট সময় (HH:MM)">🕒 নির্দিষ্ট সময় (HH:MM)</option>
+          <option value="তিথি অনুযায়ী">🌙 তিথি অনুযায়ী</option>
+          <option value="শুভদিন অনুযায়ী">✨ শুভদিন অনুযায়ী</option>
+          <option value="ব্রত / একাদশী / পারণ অনুযায়ী">🪔 ব্রত / একাদশী / পারণ অনুযায়ী</option>
+        </select>
+      </div>
+      <div>
+        <label for="alarmMessageInput" style="display:block;font-weight:700;margin-bottom:4px;">রিমাইন্ডার ম্যাসেজ / অ্যালার্ম বার্তা *</label>
+        <input type="text" id="alarmMessageInput" placeholder="যেমন: মঙ্গলারতি / একাদশী পারণ / নামজপ রিমাইন্ডার" required style="width:100%;" />
+      </div>
+      <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="submit" class="btn-primary">➕ অ্যালার্ম ও রিমাইন্ডার যুক্ত করুন</button>
+        <button type="button" id="triggerNowCustomAlarmBtn" class="btn-gold">🔔 এখনই রিমাইন্ডার ম্যাসেজ পরীক্ষা</button>
+      </div>
+    </form>
+
+    <div style="overflow-x:auto;margin-top:10px;">
+      <table>
+        <thead>
+          <tr>
+            <th>সময় (HH:MM)</th>
+            <th>ভিত্তি</th>
+            <th>ম্যাসেজ / রিমাইন্ডার</th>
+            <th>অবস্থা ও ব্যবস্থা</th>
+          </tr>
+        </thead>
+        <tbody id="customAlarmsTableBody"></tbody>
+      </table>
+    </div>
   </section>
 
   <!-- দৈনিক আবহাওয়া আপডেট, তাপমাত্রা রেকর্ড ও রিমাইন্ডার অ্যালার্ম সিস্টেম -->
@@ -1139,6 +1371,13 @@ body.night-mode .news-portal-card {
   const CUSTOM_NEWS_FEED_KEY = "jsb_custom_news_feed_v1";
   const AUTO_SNAPSHOT_KEY = "jsb_panjika_auto_snapshot_v1";
 
+  /* নতুন স্টোরেজ কীসমূহ */
+  const STUDIO_POSTS_KEY = "jsb_publish_studio_posts_v1";
+  const LIVE_BROADCAST_KEY = "jsb_live_broadcast_state_v1";
+  const SHUBH_TITHI_MAP_KEY = "jsb_tithi_nakshatra_shubh_v1";
+  const CUSTOM_ALARMS_KEY = "jsb_custom_alarms_list_v1";
+  const FIRED_ALARMS_KEY = "jsb_fired_alarms_minute_v1";
+
   function sanitizeRawDateString(str) {
     return String(str || "")
       .replace(/\(?(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}\s+\d{4}\s+\d{2}:\d{2}:\d{2}\s+GMT[+-]\d{4}\s*(?:\([^)]*\))?\)?/gi, "")
@@ -1208,6 +1447,7 @@ body.night-mode .news-portal-card {
         return {
           iso: `${y}-${m}-${d}`,
           timeStr: `${hh || "00"}:${mm || "00"}:${ss || "00"}`,
+          hhmm: `${hh || "00"}:${mm || "00"}`,
           zoneName: resolvedTz,
           isOfflineFallback: false
         };
@@ -1232,6 +1472,7 @@ body.night-mode .news-portal-card {
     return {
       iso: `${y}-${m}-${d}`,
       timeStr: `${hh}:${mm}:${ss}`,
+      hhmm: `${hh}:${mm}`,
       zoneName: `${resolvedTz} (${formatOffsetFromMinutes(offsetMin)})`,
       isOfflineFallback: true
     };
@@ -2170,13 +2411,35 @@ body.night-mode .news-portal-card {
     if (!url) return "";
     const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
     if (driveMatch) return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+    const driveOpenMatch = url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+    if (driveOpenMatch) return `https://drive.google.com/thumbnail?id=${driveOpenMatch[1]}&sz=w1000`;
     return url;
   }
 
   function toYouTubeEmbedUrl(url) {
     if (!url) return "";
-    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{6,})/);
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{6,})/);
     return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return resolve("");
+      if (file.size > 1800000) {
+        try {
+          resolve(URL.createObjectURL(file));
+        } catch (err) {
+          reject(err);
+        }
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = () => {
+        try { resolve(URL.createObjectURL(file)); } catch (e) { reject(e); }
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   const DEFAULT_ENTRIES = [
@@ -2301,8 +2564,595 @@ body.night-mode .news-portal-card {
     }
   } catch (_) {}
 
+  /* দৈনিক তিথি, নক্ষত্র ও শুভদিন সংরক্ষণ ও প্রদর্শন */
+  function loadShubhMap() {
+    try {
+      const m = JSON.parse(localStorage.getItem(SHUBH_TITHI_MAP_KEY) || "{}");
+      return m && typeof m === "object" ? m : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveShubhForDate(isoDate, obj) {
+    const map = loadShubhMap();
+    map[isoDate] = obj;
+    try { localStorage.setItem(SHUBH_TITHI_MAP_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+
+  function getShubhDataForDate(isoDate) {
+    const synced = syncEnglishAndAcademicDate(isoDate);
+    const customMap = loadShubhMap();
+    const custom = customMap[isoDate];
+    const matchedEntry = entries.find((e) => e.date === isoDate);
+
+    const tithiVal = sanitizeRawDateString(
+      (custom && custom.tithi)
+      || (matchedEntry && matchedEntry.tithi)
+      || (synced.matchedRow ? synced.matchedRow.event : "বৈষ্ণবীয় নিত্য তিথি")
+    );
+    const nakshatraVal = sanitizeRawDateString(
+      (custom && custom.nakshatra)
+      || (matchedEntry && matchedEntry.observance)
+      || "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন"
+    );
+    const shubhVal = sanitizeRawDateString(
+      (custom && custom.shubh)
+      || (synced.matchedRow && synced.matchedRow.paran ? `শুভদিন ও পারণ নির্দেশিকা: ${synced.matchedRow.paran}` : "শুভদিন • প্রাতঃ ও সন্ধ্যা সেবা শুভক্ষণ")
+    );
+
+    return {
+      iso: isoDate,
+      tripleDateText: `${synced.dow} • বাংলা: ${synced.bnDateStr} • ইংরেজি: ${synced.englishFullBn} • একাডেমি: ${synced.acadStr}`,
+      tithi: tithiVal,
+      nakshatra: nakshatraVal,
+      shubh: shubhVal
+    };
+  }
+
+  function renderShubhSectionForToday() {
+    const todayISO = getActiveTodayISO();
+    const data = getShubhDataForDate(todayISO);
+    const dEl = document.getElementById("shubhDateTripleDisplay");
+    const tnEl = document.getElementById("shubhTithiNakshatraDisplay");
+    const sEl = document.getElementById("shubhDayTimeDisplay");
+    if (dEl) dEl.textContent = data.tripleDateText;
+    if (tnEl) tnEl.textContent = `তিথি: ${data.tithi} • নক্ষত্র: ${data.nakshatra}`;
+    if (sEl) sEl.textContent = data.shubh;
+  }
+
+  const shubhForm = document.getElementById("tithiNakshatraShubhForm");
+  const shubhDateInput = document.getElementById("shubhTargetDateInput");
+  const loadTodayShubhBtn = document.getElementById("loadTodayShubhBtn");
+
+  function fillShubhForm(isoDate) {
+    const d = getShubhDataForDate(isoDate);
+    if (shubhDateInput) shubhDateInput.value = isoDate;
+    const tInp = document.getElementById("shubhTithiInput");
+    const nInp = document.getElementById("shubhNakshatraInput");
+    const sInp = document.getElementById("shubhDayTimeInput");
+    if (tInp) tInp.value = d.tithi;
+    if (nInp) nInp.value = d.nakshatra;
+    if (sInp) sInp.value = d.shubh;
+  }
+
+  if (loadTodayShubhBtn) {
+    loadTodayShubhBtn.addEventListener("click", () => {
+      fillShubhForm(getActiveTodayISO());
+      showToast("আজকের তিথি, নক্ষত্র ও শুভদিন ফর্মে আনা হয়েছে।");
+    });
+  }
+
+  if (shubhForm) {
+    shubhForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const targetDate = (shubhDateInput && shubhDateInput.value.trim()) || getActiveTodayISO();
+      const tithiVal = sanitizeRawDateString(document.getElementById("shubhTithiInput")?.value.trim() || "");
+      const nakshatraVal = sanitizeRawDateString(document.getElementById("shubhNakshatraInput")?.value.trim() || "");
+      const shubhVal = sanitizeRawDateString(document.getElementById("shubhDayTimeInput")?.value.trim() || "");
+
+      saveShubhForDate(targetDate, { tithi: tithiVal, nakshatra: nakshatraVal, shubh: shubhVal });
+
+      const existingIdx = entries.findIndex((item) => item.date === targetDate);
+      const synced = syncEnglishAndAcademicDate(targetDate);
+      const baseEvent = existingIdx >= 0
+        ? entries[existingIdx].event
+        : `${synced.dow}, ${synced.englishFullBn} • ${synced.bnDateStr} (একাডেমি: ${synced.acadStr}) — ${shubhVal || "বৈষ্ণবীয় নিত্য সেবা"}`;
+
+      const updatedEntry = {
+        date: targetDate,
+        event: baseEvent,
+        tithi: tithiVal || "বৈষ্ণবীয় তিথি",
+        observance: nakshatraVal || "নিত্য সেবা ও কীর্তন",
+        ekadashiAlert: existingIdx >= 0 ? (entries[existingIdx].ekadashiAlert || "") : "",
+        paranWindow: existingIdx >= 0 ? (entries[existingIdx].paranWindow || "") : "",
+        photoUrl: existingIdx >= 0 ? (entries[existingIdx].photoUrl || "") : "",
+        videoUrl: existingIdx >= 0 ? (entries[existingIdx].videoUrl || "") : "",
+        notes: shubhVal || (existingIdx >= 0 ? (entries[existingIdx].notes || "") : "")
+      };
+      entries = mergeEntriesSafely([updatedEntry], entries);
+      saveAndRefresh(targetDate === getActiveTodayISO());
+      renderShubhSectionForToday();
+      showToast(`${targetDate} তারিখের তিথি, নক্ষত্র ও শুভদিন সংরক্ষিত ও প্রকাশিত হয়েছে।`);
+    });
+  }
+
+  /* প্রকাশের স্টুডিও: হাতে লেখা, কপি-পেস্ট ও লিংক দিয়ে প্রকাশ */
+  function loadStudioPosts() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(STUDIO_POSTS_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveStudioPosts(list) {
+    try {
+      localStorage.setItem(STUDIO_POSTS_KEY, JSON.stringify(list.slice(0, 40)));
+    } catch (_) {
+      try {
+        const lightweight = list.slice(0, 20).map((item) => ({
+          ...item,
+          photoSrc: item.photoSrc && item.photoSrc.startsWith("data:") ? "" : item.photoSrc,
+          audioSrc: item.audioSrc && item.audioSrc.startsWith("data:") ? "" : item.audioSrc,
+          videoSrc: item.videoSrc && item.videoSrc.startsWith("data:") ? "" : item.videoSrc
+        }));
+        localStorage.setItem(STUDIO_POSTS_KEY, JSON.stringify(lightweight));
+      } catch (_) {}
+    }
+  }
+
+  function buildMediaElementHtml(post) {
+    let parts = [];
+    const imgSrc = toDirectImageUrl((post.photoSrc || post.photoUrl || "").trim());
+    if (imgSrc) {
+      parts.push(`<img src="${esc(imgSrc)}" alt="${esc(post.title || "প্রকাশিত ছবি")}" style="max-height:170px;max-width:100%;border-radius:10px;border:1px solid var(--border);margin-top:6px;" />`);
+    }
+    const audSrc = (post.audioSrc || post.audioUrl || "").trim();
+    if (audSrc) {
+      parts.push(`<div style="margin-top:6px;"><audio controls src="${esc(audSrc)}" style="width:100%;max-width:360px;"></audio></div>`);
+    }
+    const vidSrc = (post.videoSrc || post.videoUrl || "").trim();
+    if (vidSrc) {
+      const ytEmbed = toYouTubeEmbedUrl(vidSrc);
+      if (ytEmbed) {
+        parts.push(`<div style="margin-top:6px;"><iframe src="${esc(ytEmbed)}" style="width:100%;max-width:340px;height:190px;border:0;border-radius:10px;" allowfullscreen></iframe></div>`);
+      } else {
+        parts.push(`<div style="margin-top:6px;"><video controls src="${esc(vidSrc)}" style="max-width:100%;width:340px;max-height:200px;border-radius:10px;border:1px solid var(--border);"></video></div>`);
+      }
+    }
+    const links = [post.photoUrl, post.audioUrl, post.videoUrl].map((u) => String(u || "").trim()).filter((u) => /^https?:\/\//i.test(u));
+    if (links.length) {
+      parts.push(`<div style="margin-top:6px;font-size:0.8rem;">🔗 শেয়ার লিংক: ${links.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;word-break:break-all;">${esc(u)}</a>`).join(" | ")}</div>`);
+    }
+    return parts.join("");
+  }
+
+  function renderStudioPosts() {
+    const cont = document.getElementById("studioPostsContainer");
+    if (!cont) return;
+    const posts = loadStudioPosts();
+    if (!posts.length) {
+      cont.innerHTML = `<div class="script-box">এখনো কোনো স্টুডিও পোস্ট প্রকাশিত হয়নি; উপরের ফর্ম থেকে হাতে লেখা/কপি-পেস্ট বার্তা, ছবি, অডিও বা ভিডিও প্রকাশ করুন।</div>`;
+      return;
+    }
+    cont.innerHTML = posts.map((p, idx) => `
+      <div class="studio-post-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <span class="badge">${esc(p.categoryLabel || "প্রকাশনা")}</span>
+            <strong style="margin-left:6px;">${esc(p.title || "শ্রী শ্রী জগন্নাথ সেবাঙ্গন প্রকাশনা")}</strong>
+            <div style="font-size:0.76rem;color:var(--muted);">🕒 ${esc(p.createdAt || "")} ${p.isLocalFile ? "• লোকাল ফাইল সেশন/অফলাইন" : ""}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-mini" data-studio-copy="${idx}">📋 কপি</button>
+            <button type="button" class="btn-whatsapp" data-studio-wa="${idx}">📲 WhatsApp</button>
+            <button type="button" class="btn-danger" data-studio-del="${idx}">🗑️ মুছুন</button>
+          </div>
+        </div>
+        <p style="margin-top:8px;white-space:pre-line;font-weight:600;">${esc(p.text)}</p>
+        ${buildMediaElementHtml(p)}
+      </div>
+    `).join("");
+  }
+  renderStudioPosts();
+
+  const studioForm = document.getElementById("studioPublishForm");
+  const studioPreviewLiveBtn = document.getElementById("studioPreviewLiveBtn");
+  const studioClearFormBtn = document.getElementById("studioClearFormBtn");
+  const studioPreviewArea = document.getElementById("studioLivePreviewArea");
+  const studioPostsContainer = document.getElementById("studioPostsContainer");
+  const clearAllStudioPostsBtn = document.getElementById("clearAllStudioPostsBtn");
+
+  async function collectStudioFormPayload() {
+    const title = sanitizeRawDateString(document.getElementById("studioTitleInput")?.value.trim() || "");
+    const catSelect = document.getElementById("studioCategorySelect");
+    const catLabel = catSelect ? catSelect.options[catSelect.selectedIndex].text : "প্রকাশনা";
+    const text = sanitizeRawDateString(document.getElementById("studioTextInput")?.value.trim() || "");
+
+    const photoFile = document.getElementById("studioPhotoFile")?.files?.[0];
+    const audioFile = document.getElementById("studioAudioFile")?.files?.[0];
+    const videoFile = document.getElementById("studioVideoFile")?.files?.[0];
+
+    const photoUrl = (document.getElementById("studioPhotoUrl")?.value || "").trim();
+    const audioUrl = (document.getElementById("studioAudioUrl")?.value || "").trim();
+    const videoUrl = (document.getElementById("studioVideoUrl")?.value || "").trim();
+
+    const photoSrc = photoFile ? await readFileAsDataUrl(photoFile) : photoUrl;
+    const audioSrc = audioFile ? await readFileAsDataUrl(audioFile) : audioUrl;
+    const videoSrc = videoFile ? await readFileAsDataUrl(videoFile) : videoUrl;
+
+    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
+    return {
+      title,
+      categoryLabel: catLabel,
+      text,
+      photoUrl,
+      audioUrl,
+      videoUrl,
+      photoSrc,
+      audioSrc,
+      videoSrc,
+      isLocalFile: Boolean(photoFile || audioFile || videoFile),
+      createdAt: `${tzInfo.iso} ${tzInfo.timeStr} (${tzInfo.zoneName})`
+    };
+  }
+
+  if (studioPreviewLiveBtn && studioPreviewArea) {
+    studioPreviewLiveBtn.addEventListener("click", async () => {
+      const payload = await collectStudioFormPayload();
+      if (!payload.text && !payload.photoSrc && !payload.audioSrc && !payload.videoSrc) {
+        showToast("প্রিভিউ দেখতে বার্তা লিখুন বা কোনো ফাইল/লিংক যুক্ত করুন।");
+        return;
+      }
+      studioPreviewArea.style.display = "block";
+      studioPreviewArea.innerHTML = `
+        <strong>👁️ তাৎক্ষণিক প্রিভিউ (${esc(payload.categoryLabel)}):</strong><br />
+        <strong>${esc(payload.title || "শিরোনামহীন প্রকাশনা")}</strong>
+        <p style="margin-top:4px;white-space:pre-line;">${esc(payload.text)}</p>
+        ${buildMediaElementHtml(payload)}
+      `;
+    });
+  }
+
+  if (studioClearFormBtn) {
+    studioClearFormBtn.addEventListener("click", () => {
+      if (studioForm) studioForm.reset();
+      if (studioPreviewArea) {
+        studioPreviewArea.style.display = "none";
+        studioPreviewArea.innerHTML = "";
+      }
+    });
+  }
+
+  if (studioForm) {
+    studioForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = await collectStudioFormPayload();
+      if (!payload.text) return;
+      const list = loadStudioPosts();
+      list.unshift(payload);
+      saveStudioPosts(list);
+      renderStudioPosts();
+
+      const todayISO = getActiveTodayISO();
+      const existingIdx = entries.findIndex((item) => item.date === todayISO);
+      const mergedNote = [
+        payload.title ? `${payload.title}: ${payload.text}` : payload.text,
+        payload.audioUrl ? `অডিও: ${payload.audioUrl}` : ""
+      ].filter(Boolean).join(" • ");
+
+      const entryObj = {
+        date: todayISO,
+        event: existingIdx >= 0 ? entries[existingIdx].event : `${todayISO} — স্টুডিও প্রকাশনা`,
+        tithi: existingIdx >= 0 ? entries[existingIdx].tithi : "বৈষ্ণবীয় নিত্য তিথি",
+        observance: existingIdx >= 0 ? entries[existingIdx].observance : "নিত্য সেবা ও কীর্তন",
+        ekadashiAlert: existingIdx >= 0 ? entries[existingIdx].ekadashiAlert : "",
+        paranWindow: existingIdx >= 0 ? entries[existingIdx].paranWindow : "",
+        photoUrl: payload.photoUrl || (existingIdx >= 0 ? entries[existingIdx].photoUrl : ""),
+        videoUrl: payload.videoUrl || (existingIdx >= 0 ? entries[existingIdx].videoUrl : ""),
+        notes: mergedNote
+      };
+      entries = mergeEntriesSafely([entryObj], entries);
+      saveAndRefresh(true);
+
+      if (studioForm) studioForm.reset();
+      if (studioPreviewArea) {
+        studioPreviewArea.style.display = "none";
+        studioPreviewArea.innerHTML = "";
+      }
+      showToast("স্টুডিও পোস্ট প্রকাশিত ও সংরক্ষিত হয়েছে!");
+    });
+  }
+
+  if (studioPostsContainer) {
+    studioPostsContainer.addEventListener("click", async (e) => {
+      const delBtn = e.target.closest("[data-studio-del]");
+      const copyBtn = e.target.closest("[data-studio-copy]");
+      const waBtn = e.target.closest("[data-studio-wa]");
+      const list = loadStudioPosts();
+
+      if (delBtn) {
+        const idx = Number(delBtn.getAttribute("data-studio-del"));
+        if (idx >= 0 && idx < list.length) {
+          list.splice(idx, 1);
+          saveStudioPosts(list);
+          renderStudioPosts();
+          showToast("স্টুডিও পোস্ট মুছে ফেলা হয়েছে।");
+        }
+        return;
+      }
+
+      if (copyBtn || waBtn) {
+        const idx = Number((copyBtn || waBtn).getAttribute(copyBtn ? "data-studio-copy" : "data-studio-wa"));
+        const p = list[idx];
+        if (!p) return;
+        const shareLink = p.videoUrl || p.audioUrl || p.photoUrl || "";
+        const txt = `📖 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন*\n${p.title ? `*${p.title}*\n` : ""}${p.text}${shareLink ? `\n🔗 ${shareLink}` : ""}`;
+        if (copyBtn) {
+          try {
+            await navigator.clipboard.writeText(txt);
+            showToast("পোস্ট ও লিংক কপি হয়েছে।");
+          } catch (_) {
+            showToast("কপি করা সম্ভব হয়নি।");
+          }
+        } else {
+          window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+        }
+      }
+    });
+  }
+
+  if (clearAllStudioPostsBtn) {
+    clearAllStudioPostsBtn.addEventListener("click", () => {
+      saveStudioPosts([]);
+      renderStudioPosts();
+      showToast("সব স্টুডিও পোস্ট মুছে ফেলা হয়েছে।");
+    });
+  }
+
+  /* সরাসরি লাইভ ব্রডকাস্ট / লাইভ স্ট্রিম কার্ড */
+  function loadLiveBroadcast() {
+    try {
+      const obj = JSON.parse(localStorage.getItem(LIVE_BROADCAST_KEY) || "{}");
+      return obj && typeof obj === "object" ? obj : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function renderLiveBroadcastCard(state) {
+    const badgeEl = document.getElementById("liveCardStatusBadge");
+    const annEl = document.getElementById("liveCardAnnouncementDisplay");
+    const urlEl = document.getElementById("liveCardUrlDisplay");
+    const embedWrap = document.getElementById("liveStreamEmbedWrap");
+
+    const isActive = Boolean(state.active);
+    const annText = sanitizeRawDateString(state.announcement || "নিত্য সেবা ও সংকীর্তন লাইভ ব্রডকাস্ট কার্ড প্রস্তুত রয়েছে।");
+    const streamUrl = String(state.streamUrl || "").trim();
+
+    if (badgeEl) {
+      badgeEl.textContent = isActive ? "🔴 সরাসরি সম্প্রচার সক্রিয় (LIVE)" : "⚪ প্রস্তুত / অফলাইন কার্ড";
+    }
+    if (annEl) annEl.textContent = annText;
+    if (urlEl) {
+      urlEl.innerHTML = streamUrl
+        ? `<a href="${esc(streamUrl)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:800;">${esc(streamUrl)}</a>`
+        : "কোনো স্ট্রিম লিংক যুক্ত হয়নি (ক্যামেরা/মাইক্রোফোন প্রিভিউ বা ঘোষণা ব্যবহার করতে পারেন)";
+    }
+
+    if (embedWrap) {
+      embedWrap.innerHTML = "";
+      if (streamUrl) {
+        const yt = toYouTubeEmbedUrl(streamUrl);
+        if (yt) {
+          embedWrap.innerHTML = `<iframe src="${esc(yt)}" style="width:100%;max-width:420px;height:220px;border:0;border-radius:12px;" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        } else if (/\.(mp3|ogg|wav|m3u8)(\?.*)?$/i.test(streamUrl)) {
+          embedWrap.innerHTML = `<audio controls autoplay src="${esc(streamUrl)}" style="width:100%;max-width:400px;"></audio>`;
+        } else if (/\.(mp4|webm)(\?.*)?$/i.test(streamUrl)) {
+          embedWrap.innerHTML = `<video controls autoplay playsinline src="${esc(streamUrl)}" style="max-width:100%;width:400px;border-radius:12px;"></video>`;
+        }
+      }
+    }
+  }
+
+  const initLiveState = loadLiveBroadcast();
+  const liveAnnInput = document.getElementById("liveAnnouncementInput");
+  const liveUrlInput = document.getElementById("liveStreamUrlInput");
+  if (liveAnnInput && initLiveState.announcement) liveAnnInput.value = initLiveState.announcement;
+  if (liveUrlInput && initLiveState.streamUrl) liveUrlInput.value = initLiveState.streamUrl;
+  renderLiveBroadcastCard(initLiveState);
+
+  const saveLiveBtn = document.getElementById("saveLiveBroadcastBtn");
+  if (saveLiveBtn) {
+    saveLiveBtn.addEventListener("click", () => {
+      const announcement = sanitizeRawDateString(liveAnnInput?.value.trim() || "সরাসরি লাইভ সেবা ও সংকীর্তন সম্প্রচার");
+      const streamUrl = (liveUrlInput?.value || "").trim();
+      const nextState = { active: true, announcement, streamUrl, updatedAt: new Date().toISOString() };
+      try { localStorage.setItem(LIVE_BROADCAST_KEY, JSON.stringify(nextState)); } catch (_) {}
+      renderLiveBroadcastCard(nextState);
+      showToast("সরাসরি লাইভ ব্রডকাস্ট কার্ড আপডেট হয়েছে!");
+    });
+  }
+
+  let cameraStreamRef = null;
+  const startCamBtn = document.getElementById("startCameraMicLiveBtn");
+  const stopCamBtn = document.getElementById("stopCameraMicLiveBtn");
+  const camWrap = document.getElementById("localCameraLiveWrap");
+  const camVideoEl = document.getElementById("localCameraVideoEl");
+
+  if (startCamBtn) {
+    startCamBtn.addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("এই ডিভাইস/ব্রাউজারে ক্যামেরা/মাইক্রোফোন অনুমোদন বা API পাওয়া যায়নি।");
+        return;
+      }
+      try {
+        if (cameraStreamRef) {
+          cameraStreamRef.getTracks().forEach((t) => t.stop());
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        cameraStreamRef = stream;
+        if (camVideoEl) {
+          camVideoEl.srcObject = stream;
+          camVideoEl.muted = true;
+        }
+        if (camWrap) camWrap.style.display = "block";
+        showToast("ক্যামেরা ও মাইক্রোফোন লাইভ প্রিভিউ চালু হয়েছে।");
+      } catch (_) {
+        showToast("ক্যামেরা/মাইক্রোফোন চালু করা যায়নি; অনুমতি যাচাই করুন।");
+      }
+    });
+  }
+
+  if (stopCamBtn) {
+    stopCamBtn.addEventListener("click", () => {
+      if (cameraStreamRef) {
+        cameraStreamRef.getTracks().forEach((t) => t.stop());
+        cameraStreamRef = null;
+      }
+      if (camVideoEl) camVideoEl.srcObject = null;
+      if (camWrap) camWrap.style.display = "none";
+      showToast("ক্যামেরা/মাইক্রোফোন প্রিভিউ বন্ধ করা হয়েছে।");
+    });
+  }
+
+  function buildLiveShareText() {
+    const st = loadLiveBroadcast();
+    const ann = sanitizeRawDateString(st.announcement || liveAnnInput?.value || "সরাসরি লাইভ সেবা সম্প্রচার");
+    const u = (st.streamUrl || liveUrlInput?.value || "").trim();
+    return `📡 *সরাসরি লাইভ ব্রডকাস্ট — শ্রী শ্রী জগন্নাথ সেবাঙ্গন*\n📢 ${ann}${u ? `\n🔗 ${u}` : ""}\n📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
+  }
+
+  const shareLiveWaBtn = document.getElementById("shareLiveCardWaBtn");
+  const copyLiveBtn = document.getElementById("copyLiveShareLinkBtn");
+  if (shareLiveWaBtn) {
+    shareLiveWaBtn.addEventListener("click", () => {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildLiveShareText())}`, "_blank", "noopener");
+    });
+  }
+  if (copyLiveBtn) {
+    copyLiveBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildLiveShareText());
+        showToast("লাইভ ব্রডকাস্ট তথ্য কপি হয়েছে।");
+      } catch (_) {
+        showToast("কপি করা সম্ভব হয়নি।");
+      }
+    });
+  }
+
+  /* বিশেষ সময়ে অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ শিডিউলার */
+  function loadCustomAlarms() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(CUSTOM_ALARMS_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveCustomAlarms(arr) {
+    try { localStorage.setItem(CUSTOM_ALARMS_KEY, JSON.stringify(arr)); } catch (_) {}
+  }
+
+  function renderCustomAlarmsTable() {
+    const bodyEl = document.getElementById("customAlarmsTableBody");
+    if (!bodyEl) return;
+    const list = loadCustomAlarms();
+    if (!list.length) {
+      bodyEl.innerHTML = `<tr><td colspan="4" style="text-align:center;">কোনো কাস্টম অ্যালার্ম সেট করা হয়নি; উপরের ফর্ম থেকে সময় ও ম্যাসেজ যুক্ত করুন।</td></tr>`;
+      return;
+    }
+    bodyEl.innerHTML = list.map((a, idx) => `
+      <tr>
+        <td><strong>${esc(toBanglaDigits(a.time))}</strong></td>
+        <td>${esc(a.basis)}</td>
+        <td><strong>${esc(a.message)}</strong></td>
+        <td>
+          <div class="action-group">
+            <button type="button" class="btn-mini" data-alarm-test="${idx}">🔔 বাজান</button>
+            <button type="button" class="btn-danger" data-alarm-del="${idx}">🗑️ মুছুন</button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+  }
+  renderCustomAlarmsTable();
+
+  const customAlarmForm = document.getElementById("customAlarmForm");
+  const customAlarmsTableBody = document.getElementById("customAlarmsTableBody");
+  const triggerNowCustomAlarmBtn = document.getElementById("triggerNowCustomAlarmBtn");
+
+  if (customAlarmForm) {
+    customAlarmForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const timeVal = (document.getElementById("alarmTimeInput")?.value || "").trim();
+      const basisVal = (document.getElementById("alarmBasisSelect")?.value || "নির্দিষ্ট সময় (HH:MM)").trim();
+      const msgVal = sanitizeRawDateString(document.getElementById("alarmMessageInput")?.value.trim() || "");
+      if (!timeVal || !msgVal) return;
+
+      const list = loadCustomAlarms();
+      list.push({ time: timeVal, basis: basisVal, message: msgVal });
+      list.sort((a, b) => a.time.localeCompare(b.time));
+      saveCustomAlarms(list);
+      renderCustomAlarmsTable();
+      customAlarmForm.reset();
+      showToast(`${timeVal} সময়ের অ্যালার্ম ও রিমাইন্ডার সংরক্ষিত হয়েছে।`);
+    });
+  }
+
+  if (customAlarmsTableBody) {
+    customAlarmsTableBody.addEventListener("click", (e) => {
+      const testBtn = e.target.closest("[data-alarm-test]");
+      const delBtn = e.target.closest("[data-alarm-del]");
+      const list = loadCustomAlarms();
+      if (testBtn) {
+        const idx = Number(testBtn.getAttribute("data-alarm-test"));
+        const item = list[idx];
+        if (item) triggerAlarmNotification(`${item.basis} (${item.time})`, item.message, true);
+      } else if (delBtn) {
+        const idx = Number(delBtn.getAttribute("data-alarm-del"));
+        if (idx >= 0 && idx < list.length) {
+          list.splice(idx, 1);
+          saveCustomAlarms(list);
+          renderCustomAlarmsTable();
+          showToast("অ্যালার্ম মুছে ফেলা হয়েছে।");
+        }
+      }
+    });
+  }
+
+  if (triggerNowCustomAlarmBtn) {
+    triggerNowCustomAlarmBtn.addEventListener("click", () => {
+      const msgVal = sanitizeRawDateString(document.getElementById("alarmMessageInput")?.value.trim() || "");
+      const basisVal = (document.getElementById("alarmBasisSelect")?.value || "নির্দিষ্ট সময় (HH:MM)").trim();
+      triggerAlarmNotification(basisVal, msgVal || "শুভদিন, তিথি ও বৈষ্ণবীয় সেবা রিমাইন্ডার সক্রিয়।", true);
+    });
+  }
+
+  function checkScheduledCustomAlarms() {
+    const list = loadCustomAlarms();
+    if (!list.length) return;
+    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
+    const minuteStamp = `${tzInfo.iso}_${tzInfo.hhmm}`;
+    let fired = {};
+    try { fired = JSON.parse(localStorage.getItem(FIRED_ALARMS_KEY) || "{}"); } catch (_) {}
+
+    list.forEach((a) => {
+      const key = `${minuteStamp}_${a.time}_${a.message}`;
+      if (a.time === tzInfo.hhmm && !fired[key]) {
+        fired[key] = true;
+        try { localStorage.setItem(FIRED_ALARMS_KEY, JSON.stringify(fired)); } catch (_) {}
+        triggerAlarmNotification(`${a.basis} (${a.time})`, a.message, true);
+      }
+    });
+  }
+
   function ensureTodayEntry(todayISO) {
     const synced = syncEnglishAndAcademicDate(todayISO);
+    const shubh = getShubhDataForDate(todayISO);
     const exists = entries.some((e) => e.date === todayISO);
     if (!exists) {
       const calEvent = synced.matchedRow ? synced.matchedRow.event : "বৈষ্ণবীয় নিত্য সেবা, আরতি ও হরিনাম সংকীর্তন";
@@ -2310,13 +3160,13 @@ body.night-mode .news-portal-card {
       entries.unshift({
         date: todayISO,
         event: `${synced.dow}, ${synced.englishFullBn} • ${synced.bnDateStr} (একাডেমি: ${synced.acadStr}) — ${calEvent}`,
-        tithi: "স্বয়ংক্রিয় দৈনিক তিথি আপডেট (বাংলা + ইংরেজি + একাডেমি সমন্বিত)",
-        observance: "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন",
+        tithi: shubh.tithi || "স্বয়ংক্রিয় দৈনিক তিথি আপডেট (বাংলা + ইংরেজি + একাডেমি সমন্বিত)",
+        observance: shubh.nakshatra || "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন",
         ekadashiAlert: /একাদশী/i.test(calEvent) ? `আজ ${calEvent}!` : "",
         paranWindow: calParan,
         photoUrl: "",
         videoUrl: "",
-        notes: ""
+        notes: shubh.shubh || ""
       });
     }
     entries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -2358,7 +3208,7 @@ body.night-mode .news-portal-card {
     const notesRaw = sanitizeRawDateString((matched && matched.notes) || "");
 
     if (popupNotesText) {
-      popupNotesText.textContent = notesRaw ? `📝 নোট ও নির্দেশনা: ${notesRaw}` : "";
+      popupNotesText.textContent = notesRaw ? `📝 নোট ও শুভদিন নির্দেশনা: ${notesRaw}` : "";
     }
     if (mediaWrapEl) {
       mediaWrapEl.innerHTML = "";
@@ -2419,6 +3269,7 @@ body.night-mode .news-portal-card {
     const upcoming = findUpcomingFestivalEntry(todayISO);
     const tzNow = getPartsInZone(new Date(), currentTimezoneChoice);
     const synced = syncEnglishAndAcademicDate(todayISO);
+    const shubh = getShubhDataForDate(todayISO);
 
     const isSurya = currentSiddhanta === "surya";
     const isAcademy = currentSiddhanta === "academy";
@@ -2429,8 +3280,8 @@ body.night-mode .news-portal-card {
     const readable = `${synced.dow}, ${synced.englishFullBn} • ${synced.bnDateStr} (একাডেমি: ${synced.acadStr}) • ${tzNow.zoneName} (${tzNow.timeStr})`;
 
     const rawEvent = matched ? sanitizeRawDateString(matched.event) : `${readable}${calEventStr} — নিত্য বৈষ্ণবীয় সেবা ও হরিনাম সংকীর্তন।`;
-    const rawTithi = matched ? sanitizeRawDateString(matched.tithi) : (synced.matchedRow ? synced.matchedRow.event : "বৈষ্ণবীয় নিত্য তিথি");
-    const rawObs = matched ? sanitizeRawDateString(matched.observance) : "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন";
+    const rawTithi = sanitizeRawDateString((matched && matched.tithi) || shubh.tithi || "বৈষ্ণবীয় নিত্য তিথি");
+    const rawObs = sanitizeRawDateString(`${(matched && matched.observance) || shubh.nakshatra} • ${shubh.shubh}`);
 
     const ekAlert = sanitizeRawDateString(
       (matched && matched.ekadashiAlert)
@@ -2512,6 +3363,7 @@ body.night-mode .news-portal-card {
     if (paranWindowText) paranWindowText.textContent = info.paranWindow;
     renderTodayMediaAndNotes(info.matched);
     updateTithiParanReminderBar(todayISO, info);
+    renderShubhSectionForToday();
 
     try {
       localStorage.setItem(AUTO_SNAPSHOT_KEY, JSON.stringify({
@@ -2610,6 +3462,7 @@ body.night-mode .news-portal-card {
       return m && Number(m[1]) === bnDayNum;
     });
     const localEntry = entries.find((e) => e.date === gregInfo.iso);
+    const shubhMap = loadShubhMap()[gregInfo.iso];
 
     const acadDayNum = bnDayNum <= 28 ? bnDayNum + 2 : bnDayNum;
     const academyLabel = matchedRow && matchedRow.bn.includes("একাডেমি:")
@@ -2618,6 +3471,9 @@ body.night-mode .news-portal-card {
 
     let eventParts = [];
     if (matchedRow && matchedRow.event) eventParts.push(sanitizeRawDateString(matchedRow.event));
+    if (shubhMap) {
+      eventParts.push(`তিথি: ${shubhMap.tithi || ""} • নক্ষত্র: ${shubhMap.nakshatra || ""} • ${shubhMap.shubh || ""}`);
+    }
     if (localEntry && localEntry.event && (!matchedRow || !matchedRow.event.includes(localEntry.event))) {
       eventParts.push(sanitizeRawDateString(`${localEntry.event} (${localEntry.tithi || ""})`));
     }
@@ -3066,7 +3922,11 @@ body.night-mode .news-portal-card {
         source: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
         timezone: tzInfo.zoneName,
         updatedAt: new Date().toISOString(),
-        entries
+        entries,
+        studioPosts: loadStudioPosts(),
+        liveBroadcast: loadLiveBroadcast(),
+        shubhMap: loadShubhMap(),
+        customAlarms: loadCustomAlarms()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -3089,9 +3949,24 @@ body.night-mode .news-portal-card {
           const list = Array.isArray(raw) ? raw : (Array.isArray(raw.entries) ? raw.entries : []);
           if (list.length) {
             entries = mergeEntriesSafely(list, entries);
-            saveAndRefresh(true);
-            showToast("JSON ডেটা সফলভাবে মার্জ ও আপডেট হয়েছে।");
           }
+          if (Array.isArray(raw.studioPosts) && raw.studioPosts.length) {
+            saveStudioPosts([...raw.studioPosts, ...loadStudioPosts()]);
+            renderStudioPosts();
+          }
+          if (Array.isArray(raw.customAlarms) && raw.customAlarms.length) {
+            saveCustomAlarms(raw.customAlarms);
+            renderCustomAlarmsTable();
+          }
+          if (raw.shubhMap && typeof raw.shubhMap === "object") {
+            try { localStorage.setItem(SHUBH_TITHI_MAP_KEY, JSON.stringify({ ...loadShubhMap(), ...raw.shubhMap })); } catch (_) {}
+          }
+          if (raw.liveBroadcast && typeof raw.liveBroadcast === "object") {
+            try { localStorage.setItem(LIVE_BROADCAST_KEY, JSON.stringify(raw.liveBroadcast)); } catch (_) {}
+            renderLiveBroadcastCard(raw.liveBroadcast);
+          }
+          saveAndRefresh(true);
+          showToast("JSON ডেটা সফলভাবে মার্জ ও আপডেট হয়েছে।");
         } catch (_) {}
       };
       reader.readAsText(file);
@@ -3258,8 +4133,13 @@ body.night-mode .news-portal-card {
     syncDailyNewsFeed(false);
   });
 
+  fillShubhForm(getActiveTodayISO());
   updateWorldTimezonesUI();
-  setInterval(updateWorldTimezonesUI, 1000);
+  checkScheduledCustomAlarms();
+  setInterval(() => {
+    updateWorldTimezonesUI();
+    checkScheduledCustomAlarms();
+  }, 1000);
 
   runAutoSync(true);
   setInterval(() => {
