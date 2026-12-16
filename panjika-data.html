@@ -1136,6 +1136,7 @@ body.night-mode .news-portal-card {
   const TEMP_LOG_KEY = "jsb_daily_temp_records_v1";
   const ALARM_SOUND_KEY = "jsb_tithi_alarm_sound_v1";
   const CUSTOM_NEWS_FEED_KEY = "jsb_custom_news_feed_v1";
+  const AUTO_SNAPSHOT_KEY = "jsb_panjika_auto_snapshot_v1";
 
   const TZ_META = {
     "Asia/Dhaka": { label: "বাংলাদেশ (সেনবাগ/নোয়াখালী/ঢাকা • UTC+6)", offsetMinutes: 360 },
@@ -1492,6 +1493,90 @@ body.night-mode .news-portal-card {
     showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
   }
 
+  function esc(v) {
+    return String(v || "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function toBanglaDigits(num) {
+    const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    return String(num).replace(/\d/g, (d) => map[Number(d)]);
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function addDaysToGregorian(y, m, d, offsetDays) {
+    const dt = new Date(Date.UTC(y, m - 1, d + offsetDays));
+    const yy = dt.getUTCFullYear();
+    const mm = dt.getUTCMonth() + 1;
+    const dd = dt.getUTCDate();
+    const iso = `${yy}-${pad2(mm)}-${pad2(dd)}`;
+    const bnMonths = ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
+    const dowNames = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+    return {
+      iso,
+      shortEn: `${toBanglaDigits(pad2(dd))} ${bnMonths[mm - 1]}`,
+      fullEn: `${toBanglaDigits(pad2(dd))}-${bnMonths[mm - 1]}-${toBanglaDigits(yy)}`,
+      dow: dowNames[dt.getUTCDay()]
+    };
+  }
+
+  /* বাংলা তারিখ, ইংরেজি তারিখ ও বাংলা একাডেমি তারিখ স্বয়ংক্রিয় সমন্বয় ফাংশন */
+  function syncEnglishAndAcademicDate(isoDate) {
+    const parts = String(isoDate || "2026-12-15").split("-").map(Number);
+    const y = parts[0] || 2026;
+    const m = parts[1] || 12;
+    const d = parts[2] || 15;
+    const bnMonthsFull = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+    const dowNames = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+    const dt = new Date(Date.UTC(y, m - 1, d, 6, 0, 0));
+    const dow = dowNames[dt.getUTCDay()];
+    const englishFullBn = `${toBanglaDigits(pad2(d))} ${bnMonthsFull[(m - 1 + 12) % 12]} ${toBanglaDigits(y)} খ্রিস্টাব্দ`;
+
+    for (const monthObj of CALENDAR_1433_MONTHS) {
+      for (let idx = 0; idx < monthObj.daysCount; idx++) {
+        const g = addDaysToGregorian(monthObj.startYear, monthObj.startMonth, monthObj.startDay, idx);
+        if (g.iso === isoDate) {
+          const bnDayNum = idx + 1;
+          const bnMonthName = monthObj.label.split("-")[0];
+          const bnDateStr = `${toBanglaDigits(pad2(bnDayNum))} ${bnMonthName} ১৪৩৩`;
+          const matchedRow = monthObj.rows.find((r) => {
+            const numMatch = r.bn.match(/(\d+)/);
+            return numMatch && Number(numMatch[1]) === bnDayNum;
+          });
+          const acadDayNum = bnDayNum <= 28 ? bnDayNum + 2 : bnDayNum;
+          const acadStr = matchedRow && matchedRow.bn.includes("একাডেমি:")
+            ? `${matchedRow.bn.split("একাডেমি:")[1].replace(")", "").trim()} ১৪৩৩`
+            : `${toBanglaDigits(pad2(acadDayNum))} ${bnMonthName} ১৪৩৩ (একাডেমি সমন্বিত)`;
+          return {
+            iso: isoDate,
+            dow,
+            englishFullBn,
+            bnDateStr,
+            acadStr,
+            monthObj,
+            bnDayNum,
+            matchedRow
+          };
+        }
+      }
+    }
+
+    return {
+      iso: isoDate,
+      dow,
+      englishFullBn,
+      bnDateStr: "১৪৩৩ বঙ্গাব্দ পঞ্জিকা",
+      acadStr: "বাংলা একাডেমি সমন্বিত ১৪৩৩",
+      monthObj: null,
+      bnDayNum: null,
+      matchedRow: null
+    };
+  }
+
   /* অ্যালার্ম সাউন্ড ও ব্রাউজার রিমাইন্ডার ম্যাসেজ */
   let alarmSoundEnabled = true;
   try {
@@ -1666,18 +1751,22 @@ body.night-mode .news-portal-card {
     return { label: "স্বাভাবিক আবহাওয়া", icon: "🌤️" };
   }
 
-  function buildOfflineSeasonalWeather(cityName, monthNum) {
-    const isWinter = monthNum === 12 || monthNum === 1 || monthNum === 2;
-    const isMonsoon = monthNum >= 6 && monthNum <= 9;
+  function buildOfflineSeasonalWeather(cityName, isoDateStr) {
+    const parts = String(isoDateStr || "2026-12-15").split("-").map(Number);
+    const y = parts[0] || 2026;
+    const m = parts[1] || 12;
+    const d = parts[2] || 15;
+    const isWinter = m === 12 || m === 1 || m === 2;
+    const isMonsoon = m >= 6 && m <= 9;
     const tempNow = isWinter ? 22.5 : (isMonsoon ? 29.0 : 27.5);
     const cond = isWinter ? "শীতল ও শুষ্ক আবহাওয়া (হালকা কুয়াশা)" : (isMonsoon ? "মেঘলা ও হালকা বর্ষণ" : "আংশিক মেঘলা ও সহনীয়");
     const forecast = [];
     for (let i = 0; i < 5; i++) {
-      const d = addDaysToGregorian(2026, 12, 15, i);
+      const fd = addDaysToGregorian(y, m, d, i);
       forecast.push({
-        date: d.iso,
-        shortDate: d.shortEn,
-        dow: d.dow,
+        date: fd.iso,
+        shortDate: fd.shortEn,
+        dow: fd.dow,
         icon: isWinter ? "🌫️" : "⛅",
         cond: cond,
         maxTemp: (tempNow + 4.5).toFixed(1),
@@ -1752,7 +1841,7 @@ body.night-mode .news-portal-card {
 
   function saveTempRecord(entry) {
     const list = loadTempRecords();
-    const dedupKey = `${entry.date}_${entry.cityName}_${entry.timeStr.slice(0, 5)}`;
+    const dedupKey = `${entry.date}_${entry.cityName}_${(entry.timeStr || "").slice(0, 5)}`;
     const filtered = list.filter((r) => `${r.date}_${r.cityName}_${(r.timeStr || "").slice(0, 5)}` !== dedupKey);
     filtered.unshift(entry);
     const trimmed = filtered.slice(0, 30);
@@ -1894,13 +1983,12 @@ body.night-mode .news-portal-card {
   async function syncDailyWeather(notifyUser = false) {
     const loc = await getCoordsForActiveCity();
     const todayISO = getActiveTodayISO();
-    const monthNum = Number(todayISO.split("-")[1] || 12);
     const cached = loadCachedWeather(activeWeatherCity);
 
     if (!navigator.onLine) {
       const offlinePack = cached
         ? { ...cached, sourceMode: "offline-cache" }
-        : buildOfflineSeasonalWeather(loc.name, monthNum);
+        : buildOfflineSeasonalWeather(loc.name, todayISO);
       renderWeatherCard(offlinePack, notifyUser);
       if (notifyUser) showToast("অফলাইন মোডে সংরক্ষিত/ঋতুভিত্তিক আবহাওয়া দেখানো হচ্ছে।");
       return;
@@ -1963,7 +2051,7 @@ body.night-mode .news-portal-card {
     } catch (_) {
       const fallback = cached
         ? { ...cached, sourceMode: "offline-cache" }
-        : buildOfflineSeasonalWeather(loc.name, monthNum);
+        : buildOfflineSeasonalWeather(loc.name, todayISO);
       renderWeatherCard(fallback, notifyUser);
       if (notifyUser) showToast("সংরক্ষিত/অফলাইন আবহাওয়া তথ্য দেখানো হচ্ছে।");
     }
@@ -2176,52 +2264,24 @@ body.night-mode .news-portal-card {
   } catch (_) {}
 
   function ensureTodayEntry(todayISO) {
+    const synced = syncEnglishAndAcademicDate(todayISO);
     const exists = entries.some((e) => e.date === todayISO);
     if (!exists) {
+      const calEvent = synced.matchedRow ? synced.matchedRow.event : "বৈষ্ণবীয় নিত্য সেবা, আরতি ও হরিনাম সংকীর্তন";
+      const calParan = (synced.matchedRow && synced.matchedRow.paran) || "";
       entries.unshift({
         date: todayISO,
-        event: `${formatReadableDateInZone(todayISO, currentTimezoneChoice)} — বৈষ্ণবীয় নিত্য সেবা`,
-        tithi: "স্বয়ংক্রিয় দৈনিক তিথি আপডেট",
+        event: `${synced.dow}, ${synced.englishFullBn} • ${synced.bnDateStr} (একাডেমি: ${synced.acadStr}) — ${calEvent}`,
+        tithi: "স্বয়ংক্রিয় দৈনিক তিথি আপডেট (বাংলা + ইংরেজি + একাডেমি সমন্বিত)",
         observance: "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন",
-        ekadashiAlert: "",
-        paranWindow: "",
+        ekadashiAlert: /একাদশী/i.test(calEvent) ? `আজ ${calEvent}!` : "",
+        paranWindow: calParan,
         photoUrl: "",
         videoUrl: "",
         notes: ""
       });
     }
     entries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  }
-
-  function esc(v) {
-    return String(v || "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-  }
-
-  function toBanglaDigits(num) {
-    const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-    return String(num).replace(/\d/g, (d) => map[Number(d)]);
-  }
-
-  function pad2(n) {
-    return String(n).padStart(2, "0");
-  }
-
-  function addDaysToGregorian(y, m, d, offsetDays) {
-    const dt = new Date(Date.UTC(y, m - 1, d + offsetDays));
-    const yy = dt.getUTCFullYear();
-    const mm = dt.getUTCMonth() + 1;
-    const dd = dt.getUTCDate();
-    const iso = `${yy}-${pad2(mm)}-${pad2(dd)}`;
-    const bnMonths = ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
-    const dowNames = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
-    return {
-      iso,
-      shortEn: `${toBanglaDigits(pad2(dd))} ${bnMonths[mm - 1]}`,
-      fullEn: `${toBanglaDigits(pad2(dd))}-${bnMonths[mm - 1]}-${toBanglaDigits(yy)}`,
-      dow: dowNames[dt.getUTCDay()]
-    };
   }
 
   const siddhantaSelect = document.getElementById("siddhantaMode");
@@ -2302,6 +2362,7 @@ body.night-mode .news-portal-card {
     const matched = entries.find((e) => e.date === todayISO);
     const upcomingEkadashi = entries.find((e) => e.date >= todayISO && e.ekadashiAlert);
     const tzNow = getPartsInZone(new Date(), currentTimezoneChoice);
+    const synced = syncEnglishAndAcademicDate(todayISO);
 
     if (todayISO === "2026-12-15") {
       const isSurya = currentSiddhanta === "surya";
@@ -2331,23 +2392,27 @@ body.night-mode .news-portal-card {
       };
     }
 
-    const readable = `${formatReadableDateInZone(todayISO, currentTimezoneChoice)} • ${tzNow.zoneName} (${tzNow.timeStr})`;
+    const calEventStr = synced.matchedRow ? ` • ${synced.matchedRow.event}` : "";
+    const calParanStr = (synced.matchedRow && synced.matchedRow.paran) || "";
+    const readable = `${synced.dow}, ${synced.englishFullBn} • ${synced.bnDateStr} (একাডেমি: ${synced.acadStr}) • ${tzNow.zoneName} (${tzNow.timeStr})`;
     const ekAlert = (matched && matched.ekadashiAlert)
+      || (/একাদশী/i.test(calEventStr) ? `আজ ${synced.matchedRow.event}` : "")
       || (upcomingEkadashi ? `${upcomingEkadashi.ekadashiAlert} (${upcomingEkadashi.date})` : "নিয়মিত বৈষ্ণবীয় নিত্য সেবা ও নামসংকীর্তন।");
     const pWindow = (matched && matched.paranWindow)
+      || calParanStr
       || (upcomingEkadashi && upcomingEkadashi.paranWindow)
       || "একাদশী ব্রতের পরদিন দ্বাদশী তিথিতে নির্ধারিত পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে পারণ করুন।";
 
     return {
       matched,
       dateLabel: readable,
-      tithiTitle: matched ? matched.tithi : "বৈষ্ণবীয় নিত্য তিথি",
-      tithiDesc: matched ? matched.event : `${readable} — নিত্য বৈষ্ণবীয় সেবা ও হরিনাম সংকীর্তন।`,
+      tithiTitle: matched ? matched.tithi : (synced.matchedRow ? synced.matchedRow.event : "বৈষ্ণবীয় নিত্য তিথি"),
+      tithiDesc: matched ? matched.event : `${readable}${calEventStr} — নিত্য বৈষ্ণবীয় সেবা ও হরিনাম সংকীর্তন।`,
       nakshatraText: matched ? matched.observance : "নিত্য সেবা, আরতি ও মহাপ্রসাদ",
-      nextFestival: upcomingEkadashi ? `${upcomingEkadashi.event} (${upcomingEkadashi.date})` : "বৈষ্ণবীয় উৎসব ও সেবা",
+      nextFestival: upcomingEkadashi ? `${upcomingEkadashi.event} (${upcomingEkadashi.date})` : (synced.matchedRow ? synced.matchedRow.event : "বৈষ্ণবীয় উৎসব ও সেবা"),
       ekadashiAlert: ekAlert,
       paranWindow: pWindow,
-      summary: matched ? `${readable} — ${matched.event} (${matched.tithi})` : `${readable} — নিত্য সেবা ও সংকীর্তন।`
+      summary: matched ? `${readable} — ${matched.event} (${matched.tithi})` : `${readable}${calEventStr} — নিত্য সেবা ও সংকীর্তন।`
     };
   }
 
@@ -2400,6 +2465,15 @@ body.night-mode .news-portal-card {
     if (paranWindowText) paranWindowText.textContent = info.paranWindow;
     renderTodayMediaAndNotes(info.matched);
     updateTithiParanReminderBar(todayISO, info);
+
+    try {
+      localStorage.setItem(AUTO_SNAPSHOT_KEY, JSON.stringify({
+        todayISO,
+        updatedAt: new Date().toISOString(),
+        dateLabel: info.dateLabel,
+        summary: info.summary
+      }));
+    } catch (_) {}
 
     const seenKey = `${LAST_SEEN_DAY_KEY}_${currentTimezoneChoice}`;
     let lastSeenDay = "";
@@ -3096,10 +3170,15 @@ body.night-mode .news-portal-card {
     });
   }
 
+  let lastAutoDayTracked = "";
+
   function saveAndRefresh(showPop = false) {
     const todayISO = getActiveTodayISO();
+    const dayRolledOver = lastAutoDayTracked && lastAutoDayTracked !== todayISO;
+    lastAutoDayTracked = todayISO;
+
     const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
-    updateScreenAndPopup(todayISO, showPop);
+    updateScreenAndPopup(todayISO, showPop || dayRolledOver);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 200))); } catch (_) {}
     renderEntries();
     render1433CalendarSection();
@@ -3148,6 +3227,7 @@ body.night-mode .news-portal-card {
 
   setInterval(() => {
     if (navigator.onLine) runAutoSync(false);
+    else saveAndRefresh(false);
   }, 3600000);
 
   document.addEventListener("visibilitychange", () => {
