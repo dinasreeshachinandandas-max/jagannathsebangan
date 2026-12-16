@@ -10,6 +10,23 @@
 <meta name="theme-color" content="#5d190b" />
 <title>অনলাইন বুকিং ও ব্যক্তিগত ক্যালেন্ডার সিস্টেম | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
 <meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — পূর্ণাঙ্গ অনলাইন অনুষ্ঠান, প্রসাদ ও সেবা বুকিং সিস্টেম, লাইভ ক্যালেন্ডার, PNR টিকিট ও ব্যক্তিগত প্রোগ্রাম অ্যালার্ম।" />
+
+<!-- Open Graph / WhatsApp Link Preview Monogram Meta Tags -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
+<meta property="og:title" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
+<meta property="og:description" content="উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ — অনলাইন বুকিং, PNR টিকিট ও বৈষ্ণবীয় সেবা পোর্টাল।" />
+<meta property="og:image" content="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
+<meta property="og:image:secure_url" content="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="192" />
+<meta property="og:image:height" content="192" />
+<meta property="og:url" content="https://jagannathsebangan.vercel.app/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
+<meta name="twitter:description" content="উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ — অনলাইন বুকিং ও সেবা পোর্টাল।" />
+<meta name="twitter:image" content="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
+
 <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
 <link rel="shortcut icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
 <link rel="apple-touch-icon" sizes="196x196" href="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
@@ -2111,6 +2128,7 @@ function renderQrCodeIntoElement(el, text, cellSize = 2) {
 }
 
 function buildConfirmationWhatsappMessage(data) {
+  const previewPortalLink = `${PORTAL_URL}/`;
   const verifyLink = `${PORTAL_URL}/booking-test.html?ticket=${encodeURIComponent(data.ticketId)}`;
   return [
     "🌸 ► ॐ ◄ 🌸",
@@ -2127,8 +2145,8 @@ function buildConfirmationWhatsappMessage(data) {
     `🍛 সেবার ধরন: ${data.serviceType}`,
     `👥 ভক্ত / প্রসাদ সংখ্যা: ${data.guests} জন`,
     data.notes ? `📝 বিশেষ বিবরণ: ${data.notes}` : "",
-    `🔗 ভেরিফিকেশন লিংক: ${verifyLink}`,
-    `🌐 পোর্টাল: ${PORTAL_URL}`,
+    `🔗 ভেরিফিকেশন টিকিট: ${verifyLink}`,
+    `🌐 পোর্টাল: ${previewPortalLink}`,
     "হরে কৃষ্ণ! রাধে রাধে। 🙏"
   ]
     .filter(Boolean)
