@@ -21,6 +21,7 @@
   --tg: #0284c7;
   --ok: #15803d;
   --warn: #b45309;
+  --danger: #b91c1c;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -33,16 +34,16 @@ body {
 header {
   background: linear-gradient(135deg, var(--primary-dark), var(--primary), #7c2310);
   color: #fff;
-  padding: 18px 16px;
+  padding: 16px 14px;
   border-bottom: 3px solid var(--gold);
   position: sticky;
   top: 0;
   z-index: 50;
 }
 .wrap {
-  max-width: 1140px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 18px 14px 56px;
+  padding: 16px 12px 56px;
 }
 .top-bar {
   display: flex;
@@ -80,18 +81,18 @@ header {
   background: var(--card);
   border: 1.5px solid var(--border);
   border-radius: 16px;
-  padding: 18px;
+  padding: 16px;
   box-shadow: 0 8px 24px rgba(93, 25, 11, 0.08);
   margin-bottom: 18px;
 }
 .card-title {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: var(--primary-dark);
   margin-bottom: 6px;
 }
 .card-desc {
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   color: var(--muted);
   margin-bottom: 12px;
 }
@@ -157,17 +158,18 @@ input:focus, select:focus, textarea:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   border: none;
   border-radius: 10px;
-  padding: 9px 14px;
+  padding: 8px 12px;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
   text-decoration: none;
   color: #fff;
   transition: transform 0.12s ease, opacity 0.15s ease;
+  white-space: nowrap;
 }
 .btn:hover { opacity: 0.95; }
 .btn:active { transform: scale(0.98); }
@@ -176,6 +178,7 @@ input:focus, select:focus, textarea:focus {
 .btn-call { background: var(--call); }
 .btn-tg { background: var(--tg); }
 .btn-gold { background: var(--accent); color: #291711; }
+.btn-danger { background: var(--danger); }
 .btn-outline {
   background: #fff;
   color: var(--primary-dark);
@@ -183,26 +186,29 @@ input:focus, select:focus, textarea:focus {
 }
 .table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: 12px;
-  max-height: 520px;
+  max-height: 580px;
 }
 table {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
 }
 th {
   background: var(--primary);
   color: #fffbeb;
-  padding: 10px;
+  padding: 10px 8px;
   text-align: left;
   position: sticky;
   top: 0;
   z-index: 2;
+  white-space: nowrap;
 }
 td {
-  padding: 9px 10px;
+  padding: 8px;
   border-bottom: 1px solid #f1e4d6;
   vertical-align: middle;
 }
@@ -210,8 +216,55 @@ tr:nth-child(even) { background: #fffcf5; }
 .phone-txt {
   display: block;
   font-weight: 800;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   margin-bottom: 4px;
+}
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.photo-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 96px;
+}
+.member-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  object-fit: cover;
+  background: #fef3c7;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(93, 25, 11, 0.14);
+}
+.member-avatar-placeholder {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px dashed #d97706;
+  background: #fffaf0;
+  color: #92400e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+.photo-btn-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+.btn-xs {
+  padding: 3px 7px;
+  font-size: 0.72rem;
+  border-radius: 7px;
 }
 .queue-box {
   background: #fff8eb;
@@ -285,6 +338,37 @@ tr:nth-child(even) { background: #fffcf5; }
   white-space: pre-wrap;
   color: var(--text);
 }
+/* লাইটবক্স (বড় ছবি দেখার জন্য) */
+.photo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 10, 5, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 16px;
+}
+.photo-modal-backdrop.open { display: flex; }
+.photo-modal-card {
+  background: #fffdf7;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  max-width: 360px;
+  width: 100%;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.photo-modal-card img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  margin-bottom: 10px;
+}
 </style>
 </head>
 <body>
@@ -292,11 +376,11 @@ tr:nth-child(even) { background: #fffcf5; }
   <div class="wrap" style="padding-top:0; padding-bottom:0;">
     <div class="top-bar">
       <div>
-        <div style="font-size:1.22rem; font-weight:800; color:#fffbeb;">
+        <div style="font-size:1.2rem; font-weight:800; color:#fffbeb;">
           👥 কমিটি ও এক ক্লিকে রিমাইন্ডার পোর্টাল (৭১ + ২১ + ১১)
         </div>
-        <div style="font-size:0.82rem; color:#fde68a;">
-          শ্রী শ্রী জগন্নাথ সেবাঙ্গন • অনলাইন ও অফলাইন ১০০% কার্যকরী • গুগল শিট + WhatsApp + টেলিগ্রাম বট + CSV/Excel
+        <div style="font-size:0.81rem; color:#fde68a;">
+          শ্রী শ্রী জগন্নাথ সেবাঙ্গন • অনলাইন ও অফলাইন ১০০% কার্যকরী • গুগল শিট + ছবি সংযুক্তি + WhatsApp + টেলিগ্রাম + CSV/Excel
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -329,7 +413,7 @@ tr:nth-child(even) { background: #fffcf5; }
     </div>
   </div>
 
-  <!-- এক ক্লিকে ম্যাসেজ ও রিমাইন্ডার সেন্টার (অনলাইন ও অফলাইন উভয়তেই কাজ করে) -->
+  <!-- এক ক্লিকে ম্যাসেজ ও রিমাইন্ডার সেন্টার -->
   <div class="card">
     <div class="card-title">⚡ এক ক্লিকে সকলকে ম্যাসেজ ও রিমাইন্ডার পাঠান (Online + Offline Ready)</div>
     <div class="card-desc">
@@ -362,7 +446,6 @@ tr:nth-child(even) { background: #fffcf5; }
       <textarea id="broadcastMessageInput" rows="3" placeholder="এখানে ম্যাসেজ বা রিমাইন্ডার লিখুন..."></textarea>
     </div>
 
-    <!-- ডিজিটালাইজড বৈষ্ণবীয় বার্তা প্রিভিউ (মনোগ্রাম, সিম্বল ও ইমোজি যুক্ত) -->
     <div class="vaishnava-preview-card">
       <div class="vaishnava-preview-head">
         <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন মনোগ্রাম" />
@@ -408,7 +491,7 @@ tr:nth-child(even) { background: #fffcf5; }
   <div class="card">
     <div class="card-title">⚙️ গুগল শিট ও টেলিগ্রাম বট কনফিগারেশন</div>
     <div class="card-desc">
-      গুগল শিটে `Serial`, `Name`, `Designation`, `Address`, `Phone` কলামে লিখলে Apps Script বা Published CSV থেকে তা ওয়েবসাইটে প্রকাশ পাবে।
+      গুগল শিটে `Serial`, `Name`, `Designation`, `Address`, `Phone` ও ঐচ্ছিকভাবে `Photo` কলামে লিখলে Apps Script বা Published CSV থেকে তা ওয়েবসাইটে প্রকাশ পাবে।
     </div>
 
     <div class="grid-2">
@@ -440,13 +523,16 @@ tr:nth-child(even) { background: #fffcf5; }
     <div id="settingsActionFeedback" style="margin-top:8px; font-size:0.84rem; font-weight:700; color:#15803d;"></div>
   </div>
 
-  <!-- সদস্য তালিকা ডিরেক্টরি + CSV/Excel এক্সপোর্ট -->
+  <!-- সদস্য তালিকা ডিরেক্টরি + ছবি সংযুক্তি + ব্যাকআপ/রিস্টোর + CSV/Excel -->
   <div class="card">
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
       <div class="card-title" id="listHeading" style="margin-bottom:0;">📋 পরিচালনা পর্ষদ (৭১) — সদস্য তালিকা</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-gold" id="exportCurrentCsvBtn">📥 বর্তমান তালিকা CSV/Excel</button>
-        <button type="button" class="btn btn-primary" id="exportAllCsvBtn">📊 সকল মন্ডলী CSV/Excel</button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="backupPhotosBtn" title="সকল সদস্যের ছবি এক ফাইলে ব্যাকআপ নিন">🖼️ ছবি ব্যাকআপ (<span id="photoSavedCount">0</span>)</button>
+        <button type="button" class="btn btn-outline" id="restorePhotosBtn" title="আগের ব্যাকআপ ফাইল থেকে ছবি ফিরিয়ে আনুন">📂 ছবি রিস্টোর</button>
+        <input type="file" id="restorePhotosInput" accept="application/json,.json" style="display:none;" />
+        <button type="button" class="btn btn-gold" id="exportCurrentCsvBtn">📥 বর্তমান তালিকা CSV</button>
+        <button type="button" class="btn btn-primary" id="exportAllCsvBtn">📊 সকল মন্ডলী CSV</button>
       </div>
     </div>
 
@@ -462,19 +548,26 @@ tr:nth-child(even) { background: #fffcf5; }
       <input type="search" id="searchInput" placeholder="🔍 নাম, পদবি, ঠিকানা বা নম্বর দিয়ে খুঁজুন..." style="max-width:300px; padding:6px 10px;" />
     </div>
 
+    <!-- গোপন ফাইল ইনপুট: সদস্যের ছবি আপলোড করার জন্য -->
+    <input type="file" id="memberPhotoPicker" accept="image/*" style="display:none;" />
+
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th style="width:70px;">ক্রমিক</th>
+            <th style="width:58px;">ক্রমিক</th>
             <th>সদস্যের নাম</th>
             <th>পদবি / দায়িত্ব</th>
             <th>ঠিকানা</th>
-            <th style="width:190px; text-align:center;">মোবাইল ও WhatsApp</th>
+            <th style="width:160px; text-align:center;">মোবাইল ও WhatsApp</th>
+            <th style="width:110px; text-align:center;">সদস্যের ছবি</th>
           </tr>
         </thead>
         <tbody id="memberTableBody"></tbody>
       </table>
+    </div>
+    <div style="font-size:0.78rem; color:#6b5349; margin-top:6px;">
+      💡 টিপস: মোবাইলে ডানপাশের কলাম দেখতে টেবিলটি বামে-ডানে স্ক্রল করুন। প্রতিটি ছবি স্বয়ংক্রিয়ভাবে ছোট (কম্প্রেস) হয়ে অফলাইনে সেভ থাকে এবং অনলাইনে `Google Apps Script`-এ সিংক হওয়ার চেষ্টা করে।
     </div>
   </div>
 
@@ -488,6 +581,16 @@ tr:nth-child(even) { background: #fffcf5; }
   </div>
 </main>
 
+<!-- বড় ছবি দেখার মোডাল -->
+<div id="photoPreviewModal" class="photo-modal-backdrop" onclick="if(event.target===this) window.closePhotoModal()">
+  <div class="photo-modal-card">
+    <img id="photoModalImg" src="" alt="সদস্যের ছবি" />
+    <div id="photoModalName" style="font-weight:800; color:#3b0e05; font-size:1rem;"></div>
+    <div id="photoModalRole" style="font-size:0.84rem; color:#6b5349; margin-bottom:12px;"></div>
+    <button type="button" class="btn btn-primary" onclick="window.closePhotoModal()">বন্ধ করুন</button>
+  </div>
+</div>
+
 <script>
 const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkXX_VvtzYAu7O8oIiXS1PlmT0i3Qrbg_iKn3Qj6-6XGWfZSP43snIDH07HPXFM1o/exec";
 const DEFAULT_TG_TOKEN = "8700231804:AAGT1GJ4ueeIouoRnP7IJ2aNDQ-5QallC5Y";
@@ -496,6 +599,8 @@ const TEMPLE_MONOGRAM_URL = "https://jagannathsebangan.vercel.app/Tample_logo_19
 const STORAGE_KEY = "sebangan_committee_test_v1";
 const SETTINGS_KEY = "sebangan_committee_test_settings_v1";
 const OUTBOX_KEY = "sebangan_reminder_outbox_v1";
+const PHOTO_OUTBOX_KEY = "sebangan_photo_outbox_v1";
+const PHOTOS_KEY = "sebangan_member_photos_v1";
 const LOGS_KEY = "sebangan_reminder_logs_v1";
 
 const SAMPLE_DATA = {
@@ -536,6 +641,7 @@ let stateData = JSON.parse(JSON.stringify(SAMPLE_DATA));
 let activeTab = "Executive";
 let waQueue = [];
 let waQueueIndex = 0;
+let pendingPhotoTarget = null; // ছবি আপলোডের সময় নির্বাচিত সদস্যের তথ্য
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (m) => ({
@@ -551,6 +657,150 @@ function getGroupBanglaLabel(grp) {
     Patron: "পৃষ্ঠপোষক মন্ডলী (১১ সদস্য)"
   };
   return map[grp] || grp;
+}
+
+function getMemberKey(m) {
+  const cleanPhone = String(m.phone || "").replace(/[^0-9]/g, "");
+  const cleanSerial = String(m.serial || "").trim();
+  const cleanName = String(m.name || "").trim();
+  const grp = String(m.group || "Executive").trim();
+  return `${grp}_${cleanSerial || "0"}_${cleanPhone || cleanName}`;
+}
+
+function getPhotosMap() {
+  return readJson(PHOTOS_KEY, {});
+}
+
+function getMemberPhoto(m) {
+  const map = getPhotosMap();
+  const key = getMemberKey(m);
+  if (map[key]) return map[key];
+  if (m.photo) return m.photo;
+  return "";
+}
+
+function updatePhotoCounter() {
+  const map = getPhotosMap();
+  const el = document.getElementById("photoSavedCount");
+  if (el) el.textContent = String(Object.keys(map).length);
+}
+
+function compressImageToDataUrl(file, maxSize = 220, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("ফাইল পড়া যায়নি"));
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("সঠিক ছবি ফাইল নয়"));
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > h && w > maxSize) {
+          h = Math.round((h * maxSize) / w);
+          w = maxSize;
+        } else if (h >= w && h > maxSize) {
+          w = Math.round((w * maxSize) / h);
+          h = maxSize;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+window.triggerPhotoUpload = function(key, name, role, group, serial, phone) {
+  pendingPhotoTarget = { key, name, role, group, serial, phone };
+  const picker = document.getElementById("memberPhotoPicker");
+  if (picker) {
+    picker.value = "";
+    picker.click();
+  }
+};
+
+window.removeMemberPhoto = function(key, name) {
+  const map = getPhotosMap();
+  if (!map[key]) return;
+  delete map[key];
+  writeJson(PHOTOS_KEY, map);
+  updatePhotoCounter();
+  renderTable();
+  addReminderLog({
+    title: `🗑️ ছবি মুছে ফেলা হয়েছে: ${name}`,
+    message: "সদস্যের সংযুক্ত ছবি লোকাল তালিকা থেকে সরানো হয়েছে।",
+    status: "সম্পন্ন"
+  });
+  showBanner("ok", `✓ ${name}-এর ছবি সরানো হয়েছে।`);
+};
+
+window.openPhotoModal = function(src, name, role) {
+  if (!src) return;
+  const modal = document.getElementById("photoPreviewModal");
+  document.getElementById("photoModalImg").src = src;
+  document.getElementById("photoModalName").textContent = name || "";
+  document.getElementById("photoModalRole").textContent = role || "";
+  modal.classList.add("open");
+};
+
+window.closePhotoModal = function() {
+  document.getElementById("photoPreviewModal")?.classList.remove("open");
+};
+
+async function syncPhotoToSheet(payload) {
+  const cfg = getSettings();
+  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
+  if (!navigator.onLine || !scriptUrl) {
+    const outbox = readJson(PHOTO_OUTBOX_KEY, []);
+    outbox.push(payload);
+    writeJson(PHOTO_OUTBOX_KEY, outbox);
+    return false;
+  }
+  try {
+    await fetch(scriptUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "save_member_photo",
+        ...payload
+      })
+    });
+    return true;
+  } catch (_) {
+    const outbox = readJson(PHOTO_OUTBOX_KEY, []);
+    outbox.push(payload);
+    writeJson(PHOTO_OUTBOX_KEY, outbox);
+    return false;
+  }
+}
+
+async function flushPhotoOutbox() {
+  if (!navigator.onLine) return;
+  const outbox = readJson(PHOTO_OUTBOX_KEY, []);
+  if (!outbox.length) return;
+  const cfg = getSettings();
+  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
+  if (!scriptUrl) return;
+  const remaining = [];
+  for (const item of outbox) {
+    try {
+      await fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "save_member_photo", ...item })
+      });
+    } catch (_) {
+      remaining.push(item);
+    }
+  }
+  writeJson(PHOTO_OUTBOX_KEY, remaining);
 }
 
 function buildDigitalVaishnavaMessage({ recipientName = "সম্মানিত সদস্য মহোদয়", role = "", groupLabel = "", rawMessage = "" }) {
@@ -635,6 +885,7 @@ function writeJson(key, val) {
     localStorage.setItem(key, JSON.stringify(val));
     return true;
   } catch (_) {
+    showBanner("err", "⚠️ ব্রাউজার স্টোরেজ পূর্ণ! অনুগ্রহ করে 'ছবি ব্যাকআপ' নিয়ে নিন।");
     return false;
   }
 }
@@ -663,9 +914,10 @@ function ingestMembers(payload) {
     const role = String(item.role || item.designation || item.Designation || item.পদবি || item["পদবি / দায়িত্ব"] || "সদস্য").trim();
     const address = String(item.address || item.Address || item.ঠিকানা || "সেনবাগ, নোয়াখালী").trim();
     const phone = String(item.phone || item.Phone || item.mobile || item["মোবাইল নম্বর"] || item.ফোন || "").trim();
+    const photo = String(item.photo || item.Photo || item.image || item.Image || item.ছবি || "").trim();
     const grp = normalizeGroup(item.group || item.মন্ডলী || hint);
     const serial = String(item.serial || item.Serial || item.ক্রমিক || "").trim() || String(next[grp].length + 1);
-    next[grp].push({ serial, name, role, address, phone, group: grp });
+    next[grp].push({ serial, name, role, address, phone, photo, group: grp });
   };
 
   if (Array.isArray(payload)) {
@@ -732,7 +984,7 @@ function exportMembersToCsv(grp, fileLabel) {
     const s = String(val ?? "");
     return `"${s.replace(/"/g, '""')}"`;
   };
-  const header = ["Serial", "Group", "Name", "Designation", "Address", "Phone"];
+  const header = ["Serial", "Group", "Name", "Designation", "Address", "Phone", "HasPhoto"];
   const lines = [header.map(csvCell).join(",")];
   rows.forEach((m, idx) => {
     lines.push([
@@ -741,7 +993,8 @@ function exportMembersToCsv(grp, fileLabel) {
       m.name || "",
       m.role || "",
       m.address || "",
-      m.phone || ""
+      m.phone || "",
+      getMemberPhoto(m) ? "YES" : "NO"
     ].map(csvCell).join(","));
   });
 
@@ -775,6 +1028,7 @@ function updateGroupCounts() {
 
 function renderTable() {
   updateGroupCounts();
+  updatePhotoCounter();
   const tbody = document.getElementById("memberTableBody");
   const heading = document.getElementById("listHeading");
   const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
@@ -793,7 +1047,7 @@ function renderTable() {
 
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:16px;">কোনো সদস্য পাওয়া যায়নি। 'নমুনা তালিকা লোড' বা 'শিট ও কিউ সিংক' চাপুন।</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:16px;">কোনো সদস্য পাওয়া যায়নি। 'নমুনা তালিকা লোড' বা 'শিট ও কিউ সিংক' চাপুন।</td></tr>`;
     return;
   }
 
@@ -809,6 +1063,16 @@ function renderTable() {
       rawMessage: customBody
     });
     const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(digitalDirectMsg)}` : "#";
+
+    const mKey = getMemberKey(m);
+    const safeKey = mKey.replace(/'/g, "\\'");
+    const safeName = String(m.name || "").replace(/'/g, "\\'");
+    const safeRole = String(m.role || "").replace(/'/g, "\\'");
+    const safeGroup = String(m.group || activeTab).replace(/'/g, "\\'");
+    const safeSerial = String(m.serial || (idx + 1)).replace(/'/g, "\\'");
+    const safePhone = String(m.phone || "").replace(/'/g, "\\'");
+    const photoSrc = getMemberPhoto(m);
+
     return `
       <tr>
         <td><strong>${esc(m.serial || (idx + 1))}</strong></td>
@@ -817,8 +1081,22 @@ function renderTable() {
         <td>${esc(m.address)}</td>
         <td style="text-align:center;">
           <span class="phone-txt">${esc(m.phone || "নম্বর নেই")}</span>
-          ${m.phone ? `<a href="${esc(telHref)}" class="btn btn-call" style="padding:4px 8px; font-size:0.76rem;">📞 কল</a>` : ""}
-          ${waNum ? `<a href="${esc(waHref)}" target="_blank" rel="noopener" class="btn btn-wa" style="padding:4px 8px; font-size:0.76rem;">💬 WhatsApp</a>` : ""}
+          <div class="contact-actions">
+            ${m.phone ? `<a href="${esc(telHref)}" class="btn btn-call btn-xs">📞 কল</a>` : ""}
+            ${waNum ? `<a href="${esc(waHref)}" target="_blank" rel="noopener" class="btn btn-wa btn-xs">💬 WhatsApp</a>` : ""}
+          </div>
+        </td>
+        <td style="text-align:center;">
+          <div class="photo-cell">
+            ${photoSrc
+              ? `<img src="${esc(photoSrc)}" alt="${esc(m.name)}" class="member-avatar" title="বড় করে দেখতে ক্লিক করুন" onclick="window.openPhotoModal(this.src, '${safeName}', '${safeRole}')" />`
+              : `<div class="member-avatar-placeholder" title="এখনও ছবি সংযুক্ত করা হয়নি">👤</div>`
+            }
+            <div class="photo-btn-row">
+              <button type="button" class="btn btn-gold btn-xs" onclick="window.triggerPhotoUpload('${safeKey}', '${safeName}', '${safeRole}', '${safeGroup}', '${safeSerial}', '${safePhone}')">📷 ${photoSrc ? "পরিবর্তন" : "ছবি"}</button>
+              ${photoSrc ? `<button type="button" class="btn btn-danger btn-xs" title="ছবি মুছুন" onclick="window.removeMemberPhoto('${safeKey}', '${safeName}')">✕</button>` : ""}
+            </div>
+          </div>
         </td>
       </tr>
     `;
@@ -923,8 +1201,8 @@ async function syncFromSheet(showAlert = false) {
   }
 
   if (!navigator.onLine) {
-    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড: লোকাল স্টোরেজের সদস্য তালিকা সক্রিয় রয়েছে";
-    if (showAlert) showBanner("warn", "📦 আপনি বর্তমানে অফলাইনে আছেন; লোকাল স্টোরেজের ডাটা দেখানো হচ্ছে।");
+    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড: লোকাল স্টোরেজের সদস্য তালিকা ও ছবি সক্রিয় রয়েছে";
+    if (showAlert) showBanner("warn", "📦 আপনি বর্তমানে অফলাইনে আছেন; লোকাল স্টোরেজের ডাটা ও ছবি দেখানো হচ্ছে।");
     return;
   }
 
@@ -1007,7 +1285,7 @@ function buildWaQueue(silent = false) {
   listEl.innerHTML = waQueue.map((item, i) => `
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:7px 10px; border-radius:8px; border:1px solid #f3d08a; font-size:0.84rem;">
       <span><strong>${i + 1}. ${esc(item.name)}</strong> (${esc(item.phone)})</span>
-      <a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn btn-wa" style="padding:4px 9px; font-size:0.76rem;" onclick="markWaSent(${i})">WhatsApp খুলুন</a>
+      <a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn btn-wa btn-xs" onclick="markWaSent(${i})">WhatsApp খুলুন</a>
     </div>
   `).join("");
 
@@ -1147,6 +1425,7 @@ async function oneClickSendAll() {
 
 async function flushOfflineOutbox() {
   updateNetworkPill();
+  await flushPhotoOutbox();
   const outbox = readJson(OUTBOX_KEY, []);
   if (!outbox.length) {
     showBanner("ok", "✓ অফলাইন আউটবক্সে কোনো পেন্ডিং বার্তা নেই।");
@@ -1203,6 +1482,88 @@ function initPortal() {
   if (cfg.csvUrl && document.getElementById("sheetCsvUrl")) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
   if (document.getElementById("tgBotToken")) document.getElementById("tgBotToken").value = cfg.tgToken || DEFAULT_TG_TOKEN;
   if (document.getElementById("tgChatId")) document.getElementById("tgChatId").value = cfg.tgChatId || DEFAULT_TG_CHAT_ID;
+
+  // সদস্যের ছবি আপলোড হ্যান্ডলার
+  document.getElementById("memberPhotoPicker")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !pendingPhotoTarget) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(file, 220, 0.78);
+      const map = getPhotosMap();
+      map[pendingPhotoTarget.key] = dataUrl;
+      const saved = writeJson(PHOTOS_KEY, map);
+      if (saved) {
+        renderTable();
+        const synced = await syncPhotoToSheet({
+          key: pendingPhotoTarget.key,
+          group: pendingPhotoTarget.group,
+          serial: pendingPhotoTarget.serial,
+          name: pendingPhotoTarget.name,
+          phone: pendingPhotoTarget.phone,
+          photoDataUrl: dataUrl
+        });
+        addReminderLog({
+          title: `📷 ছবি সংযুক্ত: ${pendingPhotoTarget.name}`,
+          message: synced ? "ওয়েবসাইটে প্রকাশিত ও গুগল শিটে সিংক অনুরোধ পাঠানো হয়েছে।" : "অফলাইনে সংরক্ষিত হয়েছে; অনলাইন হলেই সিংক হবে।",
+          status: synced ? "প্রকাশিত" : "অফলাইন সংরক্ষিত"
+        });
+        showBanner("ok", synced
+          ? `✅ ${pendingPhotoTarget.name}-এর ছবি ওয়েবসাইটে প্রকাশিত হয়েছে এবং গুগল শিটে সিংক হয়েছে!`
+          : `📦 ${pendingPhotoTarget.name}-এর ছবি অফলাইনে নিরাপদে সংরক্ষিত হয়েছে!`
+        );
+      }
+    } catch (err) {
+      showBanner("err", "⚠️ ছবিটি সংযুক্ত করা যায়নি। অনুগ্রহ করে একটি সঠিক JPG/PNG ছবি নির্বাচন করুন।");
+    } finally {
+      pendingPhotoTarget = null;
+    }
+  });
+
+  // সকল ছবি JSON ব্যাকআপ
+  document.getElementById("backupPhotosBtn")?.addEventListener("click", () => {
+    const map = getPhotosMap();
+    const count = Object.keys(map).length;
+    if (!count) {
+      showBanner("warn", "⚠️ ব্যাকআপ নেওয়ার মতো কোনো সংযুক্ত ছবি নেই।");
+      return;
+    }
+    const blob = new Blob([JSON.stringify(map, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `jagannath-sebangan-photos-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showBanner("ok", `🖼️ ${count} জন সদস্যের ছবির ব্যাকআপ ফাইল ডাউনলোড হয়েছে!`);
+  });
+
+  // ছবি JSON রিস্টোর
+  document.getElementById("restorePhotosBtn")?.addEventListener("click", () => {
+    document.getElementById("restorePhotosInput")?.click();
+  });
+  document.getElementById("restorePhotosInput")?.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("Invalid format");
+        }
+        const merged = { ...getPhotosMap(), ...parsed };
+        writeJson(PHOTOS_KEY, merged);
+        renderTable();
+        showBanner("ok", `✅ সফলভাবে ${Object.keys(parsed).length} জন সদস্যের ছবি রিস্টোর হয়েছে!`);
+      } catch (_) {
+        showBanner("err", "⚠️ সঠিক ছবি ব্যাকআপ (.json) ফাইল নির্বাচন করুন।");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
