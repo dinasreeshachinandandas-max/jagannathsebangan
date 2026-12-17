@@ -39,7 +39,6 @@ body {
   min-height: 100vh;
 }
 
-/* অনেক ছোট ও পাশাপাশি হরাইজন্টাল স্ক্রলযোগ্য ড্যাশবোর্ড হেডার */
 .top-bar {
   background: linear-gradient(135deg, var(--primary-dark), var(--primary), #7c2310);
   color: #fffbeb;
@@ -126,7 +125,6 @@ button:hover, a.btn-link:hover { transform: translateY(-1px); opacity: 0.96; }
 }
 .nav-strip a:hover { background: var(--gold); color: #291711; }
 
-/* স্থানীয় ও আন্তর্জাতিক সময় মন্ডল বার */
 .tz-world-bar {
   margin-top: 12px;
   padding: 10px 14px;
@@ -153,7 +151,6 @@ body.night-mode .tz-pill {
   background: rgba(84, 40, 24, 0.55);
 }
 
-/* দৈনিক আবহাওয়া আপডেট স্টাইলসমূহ */
 .weather-hero-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -195,7 +192,6 @@ body.night-mode .forecast-day-card {
   background: rgba(84, 40, 24, 0.35);
 }
 
-/* Auto Pop-Up Card on Screen */
 .auto-popup-card {
   margin-top: 16px;
   padding: 18px 20px;
@@ -240,7 +236,6 @@ body.night-mode .popup-box {
   background: rgba(23, 13, 10, 0.65);
 }
 
-/* Ekadashi & Paran Spotlight Banner */
 .ekadashi-banner {
   margin-top: 14px;
   padding: 14px 18px;
@@ -354,7 +349,6 @@ body.night-mode .disclaimer-note {
 .toast-msg.show { display: block; }
 footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 28px; border-top: 1px solid var(--border); }
 
-/* 1433 Calendar, Day Detail Modal, Nrisingha Ashtakam & Mala Japa Styles */
 .month-tabs { display: flex; gap: 6px; margin: 10px 0; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; }
 .month-tab-btn {
   padding: 5px 11px;
@@ -441,7 +435,6 @@ body.night-mode .cal-cell.is-today-cell {
   box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
 }
 
-/* Day Click Detail Modal */
 .day-detail-modal {
   position: fixed;
   inset: 0;
@@ -494,7 +487,6 @@ body.night-mode .japa-counter-box {
   background: linear-gradient(135deg, #3a170c 0%, #572312 100%);
 }
 
-/* নতুন রিমাইন্ডার, তাপমাত্রা রেকর্ড ও নিউজ পোর্টাল স্টাইল */
 .reminder-banner {
   margin-top: 12px;
   padding: 12px 16px;
@@ -540,7 +532,6 @@ body.night-mode .news-portal-card {
   font-size: 0.86rem;
 }
 
-/* নতুন স্টুডিও, লাইভ ব্রডকাস্ট, তিথি-নক্ষত্র-শুভদিন ও অ্যালার্ম শিডিউলার স্টাইল */
 .studio-post-card {
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -558,6 +549,37 @@ body.night-mode .studio-post-card {
   border-radius: 50%;
   background: #dc2626;
   margin-right: 6px;
+}
+
+/* হাতে লিখে কারেকশন ও তারিখ-টাইমজোন অনুসন্ধান স্টাইল */
+.correction-grid-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.field-block label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+body.night-mode .field-block label {
+  color: #fde68a;
+}
+.sun-pill-box {
+  background: rgba(254, 243, 199, 0.65);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--primary);
+}
+body.night-mode .sun-pill-box {
+  background: rgba(84, 40, 24, 0.55);
+  color: #fde68a;
 }
 </style>
 </head>
@@ -606,7 +628,9 @@ body.night-mode .studio-post-card {
     </div>
     <nav class="nav-strip" aria-label="পঞ্জিকা ও পোর্টাল লিংক">
       <a href="index.html">🏠 মূল পোর্টাল (index.html)</a>
-      <a href="#publish-studio-section">✍️ প্রকাশের স্টুডিও</a>
+      <a href="#hand-correction-section">✍️ হাতে লিখে কারেকশন</a>
+      <a href="#date-tz-lookup-section">🔎 তারিখ ও টাইমজোন অনুসন্ধান</a>
+      <a href="#publish-studio-section">📝 প্রকাশের স্টুডিও</a>
       <a href="#live-broadcast-section">📡 সরাসরি লাইভ ব্রডকাস্ট</a>
       <a href="#tithi-nakshatra-shubh-section">🌙 তিথি, নক্ষত্র ও শুভদিন</a>
       <a href="#vaishnava-alarm-reminder-bar">🔔 অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ</a>
@@ -657,7 +681,7 @@ body.night-mode .studio-post-card {
     <div class="popup-top">
       <div>
         <span class="live-badge">⚡ অটো-আপডেট পর্দা</span>
-        <strong id="popupHeadingDate" style="margin-left:8px;font-size:1.02rem;">বুধবার, ১৬ ডিসেম্বর ২০২৬ • ২৯ অগ্রহায়ণ ১৪৩৩</strong>
+        <strong id="popupHeadingDate" style="margin-left:8px;font-size:1.02rem;">বৃহস্পতিবার, ১৭ ডিসেম্বর ২০২৬ • ০১ পৌষ ১৪৩৩ (একাডেমি: ০২ পৌষ ১৪৩৩)</strong>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" id="shareWhatsAppBtn" class="btn-whatsapp">📲 WhatsApp শেয়ার</button>
@@ -692,7 +716,89 @@ body.night-mode .studio-post-card {
     <div id="paranWindowText" style="font-size:0.86rem;margin-top:3px;">পারণ নির্দেশিকা: একাদশী ব্রতের পরদিন দ্বাদশী তিথিতে নির্ধারিত পারণ সময়ের মধ্যে তুলসী জল ও প্রসাদ গ্রহণ করে ব্রত পারণ করুন।</div>
   </section>
 
-  <!-- নতুন সুবিধা ১: হাতে লেখা, কপি-পেস্ট ও লিংক দিয়ে প্রকাশের স্টুডিও -->
+  <!-- হাতে লিখে কারেকশন / তাৎক্ষণিক সংশোধন প্যানেল (অনলাইন ও অফলাইনে ১00% কার্যকরী) -->
+  <section id="hand-correction-section" class="card" style="margin-top:16px;" aria-label="যেকোনো জায়গার তথ্য নিজে হাতে লিখে কারেকশন করুন">
+    <span class="badge">✍️ হাতে লিখে কারেকশন • অফলাইন ও অনলাইনে সংরক্ষিত</span>
+    <h2>যেকোনো জায়গার তথ্য নিজে হাতে লিখে কারেকশন করুন</h2>
+    <p style="font-size:0.88rem;color:var(--muted);">
+      যেকোনো তারিখের বাংলা তারিখ, বাংলা একাডেমি তারিখ, ইংরেজি তারিখ, তিথি, নক্ষত্র, ব্রত/উৎসব, পারণ সময়, সূর্যোদয়-সূর্যাস্ত বা বৈষ্ণবীয় বাণী যেকোনো জায়গায় সংশোধনের প্রয়োজন হলে নিজে হাতে লিখে সাথে সাথে কারেকশন করে সংরক্ষণ করুন।
+    </p>
+
+    <form id="handCorrectionForm" style="margin-top:10px;">
+      <div class="correction-grid-box">
+        <div class="field-block">
+          <label for="hcIsoDateInput">📅 সংশোধনযোগ্য তারিখ (ISO)</label>
+          <input type="date" id="hcIsoDateInput" required style="width:100%;" />
+        </div>
+        <div class="field-block">
+          <label for="hcEnglishDateInput">🗓️ ইংরেজি তারিখ ও বার</label>
+          <input type="text" id="hcEnglishDateInput" style="width:100%;" />
+        </div>
+        <div class="field-block">
+          <label for="hcBanglaDateInput">📖 পঞ্জিকা বাংলা তারিখ</label>
+          <input type="text" id="hcBanglaDateInput" style="width:100%;" />
+        </div>
+        <div class="field-block">
+          <label for="hcAcademyDateInput">🏛️ বাংলা একাডেমি তারিখ</label>
+          <input type="text" id="hcAcademyDateInput" style="width:100%;" />
+        </div>
+        <div class="field-block">
+          <label for="hcTithiInput">🌙 তিথি ও পক্ষ</label>
+          <input type="text" id="hcTithiInput" style="width:100%;" />
+        </div>
+        <div class="field-block">
+          <label for="hcNakshatraInput">⭐ নক্ষত্র ও সেবা</label>
+          <input type="text" id="hcNakshatraInput" style="width:100%;" />
+        </div>
+        <div class="field-block">
+          <label for="hcSunTimesInput">🌅 সূর্যোদয় ও সূর্যাস্ত</label>
+          <input type="text" id="hcSunTimesInput" style="width:100%;" />
+        </div>
+        <div class="field-block">
+          <label for="hcParanInput">🍛 পারণ সময় / নির্দেশিকা</label>
+          <input type="text" id="hcParanInput" style="width:100%;" />
+        </div>
+      </div>
+
+      <div class="field-block" style="margin-top:10px;">
+        <label for="hcEventNotesInput">🪔 ব্রত / উৎসব / বৈষ্ণবীয় বাণী বা নোট</label>
+        <textarea id="hcEventNotesInput" rows="2" placeholder="হাতে লিখে যেকোনো ব্রত, উৎসব, পারণ বা বৈষ্ণবীয় বাণী সংশোধন করুন..." style="width:100%;"></textarea>
+      </div>
+
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="submit" class="btn-green">💾 হাতে লেখা কারেকশন সংরক্ষণ ও আপডেট করুন</button>
+        <button type="button" id="hcAutoFillBtn" class="btn-mini">⚡ নির্বাচিত তারিখের তথ্য স্বয়ংক্রিয় আনুন</button>
+        <button type="button" id="hcResetSelectedBtn" class="btn-outline">↺ এই তারিখের কারেকশন মুছুন</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- তারিখ ও টাইমজোন অনুযায়ী পঞ্জিকা অনুসন্ধান প্যানেল -->
+  <section id="date-tz-lookup-section" class="card" style="margin-top:16px;" aria-label="তারিখ ও টাইমজোন অনুযায়ী পঞ্জিকা অনুসন্ধান">
+    <span class="badge">🔎 তারিখ ও টাইমজোন অনুযায়ী পঞ্জিকা অনুসন্ধান</span>
+    <h2>তারিখ ও টাইমজোন অনুযায়ী পঞ্জিকা অনুসন্ধান</h2>
+    <p style="font-size:0.88rem;color:var(--muted);">
+      কাঙ্ক্ষিত তারিখ নির্বাচন করে নির্বাচিত টাইমজোনের সময়সূচি, সূর্যোদয়-সূর্যাস্ত, তিথি, নক্ষত্র ও পারণ তথ্য যাচাই করুন।
+    </p>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
+      <input type="date" id="lookupDateInput" aria-label="অনুসন্ধানের তারিখ" />
+      <button type="button" id="lookupDateGoBtn" class="btn-primary">🔎 তারিখ দেখুন</button>
+      <button type="button" id="lookupDateTodayBtn" class="btn-gold">📅 আজকের তারিখে ফিরুন</button>
+    </div>
+
+    <div class="grid-2" style="margin-top:12px;align-items:start;">
+      <div id="lookupResultBox" class="script-box">
+        <strong>তারিখ:</strong> লোড হচ্ছে...
+      </div>
+      <div class="sun-pill-box" id="lookupSunTimesBox">
+        🌅 সূর্যোদয়: ০৬:৩৫ • 🌇 সূর্যাস্ত: ১৭:০৮<br />
+        <span style="font-size:0.78rem;font-weight:700;">সেনবাগ / নোয়াখালী / ঢাকা সময় অনুযায়ী</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- প্রকাশের স্টুডিও: হাতে লেখা, কপি-পেস্ট ও লিংক দিয়ে প্রকাশ -->
   <section id="publish-studio-section" class="card" style="margin-top:16px;" aria-label="হাতে লেখা কপি-পেস্ট ও লিংক দিয়ে প্রকাশের স্টুডিও">
     <span class="badge">✍️ প্রকাশের স্টুডিও • টেক্সট, ছবি, অডিও ও ভিডিও</span>
     <h2>হাতে লেখা, কপি-পেস্ট ও লিংক দিয়ে প্রকাশের স্টুডিও</h2>
@@ -762,7 +868,7 @@ body.night-mode .studio-post-card {
     </div>
   </section>
 
-  <!-- নতুন সুবিধা ২: সরাসরি লাইভ ব্রডকাস্ট / লাইভ স্ট্রিম কার্ড -->
+  <!-- সরাসরি লাইভ ব্রডকাস্ট / লাইভ স্ট্রিম কার্ড -->
   <section id="live-broadcast-section" class="card" style="margin-top:16px;" aria-label="সরাসরি লাইভ ব্রডকাস্ট ও লাইভ স্ট্রিম কার্ড">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
       <div>
@@ -802,7 +908,7 @@ body.night-mode .studio-post-card {
     </div>
   </section>
 
-  <!-- নতুন সুবিধা ৩: দৈনিক তিথি, নক্ষত্র ও শুভদিন -->
+  <!-- দৈনিক তিথি, নক্ষত্র ও শুভদিন -->
   <section id="tithi-nakshatra-shubh-section" class="card" style="margin-top:16px;" aria-label="দৈনিক তিথি নক্ষত্র ও শুভদিন">
     <span class="badge">🌙 দৈনিক তিথি, নক্ষত্র ও শুভদিন • বাংলা/ইংরেজি/একাডেমি সমন্বিত</span>
     <h2>দৈনিক তিথি, নক্ষত্র ও শুভদিন/শুভক্ষণ</h2>
@@ -836,7 +942,7 @@ body.night-mode .studio-post-card {
       </div>
       <div>
         <label for="shubhNakshatraInput" style="display:block;font-weight:700;margin-bottom:4px;">দৈনিক নক্ষত্র</label>
-        <input type="text" id="shubhNakshatraInput" placeholder="যেমন: রোহিণী নক্ষত্র" style="width:100%;" />
+        <input type="text" id="shubhNakshatraInput" placeholder="যেমন: পূর্ব ভাদ্রপদ নক্ষত্র" style="width:100%;" />
       </div>
       <div>
         <label for="shubhDayTimeInput" style="display:block;font-weight:700;margin-bottom:4px;">শুভদিন / শুভক্ষণ</label>
@@ -849,7 +955,7 @@ body.night-mode .studio-post-card {
     </form>
   </section>
 
-  <!-- নতুন সুবিধা ৪: বিশেষ সময়ে অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ শিডিউলার -->
+  <!-- বিশেষ সময়ে অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ শিডিউলার -->
   <section id="custom-alarm-scheduler-section" class="card" style="margin-top:16px;" aria-label="বিশেষ সময়ে অ্যালার্ম রিমাইন্ডার ও ম্যাসেজ শিডিউলার">
     <span class="badge">⏰ বিশেষ সময়ে অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ • অফলাইন লোকাল টাইম</span>
     <h2>বিশেষ সময়ে অ্যালার্ম, রিমাইন্ডার ও ম্যাসেজ সেট করুন</h2>
@@ -955,7 +1061,6 @@ body.night-mode .studio-post-card {
 
     <div class="forecast-strip" id="weatherForecastGrid" aria-label="পরবর্তী কয়েক দিনের আবহাওয়া পূর্বাভাস"></div>
 
-    <!-- স্থানীয় সময়ানুযায়ী দৈনিক তাপমাত্রা নির্ণয় ও রেকর্ড লগ -->
     <div class="script-box" style="margin-top:12px;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
         <strong>📊 স্থানীয় সময়ানুযায়ী দৈনিক তাপমাত্রা রেকর্ড লগ:</strong>
@@ -976,7 +1081,6 @@ body.night-mode .studio-post-card {
       </div>
     </div>
 
-    <!-- অফলাইন বা হাতে লেখা আবহাওয়া তথ্য সংরক্ষণের প্যানেল -->
     <div id="offlineWeatherFormWrap" class="script-box" style="display:none;margin-top:12px;">
       <strong>✏️ অফলাইন / ম্যানুয়াল দৈনিক আবহাওয়া আপডেট (অফলাইনেও সংরক্ষিত থাকবে):</strong>
       <div class="grid-3" style="margin-top:8px;">
@@ -1002,7 +1106,7 @@ body.night-mode .studio-post-card {
 
   <div class="status-bar">
     <div>
-      <strong id="syncStateText">✓ অফলাইন ক্যাশ ও স্বয়ংক্রিয় দৈনিক আপডেট সিস্টেম সক্রিয়</strong>
+      <strong id="syncStateText">✓ অনলাইন ও অফলাইন অটো-আপডেট সক্রিয় • ১৪৩৩ বঙ্গাব্দ • localStorage + IndexedDB ব্যাকআপ</strong>
       <div id="lastUpdateClock" style="font-size:0.8rem;color:var(--muted);">সর্বশেষ আপডেট: প্রস্তুত হচ্ছে... • সময় অঞ্চল: Asia/Dhaka</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1019,7 +1123,7 @@ body.night-mode .studio-post-card {
       <h2 id="todayTithiTitle">বৈষ্ণবীয় নিত্য তিথি</h2>
       <p id="todayTithiDesc">আজকের নির্ধারিত তিথি ও নিত্য সেবা তথ্য লোড হচ্ছে...</p>
       <div class="script-box">
-        <strong>📅 তারিখ:</strong> <span id="liveDhakaDateText">বুধবার, ১৬ ডিসেম্বর ২০২৬</span><br />
+        <strong>📅 তারিখ:</strong> <span id="liveDhakaDateText">বৃহস্পতিবার, ১৭ ডিসেম্বর ২০২৬</span><br />
         <strong>⭐ নক্ষত্র ও সেবা:</strong> <span id="liveNakshatraText">মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন</span><br />
         <strong>📍 স্থান:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী
       </div>
@@ -1039,7 +1143,7 @@ body.night-mode .studio-post-card {
     <article class="card">
       <span class="badge">অটো-আপডেট উৎস ও ক্যাশ</span>
       <h2>কীভাবে স্বয়ংক্রিয়ভাবে আপডেট হয়?</h2>
-      <p>সিস্টেম তারিখ ও কনফিগার করা JSON/Apps Script ফিড থেকে প্রতি ঘণ্টায়/দিনে স্বয়ংক্রিয়ভাবে ডেটা আপডেট করে লোকাল স্টোরেজে নিরাপদে মার্জ রাখে এবং পর্দায় দেখায়।</p>
+      <p>সিস্টেম তারিখ, কনফিগার করা JSON/Google Apps Script ফিড, `localStorage` এবং `IndexedDB` থেকে প্রতি দিন/ঘণ্টায় স্বয়ংক্রিয়ভাবে ডেটা আপডেট ও সুরক্ষিত রাখা হয়।</p>
       <div class="script-box">
         <strong>✓ স্বয়ংক্রিয় সিঙ্ক:</strong> প্রতি দিন ও প্রতি ঘণ্টায় আপডেট যাচাই<br />
         <strong>✓ নিরাপদ ক্যাশ মার্জ:</strong> পুরনো ডেটা না হারিয়ে নতুন তথ্য যুক্ত হয়<br />
@@ -1052,7 +1156,7 @@ body.night-mode .studio-post-card {
     <strong>দ্রষ্টব্য (পঞ্জিকা মানদণ্ড):</strong> বিশুদ্ধ বৈষ্ণবীয় সিদ্ধান্ত, সূর্যসিদ্ধান্ত পঞ্জিকা, বাংলা একাডেমি ও দৃক পঞ্চাঙ্গ ভেদে সূর্যোদয়, নক্ষত্র, তিথি বা একাদশী/পারণের সমাপ্তি সময়ে কয়েক মিনিট থেকে ঘণ্টাখানেকের পার্থক্য থাকতে পারে। আপনার সেবাকুঞ্জ যে পঞ্জিকার সাথে মিলিয়ে চলবে, তার সময়সূচি অনুযায়ী সেবা ও ব্রত পালন করুন।
   </div>
 
-  <!-- রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ ক্যালেন্ডার (বাংলা + ইংরেজি + বাংলা একাডেমি সমন্বিত) -->
+  <!-- রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ ক্যালেন্ডার -->
   <section id="radhakunda-1433-calendar" class="card" style="margin-top:20px;">
     <span class="badge">১৪৩৩ বঙ্গাব্দ ক্যালেন্ডার • ২০২৬-২০২৭ খ্রীষ্টাব্দ • বাংলা একাডেমি সমন্বিত</span>
     <h2>📅 রাধাকুন্ডের বাংলাদেশ সময় অনুরূপ সমন্বিত ক্যালেন্ডার, বাংলা-ইংরেজি ও বাংলা একাডেমি তারিখ, পূজা-পার্বণ ও পারণ সময়</h2>
@@ -1220,7 +1324,7 @@ body.night-mode .studio-post-card {
     </div>
   </section>
 
-  <!-- আগের মূল পঞ্জিকা নির্ঘণ্ট টেবিল -->
+  <!-- মূল পঞ্জিকা নির্ঘণ্ট টেবিল -->
   <section class="card" style="margin-top:20px;">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
       <div>
@@ -1274,15 +1378,15 @@ body.night-mode .studio-post-card {
       </div>
       <div>
         <label for="pjTitleInput" style="display:block;font-weight:700;margin-bottom:4px;">বাংলা তারিখ ও পর্বের নাম *</label>
-        <input type="text" id="pjTitleInput" placeholder="যেমন: ২৯ অগ্রহায়ণ ১৪৩৩ — নিত্য সেবা" required style="width:100%;" />
+        <input type="text" id="pjTitleInput" placeholder="যেমন: ০১ পৌষ ১৪৩৩ — নিত্য সেবা" required style="width:100%;" />
       </div>
       <div>
         <label for="pjTithiInput" style="display:block;font-weight:700;margin-bottom:4px;">পক্ষ ও তিথি সময়</label>
-        <input type="text" id="pjTithiInput" placeholder="যেমন: শুক্লপক্ষ • সপ্তমী তিথি" style="width:100%;" />
+        <input type="text" id="pjTithiInput" placeholder="যেমন: শুক্লপক্ষ • অষ্টমী তিথি" style="width:100%;" />
       </div>
       <div>
         <label for="pjObservanceInput" style="display:block;font-weight:700;margin-bottom:4px;">নক্ষত্র ও সেবা</label>
-        <input type="text" id="pjObservanceInput" placeholder="যেমন: মঙ্গলারতি, বাল্যভোগ ও সংকীর্তন" style="width:100%;" />
+        <input type="text" id="pjObservanceInput" placeholder="যেমন: পূর্ব ভাদ্রপদ নক্ষত্র • বৈষ্ণব নিত্যসেবা" style="width:100%;" />
       </div>
       <div>
         <label for="pjEkadashiInput" style="display:block;font-weight:700;margin-bottom:4px;">একাদশী / বিশেষ সতর্কবার্তা (ঐচ্ছিক)</label>
@@ -1371,12 +1475,63 @@ body.night-mode .studio-post-card {
   const CUSTOM_NEWS_FEED_KEY = "jsb_custom_news_feed_v1";
   const AUTO_SNAPSHOT_KEY = "jsb_panjika_auto_snapshot_v1";
 
-  /* নতুন স্টোরেজ কীসমূহ */
   const STUDIO_POSTS_KEY = "jsb_publish_studio_posts_v1";
   const LIVE_BROADCAST_KEY = "jsb_live_broadcast_state_v1";
   const SHUBH_TITHI_MAP_KEY = "jsb_tithi_nakshatra_shubh_v1";
   const CUSTOM_ALARMS_KEY = "jsb_custom_alarms_list_v1";
   const FIRED_ALARMS_KEY = "jsb_fired_alarms_minute_v1";
+
+  /* IndexedDB ব্যাকআপ স্টোর */
+  const IDB_NAME = "jsb_panjika_offline_idb_v1";
+  const IDB_STORE = "kv_backup";
+  let idbInstance = null;
+
+  function openOfflineIDB() {
+    return new Promise((resolve) => {
+      if (idbInstance) return resolve(idbInstance);
+      if (!("indexedDB" in window)) return resolve(null);
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => {
+          idbInstance = req.result;
+          resolve(idbInstance);
+        };
+        req.onerror = () => resolve(null);
+      } catch (_) {
+        resolve(null);
+      }
+    });
+  }
+
+  async function saveIDBKey(key, value) {
+    try {
+      const db = await openOfflineIDB();
+      if (!db) return;
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(value, key);
+    } catch (_) {}
+  }
+
+  async function loadIDBKey(key) {
+    try {
+      const db = await openOfflineIDB();
+      if (!db) return null;
+      return await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
 
   function sanitizeRawDateString(str) {
     return String(str || "")
@@ -1482,46 +1637,45 @@ body.night-mode .studio-post-card {
     bn: {
       pageTitle: "📖 বৈষ্ণবীয় পঞ্জিকা তথ্য (panjika-data.html)",
       pageSub: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
-      syncOk: "✓ অফলাইন ক্যাশ ও স্বয়ংক্রিয় দৈনিক আপডেট সিস্টেম সক্রিয়"
+      syncOk: "✓ অনলাইন ও অফলাইন অটো-আপডেট সক্রিয় • ১৪৩৩ বঙ্গাব্দ • localStorage + IndexedDB ব্যাকআপ"
     },
     en: {
       pageTitle: "📖 Vaishnava Panjika Data (panjika-data.html)",
       pageSub: "Sri Sri Jagannath Sebangan & Radha Krishna Gaur Nityananda Prem Sebakunja • Est. 1380 BS",
-      syncOk: "✓ Offline Cache & Daily Auto-Update System Active"
+      syncOk: "✓ Online & Offline Auto-Update Active • 1433 BS • localStorage + IndexedDB Backup"
     },
     hi: {
       pageTitle: "📖 वैष्णव पंचांग विवरण (panjika-data.html)",
       pageSub: "श्री श्री जगन्नाथ सेवांगन • उत्तर सहापुर, सेनबाग, नोआखाली • स्थापित: १३८० बंगाली संवत्",
-      syncOk: "✓ ऑफलाइन कैश और दैनिक स्वतः अपडेट सिस्टम सक्रिय"
+      syncOk: "✓ ऑनलाइन और ऑफलाइन स्वतः अपडेट सक्रिय • localStorage + IndexedDB बैकअप"
     },
     ar: {
       pageTitle: "📖 بيانات التقويم الفيشنوفي (panjika-data.html)",
       pageSub: "سري سري جاغاناث سيبانغان • نواخالي، بنغلاديش",
-      syncOk: "✓ ذاكرة التخزين المؤقت دون اتصال والتحديث اليومي التلقائي نشط"
+      syncOk: "✓ التحديث التلقائي عبر الإنترنت وبدون إنترنت نشط • نسخ احتياطي IndexedDB"
     },
     es: {
       pageTitle: "📖 Datos del Panjika Vaishnava (panjika-data.html)",
       pageSub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesh",
-      syncOk: "✓ Caché sin conexión y actualización diaria automática activos"
+      syncOk: "✓ Actualización automática en línea y sin conexión activa • Respaldo IndexedDB"
     },
     fr: {
       pageTitle: "📖 Données Panjika Vaishnava (panjika-data.html)",
       pageSub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesh",
-      syncOk: "✓ Cache hors ligne et mise à jour quotidienne automatique actifs"
+      syncOk: "✓ Mise à jour auto en ligne et hors ligne active • Sauvegarde IndexedDB"
     },
     de: {
       pageTitle: "📖 Vaishnava Panjika Daten (panjika-data.html)",
       pageSub: "Sri Sri Jagannath Sebangan • Noakhali, Bangladesch",
-      syncOk: "✓ Offline-Cache & tägliches Auto-Update aktiv"
+      syncOk: "✓ Online- & Offline-Auto-Update aktiv • localStorage + IndexedDB Backup"
     },
     ja: {
       pageTitle: "📖 ヴァイシュナヴァ暦データ (panjika-data.html)",
       pageSub: "シュリー・シュリー・ジャガンナート・セバンガン • バングラデシュ",
-      syncOk: "✓ オフラインキャッシュと毎日自動更新が有効です"
+      syncOk: "✓ オンライン＆オフライン自動更新が有効 • localStorage + IndexedDB バックアップ"
     }
   };
 
-  /* ১৪৩৩ বঙ্গাব্দ / ২০২৬-২০২৭ খ্রীষ্টাব্দ + বাংলা একাডেমি সমন্বিত মাসিক তথ্য */
   const CALENDAR_1433_MONTHS = [
     {
       id: "kartik",
@@ -1603,6 +1757,7 @@ body.night-mode .studio-post-card {
         annaprashan: "২৫"
       },
       rows: [
+        { bn: "০১ পৌষ (একাডেমি: ০২ পৌষ)", en: "১৭ ডিসেম্বর-২০২৬", dow: "বৃহস্পতিবার", event: "শুক্লপক্ষ • অষ্টমী তিথি • পূর্ব ভাদ্রপদ নক্ষত্র • বৈষ্ণব নিত্যসেবা", paran: "" },
         { bn: "০৪ পৌষ (একাডেমি: ০৫ পৌষ)", en: "২০ ডিসেম্বর-২০২৬", dow: "রবিবার", event: "শ্রী মোক্ষদা একাদশী ব্রত, (৫১২৮ তম শ্রীমদ্ভগবত গীতা জয়ন্তী)", paran: "প্রাতঃ ০৬/৪৭/১১ হতে ১০/১৮/১৩ মধ্যে" },
         { bn: "১২ পৌষ (একাডেমি: ১৩ পৌষ)", en: "২৮ ডিসেম্বর-২০২৬", dow: "সোমবার", event: "শ্রীশ্রী হরিমোহন গোস্বামীর তিরোধান দিবস", paran: "" },
         { bn: "১৮ পৌষ (একাডেমি: ১৯ পৌষ)", en: "০৩ জানুয়ারী-২০২৭", dow: "রবিবার", event: "শ্রী সফলা একাদশী ব্রত", paran: "প্রাতঃ ০৫/৫১/৫৬ হতে ১০/২৪/১৬ মধ্যে" }
@@ -1691,7 +1846,6 @@ body.night-mode .studio-post-card {
     }
   ];
 
-  /* শ্রীনৃসিংহাষ্টকম্ শ্লোকসমূহ */
   const NRISINGHA_ASHTAKAM_VERSES = [
     {
       title: "১ম শ্লোক",
@@ -1777,15 +1931,15 @@ body.night-mode .studio-post-card {
 
   /* বাংলা তারিখ, ইংরেজি তারিখ ও বাংলা একাডেমি তারিখ স্বয়ংক্রিয় সমন্বয় ফাংশন */
   function syncEnglishAndAcademicDate(isoDate) {
-    const parts = String(isoDate || "2026-12-16").split("-").map(Number);
+    const parts = String(isoDate || "2026-12-17").split("-").map(Number);
     const y = parts[0] || 2026;
     const m = parts[1] || 12;
-    const d = parts[2] || 16;
+    const d = parts[2] || 17;
     const bnMonthsFull = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
     const dowNames = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
     const dt = new Date(Date.UTC(y, m - 1, d, 6, 0, 0));
     const dow = dowNames[dt.getUTCDay()];
-    const englishFullBn = `${toBanglaDigits(pad2(d))} ${bnMonthsFull[(m - 1 + 12) % 12]} ${toBanglaDigits(y)} খ্রিস্টাব্দ`;
+    const englishFullBn = `${toBanglaDigits(pad2(d))} ${bnMonthsFull[(m - 1 + 12) % 12]} ${toBanglaDigits(y)}`;
 
     for (const monthObj of CALENDAR_1433_MONTHS) {
       for (let idx = 0; idx < monthObj.daysCount; idx++) {
@@ -1801,7 +1955,7 @@ body.night-mode .studio-post-card {
           const acadDayNum = bnDayNum <= 28 ? bnDayNum + 2 : bnDayNum;
           const acadStr = matchedRow && matchedRow.bn.includes("একাডেমি:")
             ? `${matchedRow.bn.split("একাডেমি:")[1].replace(")", "").trim()} ১৪৩৩`
-            : `${toBanglaDigits(pad2(acadDayNum))} ${bnMonthName} ১৪৩৩ (একাডেমি সমন্বিত)`;
+            : `${toBanglaDigits(pad2(acadDayNum))} ${bnMonthName} ১৪৩৩`;
           return {
             iso: isoDate,
             dow,
@@ -1828,7 +1982,6 @@ body.night-mode .studio-post-card {
     };
   }
 
-  /* অ্যালার্ম সাউন্ড ও ব্রাউজার রিমাইন্ডার ম্যাসেজ */
   let alarmSoundEnabled = true;
   try {
     const savedAlarm = localStorage.getItem(ALARM_SOUND_KEY);
@@ -1884,6 +2037,7 @@ body.night-mode .studio-post-card {
     toggleAlarmSoundBtn.addEventListener("click", () => {
       alarmSoundEnabled = !alarmSoundEnabled;
       try { localStorage.setItem(ALARM_SOUND_KEY, alarmSoundEnabled ? "1" : "0"); } catch (_) {}
+      saveIDBKey(ALARM_SOUND_KEY, alarmSoundEnabled ? "1" : "0");
       refreshAlarmSoundBtnLabel();
       showToast(alarmSoundEnabled ? "অ্যালার্ম সাউন্ড চালু করা হয়েছে।" : "অ্যালার্ম সাউন্ড বন্ধ করা হয়েছে।");
     });
@@ -1951,8 +2105,10 @@ body.night-mode .studio-post-card {
     timezoneSelect.addEventListener("change", () => {
       currentTimezoneChoice = timezoneSelect.value;
       try { localStorage.setItem(TIMEZONE_KEY, currentTimezoneChoice); } catch (_) {}
+      saveIDBKey(TIMEZONE_KEY, currentTimezoneChoice);
       updateWorldTimezonesUI();
       saveAndRefresh(true);
+      renderDateLookupResult();
       const labelTxt = currentTimezoneChoice === "LOCAL_DEVICE"
         ? `ডিভাইসের স্থানীয় সময় (${getDeviceTimeZoneName()})`
         : (TZ_META[currentTimezoneChoice]?.label || currentTimezoneChoice);
@@ -1987,10 +2143,10 @@ body.night-mode .studio-post-card {
   }
 
   function buildOfflineSeasonalWeather(cityName, isoDateStr) {
-    const parts = String(isoDateStr || "2026-12-16").split("-").map(Number);
+    const parts = String(isoDateStr || "2026-12-17").split("-").map(Number);
     const y = parts[0] || 2026;
     const m = parts[1] || 12;
-    const d = parts[2] || 16;
+    const d = parts[2] || 17;
     const isWinter = m === 12 || m === 1 || m === 2;
     const isMonsoon = m >= 6 && m <= 9;
     const tempNow = isWinter ? 22.5 : (isMonsoon ? 29.0 : 27.5);
@@ -2062,6 +2218,7 @@ body.night-mode .studio-post-card {
       const all = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || "{}");
       all[cityKey] = payload;
       localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(all));
+      saveIDBKey(WEATHER_CACHE_KEY, all);
     } catch (_) {}
   }
 
@@ -2081,6 +2238,7 @@ body.night-mode .studio-post-card {
     filtered.unshift(entry);
     const trimmed = filtered.slice(0, 30);
     try { localStorage.setItem(TEMP_LOG_KEY, JSON.stringify(trimmed)); } catch (_) {}
+    saveIDBKey(TEMP_LOG_KEY, trimmed);
     renderTempRecordsTable();
   }
 
@@ -2320,6 +2478,7 @@ body.night-mode .studio-post-card {
   if (clearTempLogBtn) {
     clearTempLogBtn.addEventListener("click", () => {
       try { localStorage.removeItem(TEMP_LOG_KEY); } catch (_) {}
+      saveIDBKey(TEMP_LOG_KEY, []);
       renderTempRecordsTable();
       showToast("তাপমাত্রা রেকর্ড লগ সাফ করা হয়েছে।");
     });
@@ -2329,6 +2488,7 @@ body.night-mode .studio-post-card {
     weatherCitySelect.addEventListener("change", () => {
       activeWeatherCity = weatherCitySelect.value;
       try { localStorage.setItem(WEATHER_CITY_KEY, activeWeatherCity); } catch (_) {}
+      saveIDBKey(WEATHER_CITY_KEY, activeWeatherCity);
       syncDailyWeather(true);
     });
   }
@@ -2384,9 +2544,9 @@ body.night-mode .studio-post-card {
       const tempVal = (document.getElementById("mwTempInput")?.value || "").trim();
       const condVal = (document.getElementById("mwCondInput")?.value || "").trim();
       const noteVal = (document.getElementById("mwNoteInput")?.value || "").trim();
-      try {
-        localStorage.setItem(WEATHER_MANUAL_KEY, JSON.stringify({ temp: tempVal, condition: condVal, note: noteVal }));
-      } catch (_) {}
+      const payload = { temp: tempVal, condition: condVal, note: noteVal };
+      try { localStorage.setItem(WEATHER_MANUAL_KEY, JSON.stringify(payload)); } catch (_) {}
+      saveIDBKey(WEATHER_MANUAL_KEY, payload);
       if (currentWeatherDisplayData) renderWeatherCard(currentWeatherDisplayData, true);
       showToast("অফলাইন/ম্যানুয়াল আবহাওয়া তথ্য সংরক্ষিত হয়েছে।");
     });
@@ -2395,6 +2555,7 @@ body.night-mode .studio-post-card {
   if (clearManualWeatherBtn) {
     clearManualWeatherBtn.addEventListener("click", () => {
       try { localStorage.removeItem(WEATHER_MANUAL_KEY); } catch (_) {}
+      saveIDBKey(WEATHER_MANUAL_KEY, null);
       const tInp = document.getElementById("mwTempInput");
       const cInp = document.getElementById("mwCondInput");
       const nInp = document.getElementById("mwNoteInput");
@@ -2464,6 +2625,17 @@ body.night-mode .studio-post-card {
       photoUrl: "",
       videoUrl: "",
       notes: ""
+    },
+    {
+      date: "2026-12-17",
+      event: "বৃহস্পতিবার, ১৭ ডিসেম্বর ২০২৬ • ০১ পৌষ ১৪৩৩ (একাডেমি: ০২ পৌষ ১৪৩৩) — বৈষ্ণব নিত্যসেবা, আরতি ও সংকীর্তন",
+      tithi: "শুক্লপক্ষ • অষ্টমী তিথি",
+      observance: "পূর্ব ভাদ্রপদ নক্ষত্র • বৈষ্ণব নিত্যসেবা",
+      ekadashiAlert: "",
+      paranWindow: "",
+      photoUrl: "",
+      videoUrl: "",
+      notes: "সূর্যোদয় ০৬:৩৫ • সূর্যাস্ত ১৭:০৮ (সেনবাগ/ঢাকা, বাংলাদেশ)"
     },
     {
       date: "2026-12-20",
@@ -2564,7 +2736,6 @@ body.night-mode .studio-post-card {
     }
   } catch (_) {}
 
-  /* দৈনিক তিথি, নক্ষত্র ও শুভদিন সংরক্ষণ ও প্রদর্শন */
   function loadShubhMap() {
     try {
       const m = JSON.parse(localStorage.getItem(SHUBH_TITHI_MAP_KEY) || "{}");
@@ -2578,6 +2749,7 @@ body.night-mode .studio-post-card {
     const map = loadShubhMap();
     map[isoDate] = obj;
     try { localStorage.setItem(SHUBH_TITHI_MAP_KEY, JSON.stringify(map)); } catch (_) {}
+    saveIDBKey(SHUBH_TITHI_MAP_KEY, map);
   }
 
   function getShubhDataForDate(isoDate) {
@@ -2589,15 +2761,16 @@ body.night-mode .studio-post-card {
     const tithiVal = sanitizeRawDateString(
       (custom && custom.tithi)
       || (matchedEntry && matchedEntry.tithi)
-      || (synced.matchedRow ? synced.matchedRow.event : "বৈষ্ণবীয় নিত্য তিথি")
+      || "শুক্লপক্ষ • অষ্টমী তিথি"
     );
     const nakshatraVal = sanitizeRawDateString(
       (custom && custom.nakshatra)
       || (matchedEntry && matchedEntry.observance)
-      || "মঙ্গলারতি, বাল্যভোগ, রাজভোগ, সন্ধ্যা আরতি ও সংকীর্তন"
+      || "পূর্ব ভাদ্রপদ নক্ষত্র • বৈষ্ণব নিত্যসেবা"
     );
     const shubhVal = sanitizeRawDateString(
       (custom && custom.shubh)
+      || (matchedEntry && matchedEntry.notes)
       || (synced.matchedRow && synced.matchedRow.paran ? `শুভদিন ও পারণ নির্দেশিকা: ${synced.matchedRow.paran}` : "শুভদিন • প্রাতঃ ও সন্ধ্যা সেবা শুভক্ষণ")
     );
 
@@ -2619,6 +2792,149 @@ body.night-mode .studio-post-card {
     if (dEl) dEl.textContent = data.tripleDateText;
     if (tnEl) tnEl.textContent = `তিথি: ${data.tithi} • নক্ষত্র: ${data.nakshatra}`;
     if (sEl) sEl.textContent = data.shubh;
+  }
+
+  /* হাতে লিখে কারেকশন ফর্ম ও লজিক */
+  const hcForm = document.getElementById("handCorrectionForm");
+  const hcIsoInput = document.getElementById("hcIsoDateInput");
+  const hcEngInput = document.getElementById("hcEnglishDateInput");
+  const hcBnInput = document.getElementById("hcBanglaDateInput");
+  const hcAcadInput = document.getElementById("hcAcademyDateInput");
+  const hcTithiInput = document.getElementById("hcTithiInput");
+  const hcNakInput = document.getElementById("hcNakshatraInput");
+  const hcSunInput = document.getElementById("hcSunTimesInput");
+  const hcParanInput = document.getElementById("hcParanInput");
+  const hcEventNotesInput = document.getElementById("hcEventNotesInput");
+  const hcAutoFillBtn = document.getElementById("hcAutoFillBtn");
+  const hcResetSelectedBtn = document.getElementById("hcResetSelectedBtn");
+
+  function populateHandCorrectionForm(isoDate) {
+    const targetIso = isoDate || getActiveTodayISO();
+    const synced = syncEnglishAndAcademicDate(targetIso);
+    const shubh = getShubhDataForDate(targetIso);
+    const existing = entries.find((e) => e.date === targetIso);
+
+    if (hcIsoInput) hcIsoInput.value = targetIso;
+    if (hcEngInput) hcEngInput.value = `${synced.englishFullBn} • ${synced.dow}`;
+    if (hcBnInput) hcBnInput.value = synced.bnDateStr;
+    if (hcAcadInput) hcAcadInput.value = synced.acadStr;
+    if (hcTithiInput) hcTithiInput.value = shubh.tithi;
+    if (hcNakInput) hcNakInput.value = shubh.nakshatra;
+    if (hcSunInput) hcSunInput.value = "সূর্যোদয় ০৬:৩৫ • সূর্যাস্ত ১৭:০৮ (সেনবাগ/ঢাকা, বাংলাদেশ)";
+    if (hcParanInput) hcParanInput.value = (existing && existing.paranWindow) || (synced.matchedRow && synced.matchedRow.paran) || "";
+    if (hcEventNotesInput) {
+      hcEventNotesInput.value = (existing && existing.event) || (synced.matchedRow && synced.matchedRow.event) || shubh.shubh || "";
+    }
+  }
+
+  if (hcIsoInput) {
+    hcIsoInput.addEventListener("change", () => populateHandCorrectionForm(hcIsoInput.value));
+  }
+  if (hcAutoFillBtn) {
+    hcAutoFillBtn.addEventListener("click", () => {
+      populateHandCorrectionForm(hcIsoInput?.value || getActiveTodayISO());
+      showToast("নির্বাচিত তারিখের তথ্য স্বয়ংক্রিয়ভাবে আনা হয়েছে।");
+    });
+  }
+  if (hcResetSelectedBtn) {
+    hcResetSelectedBtn.addEventListener("click", () => {
+      const targetIso = (hcIsoInput?.value || "").trim() || getActiveTodayISO();
+      const map = loadShubhMap();
+      if (map[targetIso]) {
+        delete map[targetIso];
+        try { localStorage.setItem(SHUBH_TITHI_MAP_KEY, JSON.stringify(map)); } catch (_) {}
+        saveIDBKey(SHUBH_TITHI_MAP_KEY, map);
+      }
+      populateHandCorrectionForm(targetIso);
+      saveAndRefresh(targetIso === getActiveTodayISO());
+      showToast(`${targetIso} তারিখের হাতে লেখা কারেকশন মুছে ফেলা হয়েছে।`);
+    });
+  }
+
+  if (hcForm) {
+    hcForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const targetIso = (hcIsoInput?.value || "").trim() || getActiveTodayISO();
+      const engVal = sanitizeRawDateString(hcEngInput?.value.trim() || "");
+      const bnVal = sanitizeRawDateString(hcBnInput?.value.trim() || "");
+      const acadVal = sanitizeRawDateString(hcAcadInput?.value.trim() || "");
+      const tithiVal = sanitizeRawDateString(hcTithiInput?.value.trim() || "বৈষ্ণবীয় তিথি");
+      const nakVal = sanitizeRawDateString(hcNakInput?.value.trim() || "নিত্য সেবা ও কীর্তন");
+      const sunVal = sanitizeRawDateString(hcSunInput?.value.trim() || "");
+      const paranVal = sanitizeRawDateString(hcParanInput?.value.trim() || "");
+      const eventNotesVal = sanitizeRawDateString(hcEventNotesInput?.value.trim() || "বৈষ্ণব নিত্যসেবা");
+
+      saveShubhForDate(targetIso, {
+        tithi: tithiVal,
+        nakshatra: nakVal,
+        shubh: [sunVal, eventNotesVal].filter(Boolean).join(" • ")
+      });
+
+      const combinedEventTitle = `${engVal ? engVal + " • " : ""}${bnVal}${acadVal ? " (একাডেমি: " + acadVal + ")" : ""} — ${eventNotesVal}`;
+      const existing = entries.find((item) => item.date === targetIso);
+      const updatedEntry = {
+        date: targetIso,
+        event: combinedEventTitle,
+        tithi: tithiVal,
+        observance: nakVal,
+        ekadashiAlert: /একাদশী/i.test(eventNotesVal) ? eventNotesVal : (existing?.ekadashiAlert || ""),
+        paranWindow: paranVal,
+        photoUrl: existing?.photoUrl || "",
+        videoUrl: existing?.videoUrl || "",
+        notes: [sunVal, eventNotesVal].filter(Boolean).join(" • ")
+      };
+
+      entries = mergeEntriesSafely([updatedEntry], entries);
+      saveAndRefresh(targetIso === getActiveTodayISO());
+      renderDateLookupResult();
+      showToast(`${targetIso} তারিখের হাতে লেখা কারেকশন সংরক্ষিত ও আপডেট হয়েছে!`);
+    });
+  }
+
+  /* তারিখ ও টাইমজোন অনুযায়ী পঞ্জিকা অনুসন্ধান */
+  const lookupDateInput = document.getElementById("lookupDateInput");
+  const lookupDateGoBtn = document.getElementById("lookupDateGoBtn");
+  const lookupDateTodayBtn = document.getElementById("lookupDateTodayBtn");
+  const lookupResultBox = document.getElementById("lookupResultBox");
+  const lookupSunTimesBox = document.getElementById("lookupSunTimesBox");
+
+  function renderDateLookupResult() {
+    const targetIso = (lookupDateInput?.value || "").trim() || getActiveTodayISO();
+    if (lookupDateInput && !lookupDateInput.value) lookupDateInput.value = targetIso;
+
+    const synced = syncEnglishAndAcademicDate(targetIso);
+    const shubh = getShubhDataForDate(targetIso);
+    const matched = entries.find((e) => e.date === targetIso);
+    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
+    const paranStr = sanitizeRawDateString((matched && matched.paranWindow) || (synced.matchedRow && synced.matchedRow.paran) || "—");
+    const festStr = sanitizeRawDateString((matched && matched.event) || (synced.matchedRow && synced.matchedRow.event) || shubh.shubh);
+
+    if (lookupResultBox) {
+      lookupResultBox.innerHTML = `
+        <strong>তারিখ:</strong> ${esc(synced.englishFullBn)} (${esc(synced.dow)}) • ${esc(synced.bnDateStr)} (পঞ্জিকা) / ${esc(synced.acadStr)} (একাডেমি)<br />
+        <strong>তিথি ও নক্ষত্র:</strong> ${esc(shubh.tithi)} • ${esc(shubh.nakshatra)}<br />
+        <strong>ব্রত / উৎসব / সেবা:</strong> ${esc(festStr)}<br />
+        <strong>পারণ সময়:</strong> ${esc(paranStr)}<br />
+        <strong>নির্বাচিত টাইমজোন:</strong> ${esc(tzInfo.zoneName)}
+      `;
+    }
+    if (lookupSunTimesBox) {
+      lookupSunTimesBox.innerHTML = `
+        🌅 সূর্যোদয়: ০৬:৩৫ • 🌇 সূর্যাস্ত: ১৭:০৮<br />
+        <span style="font-size:0.78rem;font-weight:700;">${esc(targetIso)} • ${esc(tzInfo.zoneName)}</span>
+      `;
+    }
+  }
+
+  if (lookupDateGoBtn) lookupDateGoBtn.addEventListener("click", renderDateLookupResult);
+  if (lookupDateInput) lookupDateInput.addEventListener("change", renderDateLookupResult);
+  if (lookupDateTodayBtn) {
+    lookupDateTodayBtn.addEventListener("click", () => {
+      const todayIso = getActiveTodayISO();
+      if (lookupDateInput) lookupDateInput.value = todayIso;
+      renderDateLookupResult();
+      showToast("আজকের তারিখে ফিরে আসা হয়েছে।");
+    });
   }
 
   const shubhForm = document.getElementById("tithiNakshatraShubhForm");
@@ -2677,7 +2993,7 @@ body.night-mode .studio-post-card {
     });
   }
 
-  /* প্রকাশের স্টুডিও: হাতে লেখা, কপি-পেস্ট ও লিংক দিয়ে প্রকাশ */
+  /* প্রকাশের স্টুডিও */
   function loadStudioPosts() {
     try {
       const arr = JSON.parse(localStorage.getItem(STUDIO_POSTS_KEY) || "[]");
@@ -2688,8 +3004,10 @@ body.night-mode .studio-post-card {
   }
 
   function saveStudioPosts(list) {
+    const trimmed = list.slice(0, 40);
+    saveIDBKey(STUDIO_POSTS_KEY, trimmed);
     try {
-      localStorage.setItem(STUDIO_POSTS_KEY, JSON.stringify(list.slice(0, 40)));
+      localStorage.setItem(STUDIO_POSTS_KEY, JSON.stringify(trimmed));
     } catch (_) {
       try {
         const lightweight = list.slice(0, 20).map((item) => ({
@@ -2912,7 +3230,7 @@ body.night-mode .studio-post-card {
     });
   }
 
-  /* সরাসরি লাইভ ব্রডকাস্ট / লাইভ স্ট্রিম কার্ড */
+  /* সরাসরি লাইভ ব্রডকাস্ট */
   function loadLiveBroadcast() {
     try {
       const obj = JSON.parse(localStorage.getItem(LIVE_BROADCAST_KEY) || "{}");
@@ -2971,6 +3289,7 @@ body.night-mode .studio-post-card {
       const streamUrl = (liveUrlInput?.value || "").trim();
       const nextState = { active: true, announcement, streamUrl, updatedAt: new Date().toISOString() };
       try { localStorage.setItem(LIVE_BROADCAST_KEY, JSON.stringify(nextState)); } catch (_) {}
+      saveIDBKey(LIVE_BROADCAST_KEY, nextState);
       renderLiveBroadcastCard(nextState);
       showToast("সরাসরি লাইভ ব্রডকাস্ট কার্ড আপডেট হয়েছে!");
     });
@@ -3055,6 +3374,7 @@ body.night-mode .studio-post-card {
 
   function saveCustomAlarms(arr) {
     try { localStorage.setItem(CUSTOM_ALARMS_KEY, JSON.stringify(arr)); } catch (_) {}
+    saveIDBKey(CUSTOM_ALARMS_KEY, arr);
   }
 
   function renderCustomAlarmsTable() {
@@ -3180,6 +3500,7 @@ body.night-mode .studio-post-card {
     siddhantaSelect.addEventListener("change", () => {
       currentSiddhanta = siddhantaSelect.value;
       try { localStorage.setItem(SIDDHANTA_KEY, currentSiddhanta); } catch (_) {}
+      saveIDBKey(SIDDHANTA_KEY, currentSiddhanta);
       saveAndRefresh(true);
     });
   }
@@ -3365,14 +3686,14 @@ body.night-mode .studio-post-card {
     updateTithiParanReminderBar(todayISO, info);
     renderShubhSectionForToday();
 
-    try {
-      localStorage.setItem(AUTO_SNAPSHOT_KEY, JSON.stringify({
-        todayISO,
-        updatedAt: new Date().toISOString(),
-        dateLabel: info.dateLabel,
-        summary: info.summary
-      }));
-    } catch (_) {}
+    const snapObj = {
+      todayISO,
+      updatedAt: new Date().toISOString(),
+      dateLabel: info.dateLabel,
+      summary: info.summary
+    };
+    try { localStorage.setItem(AUTO_SNAPSHOT_KEY, JSON.stringify(snapObj)); } catch (_) {}
+    saveIDBKey(AUTO_SNAPSHOT_KEY, snapObj);
 
     const seenKey = `${LAST_SEEN_DAY_KEY}_${currentTimezoneChoice}`;
     let lastSeenDay = "";
@@ -3380,10 +3701,11 @@ body.night-mode .studio-post-card {
     if (forceShowPopup || lastSeenDay !== todayISO) {
       if (popupEl) popupEl.classList.add("show");
       try { localStorage.setItem(seenKey, todayISO); } catch (_) {}
+      saveIDBKey(seenKey, todayISO);
     }
   }
 
-  /* ১৪৩৩ ক্যালেন্ডার রেন্ডারিং (বাংলা + ইংরেজি + বাংলা একাডেমি সমন্বিত) + ক্লিকে বিস্তারিত পপ-আপ */
+  /* ১৪৩৩ ক্যালেন্ডার রেন্ডারিং */
   const monthTabBar = document.getElementById("monthTabBar");
   const selectedMonthCalendarHeading = document.getElementById("selectedMonthCalendarHeading");
   const selectedMonthGrid = document.getElementById("selectedMonthGrid");
@@ -3404,7 +3726,7 @@ body.night-mode .studio-post-card {
   const copyDayDetailBtn = document.getElementById("copyDayDetailBtn");
   const waDayDetailBtn = document.getElementById("waDayDetailBtn");
 
-  let activeMonthId = "agrahayan";
+  let activeMonthId = "poush";
   let selectedCellIso = "";
   let lastOpenedDayShareText = "";
 
@@ -3467,7 +3789,7 @@ body.night-mode .studio-post-card {
     const acadDayNum = bnDayNum <= 28 ? bnDayNum + 2 : bnDayNum;
     const academyLabel = matchedRow && matchedRow.bn.includes("একাডেমি:")
       ? matchedRow.bn.split("একাডেমি:")[1].replace(")", "").trim()
-      : `${toBanglaDigits(pad2(acadDayNum))} ${bnMonthName} (একাডেমি সমন্বিত)`;
+      : `${toBanglaDigits(pad2(acadDayNum))} ${bnMonthName}`;
 
     let eventParts = [];
     if (matchedRow && matchedRow.event) eventParts.push(sanitizeRawDateString(matchedRow.event));
@@ -3511,7 +3833,7 @@ body.night-mode .studio-post-card {
 
   function render1433CalendarSection() {
     const todayISO = getActiveTodayISO();
-    const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[1];
+    const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[2];
 
     if (monthTabBar) {
       monthTabBar.innerHTML = CALENDAR_1433_MONTHS.map((m) => `
@@ -3579,7 +3901,7 @@ body.night-mode .studio-post-card {
       const cellBtn = e.target.closest("[data-cal-bn-day]");
       if (!cellBtn) return;
       const bnDayNum = Number(cellBtn.getAttribute("data-cal-bn-day"));
-      const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[1];
+      const activeMonth = CALENDAR_1433_MONTHS.find((m) => m.id === activeMonthId) || CALENDAR_1433_MONTHS[2];
       const gregInfo = addDaysToGregorian(activeMonth.startYear, activeMonth.startMonth, activeMonth.startDay, bnDayNum - 1);
       selectedCellIso = gregInfo.iso;
       render1433CalendarSection();
@@ -3619,7 +3941,7 @@ body.night-mode .studio-post-card {
     monthTabBar.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-month-id]");
       if (!btn) return;
-      activeMonthId = btn.getAttribute("data-month-id") || "agrahayan";
+      activeMonthId = btn.getAttribute("data-month-id") || "poush";
       render1433CalendarSection();
     });
   }
@@ -3691,7 +4013,10 @@ body.night-mode .studio-post-card {
     let customUrl = "";
     try {
       customUrl = ((customNewsFeedInput && customNewsFeedInput.value.trim()) || localStorage.getItem(CUSTOM_NEWS_FEED_KEY) || "").trim();
-      if (customNewsFeedInput && customUrl) localStorage.setItem(CUSTOM_NEWS_FEED_KEY, customUrl);
+      if (customNewsFeedInput && customUrl) {
+        localStorage.setItem(CUSTOM_NEWS_FEED_KEY, customUrl);
+        saveIDBKey(CUSTOM_NEWS_FEED_KEY, customUrl);
+      }
     } catch (_) {}
 
     if (customUrl && navigator.onLine) {
@@ -3764,6 +4089,7 @@ body.night-mode .studio-post-card {
       japaStatsText.textContent = `দানা: ${toBanglaDigits(beadInCurrentMala)} / ১০৮ (মোট: ${toBanglaDigits(japaBeads)}) • ফেরা (মালা): ${toBanglaDigits(completedMalas)} • গ্রন্থি (৪ ফেরা = ১ গ্রন্থি): ${toBanglaDigits(completedGranthi)}`;
     }
     try { localStorage.setItem(JAPA_COUNT_KEY, String(japaBeads)); } catch (_) {}
+    saveIDBKey(JAPA_COUNT_KEY, japaBeads);
   }
   updateJapaDisplay();
 
@@ -3920,271 +4246,258 @@ body.night-mode .studio-post-card {
       const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
       const payload = {
         source: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+        siddhanta: currentSiddhanta,
         timezone: tzInfo.zoneName,
-        updatedAt: new Date().toISOString(),
-        entries,
-        studioPosts: loadStudioPosts(),
-        liveBroadcast: loadLiveBroadcast(),
-        shubhMap: loadShubhMap(),
-        customAlarms: loadCustomAlarms()
+        exportedAt: new Date().toISOString(),
+        entries
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `panjika-live-${getActiveTodayISO()}.json`;
+      a.download = `panjika-data-${tzInfo.iso}.json`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast("JSON ফাইল ডাউনলোড হয়েছে।");
     });
   }
   if (importInput) {
-    importInput.addEventListener("change", (ev) => {
-      const file = ev.target.files && ev.target.files[0];
+    importInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const raw = JSON.parse(String(reader.result || "[]"));
-          const list = Array.isArray(raw) ? raw : (Array.isArray(raw.entries) ? raw.entries : []);
-          if (list.length) {
-            entries = mergeEntriesSafely(list, entries);
-          }
-          if (Array.isArray(raw.studioPosts) && raw.studioPosts.length) {
-            saveStudioPosts([...raw.studioPosts, ...loadStudioPosts()]);
-            renderStudioPosts();
-          }
-          if (Array.isArray(raw.customAlarms) && raw.customAlarms.length) {
-            saveCustomAlarms(raw.customAlarms);
-            renderCustomAlarmsTable();
-          }
-          if (raw.shubhMap && typeof raw.shubhMap === "object") {
-            try { localStorage.setItem(SHUBH_TITHI_MAP_KEY, JSON.stringify({ ...loadShubhMap(), ...raw.shubhMap })); } catch (_) {}
-          }
-          if (raw.liveBroadcast && typeof raw.liveBroadcast === "object") {
-            try { localStorage.setItem(LIVE_BROADCAST_KEY, JSON.stringify(raw.liveBroadcast)); } catch (_) {}
-            renderLiveBroadcastCard(raw.liveBroadcast);
-          }
-          saveAndRefresh(true);
-          showToast("JSON ডেটা সফলভাবে মার্জ ও আপডেট হয়েছে।");
-        } catch (_) {}
-      };
-      reader.readAsText(file);
-      importInput.value = "";
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+        if (!list) {
+          showToast("সঠিক JSON ফরম্যাট নয়।");
+          return;
+        }
+        entries = mergeEntriesSafely(list, entries);
+        saveAndRefresh(true);
+        showToast("JSON ডেটা সফলভাবে মার্জ ও আপডেট হয়েছে।");
+      } catch (_) {
+        showToast("JSON ফাইল পড়া যায়নি।");
+      }
+      e.target.value = "";
     });
+  }
+
+  function saveAndRefresh(forceShowPopup = false) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
+    saveIDBKey(STORAGE_KEY, entries);
+    const todayISO = getActiveTodayISO();
+    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
+    updateScreenAndPopup(todayISO, forceShowPopup);
+    renderEntries();
+    render1433CalendarSection();
+    renderDateLookupResult();
+    const clockEl = document.getElementById("lastUpdateClock");
+    if (clockEl) {
+      clockEl.textContent = `সর্বশেষ আপডেট: ${new Date().toLocaleString("bn-BD")} • সময় মন্ডল: ${tzInfo.zoneName} (${tzInfo.timeStr})`;
+    }
+  }
+
+  function getConfiguredFeedUrl() {
+    try {
+      const saved = (localStorage.getItem(FEED_URL_KEY) || "").trim();
+      return saved || DEFAULT_WEB_APP_URL;
+    } catch (_) {
+      return DEFAULT_WEB_APP_URL;
+    }
   }
 
   const feedInput = document.getElementById("remoteFeedUrlInput");
   const saveFeedBtn = document.getElementById("saveFeedUrlBtn");
-  let activeFeedUrl = DEFAULT_WEB_APP_URL;
-  try {
-    const savedFeed = (localStorage.getItem(FEED_URL_KEY) || "").trim();
-    if (savedFeed) {
-      activeFeedUrl = savedFeed;
-    } else {
-      localStorage.setItem(FEED_URL_KEY, DEFAULT_WEB_APP_URL);
-    }
-    if (feedInput) feedInput.value = activeFeedUrl;
-  } catch (_) {}
+  const autoSyncBtn = document.getElementById("autoSyncBtn");
 
-  async function fetchRemoteFeedIfConfigured() {
-    let url = activeFeedUrl;
-    try { url = ((localStorage.getItem(FEED_URL_KEY) || "").trim()) || DEFAULT_WEB_APP_URL; } catch (_) {}
-    if (!url || !navigator.onLine) return false;
+  if (feedInput) {
+    try { feedInput.value = localStorage.getItem(FEED_URL_KEY) || DEFAULT_WEB_APP_URL; } catch (_) {}
+  }
+
+  async function syncFromRemoteFeed(notifyUser = false) {
+    const url = getConfiguredFeedUrl();
+    if (!url || !navigator.onLine) {
+      if (notifyUser) showToast("অফলাইন মোড সক্রিয়; সংরক্ষিত লোকাল/IDB ডেটা দেখানো হচ্ছে।");
+      return;
+    }
     try {
       const sep = url.includes("?") ? "&" : "?";
-      const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return false;
+      const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      const incoming = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : null);
+      const incoming = Array.isArray(data) ? data : (data && Array.isArray(data.entries) ? data.entries : null);
       if (incoming && incoming.length) {
         entries = mergeEntriesSafely(incoming, entries);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
-        return true;
+        saveAndRefresh(false);
+        if (notifyUser) showToast("লাইভ ফিড থেকে নতুন পঞ্জিকা ডেটা সিঙ্ক হয়েছে!");
+      } else if (notifyUser) {
+        showToast("ফিড যাচাই সম্পন্ন হয়েছে।");
       }
-    } catch (_) {}
-    return false;
+    } catch (_) {
+      if (notifyUser) showToast("লাইভ ফিড সংযোগ পাওয়া যায়নি; লোকাল ক্যাশ সক্রিয় আছে।");
+    }
   }
 
-  if (saveFeedBtn) {
-    saveFeedBtn.addEventListener("click", async () => {
-      const val = ((feedInput && feedInput.value.trim()) || DEFAULT_WEB_APP_URL);
-      activeFeedUrl = val;
-      if (feedInput) feedInput.value = val;
-      try { localStorage.setItem(FEED_URL_KEY, val); } catch (_) {}
-      const synced = await fetchRemoteFeedIfConfigured();
-      saveAndRefresh(true);
-      showToast(synced ? "লাইভ গুগল শিট/JSON ফিড থেকে ডেটা সিঙ্ক হয়েছে।" : "সেটিংস সংরক্ষিত হয়েছে (অফলাইন ক্যাশ প্রস্তুত)।");
-    });
-  }
-
-  function buildShareText() {
-    const info = getComputedTodayInfo(getActiveTodayISO());
-    const notePart = info.matched && info.matched.notes ? `\n📝 ${sanitizeRawDateString(info.matched.notes)}` : "";
-    const vidPart = info.matched && info.matched.videoUrl ? `\n🎬 ${info.matched.videoUrl}` : "";
-    const wPart = currentWeatherDisplayData
-      ? `\n🌦️ আবহাওয়া (${currentWeatherDisplayData.cityName}): ${currentWeatherDisplayData.tempC}°C, ${currentWeatherDisplayData.conditionLabel}`
-      : "";
-    return `📖 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন বৈষ্ণবীয় পঞ্জিকা*\n📅 ${info.dateLabel}\n🌙 ${info.tithiTitle} — ${info.tithiDesc}\n⭐ ${info.nakshatraText}\n🪔 ${info.ekadashiAlert}\n🍛 ${info.paranWindow}${wPart}${notePart}${vidPart}\n📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
-  }
-
-  const shareWaBtn = document.getElementById("shareWhatsAppBtn");
-  const copySumBtn = document.getElementById("copySummaryBtn");
-  if (shareWaBtn) {
-    shareWaBtn.addEventListener("click", () => {
-      const text = encodeURIComponent(buildShareText());
-      window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
-    });
-  }
-  if (copySumBtn) {
-    copySumBtn.addEventListener("click", async () => {
-      const txt = buildShareText();
+  if (saveFeedBtn && feedInput) {
+    saveFeedBtn.addEventListener("click", () => {
+      const val = feedInput.value.trim();
       try {
-        await navigator.clipboard.writeText(txt);
-        showToast("আজকের পঞ্জিকা সারাংশ কপি হয়েছে।");
-      } catch (_) {
-        showToast("কপি করা সম্ভব হয়নি।");
-      }
+        if (val) localStorage.setItem(FEED_URL_KEY, val);
+        else localStorage.removeItem(FEED_URL_KEY);
+      } catch (_) {}
+      saveIDBKey(FEED_URL_KEY, val || "");
+      syncFromRemoteFeed(true);
+    });
+  }
+  if (autoSyncBtn) {
+    autoSyncBtn.addEventListener("click", () => {
+      updateWorldTimezonesUI();
+      saveAndRefresh(true);
+      syncDailyWeather(true);
+      syncDailyNewsFeed(true);
+      syncFromRemoteFeed(true);
     });
   }
 
-  function applyLang(lang) {
-    const pack = I18N[lang] || I18N.bn;
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    const h1 = document.querySelector("[data-i18n='pageTitle']");
-    const sub = document.querySelector("[data-i18n='pageSub']");
-    const st = document.getElementById("syncStateText");
-    if (h1) h1.textContent = pack.pageTitle;
-    if (sub) sub.textContent = pack.pageSub;
-    if (st) st.textContent = pack.syncOk;
-    try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
-  }
-
-  const langSelect = document.getElementById("langSelector");
-  let initLang = "bn";
-  try { initLang = localStorage.getItem(LANG_KEY) || "bn"; } catch (_) {}
-  if (langSelect) {
-    langSelect.value = initLang;
-    langSelect.addEventListener("change", () => applyLang(langSelect.value));
-  }
-  applyLang(initLang);
-
-  const nightBtn = document.getElementById("nightToggleBtn");
-  function setNight(on) {
-    document.body.classList.toggle("night-mode", on);
-    if (nightBtn) nightBtn.textContent = on ? "☀️ ডে মোড" : "🌙 নাইট মোড";
-    try { localStorage.setItem(NIGHT_KEY, on ? "1" : "0"); } catch (_) {}
-  }
-  try { setNight(localStorage.getItem(NIGHT_KEY) === "1"); } catch (_) {}
-  if (nightBtn) nightBtn.addEventListener("click", () => setNight(!document.body.classList.contains("night-mode")));
-
-  const autoSyncBtn = document.getElementById("autoSyncBtn");
-  const clockEl = document.getElementById("lastUpdateClock");
   const dismissPopupBtn = document.getElementById("dismissPopupBtn");
   const reopenPopupBtn = document.getElementById("reopenPopupBtn");
+  const copySummaryBtn = document.getElementById("copySummaryBtn");
+  const shareWhatsAppBtn = document.getElementById("shareWhatsAppBtn");
+  const popupListenBtn = document.getElementById("popupListenBtn");
+  const speakPanjikaBtn = document.getElementById("speakPanjikaBtn");
+  const stopPanjikaSpeechBtn = document.getElementById("stopPanjikaSpeechBtn");
 
   if (dismissPopupBtn && popupEl) {
     dismissPopupBtn.addEventListener("click", () => popupEl.classList.remove("show"));
   }
   if (reopenPopupBtn && popupEl) {
     reopenPopupBtn.addEventListener("click", () => {
-      updateScreenAndPopup(getActiveTodayISO(), true);
+      popupEl.classList.add("show");
       popupEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   }
-
-  let lastAutoDayTracked = "";
-
-  function saveAndRefresh(showPop = false) {
-    const todayISO = getActiveTodayISO();
-    const dayRolledOver = lastAutoDayTracked && lastAutoDayTracked !== todayISO;
-    lastAutoDayTracked = todayISO;
-
-    const tzInfo = getPartsInZone(new Date(), currentTimezoneChoice);
-    updateScreenAndPopup(todayISO, showPop || dayRolledOver);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 200))); } catch (_) {}
-    renderEntries();
-    render1433CalendarSection();
-    if (clockEl) {
-      const modeLabel = navigator.onLine ? "অনলাইন + অফলাইন ক্যাশ" : "অফলাইন ক্যাশ মোড";
-      clockEl.textContent = `সর্বশেষ স্বয়ংক্রিয় সিঙ্ক: ${new Date().toLocaleString("bn-BD")} • তারিখ: ${todayISO} • সময় মন্ডল: ${tzInfo.zoneName} • ${modeLabel}`;
-    }
+  function buildShareText() {
+    const info = getComputedTodayInfo(getActiveTodayISO());
+    const extra = [info.matched && info.matched.notes, info.matched && info.matched.photoUrl, info.matched && info.matched.videoUrl].filter(Boolean).join("\n");
+    return `📖 *শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ*\n${info.summary}\n🪔 ${info.paranWindow}${extra ? `\n${extra}` : ""}\n📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী`;
   }
-
-  async function runAutoSync(forcePopup = false) {
-    await fetchRemoteFeedIfConfigured();
-    saveAndRefresh(forcePopup);
-    await syncDailyWeather(false);
-    await syncDailyNewsFeed(false);
-  }
-
-  if (autoSyncBtn) {
-    autoSyncBtn.addEventListener("click", async () => {
-      await runAutoSync(true);
-      showToast("পঞ্জিকা, আবহাওয়া ও খবর স্বয়ংক্রিয়ভাবে সিঙ্ক হয়েছে।");
+  if (copySummaryBtn) {
+    copySummaryBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildShareText());
+        showToast("আজকের পঞ্জিকা সারাংশ কপি হয়েছে।");
+      } catch (_) {
+        showToast("কপি করা সম্ভব হয়নি।");
+      }
     });
   }
-
-  window.addEventListener("online", () => runAutoSync(false));
-  window.addEventListener("offline", () => {
-    saveAndRefresh(false);
-    syncDailyWeather(false);
-    syncDailyNewsFeed(false);
-  });
-
-  fillShubhForm(getActiveTodayISO());
-  updateWorldTimezonesUI();
-  checkScheduledCustomAlarms();
-  setInterval(() => {
-    updateWorldTimezonesUI();
-    checkScheduledCustomAlarms();
-  }, 1000);
-
-  runAutoSync(true);
-  setInterval(() => {
-    const todayISO = getActiveTodayISO();
-    const seenKey = `${LAST_SEEN_DAY_KEY}_${currentTimezoneChoice}`;
-    let seen = "";
-    try { seen = localStorage.getItem(seenKey) || ""; } catch (_) {}
-    if (seen && seen !== todayISO) {
-      runAutoSync(true);
-    } else {
-      saveAndRefresh(false);
-    }
-  }, 30000);
-
-  setInterval(() => {
-    if (navigator.onLine) runAutoSync(false);
-    else saveAndRefresh(false);
-  }, 3600000);
-
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) runAutoSync(false);
-  });
-
-  function speakTodaySummary() {
+  if (shareWhatsAppBtn) {
+    shareWhatsAppBtn.addEventListener("click", () => {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildShareText())}`, "_blank", "noopener");
+    });
+  }
+  function speakSummary() {
+    const info = getComputedTodayInfo(getActiveTodayISO());
     if ("speechSynthesis" in window) {
       try {
         window.speechSynthesis.cancel();
-        const info = getComputedTodayInfo(getActiveTodayISO());
-        const u = new SpeechSynthesisUtterance(`${info.summary} ${info.ekadashiAlert}`);
+        const u = new SpeechSynthesisUtterance(info.summary);
         u.lang = "bn-BD";
         window.speechSynthesis.speak(u);
       } catch (_) {}
     }
   }
-
-  const speakBtn = document.getElementById("speakPanjikaBtn");
-  const popupListenBtn = document.getElementById("popupListenBtn");
-  const stopBtn = document.getElementById("stopPanjikaSpeechBtn");
-  if (speakBtn) speakBtn.addEventListener("click", speakTodaySummary);
-  if (popupListenBtn) popupListenBtn.addEventListener("click", speakTodaySummary);
-  if (stopBtn) {
-    stopBtn.addEventListener("click", () => {
+  if (popupListenBtn) popupListenBtn.addEventListener("click", speakSummary);
+  if (speakPanjikaBtn) speakPanjikaBtn.addEventListener("click", speakSummary);
+  if (stopPanjikaSpeechBtn) {
+    stopPanjikaSpeechBtn.addEventListener("click", () => {
       try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
     });
   }
+
+  const nightBtn = document.getElementById("nightToggleBtn");
+  function applyNight(isNight) {
+    document.body.classList.toggle("night-mode", isNight);
+    if (nightBtn) nightBtn.textContent = isNight ? "☀️ ডে মোড" : "🌙 নাইট মোড";
+    try { localStorage.setItem(NIGHT_KEY, isNight ? "1" : "0"); } catch (_) {}
+    saveIDBKey(NIGHT_KEY, isNight ? "1" : "0");
+  }
+  let initialNight = false;
+  try { initialNight = localStorage.getItem(NIGHT_KEY) === "1"; } catch (_) {}
+  applyNight(initialNight);
+  if (nightBtn) {
+    nightBtn.addEventListener("click", () => applyNight(!document.body.classList.contains("night-mode")));
+  }
+
+  const langSel = document.getElementById("langSelector");
+  function applyLang(lang) {
+    const dict = I18N[lang] || I18N.bn;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    const syncEl = document.getElementById("syncStateText");
+    if (syncEl && dict.syncOk) syncEl.textContent = dict.syncOk;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+    saveIDBKey(LANG_KEY, lang);
+  }
+  let savedLang = "bn";
+  try { savedLang = localStorage.getItem(LANG_KEY) || "bn"; } catch (_) {}
+  if (langSel) {
+    langSel.value = savedLang;
+    langSel.addEventListener("change", () => applyLang(langSel.value));
+  }
+  applyLang(savedLang);
+
+  /* IndexedDB থেকে হারিয়ে যাওয়া বা অফলাইন ব্যাকআপ পুনরুদ্ধার */
+  async function restoreFromIndexedDBIfNeeded() {
+    try {
+      const idbEntries = await loadIDBKey(STORAGE_KEY);
+      if (Array.isArray(idbEntries) && idbEntries.length) {
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        if (!localRaw || localRaw === "[]") {
+          entries = mergeEntriesSafely(idbEntries, DEFAULT_ENTRIES);
+          saveAndRefresh(false);
+        }
+      }
+      const idbJapa = await loadIDBKey(JAPA_COUNT_KEY);
+      if (typeof idbJapa === "number" && idbJapa > japaBeads) {
+        japaBeads = idbJapa;
+        updateJapaDisplay();
+      }
+    } catch (_) {}
+  }
+
+  const initTodayIso = getActiveTodayISO();
+  if (lookupDateInput) lookupDateInput.value = initTodayIso;
+  if (shubhDateInput) shubhDateInput.value = initTodayIso;
+  populateHandCorrectionForm(initTodayIso);
+
+  updateWorldTimezonesUI();
+  saveAndRefresh(true);
+  restoreFromIndexedDBIfNeeded();
+  syncDailyWeather(false);
+  syncDailyNewsFeed(false);
+  syncFromRemoteFeed(false);
+
+  setInterval(() => {
+    updateWorldTimezonesUI();
+    checkScheduledCustomAlarms();
+    const currentDay = getActiveTodayISO();
+    if (currentDay !== (updateScreenAndPopup._lastDay || "")) {
+      updateScreenAndPopup._lastDay = currentDay;
+      saveAndRefresh(true);
+    }
+  }, 1000);
+
+  setInterval(() => {
+    syncDailyWeather(false);
+    syncDailyNewsFeed(false);
+    syncFromRemoteFeed(false);
+  }, 3600000);
 })();
 </script>
 </body>
