@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>অফিশিয়াল প্যাড ও ভাউচার সিস্টেম | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  :root {
+    --primary: #5d190b;
+    --primary-dark: #3b0d04;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --bg: #f6efe4;
+    --paper: #ffffff;
+    --ink: #24130d;
+    --muted: #6b5349;
+    --border: #dec4a1;
+    --success: #15803d;
+    --wa: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hind Siliguri", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 18px 12px 48px;
+    line-height: 1.6;
+  }
+  .app-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .app-shell { grid-template-columns: 1fr; }
+  }
+  .toolbar {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(93, 25, 11, 0.08);
+    position: sticky;
+    top: 14px;
+  }
+  @media (max-width: 960px) {
+    .toolbar { position: static; }
+  }
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mode-btn {
+    border: 1.5px solid var(--primary);
+    background: #fffaf2;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fffbeb;
+  }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 3px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cdb08c;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: #fff;
+    color: var(--ink);
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .action-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    background: var(--primary);
+  }
+  .action-btn.green { background: var(--success); }
+  .action-btn.wa { background: var(--wa); }
+  .action-btn.gold { background: var(--gold); color: #24130d; }
+  .action-btn.full { grid-column: 1 / -1; }
+  .history-box {
+    margin-top: 14px;
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+    max-height: 190px;
+    overflow-y: auto;
+  }
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    background: #fffaf2;
+    border: 1px solid #ecd6b9;
+    border-radius: 8px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+  }
+  .history-item button {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* A4 Sheet Preview */
+  .sheet {
+    background: var(--paper);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 14px 36px rgba(59, 13, 4, 0.14);
+    position: relative;
+    min-height: 980px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .sheet-header {
+    display: grid;
+    grid-template-columns: 96px 1fr 96px;
+    gap: 14px;
+    align-items: center;
+    border-bottom: 3px double var(--primary);
+    padding-bottom: 14px;
+  }
+  @media (max-width: 600px) {
+    .sheet { padding: 18px 16px; }
+    .sheet-header { grid-template-columns: 64px 1fr; }
+    .qr-side { grid-column: 1 / -1; justify-self: center; }
+  }
+  .logo-wrap {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 2.5px solid var(--gold);
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .org-header-center { text-align: center; }
+  .invocation {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #991b1b;
+    letter-spacing: 0.5px;
+  }
+  .org-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.25;
+  }
+  .org-sub {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .org-addr {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .contact-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .qr-side { text-align: center; }
+  .qr-box {
+    width: 84px;
+    height: 84px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px;
+    background: #fff;
+    margin: 0 auto;
+  }
+  .qr-box img { width: 100%; height: 100%; display: block; }
+  .qr-caption { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+
+  .doc-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fffaf0;
+    border: 1px solid #ead3b4;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin: 14px 0 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .doc-badge {
+    background: var(--primary);
+    color: var(--gold-light);
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .pad-body {
+    flex: 1;
+    white-space: pre-wrap;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ink);
+    outline: none;
+    padding: 6px 2px;
+  }
+  .pad-subject {
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 6px;
+  }
+
+  .voucher-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 0.94rem;
+  }
+  .voucher-table th, .voucher-table td {
+    border: 1px solid #c9a77c;
+    padding: 9px 12px;
+    text-align: left;
+  }
+  .voucher-table th {
+    background: #fff3dc;
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .voucher-table td.num, .voucher-table th.num { text-align: right; width: 170px; }
+  .words-line {
+    background: #fffaf0;
+    border-left: 4px solid var(--gold);
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+
+  .sig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 38px;
+    text-align: center;
+    font-size: 0.86rem;
+  }
+  .sig-line {
+    border-top: 1.5px solid var(--primary-dark);
+    padding-top: 6px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .sheet-footer {
+    margin-top: 22px;
+    border-top: 2px solid var(--primary);
+    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1f2937;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar, .toast { display: none !important; }
+    .app-shell { display: block; max-width: none; }
+    .sheet {
+      border: 1.5px solid #5d190b;
+      box-shadow: none;
+      border-radius: 0;
+      min-height: auto;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="toolbar" aria-label="প্যাড ও ভাউচার নিয়ন্ত্রণ">
+    <div class="mode-tabs">
+      <button type="button" class="mode-btn active" id="tabPad">📄 অফিশিয়াল প্যাড</button>
+      <button type="button" class="mode-btn" id="tabVoucher">🧾 ভাউচার / রসিদ</button>
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="docNo">স্মারক / ভাউচার নং</label>
+        <input type="text" id="docNo" value="JSB-2026-001" />
+      </div>
+      <div class="field">
+        <label for="docDate">তারিখ</label>
+        <input type="date" id="docDate" value="2026-12-19" />
+      </div>
+    </div>
+
+    <div id="padControls">
+      <div class="field">
+        <label for="padRecipient">প্রাপক / বরাবর</label>
+        <input type="text" id="padRecipient" placeholder="যেমন: সম্মানিত সভাপতি / জেলা প্রশাসন" />
+      </div>
+      <div class="field">
+        <label for="padSubject">বিষয়</label>
+        <input type="text" id="padSubject" value="মহোৎসব ও নিত্য সেবার আমন্ত্রণ / অনুমোদন পত্র" />
+      </div>
+      <div class="field">
+        <label for="padBody">পত্রের মূল বক্তব্য (কম্পোজ বা পেস্ট করুন)</label>
+        <textarea id="padBody">সবিনয় নিবেদন এই যে, শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী-এর সার্বিক সেবা কার্যক্রম ও আসন্ন ধর্মীয় মহোৎসব সুষ্ঠুভাবে সম্পন্ন করার লক্ষ্যে প্রয়োজনীয় সহযোগিতা কামনা করছি।</textarea>
+      </div>
+    </div>
+
+    <div id="voucherControls" style="display:none;">
+      <div class="row-2">
+        <div class="field">
+          <label for="voucherType">ভাউচারের ধরন</label>
+          <select id="voucherType">
+            <option value="দান / অনুদান রসিদ ভাউচার">দান / অনুদান রসিদ ভাউচার</option>
+            <option value="খরচ / পেমেন্ট ভাউচার">খরচ / পেমেন্ট ভাউচার</option>
+            <option value="প্রসাদ / ভোগ সেবা ভাউচার">প্রসাদ / ভোগ সেবা ভাউচার</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="payMethod">মাধ্যম</label>
+          <select id="payMethod">
+            <option value="নগদ (Cash)">নগদ (Cash)</option>
+            <option value="Bangla QR / IFIC">Bangla QR / IFIC</option>
+            <option value="অগ্রণী ব্যাংক">অগ্রণী ব্যাংক</option>
+            <option value="bKash / Nagad">bKash / Nagad</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="partyName">যাঁর নিকট হতে প্রাপ্ত / যাঁকে প্রদেয়</label>
+        <input type="text" id="partyName" placeholder="নাম ও ঠিকানা" />
+      </div>
+      <div class="field">
+        <label for="itemDesc">খাত / বিবরণ</label>
+        <input type="text" id="itemDesc" value="নিত্য ভোগ, মহাপ্রসাদ ও মন্দির রক্ষণাবেক্ষণ" />
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="amountBdt">পরিমাণ (৳)</label>
+          <input type="number" id="amountBdt" min="0" step="1" value="5000" />
+        </div>
+        <div class="field">
+          <label for="trxRef">TrxID / রেফারেন্স</label>
+          <input type="text" id="trxRef" placeholder="ঐচ্ছিক" />
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="logoUrl">লোগো ছবির লিংক / ফাইল</label>
+      <input type="text" id="logoUrl" value="images/uploads/1000079822.jpg" />
+      <input type="file" id="logoFile" accept="image/*" style="margin-top:6px; font-size:0.78rem;" />
+    </div>
+
+    <div class="btn-grid">
+      <button type="button" class="action-btn green" id="printBtn">🖨️ প্রিন্ট / PDF</button>
+      <button type="button" class="action-btn gold" id="copyTextBtn">📋 কপি করুন</button>
+      <button type="button" class="action-btn wa" id="waShareBtn">💬 WhatsApp</button>
+      <button type="button" class="action-btn" id="saveHistoryBtn">💾 সংরক্ষণ</button>
+      <button type="button" class="action-btn full" id="exportTxtBtn" style="background:#374151;">⬇️ TXT ফাইল ডাউনলোড</button>
+    </div>
+
+    <div class="history-box" id="historyBox"></div>
+  </aside>
+
+  <main class="sheet" id="printableSheet">
+    <div>
+      <header class="sheet-header">
+        <div class="logo-wrap">
+          <img id="sheetLogo" src="images/uploads/1000079822.jpg" alt="মন্দির লোগো"
+               onerror="this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Tample_logo_192.png';" />
+        </div>
+        <div class="org-header-center">
+          <div class="invocation">॥ হরে কৃষ্ণ ॥ রাধে রাধে ॥</div>
+          <div class="org-name">শ্রী শ্রী জগন্নাথ সেবাঙ্গন</div>
+          <div class="org-sub">ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</div>
+          <div class="org-addr">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ • স্থাপিত: ১৩৮০ বঙ্গাব্দ</div>
+          <div class="contact-strip">
+            <span>মন্দির: 01711369035</span>
+            <span>সভাপতি: 01717300520</span>
+            <span>সম্পাদক: 01836188118</span>
+          </div>
+        </div>
+        <div class="qr-side">
+          <div class="qr-box" id="sheetQr"></div>
+          <div class="qr-caption">ডিজিটাল যাচাই</div>
+        </div>
+      </header>
+
+      <div class="doc-meta-bar">
+        <span class="doc-badge" id="sheetBadge">অফিশিয়াল প্যাড</span>
+        <span>নং: <strong id="sheetNo">JSB-2026-001</strong></span>
+        <span>তারিখ: <strong id="sheetDate">2026-12-19</strong></span>
+      </div>
+
+      <div id="padView">
+        <div style="margin-bottom:8px;"><strong>বরাবর:</strong> <span id="sheetRecipient">সংশ্লিষ্ট কর্তৃপক্ষ / ভক্তবৃন্দ</span></div>
+        <div class="pad-subject">বিষয়: <span id="sheetSubject">মহোৎসব ও নিত্য সেবার আমন্ত্রণ / অনুমোদন পত্র</span></div>
+        <div class="pad-body" id="sheetBody" contenteditable="true"></div>
+      </div>
+
+      <div id="voucherView" style="display:none;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div><strong>নাম / ঠিকানা:</strong> <span id="vParty">সংশ্লিষ্ট দাতা / প্রাপক</span></div>
+          <div><strong>মাধ্যম:</strong> <span id="vMethod">নগদ (Cash)</span> <span id="vTrx"></span></div>
+        </div>
+        <table class="voucher-table">
+          <thead>
+            <tr>
+              <th style="width:64px;">ক্র.</th>
+              <th>খাত / বিবরণের বিস্তারিত</th>
+              <th class="num">পরিমাণ (৳)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>০১</td>
+              <td id="vDesc">নিত্য ভোগ, মহাপ্রসাদ ও মন্দির রক্ষণাবেক্ষণ</td>
+              <td class="num" id="vAmtCell">৳৫,০০০</td>
+            </tr>
+            <tr>
+              <td colspan="2" style="text-align:right; font-weight:700;">সর্বমোট</td>
+              <td class="num" style="font-weight:700;" id="vTotalCell">৳৫,০০০</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="words-line"><strong>কথায়:</strong> <span id="vWords">পাঁচ হাজার টাকা মাত্র</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sig-grid">
+        <div class="sig-line">প্রস্তুতকারী / গ্রহীতা</div>
+        <div class="sig-line">সম্পাদক (01836188118)</div>
+        <div class="sig-line">সভাপতি (01717300520)</div>
+      </div>
+      <footer class="sheet-footer">
+        <span>ওয়েব: https://jagannathsebangan.vercel.app</span>
+        <span>হেল্পলাইন: 01711369035</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const PORTAL_URL = "https://jagannathsebangan.vercel.app";
+  const STORAGE_KEY = "jsb_pad_voucher_history_v1";
+  let mode = "pad";
+
+  const $ = (id) => document.getElementById(id);
+  const showToast = (msg) => {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(() => t.classList.remove("show"), 2200);
+  };
+
+  function toBnWords(num) {
+    num = Math.floor(Number(num) || 0);
+    if (num === 0) return "শূন্য টাকা মাত্র";
+    const u = ["", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়", "দশ", "এগারো", "বারো", "তেরো", "চৌদ্দ", "পনেরো", "ষোলো", "সতেরো", "আঠারো", "উনিশ"];
+    const tens = ["", "", "বিশ", "ত্রিশ", "চল্লিশ", "পঞ্চাশ", "ষাট", "সত্তর", "আশি", "নব্বই"];
+    const two = (n) => n < 20 ? u[n] : tens[Math.floor(n / 10)] + (n % 10 ? " " + u[n % 10] : "");
+    let out = "";
+    if (num >= 10000000) { out += toBnWordsRaw(Math.floor(num / 10000000)) + " কোটি "; num %= 10000000; }
+    if (num >= 100000) { out += two(Math.floor(num / 100000)) + " লক্ষ "; num %= 100000; }
+    if (num >= 1000) { out += two(Math.floor(num / 1000)) + " হাজার "; num %= 1000; }
+    if (num >= 100) { out += u[Math.floor(num / 100)] + " শত "; num %= 100; }
+    if (num > 0) out += two(num);
+    return out.trim() + " টাকা মাত্র";
+  }
+  function toBnWordsRaw(n) { return n < 100 ? (n < 20 ? ["","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ","এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","উনিশ"][n] : ["","","বিশ","ত্রিশ","চল্লিশ","পঞ্চাশ","ষাট","সত্তর","আশি","নব্বই"][Math.floor(n/10)]) : String(n); }
+
+  function renderQr() {
+    const payload = `${PORTAL_URL}|${mode}|${$("docNo").value}|${$("docDate").value}`;
+    try {
+      const qr = qrcode(0, "M");
+      qr.addData(payload);
+      qr.make();
+      $("sheetQr").innerHTML = qr.createImgTag(3, 1);
+    } catch (_) {
+      $("sheetQr").innerHTML = "";
+    }
+  }
+
+  function syncSheet() {
+    $("sheetNo").textContent = $("docNo").value || "—";
+    $("sheetDate").textContent = $("docDate").value || "—";
+    const logoVal = $("logoUrl").value.trim();
+    if (logoVal && $("sheetLogo").src !== logoVal && !logoVal.startsWith("data:")) {
+      $("sheetLogo").src = logoVal;
+    }
+
+    if (mode === "pad") {
+      $("sheetBadge").textContent = "অফিশিয়াল প্যাড";
+      $("padView").style.display = "block";
+      $("voucherView").style.display = "none";
+      $("sheetRecipient").textContent = $("padRecipient").value.trim() || "সংশ্লিষ্ট কর্তৃপক্ষ / ভক্তবৃন্দ";
+      $("sheetSubject").textContent = $("padSubject").value.trim() || "—";
+      if (document.activeElement !== $("sheetBody")) {
+        $("sheetBody").textContent = $("padBody").value;
+      }
+    } else {
+      $("sheetBadge").textContent = $("voucherType").value;
+      $("padView").style.display = "none";
+      $("voucherView").style.display = "block";
+      $("vParty").textContent = $("partyName").value.trim() || "সংশ্লিষ্ট দাতা / প্রাপক";
+      $("vMethod").textContent = $("payMethod").value;
+      const trx = $("trxRef").value.trim();
+      $("vTrx").textContent = trx ? `(TrxID: ${trx})` : "";
+      $("vDesc").textContent = $("itemDesc").value.trim() || "—";
+      const amt = Number($("amountBdt").value || 0);
+      const formatted = "৳" + amt.toLocaleString("bn-BD");
+      $("vAmtCell").textContent = formatted;
+      $("vTotalCell").textContent = formatted;
+      $("vWords").textContent = toBnWords(amt);
+    }
+    renderQr();
+  }
+
+  function buildPlainText() {
+    const header = [
+      "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+      "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ",
+      "মন্দির: 01711369035 | সভাপতি: 01717300520 | সম্পাদক: 01836188118",
+      `${$("sheetBadge").textContent} | নং: ${$("docNo").value} | তারিখ: ${$("docDate").value}`,
+      "----------------------------------------"
+    ].join("\n");
+
+    if (mode === "pad") {
+      return `${header}\nবরাবর: ${$("sheetRecipient").textContent}\nবিষয়: ${$("sheetSubject").textContent}\n\n${$("sheetBody").innerText}\n\nওয়েব: ${PORTAL_URL}`;
+    }
+    const amt = Number($("amountBdt").value || 0);
+    return `${header}\nনাম: ${$("vParty").textContent}\nমাধ্যম: ${$("payMethod").value} ${$("trxRef").value ? "(TrxID: " + $("trxRef").value + ")" : ""}\nখাত: ${$("vDesc").textContent}\nপরিমাণ: ৳${amt.toLocaleString("bn-BD")} (${toBnWords(amt)})\n\nওয়েব: ${PORTAL_URL}`;
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    $("tabPad").classList.toggle("active", mode === "pad");
+    $("tabVoucher").classList.toggle("active", mode === "voucher");
+    $("padControls").style.display = mode === "pad" ? "block" : "none";
+    $("voucherControls").style.display = mode === "voucher" ? "block" : "none";
+    syncSheet();
+  }
+
+  function loadHistory() {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
+    const box = $("historyBox");
+    if (!list.length) {
+      box.innerHTML = `<div style="font-size:0.78rem; color:#6b5349;">সংরক্ষিত কোনো নথি নেই।</div>`;
+      return;
+    }
+    box.innerHTML = list.map((item, i) => `
+      <div class="history-item">
+        <span><strong>${item.docNo}</strong> (${item.mode === "pad" ? "প্যাড" : "ভাউচার"})</span>
+        <button type="button" data-idx="${i}">খুলুন</button>
+      </div>
+    `).join("");
+    box.querySelectorAll("button[data-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = list[Number(btn.dataset.idx)];
+        if (!d) return;
+        $("docNo").value = d.docNo || "";
+        $("docDate").value = d.docDate || "";
+        $("padRecipient").value = d.padRecipient || "";
+        $("padSubject").value = d.padSubject || "";
+        $("padBody").value = d.padBody || "";
+        $("voucherType").value = d.voucherType || "দান / অনুদান রসিদ ভাউচার";
+        $("payMethod").value = d.payMethod || "নগদ (Cash)";
+        $("partyName").value = d.partyName || "";
+        $("itemDesc").value = d.itemDesc || "";
+        $("amountBdt").value = d.amountBdt || 0;
+        $("trxRef").value = d.trxRef || "";
+        setMode(d.mode || "pad");
+        showToast("নথি লোড হয়েছে");
+      });
+    });
+  }
+
+  $("tabPad").addEventListener("click", () => setMode("pad"));
+  $("tabVoucher").addEventListener("click", () => setMode("voucher"));
+
+  document.querySelectorAll(".toolbar input, .toolbar select, .toolbar textarea").forEach((el) => {
+    if (el.id !== "logoFile") el.addEventListener("input", syncSheet);
+  });
+
+  $("sheetBody").addEventListener("input", () => {
+    $("padBody").value = $("sheetBody").innerText;
+  });
+
+  $("logoFile").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      $("sheetLogo").src = reader.result;
+      $("logoUrl").value = "(স্থানীয় ছবি যুক্ত)";
+      showToast("লোগো যুক্ত হয়েছে");
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("printBtn").addEventListener("click", () => window.print());
+
+  $("copyTextBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(buildPlainText()); } catch (_) {}
+    showToast("কপি সম্পন্ন হয়েছে");
+  });
+
+  $("waShareBtn").addEventListener("click", () => {
+    const url = "https://wa.me/?text=" + encodeURIComponent(buildPlainText());
+    window.open(url, "_blank", "noopener");
+  });
+
+  $("saveHistoryBtn").addEventListener("click", () => {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
+    list.unshift({
+      mode,
+      docNo: $("docNo").value,
+      docDate: $("docDate").value,
+      padRecipient: $("padRecipient").value,
+      padSubject: $("padSubject").value,
+      padBody: $("padBody").value,
+      voucherType: $("voucherType").value,
+      payMethod: $("payMethod").value,
+      partyName: $("partyName").value,
+      itemDesc: $("itemDesc").value,
+      amountBdt: $("amountBdt").value,
+      trxRef: $("trxRef").value
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+    loadHistory();
+    showToast("ব্রাউজারে সংরক্ষিত হয়েছে");
+  });
+
+  $("exportTxtBtn").addEventListener("click", () => {
+    const blob = new Blob([buildPlainText()], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${$("docNo").value || "document"}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast("TXT ফাইল ডাউনলোড হয়েছে");
+  });
+
+  loadHistory();
+  syncSheet();
+})();
+</script>
+</body>
+</html>
