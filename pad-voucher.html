@@ -3,94 +3,142 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>অফিশিয়াল প্যাড ও ভাউচার সিস্টেম | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<title>আন্তর্জাতিক মানের অফিশিয়াল প্যাড ও ভাউচার | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
   :root {
-    --primary: #5d190b;
-    --primary-dark: #3b0d04;
-    --gold: #d97706;
-    --gold-light: #fef3c7;
-    --bg: #f6efe4;
-    --paper: #ffffff;
-    --ink: #24130d;
-    --muted: #6b5349;
-    --border: #dec4a1;
+    --royal-maroon: #4e0f17;
+    --deep-maroon: #2d070c;
+    --gold: #c99a2e;
+    --gold-bright: #e6c25b;
+    --ivory: #fbf8f1;
+    --bg: #ede6d8;
+    --panel: #ffffff;
+    --ink: #1f1411;
+    --muted: #665249;
+    --border: #d9c5a0;
     --success: #15803d;
     --wa: #16a34a;
+  }
+  body.dark-mode {
+    --bg: #160c0e;
+    --panel: #241316;
+    --ink: #f7efe2;
+    --muted: #cbb8ad;
+    --border: #5c3a3e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Hind Siliguri", sans-serif;
     background: var(--bg);
     color: var(--ink);
-    padding: 18px 12px 48px;
+    padding: 16px 12px 48px;
     line-height: 1.6;
+    transition: background 0.25s, color 0.25s;
   }
+  .top-utility {
+    max-width: 1220px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--royal-maroon), var(--deep-maroon));
+    color: #fff8e7;
+    padding: 10px 18px;
+    border-radius: 14px;
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(45, 7, 12, 0.22);
+  }
+  .top-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .utility-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn, .lang-select {
+    border: 1px solid var(--gold-bright);
+    background: rgba(255, 248, 231, 0.12);
+    color: #fff8e7;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-select option { color: #1f1411; background: #fff; }
   .app-shell {
-    max-width: 1180px;
+    max-width: 1220px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 360px 1fr;
     gap: 18px;
     align-items: start;
   }
-  @media (max-width: 960px) {
+  @media (max-width: 980px) {
     .app-shell { grid-template-columns: 1fr; }
   }
   .toolbar {
-    background: var(--paper);
+    background: var(--panel);
     border: 1.5px solid var(--border);
     border-radius: 16px;
     padding: 16px;
-    box-shadow: 0 8px 24px rgba(93, 25, 11, 0.08);
+    box-shadow: 0 10px 28px rgba(45, 7, 12, 0.1);
     position: sticky;
     top: 14px;
   }
-  @media (max-width: 960px) {
-    .toolbar { position: static; }
-  }
+  @media (max-width: 980px) { .toolbar { position: static; } }
   .mode-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .mode-btn {
-    border: 1.5px solid var(--primary);
-    background: #fffaf2;
-    color: var(--primary);
+    border: 1.5px solid var(--royal-maroon);
+    background: transparent;
+    color: var(--ink);
     font-weight: 700;
     padding: 9px 10px;
     border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
   }
   .mode-btn.active {
-    background: var(--primary);
-    color: #fffbeb;
+    background: linear-gradient(135deg, var(--royal-maroon), #721c27);
+    color: #fff8e7;
+    border-color: var(--gold);
   }
-  .field { margin-bottom: 10px; }
+  .field { margin-bottom: 9px; }
   .field label {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--primary-dark);
+    color: var(--muted);
     margin-bottom: 3px;
   }
   .field input, .field select, .field textarea {
     width: 100%;
     padding: 8px 10px;
-    border: 1px solid #cdb08c;
+    border: 1px solid var(--border);
     border-radius: 9px;
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     background: #fff;
-    color: var(--ink);
+    color: #1f1411;
   }
-  .field textarea { min-height: 120px; resize: vertical; }
+  .field textarea { min-height: 112px; resize: vertical; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .btn-grid {
     display: grid;
@@ -103,70 +151,85 @@
     border-radius: 10px;
     padding: 9px 10px;
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 700;
     cursor: pointer;
     color: #fff;
-    background: var(--primary);
+    background: var(--royal-maroon);
   }
   .action-btn.green { background: var(--success); }
   .action-btn.wa { background: var(--wa); }
-  .action-btn.gold { background: var(--gold); color: #24130d; }
+  .action-btn.gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #2d070c; }
   .action-btn.full { grid-column: 1 / -1; }
   .history-box {
-    margin-top: 14px;
+    margin-top: 12px;
     border-top: 1px dashed var(--border);
     padding-top: 10px;
-    max-height: 190px;
+    max-height: 165px;
     overflow-y: auto;
   }
   .history-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
     font-size: 0.78rem;
-    background: #fffaf2;
-    border: 1px solid #ecd6b9;
+    background: rgba(201, 154, 46, 0.1);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 6px 8px;
-    margin-bottom: 6px;
+    padding: 5px 8px;
+    margin-bottom: 5px;
   }
   .history-item button {
     border: none;
-    background: var(--primary);
+    background: var(--royal-maroon);
     color: #fff;
     border-radius: 6px;
-    padding: 3px 7px;
+    padding: 3px 8px;
     font-size: 0.72rem;
     cursor: pointer;
     font-family: inherit;
   }
 
-  /* A4 Sheet Preview */
+  /* A4 International Executive Letterhead */
   .sheet {
-    background: var(--paper);
-    border: 2px solid var(--gold);
-    border-radius: 12px;
-    padding: 28px 32px;
-    box-shadow: 0 14px 36px rgba(59, 13, 4, 0.14);
+    background: #ffffff;
+    color: #1f1411;
+    border: 3px solid var(--royal-maroon);
+    outline: 2px solid var(--gold);
+    outline-offset: -8px;
+    border-radius: 8px;
+    padding: 34px 36px 26px;
+    box-shadow: 0 18px 42px rgba(45, 7, 12, 0.18);
     position: relative;
-    min-height: 980px;
+    min-height: 1020px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: hidden;
   }
+  .watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 320px;
+    height: 320px;
+    transform: translate(-50%, -50%);
+    opacity: 0.05;
+    pointer-events: none;
+    object-fit: contain;
+  }
+  .sheet-content { position: relative; z-index: 2; }
   .sheet-header {
     display: grid;
-    grid-template-columns: 96px 1fr 96px;
+    grid-template-columns: 96px 1fr 94px;
     gap: 14px;
     align-items: center;
-    border-bottom: 3px double var(--primary);
+    border-bottom: 2px solid var(--gold);
     padding-bottom: 14px;
   }
-  @media (max-width: 600px) {
-    .sheet { padding: 18px 16px; }
-    .sheet-header { grid-template-columns: 64px 1fr; }
+  @media (max-width: 620px) {
+    .sheet { padding: 20px 18px; }
+    .sheet-header { grid-template-columns: 68px 1fr; }
     .qr-side { grid-column: 1 / -1; justify-self: center; }
   }
   .logo-wrap {
@@ -174,98 +237,107 @@
     height: 92px;
     border-radius: 50%;
     border: 2.5px solid var(--gold);
-    overflow: hidden;
+    padding: 2px;
     background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    box-shadow: 0 4px 12px rgba(78, 15, 23, 0.18);
+    overflow: hidden;
   }
-  .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-  .org-header-center { text-align: center; }
+  .logo-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .org-center { text-align: center; }
   .invocation {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #991b1b;
-    letter-spacing: 0.5px;
+    color: var(--royal-maroon);
+    letter-spacing: 0.8px;
   }
   .org-name {
-    font-size: 1.45rem;
+    font-family: "Noto Serif Bengali", "Cinzel", serif;
+    font-size: 1.52rem;
     font-weight: 700;
-    color: var(--primary-dark);
-    line-height: 1.25;
+    color: var(--royal-maroon);
+    line-height: 1.24;
   }
   .org-sub {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 600;
-    color: var(--primary);
+    color: #5c2a18;
   }
   .org-addr {
-    font-size: 0.84rem;
-    color: var(--muted);
+    font-size: 0.82rem;
+    color: #5d4a41;
     margin-top: 2px;
+  }
+  .reg-badge {
+    display: inline-block;
+    margin-top: 7px;
+    background: linear-gradient(135deg, #fdf6e3, #f6e7be);
+    border: 1px solid var(--gold);
+    color: var(--deep-maroon);
+    padding: 3px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
   }
   .contact-strip {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 16px;
+    gap: 6px 16px;
     margin-top: 6px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--primary-dark);
+    color: var(--royal-maroon);
   }
   .qr-side { text-align: center; }
   .qr-box {
-    width: 84px;
-    height: 84px;
-    border: 1px solid var(--border);
+    width: 82px;
+    height: 82px;
+    border: 1.5px solid var(--gold);
     border-radius: 8px;
-    padding: 4px;
+    padding: 3px;
     background: #fff;
     margin: 0 auto;
   }
   .qr-box img { width: 100%; height: 100%; display: block; }
-  .qr-caption { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+  .qr-caption { font-size: 0.65rem; font-weight: 700; color: var(--royal-maroon); margin-top: 2px; }
 
   .doc-meta-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 8px;
-    background: #fffaf0;
-    border: 1px solid #ead3b4;
-    border-radius: 8px;
+    background: var(--ivory);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     padding: 8px 14px;
     margin: 14px 0 18px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
   }
   .doc-badge {
-    background: var(--primary);
-    color: var(--gold-light);
-    padding: 2px 12px;
+    background: linear-gradient(135deg, var(--royal-maroon), #721c27);
+    color: #fff8e7;
+    padding: 3px 14px;
     border-radius: 999px;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     font-weight: 700;
-  }
-
-  .pad-body {
-    flex: 1;
-    white-space: pre-wrap;
-    font-size: 1rem;
-    line-height: 1.85;
-    color: var(--ink);
-    outline: none;
-    padding: 6px 2px;
+    border: 1px solid var(--gold);
   }
   .pad-subject {
     font-weight: 700;
-    color: var(--primary-dark);
-    margin-bottom: 10px;
-    border-bottom: 1px dashed var(--border);
+    color: var(--deep-maroon);
+    margin: 8px 0 12px;
+    border-bottom: 1px dashed var(--gold);
     padding-bottom: 6px;
   }
-
+  .pad-body {
+    white-space: pre-wrap;
+    font-size: 1rem;
+    line-height: 1.88;
+    min-height: 360px;
+    outline: none;
+  }
   .voucher-table {
     width: 100%;
     border-collapse: collapse;
@@ -273,84 +345,100 @@
     font-size: 0.94rem;
   }
   .voucher-table th, .voucher-table td {
-    border: 1px solid #c9a77c;
-    padding: 9px 12px;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
     text-align: left;
   }
   .voucher-table th {
-    background: #fff3dc;
-    color: var(--primary-dark);
+    background: #fdf6e3;
+    color: var(--deep-maroon);
     font-weight: 700;
   }
   .voucher-table td.num, .voucher-table th.num { text-align: right; width: 170px; }
   .words-line {
-    background: #fffaf0;
+    background: var(--ivory);
     border-left: 4px solid var(--gold);
-    padding: 8px 12px;
+    padding: 9px 12px;
     font-size: 0.92rem;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
-
   .sig-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
-    margin-top: 38px;
+    margin-top: 42px;
     text-align: center;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
   }
   .sig-line {
-    border-top: 1.5px solid var(--primary-dark);
+    border-top: 1.5px solid var(--royal-maroon);
     padding-top: 6px;
     font-weight: 700;
-    color: var(--primary-dark);
+    color: var(--deep-maroon);
   }
   .sheet-footer {
-    margin-top: 22px;
-    border-top: 2px solid var(--primary);
+    margin-top: 18px;
+    border-top: 2px solid var(--royal-maroon);
     padding-top: 8px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px;
-    font-size: 0.78rem;
-    color: var(--muted);
+    font-size: 0.76rem;
+    color: #5d4a41;
+    font-weight: 600;
   }
   .toast {
     position: fixed;
     bottom: 18px;
     left: 50%;
     transform: translateX(-50%);
-    background: #1f2937;
-    color: #fff;
-    padding: 9px 18px;
+    background: var(--deep-maroon);
+    color: #fff8e7;
+    border: 1px solid var(--gold);
+    padding: 8px 18px;
     border-radius: 999px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s;
     z-index: 999;
   }
   .toast.show { opacity: 1; }
-
   @media print {
     body { background: #fff; padding: 0; }
-    .toolbar, .toast { display: none !important; }
+    .top-utility, .toolbar, .toast { display: none !important; }
     .app-shell { display: block; max-width: none; }
     .sheet {
-      border: 1.5px solid #5d190b;
       box-shadow: none;
       border-radius: 0;
-      min-height: auto;
+      min-height: 277mm;
       page-break-inside: avoid;
     }
   }
 </style>
 </head>
 <body>
+
+<div class="top-utility">
+  <div class="top-brand">
+    <span>🕉️ শ্রী শ্রী জগন্নাথ সেবাঙ্গন • ডিজিটাল অফিশিয়াল প্যাড ও ভাউচার</span>
+  </div>
+  <div class="utility-controls">
+    <select id="langSelect" class="lang-select" aria-label="ভাষা বেছে নিন">
+      <option value="bn">🌐 বাংলা (BN)</option>
+      <option value="en">🌐 English (EN)</option>
+      <option value="hi">🌐 हिन्दी (HI)</option>
+      <option value="sa">🌐 संस्कृतम् (SA)</option>
+    </select>
+    <button type="button" class="pill-btn" id="darkModeBtn">🌙 নাইট মোড</button>
+    <button type="button" class="pill-btn" onclick="window.print()">🖨️ PDF / প্রিন্ট</button>
+  </div>
+</div>
+
 <div class="app-shell">
-  <aside class="toolbar" aria-label="প্যাড ও ভাউচার নিয়ন্ত্রণ">
+  <aside class="toolbar" aria-label="কন্ট্রোল প্যানেল">
     <div class="mode-tabs">
       <button type="button" class="mode-btn active" id="tabPad">📄 অফিশিয়াল প্যাড</button>
       <button type="button" class="mode-btn" id="tabVoucher">🧾 ভাউচার / রসিদ</button>
@@ -367,18 +455,29 @@
       </div>
     </div>
 
+    <div class="row-2">
+      <div class="field">
+        <label for="regNo">হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট নিবন্ধন নং</label>
+        <input type="text" id="regNo" value="২২/২৩/নোয়া/০২/০৪" />
+      </div>
+      <div class="field">
+        <label for="regDate">তালিকাভুক্তির তারিখ</label>
+        <input type="text" id="regDate" value="২৯/১১/২০২১ খ্রি." />
+      </div>
+    </div>
+
     <div id="padControls">
       <div class="field">
         <label for="padRecipient">প্রাপক / বরাবর</label>
-        <input type="text" id="padRecipient" placeholder="যেমন: সম্মানিত সভাপতি / জেলা প্রশাসন" />
+        <input type="text" id="padRecipient" placeholder="যেমন: সম্মানিত ভক্তবৃন্দ / সংশ্লিষ্ট কর্তৃপক্ষ" />
       </div>
       <div class="field">
         <label for="padSubject">বিষয়</label>
-        <input type="text" id="padSubject" value="মহোৎসব ও নিত্য সেবার আমন্ত্রণ / অনুমোদন পত্র" />
+        <input type="text" id="padSubject" value="আন্তর্জাতিক মহোৎসব ও নিত্য সেবার আমন্ত্রণ / প্রত্যয়ন পত্র" />
       </div>
       <div class="field">
-        <label for="padBody">পত্রের মূল বক্তব্য (কম্পোজ বা পেস্ট করুন)</label>
-        <textarea id="padBody">সবিনয় নিবেদন এই যে, শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী-এর সার্বিক সেবা কার্যক্রম ও আসন্ন ধর্মীয় মহোৎসব সুষ্ঠুভাবে সম্পন্ন করার লক্ষ্যে প্রয়োজনীয় সহযোগিতা কামনা করছি।</textarea>
+        <label for="padBody">মূল বক্তব্য (কম্পোজ বা পেস্ট করুন)</label>
+        <textarea id="padBody">সবিনয় নিবেদন এই যে, গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ধর্ম বিষয়ক মন্ত্রণালয়ের অধীনস্থ হিন্দুধর্মীয় কল্যাণ ট্রাস্ট কর্তৃক তালিকাভুক্ত শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী-এর সার্বিক সেবা কার্যক্রম ও আসন্ন ধর্মীয় মহোৎসব সুষ্ঠুভাবে সম্পন্ন করার লক্ষ্যে আপনাদের আন্তরিক উপস্থিতি ও সহযোগিতা কামনা করছি।</textarea>
       </div>
     </div>
 
@@ -387,9 +486,9 @@
         <div class="field">
           <label for="voucherType">ভাউচারের ধরন</label>
           <select id="voucherType">
-            <option value="দান / অনুদান রসিদ ভাউচার">দান / অনুদান রসিদ ভাউচার</option>
-            <option value="খরচ / পেমেন্ট ভাউচার">খরচ / পেমেন্ট ভাউচার</option>
-            <option value="প্রসাদ / ভোগ সেবা ভাউচার">প্রসাদ / ভোগ সেবা ভাউচার</option>
+            <option value="দান / অনুদান রসিদ ভাউচার">দান / অনুদান রসিদ</option>
+            <option value="খরচ / পেমেন্ট ভাউচার">খরচ / পেমেন্ট</option>
+            <option value="প্রসাদ / ভোগ সেবা ভাউচার">প্রসাদ / ভোগ সেবা</option>
           </select>
         </div>
         <div class="field">
@@ -423,9 +522,8 @@
     </div>
 
     <div class="field">
-      <label for="logoUrl">লোগো ছবির লিংক / ফাইল</label>
-      <input type="text" id="logoUrl" value="images/uploads/1000079822.jpg" />
-      <input type="file" id="logoFile" accept="image/*" style="margin-top:6px; font-size:0.78rem;" />
+      <label for="logoFile">মন্দিরের লোগো পরিবর্তন (ঐচ্ছিক)</label>
+      <input type="file" id="logoFile" accept="image/*" />
     </div>
 
     <div class="btn-grid">
@@ -433,25 +531,26 @@
       <button type="button" class="action-btn gold" id="copyTextBtn">📋 কপি করুন</button>
       <button type="button" class="action-btn wa" id="waShareBtn">💬 WhatsApp</button>
       <button type="button" class="action-btn" id="saveHistoryBtn">💾 সংরক্ষণ</button>
-      <button type="button" class="action-btn full" id="exportTxtBtn" style="background:#374151;">⬇️ TXT ফাইল ডাউনলোড</button>
+      <button type="button" class="action-btn full" id="exportTxtBtn" style="background:#374151;">⬇️ TXT ব্যাকআপ ডাউনলোড</button>
     </div>
 
     <div class="history-box" id="historyBox"></div>
   </aside>
 
   <main class="sheet" id="printableSheet">
-    <div>
+    <img class="watermark" id="sheetWatermark" src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="" />
+    <div class="sheet-content">
       <header class="sheet-header">
         <div class="logo-wrap">
-          <img id="sheetLogo" src="images/uploads/1000079822.jpg" alt="মন্দির লোগো"
-               onerror="this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Tample_logo_192.png';" />
+          <img id="sheetLogo" src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মন্দির লোগো" />
         </div>
-        <div class="org-header-center">
-          <div class="invocation">॥ হরে কৃষ্ণ ॥ রাধে রাধে ॥</div>
-          <div class="org-name">শ্রী শ্রী জগন্নাথ সেবাঙ্গন</div>
-          <div class="org-sub">ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</div>
-          <div class="org-addr">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ • স্থাপিত: ১৩৮০ বঙ্গাব্দ</div>
-          <div class="contact-strip">
+        <div class="org-center">
+          <div class="invocation" id="lblInvocation">॥ হরে কৃষ্ণ ॥ রাধে রাধে ॥</div>
+          <div class="org-name" id="lblOrgName">শ্রী শ্রী জগন্নাথ সেবাঙ্গন</div>
+          <div class="org-sub" id="lblOrgSub">ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</div>
+          <div class="org-addr" id="lblOrgAddr">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ • স্থাপিত: ১৩৮০ বঙ্গাব্দ</div>
+          <div class="reg-badge" id="lblRegBadge">হিন্দুধর্মীয় কল্যাণ ট্রাস্ট তালিকাভুক্তি নং: ২২/২৩/নোয়া/০২/০৪ (তাং: ২৯/১১/২০২১ খ্রি.)</div>
+          <div class="contact-strip" id="lblContacts">
             <span>মন্দির: 01711369035</span>
             <span>সভাপতি: 01717300520</span>
             <span>সম্পাদক: 01836188118</span>
@@ -459,60 +558,60 @@
         </div>
         <div class="qr-side">
           <div class="qr-box" id="sheetQr"></div>
-          <div class="qr-caption">ডিজিটাল যাচাই</div>
+          <div class="qr-caption" id="lblVerify">ডিজিটাল যাচাই</div>
         </div>
       </header>
 
       <div class="doc-meta-bar">
         <span class="doc-badge" id="sheetBadge">অফিশিয়াল প্যাড</span>
-        <span>নং: <strong id="sheetNo">JSB-2026-001</strong></span>
-        <span>তারিখ: <strong id="sheetDate">2026-12-19</strong></span>
+        <span><span id="lblRef">স্মারক/নং</span>: <strong id="sheetNo">JSB-2026-001</strong></span>
+        <span><span id="lblDate">তারিখ</span>: <strong id="sheetDate">2026-12-19</strong></span>
       </div>
 
       <div id="padView">
-        <div style="margin-bottom:8px;"><strong>বরাবর:</strong> <span id="sheetRecipient">সংশ্লিষ্ট কর্তৃপক্ষ / ভক্তবৃন্দ</span></div>
-        <div class="pad-subject">বিষয়: <span id="sheetSubject">মহোৎসব ও নিত্য সেবার আমন্ত্রণ / অনুমোদন পত্র</span></div>
+        <div><strong id="lblTo">বরাবর:</strong> <span id="sheetRecipient">সম্মানিত ভক্তবৃন্দ / সংশ্লিষ্ট কর্তৃপক্ষ</span></div>
+        <div class="pad-subject"><span id="lblSubject">বিষয়:</span> <span id="sheetSubject">আন্তর্জাতিক মহোৎসব ও নিত্য সেবার আমন্ত্রণ / প্রত্যয়ন পত্র</span></div>
         <div class="pad-body" id="sheetBody" contenteditable="true"></div>
       </div>
 
       <div id="voucherView" style="display:none;">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <div><strong>নাম / ঠিকানা:</strong> <span id="vParty">সংশ্লিষ্ট দাতা / প্রাপক</span></div>
-          <div><strong>মাধ্যম:</strong> <span id="vMethod">নগদ (Cash)</span> <span id="vTrx"></span></div>
+          <div><strong id="lblParty">নাম / ঠিকানা:</strong> <span id="vParty">—</span></div>
+          <div><strong id="lblMethod">মাধ্যম:</strong> <span id="vMethod">নগদ (Cash)</span> <span id="vTrx"></span></div>
         </div>
         <table class="voucher-table">
           <thead>
             <tr>
-              <th style="width:64px;">ক্র.</th>
-              <th>খাত / বিবরণের বিস্তারিত</th>
-              <th class="num">পরিমাণ (৳)</th>
+              <th style="width:60px;" id="lblSl">ক্র.</th>
+              <th id="lblDesc">খাত / বিবরণের বিস্তারিত</th>
+              <th class="num" id="lblAmt">পরিমাণ (৳)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>০১</td>
-              <td id="vDesc">নিত্য ভোগ, মহাপ্রসাদ ও মন্দির রক্ষণাবেক্ষণ</td>
+              <td id="vDesc">—</td>
               <td class="num" id="vAmtCell">৳৫,০০০</td>
             </tr>
             <tr>
-              <td colspan="2" style="text-align:right; font-weight:700;">সর্বমোট</td>
+              <td colspan="2" style="text-align:right; font-weight:700;" id="lblTotal">সর্বমোট</td>
               <td class="num" style="font-weight:700;" id="vTotalCell">৳৫,০০০</td>
             </tr>
           </tbody>
         </table>
-        <div class="words-line"><strong>কথায়:</strong> <span id="vWords">পাঁচ হাজার টাকা মাত্র</span></div>
+        <div class="words-line"><strong id="lblWords">কথায়:</strong> <span id="vWords">—</span></div>
       </div>
     </div>
 
-    <div>
+    <div class="sheet-content">
       <div class="sig-grid">
-        <div class="sig-line">প্রস্তুতকারী / গ্রহীতা</div>
-        <div class="sig-line">সম্পাদক (01836188118)</div>
-        <div class="sig-line">সভাপতি (01717300520)</div>
+        <div class="sig-line" id="lblSig1">প্রস্তুতকারী / গ্রহীতা</div>
+        <div class="sig-line" id="lblSig2">সম্পাদক (01836188118)</div>
+        <div class="sig-line" id="lblSig3">সভাপতি (01717300520)</div>
       </div>
       <footer class="sheet-footer">
-        <span>ওয়েব: https://jagannathsebangan.vercel.app</span>
-        <span>হেল্পলাইন: 01711369035</span>
+        <span>🌐 https://jagannathsebangan.vercel.app</span>
+        <span id="lblFooterTrust">ধর্ম বিষয়ক মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • হিন্দুধর্মীয় কল্যাণ ট্রাস্ট তালিকাভুক্ত</span>
       </footer>
     </div>
   </main>
@@ -523,8 +622,116 @@
 <script>
 (() => {
   const PORTAL_URL = "https://jagannathsebangan.vercel.app";
-  const STORAGE_KEY = "jsb_pad_voucher_history_v1";
+  const STORAGE_KEY = "jsb_intl_pad_voucher_v2";
   let mode = "pad";
+  let lang = "bn";
+
+  const I18N = {
+    bn: {
+      invocation: "॥ হরে কৃষ্ণ ॥ রাধে রাধে ॥",
+      orgName: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন",
+      orgSub: "ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+      orgAddr: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
+      regPrefix: "হিন্দুধর্মীয় কল্যাণ ট্রাস্ট তালিকাভুক্তি নং:",
+      dateLabel: "তাং:",
+      verify: "ডিজিটাল যাচাই",
+      padBadge: "অফিশিয়াল প্যাড",
+      ref: "স্মারক/নং",
+      date: "তারিখ",
+      to: "বরাবর:",
+      subject: "বিষয়:",
+      party: "নাম / ঠিকানা:",
+      method: "মাধ্যম:",
+      sl: "ক্র.",
+      desc: "খাত / বিবরণের বিস্তারিত",
+      amt: "পরিমাণ (৳)",
+      total: "সর্বমোট",
+      words: "কথায়:",
+      sig1: "প্রস্তুতকারী / গ্রহীতা",
+      sig2: "সম্পাদক (01836188118)",
+      sig3: "সভাপতি (01717300520)",
+      footerTrust: "ধর্ম বিষয়ক মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • হিন্দুধর্মীয় কল্যাণ ট্রাস্ট তালিকাভুক্ত",
+      contacts: ["মন্দির: 01711369035", "সভাপতি: 01717300520", "সম্পাদক: 01836188118"]
+    },
+    en: {
+      invocation: "|| Hare Krishna || Radhe Radhe ||",
+      orgName: "Sri Sri Jagannath Sebangan",
+      orgSub: "& Radhakrishna Gour Nityananda Prem Sebakunja",
+      orgAddr: "Uttar Sahapur, Senbag, Noakhali, Bangladesh • Est.: 1380 BS",
+      regPrefix: "Hindu Religious Welfare Trust Reg. No.:",
+      dateLabel: "Date:",
+      verify: "Verify QR",
+      padBadge: "OFFICIAL LETTERHEAD",
+      ref: "Ref/No.",
+      date: "Date",
+      to: "To:",
+      subject: "Subject:",
+      party: "Name / Address:",
+      method: "Method:",
+      sl: "SL",
+      desc: "Description / Purpose",
+      amt: "Amount (BDT)",
+      total: "Total",
+      words: "In Words:",
+      sig1: "Prepared By / Receiver",
+      sig2: "General Secretary (01836188118)",
+      sig3: "President (01717300520)",
+      footerTrust: "Listed under Hindu Religious Welfare Trust, Ministry of Religious Affairs, Bangladesh",
+      contacts: ["Temple: +8801711369035", "President: +8801717300520", "Secretary: +8801836188118"]
+    },
+    hi: {
+      invocation: "॥ हरे कृष्ण ॥ राधे राधे ॥",
+      orgName: "श्री श्री जगन्नाथ सेवांगन",
+      orgSub: "एवं राधाकृष्ण गौर नित्यानंद प्रेम सेवाकुंज",
+      orgAddr: "उत्तर सहापुर, सेनबाग, नोआखाली, बांग्लादेश • स्थापित: १३८० बंगाब्द",
+      regPrefix: "हिंदू धार्मिक कल्याण ट्रस्ट पंजीकरण सं.:",
+      dateLabel: "दिनांक:",
+      verify: "डिजिटल सत्यापन",
+      padBadge: "आधिकारिक लेटरहेड",
+      ref: "संदर्भ/सं.",
+      date: "दिनांक",
+      to: "प्रति:",
+      subject: "विषय:",
+      party: "नाम / पता:",
+      method: "माध्यम:",
+      sl: "क्र.",
+      desc: "विवरण / मद",
+      amt: "राशि (৳)",
+      total: "कुल योग",
+      words: "शब्दों में:",
+      sig1: "प्रस्तुतकर्ता / प्राप्तकर्ता",
+      sig2: "सचिव (01836188118)",
+      sig3: "अध्यक्ष (01717300520)",
+      footerTrust: "धार्मिक कार्य मंत्रालय, बांग्लादेश सरकार • हिंदू धार्मिक कल्याण ट्रस्ट सूचीबद्ध",
+      contacts: ["मंदिर: 01711369035", "अध्यक्ष: 01717300520", "सचिव: 01836188118"]
+    },
+    sa: {
+      invocation: "॥ हरे कृष्ण ॥ राधे राधे ॥",
+      orgName: "श्रीश्रीजगन्नाथसेवाङ्गनम्",
+      orgSub: "राधाकृष्णगौरनित्यानन्दप्रेमसेवाकुञ्जश्च",
+      orgAddr: "उत्तरसहापुरम्, सेनबागः, नोयाखाली, बाङ्ग्लादेशः • स्थापितम्: १३८० बङ्गाब्दः",
+      regPrefix: "हिन्दुधार्मिककल्याणन्यासपञ्जीकरणसंख्या:",
+      dateLabel: "दिनाङ्कः:",
+      verify: "डिजिटलप्रमाणनम्",
+      padBadge: "अधिकारिकपत्रम्",
+      ref: "सन्दर्भः",
+      date: "दिनाङ्कः",
+      to: "प्रति:",
+      subject: "विषयः:",
+      party: "नाम / स्थानम्:",
+      method: "माध्यमः:",
+      sl: "क्र.",
+      desc: "विवरणम्",
+      amt: "राशिः (৳)",
+      total: "समुच्चयः",
+      words: "शब्देषु:",
+      sig1: "प्रस्तुतकर्ता / ग्रहीता",
+      sig2: "सचिवः (01836188118)",
+      sig3: "अध्यक्षः (01717300520)",
+      footerTrust: "धार्मिककार्यमन्त्रालयः, बाङ्ग्लादेशसर्वकारः • हिन्दुधार्मिककल्याणन्यासान्तरगतम्",
+      contacts: ["मन्दिरम्: 01711369035", "अध्यक्षः: 01717300520", "सचिवः: 01836188118"]
+    }
+  };
 
   const $ = (id) => document.getElementById(id);
   const showToast = (msg) => {
@@ -537,51 +744,70 @@
 
   function toBnWords(num) {
     num = Math.floor(Number(num) || 0);
-    if (num === 0) return "শূন্য টাকা মাত্র";
+    if (num === 0) return lang === "en" ? "Zero BDT Only" : "শূন্য টাকা মাত্র";
+    if (lang === "en") return `BDT ${num.toLocaleString("en-US")} Only`;
     const u = ["", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়", "দশ", "এগারো", "বারো", "তেরো", "চৌদ্দ", "পনেরো", "ষোলো", "সতেরো", "আঠারো", "উনিশ"];
     const tens = ["", "", "বিশ", "ত্রিশ", "চল্লিশ", "পঞ্চাশ", "ষাট", "সত্তর", "আশি", "নব্বই"];
     const two = (n) => n < 20 ? u[n] : tens[Math.floor(n / 10)] + (n % 10 ? " " + u[n % 10] : "");
     let out = "";
-    if (num >= 10000000) { out += toBnWordsRaw(Math.floor(num / 10000000)) + " কোটি "; num %= 10000000; }
     if (num >= 100000) { out += two(Math.floor(num / 100000)) + " লক্ষ "; num %= 100000; }
     if (num >= 1000) { out += two(Math.floor(num / 1000)) + " হাজার "; num %= 1000; }
     if (num >= 100) { out += u[Math.floor(num / 100)] + " শত "; num %= 100; }
     if (num > 0) out += two(num);
     return out.trim() + " টাকা মাত্র";
   }
-  function toBnWordsRaw(n) { return n < 100 ? (n < 20 ? ["","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ","এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","উনিশ"][n] : ["","","বিশ","ত্রিশ","চল্লিশ","পঞ্চাশ","ষাট","সত্তর","আশি","নব্বই"][Math.floor(n/10)]) : String(n); }
 
   function renderQr() {
-    const payload = `${PORTAL_URL}|${mode}|${$("docNo").value}|${$("docDate").value}`;
+    const payload = `${PORTAL_URL}|REG:${$("regNo").value}|${mode}|${$("docNo").value}|${$("docDate").value}`;
     try {
       const qr = qrcode(0, "M");
       qr.addData(payload);
       qr.make();
       $("sheetQr").innerHTML = qr.createImgTag(3, 1);
-    } catch (_) {
-      $("sheetQr").innerHTML = "";
-    }
+    } catch (_) {}
+  }
+
+  function applyLang() {
+    const t = I18N[lang] || I18N.bn;
+    $("lblInvocation").textContent = t.invocation;
+    $("lblOrgName").textContent = t.orgName;
+    $("lblOrgSub").textContent = t.orgSub;
+    $("lblOrgAddr").textContent = t.orgAddr;
+    $("lblRegBadge").textContent = `${t.regPrefix} ${$("regNo").value} (${t.dateLabel} ${$("regDate").value})`;
+    $("lblContacts").innerHTML = t.contacts.map((c) => `<span>${c}</span>`).join("");
+    $("lblVerify").textContent = t.verify;
+    $("lblRef").textContent = t.ref;
+    $("lblDate").textContent = t.date;
+    $("lblTo").textContent = t.to;
+    $("lblSubject").textContent = t.subject;
+    $("lblParty").textContent = t.party;
+    $("lblMethod").textContent = t.method;
+    $("lblSl").textContent = t.sl;
+    $("lblDesc").textContent = t.desc;
+    $("lblAmt").textContent = t.amt;
+    $("lblTotal").textContent = t.total;
+    $("lblWords").textContent = t.words;
+    $("lblSig1").textContent = t.sig1;
+    $("lblSig2").textContent = t.sig2;
+    $("lblSig3").textContent = t.sig3;
+    $("lblFooterTrust").textContent = t.footerTrust;
+    $("sheetBadge").textContent = mode === "pad" ? t.padBadge : $("voucherType").value;
   }
 
   function syncSheet() {
     $("sheetNo").textContent = $("docNo").value || "—";
     $("sheetDate").textContent = $("docDate").value || "—";
-    const logoVal = $("logoUrl").value.trim();
-    if (logoVal && $("sheetLogo").src !== logoVal && !logoVal.startsWith("data:")) {
-      $("sheetLogo").src = logoVal;
-    }
+    applyLang();
 
     if (mode === "pad") {
-      $("sheetBadge").textContent = "অফিশিয়াল প্যাড";
       $("padView").style.display = "block";
       $("voucherView").style.display = "none";
-      $("sheetRecipient").textContent = $("padRecipient").value.trim() || "সংশ্লিষ্ট কর্তৃপক্ষ / ভক্তবৃন্দ";
+      $("sheetRecipient").textContent = $("padRecipient").value.trim() || "সম্মানিত ভক্তবৃন্দ / সংশ্লিষ্ট কর্তৃপক্ষ";
       $("sheetSubject").textContent = $("padSubject").value.trim() || "—";
       if (document.activeElement !== $("sheetBody")) {
         $("sheetBody").textContent = $("padBody").value;
       }
     } else {
-      $("sheetBadge").textContent = $("voucherType").value;
       $("padView").style.display = "none";
       $("voucherView").style.display = "block";
       $("vParty").textContent = $("partyName").value.trim() || "সংশ্লিষ্ট দাতা / প্রাপক";
@@ -590,7 +816,7 @@
       $("vTrx").textContent = trx ? `(TrxID: ${trx})` : "";
       $("vDesc").textContent = $("itemDesc").value.trim() || "—";
       const amt = Number($("amountBdt").value || 0);
-      const formatted = "৳" + amt.toLocaleString("bn-BD");
+      const formatted = "৳" + amt.toLocaleString(lang === "en" ? "en-US" : "bn-BD");
       $("vAmtCell").textContent = formatted;
       $("vTotalCell").textContent = formatted;
       $("vWords").textContent = toBnWords(amt);
@@ -599,19 +825,19 @@
   }
 
   function buildPlainText() {
-    const header = [
-      "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
-      "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ",
-      "মন্দির: 01711369035 | সভাপতি: 01717300520 | সম্পাদক: 01836188118",
-      `${$("sheetBadge").textContent} | নং: ${$("docNo").value} | তারিখ: ${$("docDate").value}`,
+    const t = I18N[lang] || I18N.bn;
+    const head = [
+      `${t.orgName} ${t.orgSub}`,
+      t.orgAddr,
+      `${t.regPrefix} ${$("regNo").value} (${$("regDate").value})`,
+      t.contacts.join(" | "),
+      `${$("sheetBadge").textContent} | ${t.ref}: ${$("docNo").value} | ${t.date}: ${$("docDate").value}`,
       "----------------------------------------"
     ].join("\n");
-
     if (mode === "pad") {
-      return `${header}\nবরাবর: ${$("sheetRecipient").textContent}\nবিষয়: ${$("sheetSubject").textContent}\n\n${$("sheetBody").innerText}\n\nওয়েব: ${PORTAL_URL}`;
+      return `${head}\n${t.to} ${$("sheetRecipient").textContent}\n${t.subject} ${$("sheetSubject").textContent}\n\n${$("sheetBody").innerText}\n\n${PORTAL_URL}`;
     }
-    const amt = Number($("amountBdt").value || 0);
-    return `${header}\nনাম: ${$("vParty").textContent}\nমাধ্যম: ${$("payMethod").value} ${$("trxRef").value ? "(TrxID: " + $("trxRef").value + ")" : ""}\nখাত: ${$("vDesc").textContent}\nপরিমাণ: ৳${amt.toLocaleString("bn-BD")} (${toBnWords(amt)})\n\nওয়েব: ${PORTAL_URL}`;
+    return `${head}\n${t.party} ${$("vParty").textContent}\n${t.method} ${$("payMethod").value}\n${t.desc}: ${$("vDesc").textContent}\n${t.amt}: ৳${$("amountBdt").value} (${toBnWords($("amountBdt").value)})\n\n${PORTAL_URL}`;
   }
 
   function setMode(nextMode) {
@@ -628,7 +854,7 @@
     try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
     const box = $("historyBox");
     if (!list.length) {
-      box.innerHTML = `<div style="font-size:0.78rem; color:#6b5349;">সংরক্ষিত কোনো নথি নেই।</div>`;
+      box.innerHTML = `<div style="font-size:0.78rem; color:var(--muted);">সংরক্ষিত কোনো নথি নেই।</div>`;
       return;
     }
     box.innerHTML = list.map((item, i) => `
@@ -643,56 +869,53 @@
         if (!d) return;
         $("docNo").value = d.docNo || "";
         $("docDate").value = d.docDate || "";
+        $("regNo").value = d.regNo || "";
+        $("regDate").value = d.regDate || "";
         $("padRecipient").value = d.padRecipient || "";
         $("padSubject").value = d.padSubject || "";
         $("padBody").value = d.padBody || "";
-        $("voucherType").value = d.voucherType || "দান / অনুদান রসিদ ভাউচার";
-        $("payMethod").value = d.payMethod || "নগদ (Cash)";
         $("partyName").value = d.partyName || "";
         $("itemDesc").value = d.itemDesc || "";
         $("amountBdt").value = d.amountBdt || 0;
-        $("trxRef").value = d.trxRef || "";
         setMode(d.mode || "pad");
         showToast("নথি লোড হয়েছে");
       });
     });
   }
 
+  $("langSelect").addEventListener("change", (e) => {
+    lang = e.target.value;
+    syncSheet();
+    showToast("ভাষা পরিবর্তন হয়েছে");
+  });
+  $("darkModeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+  });
   $("tabPad").addEventListener("click", () => setMode("pad"));
   $("tabVoucher").addEventListener("click", () => setMode("voucher"));
-
   document.querySelectorAll(".toolbar input, .toolbar select, .toolbar textarea").forEach((el) => {
     if (el.id !== "logoFile") el.addEventListener("input", syncSheet);
   });
-
-  $("sheetBody").addEventListener("input", () => {
-    $("padBody").value = $("sheetBody").innerText;
-  });
-
+  $("sheetBody").addEventListener("input", () => { $("padBody").value = $("sheetBody").innerText; });
   $("logoFile").addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       $("sheetLogo").src = reader.result;
-      $("logoUrl").value = "(স্থানীয় ছবি যুক্ত)";
-      showToast("লোগো যুক্ত হয়েছে");
+      $("sheetWatermark").src = reader.result;
+      showToast("লোগো আপডেট হয়েছে");
     };
     reader.readAsDataURL(file);
   });
-
   $("printBtn").addEventListener("click", () => window.print());
-
   $("copyTextBtn").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(buildPlainText()); } catch (_) {}
     showToast("কপি সম্পন্ন হয়েছে");
   });
-
   $("waShareBtn").addEventListener("click", () => {
-    const url = "https://wa.me/?text=" + encodeURIComponent(buildPlainText());
-    window.open(url, "_blank", "noopener");
+    window.open("https://wa.me/?text=" + encodeURIComponent(buildPlainText()), "_blank", "noopener");
   });
-
   $("saveHistoryBtn").addEventListener("click", () => {
     let list = [];
     try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
@@ -700,29 +923,26 @@
       mode,
       docNo: $("docNo").value,
       docDate: $("docDate").value,
+      regNo: $("regNo").value,
+      regDate: $("regDate").value,
       padRecipient: $("padRecipient").value,
       padSubject: $("padSubject").value,
       padBody: $("padBody").value,
-      voucherType: $("voucherType").value,
-      payMethod: $("payMethod").value,
       partyName: $("partyName").value,
       itemDesc: $("itemDesc").value,
-      amountBdt: $("amountBdt").value,
-      trxRef: $("trxRef").value
+      amountBdt: $("amountBdt").value
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
     loadHistory();
     showToast("ব্রাউজারে সংরক্ষিত হয়েছে");
   });
-
   $("exportTxtBtn").addEventListener("click", () => {
     const blob = new Blob([buildPlainText()], { type: "text/plain;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `${$("docNo").value || "document"}.txt`;
+    a.download = `${$("docNo").value || "jsb-doc"}.txt`;
     a.click();
     URL.revokeObjectURL(a.href);
-    showToast("TXT ফাইল ডাউনলোড হয়েছে");
   });
 
   loadHistory();
