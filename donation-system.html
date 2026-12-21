@@ -55,6 +55,17 @@
     @media (min-width: 820px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
     .channel-box { background: #fffaf0; border: 1.5px solid #f3d08a; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .channel-title { font-weight: 800; color: var(--primary-dark); font-size: 0.96rem; margin-bottom: 4px; }
+    .quick-pay-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border: 2px solid #15803d; border-radius: 16px; padding: 14px; margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.09);
+    }
+    .quick-pay-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; margin-bottom: 10px; }
+    .quick-chip {
+      padding: 6px 10px; border-radius: 999px; border: 1.5px solid #15803d;
+      background: #fff; color: #166534; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .quick-chip.active { background: #15803d; color: #fff; }
     .bangla-qr-card {
       max-width: 265px; margin: 10px auto; background: #fff; border: 2px solid #d97706;
       border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); text-align: center;
@@ -283,8 +294,8 @@
 
       <div class="channel-box">
         <div class="channel-title">🚀 রকেট মার্চেন্ট অ্যাকাউন্ট</div>
-        <div>নম্বর: <strong>+8801616521762</strong></div>
-        <button type="button" class="btn btn-outline" style="margin-top:6px;" onclick="pickPaymentMethod('Rocket Merchant (+8801616521762)')">✓ Rocket Merchant নির্বাচন করুন</button>
+        <div>নম্বর: <strong>01311600911</strong></div>
+        <button type="button" class="btn btn-outline" style="margin-top:6px;" onclick="pickPaymentMethod('Rocket Merchant (01311600911)')">✓ Rocket Merchant নির্বাচন করুন</button>
       </div>
 
       <div class="channel-box">
@@ -321,16 +332,16 @@
         <img class="section-logo" data-temple-logo src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" />
         <div class="card-title">📝 সদস্য নিবন্ধন ও অটো-ভেরিফাইড অনলাইন ডোনেশন ফর্ম</div>
       </div>
-      <div class="card-sub">প্রথমবার নিবন্ধন করে স্থায়ী সদস্য আইডি পাবেন; পরবর্তী মাসে স্বয়ংক্রিয়ভাবে অটো-ফিল হবে</div>
+      <div class="card-sub">প্রথমবার নিবন্ধন করে স্থায়ী সদস্য আইডি (JS-YYYY-MM-NNN) পাবেন; পরবর্তীতে শুধু সদস্য নম্বর দিয়েই দ্রুত অনুদান পাঠানো যাবে</div>
 
-      <!-- সদস্য নিবন্ধন -->
+      <!-- সদস্য নিবন্ধন ও পুনরুদ্ধার -->
       <div class="channel-box" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border:2px solid #d97706;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div class="channel-title" style="margin:0;">🆔 সদস্য আইডি অটো-ফিল ও পুনরুদ্ধার</div>
           <button type="button" id="toggleMemberRegBtn" class="btn btn-amber" style="padding:5px 10px; font-size:0.8rem;">+ প্রথমবার সদস্য নিবন্ধন</button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input type="text" id="memberLookupInput" placeholder="সদস্য আইডি (যেমন: JS-2026-1001) বা ফোন নম্বর লিখুন" style="flex:1; min-width:190px; font-weight:800;" />
+          <input type="text" id="memberLookupInput" placeholder="সদস্য আইডি (যেমন: JS-2026-12-001) বা ফোন নম্বর লিখুন" style="flex:1; min-width:190px; font-weight:800;" />
           <button type="button" id="memberLookupBtn" class="btn btn-green">🔍 তথ্য আনুন</button>
         </div>
         <div id="memberLookupStatus" style="font-size:0.82rem; margin-top:6px; font-weight:700;"></div>
@@ -368,6 +379,29 @@
         </div>
       </div>
 
+      <!-- ওয়ান-ক্লিক দ্রুত অনুদান (শুধু সদস্য নম্বর দিয়ে) -->
+      <div id="quickMemberTransferBox" class="quick-pay-box" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="channel-title" style="margin:0; color:#166534;">⚡ ওয়ান-ক্লিক দ্রুত অনুদান (শুধু সদস্য নম্বর দিয়ে — ফর্ম পূরণের ঝামেলা নেই)</div>
+          <span id="quickMemberSummaryTag" class="member-badge"></span>
+        </div>
+        <div style="font-size:0.82rem; color:#14532d; margin-top:4px;">
+          আপনার নাম, ফোন, ইমেইল ও নির্ধারিত খাত স্বয়ংক্রিয়ভাবে যুক্ত আছে। নিচের চ্যানেল বেছে পরিমাণ ও TrxID দিয়ে সরাসরি জমা দিন:
+        </div>
+        <div class="quick-pay-chips" id="quickChannelChips">
+          <button type="button" class="quick-chip active" data-method="Bangla QR (IFIC - SREE JAGANNATH SEBANGON)">📲 Bangla QR</button>
+          <button type="button" class="quick-chip" data-method="Rocket Merchant (01311600911)">🚀 Rocket (01311600911)</button>
+          <button type="button" class="quick-chip" data-method="bKash Personal (+8801711369035)">📱 bKash Personal</button>
+          <button type="button" class="quick-chip" data-method="Nagad Personal (+8801711369035)">📱 Nagad Personal</button>
+          <button type="button" class="quick-chip" data-method="Agrani Bank (0200016213678)">🏦 Agrani Bank</button>
+        </div>
+        <div class="form-row cols-2" style="margin-bottom:8px;">
+          <div><label for="quickPayAmount">পরিমাণ (৳ BDT) *</label><input type="number" id="quickPayAmount" min="1" placeholder="যেমন: 501" /></div>
+          <div><label for="quickPayTrxId">TrxID *</label><input type="text" id="quickPayTrxId" placeholder="যেমন: TXN123456" /></div>
+        </div>
+        <button type="button" id="quickMemberSubmitBtn" class="btn btn-green" style="width:100%; justify-content:center;">🚀 সদস্য নম্বর দিয়ে দ্রুত অনুদান জমা দিন</button>
+      </div>
+
       <form id="onlineDonationForm">
         <div class="channel-box" style="padding:10px 12px; margin-bottom:12px; background:#f0fdf4; border-color:#86efac;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
@@ -375,7 +409,7 @@
             <span id="memberLockBadge" class="member-badge">নতুন নিবন্ধন / স্বয়ংক্রিয় আইডি তৈরি হবে</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="donorMemberId" name="সদস্য নিবন্ধন নম্বর" readonly placeholder="নিবন্ধন করলে স্বয়ংক্রিয়ভাবে বসবে (যেমন: JS-2026-1001)" style="flex:1; background:#fff; font-weight:800; color:#166534;" />
+            <input type="text" id="donorMemberId" name="সদস্য নিবন্ধন নম্বর" readonly placeholder="নিবন্ধন করলে স্বয়ংক্রিয়ভাবে বসবে (যেমন: JS-2026-12-001)" style="flex:1; background:#fff; font-weight:800; color:#166534;" />
             <button type="button" id="copyMemberLinkBtn" class="btn btn-outline" style="padding:7px 11px; font-size:0.8rem;">🔗 লিংক কপি</button>
             <button type="button" id="exportMembersJsonBtn" class="btn btn-outline" style="padding:7px 11px; font-size:0.8rem;">💾 ব্যাকআপ</button>
             <label class="btn btn-outline" style="padding:7px 11px; font-size:0.8rem; margin:0; cursor:pointer;">📂 রিস্টোর<input type="file" id="importBackupJsonInput" accept=".json" style="display:none;" /></label>
@@ -455,7 +489,7 @@
             <label for="donorMethod">অনুমোদিত টাকা পাঠানোর মাধ্যম *</label>
             <select id="donorMethod" name="টাকা পাঠানোর মাধ্যম" required>
               <option value="Bangla QR (IFIC - SREE JAGANNATH SEBANGON)">Bangla QR (IFIC - SREE JAGANNATH SEBANGON)</option>
-              <option value="Rocket Merchant (+8801616521762)">Rocket Merchant (+8801616521762)</option>
+              <option value="Rocket Merchant (01311600911)">Rocket Merchant (01311600911)</option>
               <option value="bKash Personal (+8801711369035)">bKash Personal (+8801711369035)</option>
               <option value="Nagad Personal (+8801711369035)">Nagad Personal (+8801711369035)</option>
               <option value="Agrani Bank (0200016213678)">Agrani Bank (0200016213678)</option>
@@ -620,7 +654,7 @@ function bindTempleLogos() {
 
 const APPROVED_PAYMENT_CHANNELS = {
   "Bangla QR (IFIC - SREE JAGANNATH SEBANGON)": ["01711369035", "SREE JAGANNATH SEBANGON"],
-  "Rocket Merchant (+8801616521762)": ["8801616521762", "01616521762"],
+  "Rocket Merchant (01311600911)": ["01311600911", "8801311600911"],
   "bKash Personal (+8801711369035)": ["8801711369035", "01711369035"],
   "Nagad Personal (+8801711369035)": ["8801711369035", "01711369035"],
   "Agrani Bank (0200016213678)": ["0200016213678"]
@@ -751,6 +785,8 @@ function buildDonationWhatsappMessage(donationData) {
   let lastTrackedSubmissionId = "";
   let currentReceiptRecord = null;
   let autoUnlockedForId = "";
+  let activeQuickMethod = "Bangla QR (IFIC - SREE JAGANNATH SEBANGON)";
+  let activeBoundMember = null;
 
   const toBn = (n) => String(n ?? "").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -794,14 +830,29 @@ function buildDonationWhatsappMessage(donationData) {
     if (pill) pill.textContent = `কিউ: ${toBn(q.length)}`;
   }
 
-  function generateNextMemberId(list) {
-    const year = new Date().getFullYear();
+  /**
+   * সদস্য নম্বর ফরম্যাট: JS-YYYY-MM-NNN
+   * উদাহরণ: ডিসেম্বর ২০২৬ -> JS-2026-12-001, JS-2026-12-002
+   * জানুয়ারি ২০২৭ -> JS-2027-01-003, JS-2027-01-004 (ক্রমিক ধারাবাহিকতা বজায় রাখে)
+   */
+  function generateNextMemberId(list, dateRef = new Date()) {
+    const d = dateRef instanceof Date && !Number.isNaN(dateRef.getTime()) ? dateRef : new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
     const combined = [...(list || []), ...(Array.isArray(donationsData) ? donationsData : [])];
     const maxSeq = combined.reduce((m, x) => {
-      const match = String(x.memberId || "").match(/(\d+)$/);
-      return match ? Math.max(m, Number(match[1])) : m;
-    }, 1000);
-    return `JS-${year}-${maxSeq + 1}`;
+      const idStr = String(x.memberId || "");
+      const mYMSeq = idStr.match(/^JS-\d{4}-\d{2}-(\d+)$/i);
+      if (mYMSeq) return Math.max(m, Number(mYMSeq[1]));
+      const mLegacy = idStr.match(/^JS-\d{4}-(\d+)$/i);
+      if (mLegacy) {
+        const val = Number(mLegacy[1]);
+        return val >= 1000 ? m : Math.max(m, val);
+      }
+      return m;
+    }, 0);
+    const nextSeq = String(maxSeq + 1).padStart(3, "0");
+    return `JS-${year}-${month}-${nextSeq}`;
   }
 
   function buildMemberPersonalLink(memberId) {
@@ -809,11 +860,28 @@ function buildDonationWhatsappMessage(donationData) {
     return `${base}?member=${encodeURIComponent(memberId)}`;
   }
 
+  function syncQuickTransferPanel(memberObj) {
+    const box = document.getElementById("quickMemberTransferBox");
+    const tag = document.getElementById("quickMemberSummaryTag");
+    const amtInput = document.getElementById("quickPayAmount");
+    if (!box) return;
+    if (memberObj && memberObj.memberId && memberObj.name && memberObj.phone) {
+      activeBoundMember = memberObj;
+      box.style.display = "block";
+      if (tag) tag.textContent = `${memberObj.memberId} • ${memberObj.name}`;
+      if (amtInput && !amtInput.value && memberObj.amount) amtInput.value = memberObj.amount;
+    } else {
+      activeBoundMember = null;
+      box.style.display = "none";
+    }
+  }
+
   async function persistMemberBinding(memberObj) {
     const idx = membersData.findIndex((m) => m.memberId === memberObj.memberId);
     if (idx >= 0) membersData[idx] = { ...membersData[idx], ...memberObj }; else membersData.unshift(memberObj);
     await saveKV(STORAGE_MEMBERS_KEY, membersData);
     await saveKV(STORAGE_LAST_MEMBER_KEY, memberObj.memberId);
+    syncQuickTransferPanel(memberObj);
     try { const u = new URL(window.location.href); u.searchParams.set("member", memberObj.memberId); window.history.replaceState({}, "", u.toString()); } catch (_) {}
   }
 
@@ -825,7 +893,8 @@ function buildDonationWhatsappMessage(donationData) {
     if (m.amount) set("donorAmount", m.amount); set("donorNote", m.note || "");
     const badge = document.getElementById("memberLockBadge"); if (badge) badge.textContent = `✓ স্থায়ী আইডি: ${m.memberId}`;
     const st = document.getElementById("memberLookupStatus");
-    if (st) { st.style.color = "#15803d"; st.textContent = statusMsg || `✅ সদস্য ${m.memberId} (${m.name}) — ফর্মে স্থায়ীভাবে সংরক্ষিত ও অটো-ফিল হয়েছে।`; }
+    if (st) { st.style.color = "#15803d"; st.textContent = statusMsg || `✅ সদস্য ${m.memberId} (${m.name}) — ফর্মে সংরক্ষিত; উপরে ওয়ান-ক্লিক দ্রুত অনুদান সক্রিয়!`; }
+    syncQuickTransferPanel(m);
   }
 
   function resetDonationFormAfterSubmit() {
@@ -835,7 +904,7 @@ function buildDonationWhatsappMessage(donationData) {
     const clearIds = [
       "donorMemberId", "memberLookupInput", "donorFullName",
       "donorWhatsappPhone", "donorEmail", "donorAmount",
-      "donorTrxId", "donorNote", "foreignAmountInput"
+      "donorTrxId", "donorNote", "foreignAmountInput", "quickPayTrxId"
     ];
     clearIds.forEach((id) => {
       const el = document.getElementById(id);
@@ -860,6 +929,8 @@ function buildDonationWhatsappMessage(donationData) {
       st.style.color = "#15803d";
       st.textContent = `✅ ফর্ম খালি হয়েছে। পরবর্তী নতুন সদস্যের জন্য স্বয়ংক্রিয় আইডি ${nextAutoId} প্রস্তুত আছে।`;
     }
+
+    syncQuickTransferPanel(null);
 
     try { localStorage.removeItem(STORAGE_LAST_MEMBER_KEY); } catch (_) {}
     try {
@@ -1038,7 +1109,14 @@ function buildDonationWhatsappMessage(donationData) {
 
   window.pickPaymentMethod = function (val) {
     const sel = document.getElementById("donorMethod");
-    if (sel && isApprovedMethod(val)) { sel.value = val; syncFormBanglaQrVisibility(); sel.focus(); showToast(`পেমেন্ট মাধ্যম নির্বাচিত: ${val}`, "success"); }
+    if (sel && isApprovedMethod(val)) {
+      sel.value = val;
+      activeQuickMethod = val;
+      document.querySelectorAll("#quickChannelChips .quick-chip").forEach((c) => c.classList.toggle("active", c.dataset.method === val));
+      syncFormBanglaQrVisibility();
+      sel.focus();
+      showToast(`পেমেন্ট মাধ্যম নির্বাচিত: ${val}`, "success");
+    }
   };
 
   function buildDonorBlessingMessage(rec) {
@@ -1169,6 +1247,76 @@ function buildDonationWhatsappMessage(donationData) {
     return null;
   }
 
+  async function submitDonationRecord({ memberId, name, phone, email, purpose, amount, method, trxId, note }) {
+    if (!isApprovedMethod(method)) {
+      showToast("অননুমোদিত পেমেন্ট মাধ্যম গ্রহণযোগ্য নয়।", "error");
+      return false;
+    }
+    const cleanTrx = cleanText(trxId, 80).toUpperCase();
+    if (!cleanTrx || cleanTrx.length < 4 || usedTrxSet.has(cleanTrx) || donationsData.some((r) => r.trxId === cleanTrx)) {
+      showToast("সঠিক TrxID দিন অথবা ডুপ্লিকেট TrxID এড়িয়ে চলুন।", "error");
+      return false;
+    }
+
+    const memberRecord = { memberId, name, phone, email, amount, purpose, note, updatedAt: new Date().toLocaleString("en-GB") };
+    await persistMemberBinding(memberRecord);
+    applyMemberToForm(memberRecord, `✅ স্থায়ী সদস্য আইডি ${memberId} ফর্মে সংরক্ষিত রয়েছে।`);
+
+    const norm = normalizeRow({
+      submissionId: "SUB-" + Date.now() + "-" + Math.floor(1000 + Math.random() * 9000),
+      memberId, name, phone, email, purpose, amount, method, trxId: cleanTrx,
+      dateTime: new Date().toLocaleString("en-GB"), note, status: "Pending_Verification"
+    });
+
+    lastTrackedSubmissionId = norm.submissionId;
+    usedTrxSet.add(cleanTrx);
+    await saveKV(STORAGE_USED_TRX_KEY, Array.from(usedTrxSet));
+
+    donationsData.unshift(norm);
+    await saveKV(STORAGE_DONATIONS_KEY, donationsData);
+    renderAccounts();
+
+    const adminWaPhone = toWaDigits(document.getElementById("adminWhatsappTarget").value || "01711369035");
+    const donorWaPhone = toWaDigits(norm.phone);
+    const donorMsg = buildDonorBlessingMessage(norm);
+    const adminMsg = buildAdminNotificationMessage(norm, donorWaPhone);
+    const donorWaUrl = `https://wa.me/${donorWaPhone}?text=${encodeURIComponent(donorMsg)}`;
+    const adminWaUrl = `https://wa.me/${adminWaPhone}?text=${encodeURIComponent(adminMsg)}`;
+
+    const sendRes = await sendToAppsScriptAndQueue({
+      action: "create_donation", status: "Pending_Verification",
+      "Submission ID": norm.submissionId, "সদস্য নিবন্ধন নম্বর": norm.memberId, "দাতার নাম": norm.name,
+      "ফোন নম্বর": norm.phone, "ইমেইল": norm.email, "অনুদানের খাত": norm.purpose, "দানের পরিমাণ": norm.amount,
+      "টাকা পাঠানোর মাধ্যম": norm.method, "ট্রানজেকশন আইডি": norm.trxId, "তারিখ ও সময়": norm.dateTime, "মন্তব্য": norm.note,
+      monogramUrl: DONATION_MONOGRAM_URL, adminWhatsapp: adminWaPhone, donorWhatsapp: donorWaPhone,
+      donorWhatsappLink: donorWaUrl, donorBlessingMessage: donorMsg, adminAlertMessage: adminMsg
+    });
+
+    const syncNote = document.getElementById("submitSyncFeedback");
+    if (syncNote) {
+      syncNote.className = "sync-note pending";
+      syncNote.textContent = sendRes.queued
+        ? "⏳ অফলাইন কিউতে সংরক্ষিত — অনলাইন হলে সার্ভার-সাইডে TrxID ও অনুমোদিত মাধ্যম যাচাই হবে।"
+        : "⏳ যাচাইয়ের জন্য জমা হয়েছে। অনুমোদিত অ্যাকাউন্টে টাকা মিললে স্ট্যাটাস Verified হবে এবং WhatsApp ও PDF রসিদ সক্রিয় হবে।";
+      if (!sendRes.queued) setTimeout(fetchRemoteDonations, 2200);
+    }
+
+    document.getElementById("adminAlertBox").textContent = adminMsg;
+    setDonorWhatsappState(norm, donorWaPhone, false);
+    document.getElementById("sendAdminWaLink").href = adminWaUrl;
+    document.getElementById("donationResultPanel").style.display = "block";
+    document.getElementById("donationResultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    showToast("অনুদান যাচাইয়ের জন্য জমা হয়েছে!", "success");
+
+    await saveKV(STORAGE_LAST_MEMBER_KEY, "");
+    resetDonationFormAfterSubmit();
+
+    document.getElementById("copyBothMsgsBtn").onclick = async () => {
+      try { await navigator.clipboard.writeText(document.getElementById("donorBlessingBox").textContent + "\n\n---\n\n" + adminMsg); showToast("উভয় বার্তা কপি হয়েছে!", "success"); } catch (_) {}
+    };
+    return true;
+  }
+
   function updateNetBadge() {
     const b = document.getElementById("netStatusBadge"); if (!b) return;
     b.textContent = navigator.onLine ? "● অনলাইন মোড" : "○ অফলাইন মোড (IndexedDB সক্রিয়)";
@@ -1206,6 +1354,17 @@ function buildDonationWhatsappMessage(donationData) {
     document.getElementById("printVerifiedReceiptBtn")?.addEventListener("click", () => printVerifiedReceipt(currentReceiptRecord));
     document.getElementById("ledgerSearchInput")?.addEventListener("input", renderAccounts);
     document.getElementById("ledgerStatusFilter")?.addEventListener("change", renderAccounts);
+
+    document.querySelectorAll("#quickChannelChips .quick-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const m = chip.dataset.method || "";
+        if (!isApprovedMethod(m)) return;
+        activeQuickMethod = m;
+        document.querySelectorAll("#quickChannelChips .quick-chip").forEach((c) => c.classList.toggle("active", c === chip));
+        const sel = document.getElementById("donorMethod");
+        if (sel) { sel.value = m; syncFormBanglaQrVisibility(); }
+      });
+    });
 
     updateNetBadge();
     window.addEventListener("online", async () => { updateNetBadge(); await flushQueue(); await fetchRemoteDonations(); await refreshInternationalFxRates(false); showToast("ইন্টারনেট সংযুক্ত — অটো সিঙ্ক সম্পন্ন হয়েছে!", "success"); });
@@ -1294,8 +1453,39 @@ function buildDonationWhatsappMessage(donationData) {
       const found = foundMember || foundLedger, st = document.getElementById("memberLookupStatus");
       if (found) {
         const mObj = { memberId: found.memberId || generateNextMemberId(membersData), name: found.name, phone: found.phone, email: found.email || "", amount: found.amount || "", purpose: found.purpose || "নিত্য সেবা", note: found.note || "" };
-        await persistMemberBinding(mObj); applyMemberToForm(mObj); showToast("সদস্য তথ্য অটো-ফিল হয়েছে!", "success");
+        await persistMemberBinding(mObj); applyMemberToForm(mObj); showToast("সদস্য তথ্য অটো-ফিল ও দ্রুত অনুদান সক্রিয়!", "success");
       } else if (st) { st.style.color = "#b91c1c"; st.textContent = "⚠️ রেকর্ড পাওয়া যায়নি। প্রথমবার হলে '+ প্রথমবার সদস্য নিবন্ধন' বাটনে ক্লিক করুন।"; }
+    });
+
+    document.getElementById("quickMemberSubmitBtn")?.addEventListener("click", async () => {
+      const btn = document.getElementById("quickMemberSubmitBtn");
+      if (btn) btn.disabled = true;
+      const memberId = cleanText(document.getElementById("donorMemberId").value || activeBoundMember?.memberId || "", 40);
+      const foundMember = membersData.find((m) => m.memberId.toUpperCase() === memberId.toUpperCase()) || activeBoundMember;
+      if (!memberId || !foundMember) {
+        showToast("আগে সদস্য নম্বর দিয়ে তথ্য আনুন বা নিবন্ধন করুন।", "error");
+        if (btn) btn.disabled = false;
+        return;
+      }
+      const amount = Number(document.getElementById("quickPayAmount").value || 0);
+      const trxId = cleanText(document.getElementById("quickPayTrxId").value, 80).toUpperCase();
+      if (amount <= 0 || !trxId) {
+        showToast("পরিমাণ এবং TrxID দিন।", "error");
+        if (btn) btn.disabled = false;
+        return;
+      }
+      await submitDonationRecord({
+        memberId: foundMember.memberId,
+        name: foundMember.name,
+        phone: foundMember.phone,
+        email: foundMember.email || "",
+        purpose: foundMember.purpose || "নিত্য সেবা",
+        amount,
+        method: activeQuickMethod,
+        trxId,
+        note: foundMember.note || ""
+      });
+      if (btn) btn.disabled = false;
     });
 
     document.getElementById("copyMemberLinkBtn")?.addEventListener("click", async () => {
@@ -1372,17 +1562,7 @@ function buildDonationWhatsappMessage(donationData) {
       if (submitBtn) submitBtn.disabled = true;
 
       const method = cleanText(document.getElementById("donorMethod").value, 120);
-      if (!isApprovedMethod(method)) {
-        showToast("অননুমোদিত পেমেন্ট মাধ্যম গ্রহণযোগ্য নয়।", "error");
-        if (submitBtn) submitBtn.disabled = false; return;
-      }
-
       const trxId = cleanText(document.getElementById("donorTrxId").value, 80).toUpperCase();
-      if (!trxId || usedTrxSet.has(trxId) || donationsData.some((r) => r.trxId === trxId)) {
-        showToast("সঠিক TrxID দিন অথবা ডুপ্লিকেট TrxID এড়িয়ে চলুন।", "error");
-        if (submitBtn) submitBtn.disabled = false; return;
-      }
-
       const fxCode = document.getElementById("foreignCurrencySelect")?.value || "BDT";
       const fxAmt = Number(document.getElementById("foreignAmountInput")?.value || 0);
       const rawNote = cleanText(document.getElementById("donorNote").value, 300);
@@ -1398,61 +1578,7 @@ function buildDonationWhatsappMessage(donationData) {
       let memberId = cleanText(document.getElementById("donorMemberId").value, 40);
       if (!memberId) { const existing = membersData.find((m) => normalizePhone(m.phone) === normalizePhone(phone)); memberId = existing ? existing.memberId : generateNextMemberId(membersData); }
 
-      const memberRecord = { memberId, name, phone, email, amount, purpose, note: finalNote, updatedAt: new Date().toLocaleString("en-GB") };
-      await persistMemberBinding(memberRecord); applyMemberToForm(memberRecord, `✅ স্থায়ী সদস্য আইডি ${memberId} ফর্মে সংরক্ষিত রয়েছে।`);
-
-      const norm = normalizeRow({
-        submissionId: "SUB-" + Date.now() + "-" + Math.floor(1000 + Math.random() * 9000),
-        memberId, name, phone, email, purpose, amount, method, trxId,
-        dateTime: new Date().toLocaleString("en-GB"), note: finalNote, status: "Pending_Verification"
-      });
-
-      lastTrackedSubmissionId = norm.submissionId;
-      usedTrxSet.add(trxId);
-      await saveKV(STORAGE_USED_TRX_KEY, Array.from(usedTrxSet));
-
-      donationsData.unshift(norm);
-      await saveKV(STORAGE_DONATIONS_KEY, donationsData);
-      renderAccounts();
-
-      const adminWaPhone = toWaDigits(document.getElementById("adminWhatsappTarget").value || "01711369035");
-      const donorWaPhone = toWaDigits(norm.phone);
-      const donorMsg = buildDonorBlessingMessage(norm);
-      const adminMsg = buildAdminNotificationMessage(norm, donorWaPhone);
-      const donorWaUrl = `https://wa.me/${donorWaPhone}?text=${encodeURIComponent(donorMsg)}`;
-      const adminWaUrl = `https://wa.me/${adminWaPhone}?text=${encodeURIComponent(adminMsg)}`;
-
-      const sendRes = await sendToAppsScriptAndQueue({
-        action: "create_donation", status: "Pending_Verification",
-        "Submission ID": norm.submissionId, "সদস্য নিবন্ধন নম্বর": norm.memberId, "দাতার নাম": norm.name,
-        "ফোন নম্বর": norm.phone, "ইমেইল": norm.email, "অনুদানের খাত": norm.purpose, "দানের পরিমাণ": norm.amount,
-        "টাকা পাঠানোর মাধ্যম": norm.method, "ট্রানজেকশন আইডি": norm.trxId, "তারিখ ও সময়": norm.dateTime, "মন্তব্য": norm.note,
-        monogramUrl: DONATION_MONOGRAM_URL, adminWhatsapp: adminWaPhone, donorWhatsapp: donorWaPhone,
-        donorWhatsappLink: donorWaUrl, donorBlessingMessage: donorMsg, adminAlertMessage: adminMsg
-      });
-
-      const syncNote = document.getElementById("submitSyncFeedback");
-      if (syncNote) {
-        syncNote.className = "sync-note pending";
-        syncNote.textContent = sendRes.queued
-          ? "⏳ অফলাইন কিউতে সংরক্ষিত — অনলাইন হলে সার্ভার-সাইডে TrxID ও অনুমোদিত মাধ্যম যাচাই হবে।"
-          : "⏳ যাচাইয়ের জন্য জমা হয়েছে। অনুমোদিত অ্যাকাউন্টে টাকা মিললে স্ট্যাটাস Verified হবে এবং WhatsApp ও PDF রসিদ সক্রিয় হবে।";
-        if (!sendRes.queued) setTimeout(fetchRemoteDonations, 2200);
-      }
-
-      document.getElementById("adminAlertBox").textContent = adminMsg;
-      setDonorWhatsappState(norm, donorWaPhone, false);
-      document.getElementById("sendAdminWaLink").href = adminWaUrl;
-      document.getElementById("donationResultPanel").style.display = "block";
-      document.getElementById("donationResultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      showToast("অনুদান যাচাইয়ের জন্য জমা হয়েছে!", "success");
-
-      await saveKV(STORAGE_LAST_MEMBER_KEY, "");
-      resetDonationFormAfterSubmit();
-
-      document.getElementById("copyBothMsgsBtn").onclick = async () => {
-        try { await navigator.clipboard.writeText(document.getElementById("donorBlessingBox").textContent + "\n\n---\n\n" + adminMsg); showToast("উভয় বার্তা কপি হয়েছে!", "success"); } catch (_) {}
-      };
+      await submitDonationRecord({ memberId, name, phone, email, purpose, amount, method, trxId, note: finalNote });
 
       if (submitBtn) submitBtn.disabled = false;
     });
