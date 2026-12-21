@@ -581,7 +581,7 @@
 <script>
 const DONATION_PORTAL_URL = "https://jagannathsebangan.vercel.app/";
 const DONATION_MONOGRAM_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
-const SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6Eh27wrWH3XDs-W9F8f5eNUN7_979v0ytldWisnWX63qUABs5iWmUq4Nd2CmWQBE/exec";
+const SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwnoGGU3WPe2O_LKA7m_y90NNhrUjMuCn9Jb0_5QoOzn6C_Ee3wm7kMxQxqgMmULmVm/exec";
 
 const APPROVED_PAYMENT_CHANNELS = {
   "Bangla QR (IFIC - SREE JAGANNATH SEBANGON)": ["01711369035", "SREE JAGANNATH SEBANGON"],
@@ -845,16 +845,16 @@ function buildDonationWhatsappMessage(donationData) {
   function normalizeRow(raw) {
     if (!raw || typeof raw !== "object") return null;
     const submissionId = cleanText(raw.submissionId || raw["Submission ID"] || raw.id || "", 50);
-    const memberId = cleanText(raw.memberId || raw["সদস্য নিবন্ধন নম্বর"] || "", 40);
-    const name = cleanText(raw.name || raw["দাতার নাম"] || raw.donorName || "ভক্তবৃন্দ", 120);
-    const phone = cleanText(raw.phone || raw["ফোন নম্বর"] || raw.donorPhone || "", 35);
-    const email = cleanText(raw.email || raw["ইমেইল"] || raw.donorEmail || "", 120);
-    const purpose = cleanText(raw.purpose || raw["অনুদানের খাত"] || raw.donorPurpose || "নিত্য সেবা", 120);
-    const amount = Math.max(0, Number(String(raw.amount ?? raw["দানের পরিমাণ"] ?? raw.donorAmount ?? 0).replace(/[^0-9.]/g, "")) || 0);
-    const method = cleanText(raw.method || raw["টাকা পাঠানোর মাধ্যম"] || raw.donorMethod || "", 120);
-    const trxId = cleanText(raw.trxId || raw["ট্রানজেকশন আইডি"] || raw.transactionId || "", 80).toUpperCase();
-    const dateTime = cleanText(raw.dateTime || raw["তারিখ ও সময়"] || raw.timestamp || new Date().toLocaleString("en-GB"), 60);
-    const note = cleanText(raw.note || raw["মন্তব্য"] || raw.donorNote || "", 300);
+    const memberId = cleanText(raw.memberId || raw["Member ID"] || raw["সদস্য নিবন্ধন নম্বর"] || "", 40);
+    const name = cleanText(raw.name || raw["Donor Name"] || raw["দাতার নাম"] || raw.donorName || "ভক্তবৃন্দ", 120);
+    const phone = cleanText(raw.phone || raw["Phone"] || raw["ফোন নম্বর"] || raw.donorPhone || "", 35);
+    const email = cleanText(raw.email || raw["Email"] || raw["ইমেইল"] || raw.donorEmail || "", 120);
+    const purpose = cleanText(raw.purpose || raw["Purpose"] || raw["অনুদানের খাত"] || raw.donorPurpose || "নিত্য সেবা", 120);
+    const amount = Math.max(0, Number(String(raw.amount ?? raw["Amount"] ?? raw["দানের পরিমাণ"] ?? raw.donorAmount ?? 0).replace(/[^0-9.]/g, "")) || 0);
+    const method = cleanText(raw.method || raw["Method"] || raw["টাকা পাঠানোর মাধ্যম"] || raw.donorMethod || "", 120);
+    const trxId = cleanText(raw.trxId || raw["TrxID"] || raw["ট্রানজেকশন আইডি"] || raw.transactionId || "", 80).toUpperCase();
+    const dateTime = cleanText(raw.dateTime || raw["DateTime"] || raw["তারিখ ও সময়"] || raw.timestamp || new Date().toLocaleString("en-GB"), 60);
+    const note = cleanText(raw.note || raw["Note"] || raw["মন্তব্য"] || raw.donorNote || "", 300);
     const status = String(raw.status || raw.Status || "Pending_Verification") === "Verified" ? "Verified" : "Pending_Verification";
 
     if (!isApprovedMethod(method)) return null;
@@ -1076,6 +1076,18 @@ function buildDonationWhatsappMessage(donationData) {
     } catch (_) {}
   }
 
+  async function verifyRemoteByQuery(q) {
+    if (!navigator.onLine || !q) return null;
+    try {
+      const res = await fetch(`${SCRIPT_WEB_APP_URL}?action=verify&q=${encodeURIComponent(q)}&_t=${Date.now()}`, { cache: "no-store" });
+      const json = await res.json();
+      if (json && json.ok && json.found && json.data) {
+        return normalizeRow(json.data);
+      }
+    } catch (_) {}
+    return null;
+  }
+
   function updateNetBadge() {
     const b = document.getElementById("netStatusBadge"); if (!b) return;
     b.textContent = navigator.onLine ? "● অনলাইন মোড" : "○ অফলাইন মোড (IndexedDB সক্রিয়)";
@@ -1153,10 +1165,12 @@ function buildDonationWhatsappMessage(donationData) {
     if (new Date().getDate() === Number(document.getElementById("remDayInput").value || 5)) triggerReminderAlarm();
 
     document.getElementById("verifyLookupBtn")?.addEventListener("click", async () => {
-      await fetchRemoteDonations();
       const q = cleanText(document.getElementById("verifyLookupInput").value, 80).toUpperCase();
-      const found = donationsData.find((r) => r.submissionId.toUpperCase() === q || r.trxId.toUpperCase() === q);
       const out = document.getElementById("verifyLookupResult");
+      if (!q) { out.style.color = "#b91c1c"; out.textContent = "⚠️ অনুগ্রহ করে Submission ID বা TrxID লিখুন।"; return; }
+      const remoteFound = await verifyRemoteByQuery(q);
+      await fetchRemoteDonations();
+      const found = remoteFound || donationsData.find((r) => r.submissionId.toUpperCase() === q || r.trxId.toUpperCase() === q);
       if (!found) { out.style.color = "#b91c1c"; out.textContent = "⚠️ পাওয়া যায়নি। সঠিক Submission ID বা TrxID দিন।"; return; }
       lastTrackedSubmissionId = found.submissionId;
       out.style.color = found.status === "Verified" ? "#15803d" : "#92400e";
@@ -1276,8 +1290,8 @@ function buildDonationWhatsappMessage(donationData) {
       }
 
       const trxId = cleanText(document.getElementById("donorTrxId").value, 80).toUpperCase();
-      if (usedTrxSet.has(trxId) || donationsData.some((r) => r.trxId === trxId)) {
-        showToast("এই TrxID দিয়ে ইতিমধ্যে একবার সাবমিট করা হয়েছে। দ্বিতীয়বার গ্রহণযোগ্য নয়।", "error");
+      if (!trxId || usedTrxSet.has(trxId) || donationsData.some((r) => r.trxId === trxId)) {
+        showToast("সঠিক TrxID দিন অথবা ডুপ্লিকেট TrxID এড়িয়ে চলুন।", "error");
         if (submitBtn) submitBtn.disabled = false; return;
       }
 
