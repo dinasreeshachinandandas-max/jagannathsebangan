@@ -796,7 +796,11 @@ function buildDonationWhatsappMessage(donationData) {
 
   function generateNextMemberId(list) {
     const year = new Date().getFullYear();
-    const maxSeq = (list || []).reduce((m, x) => { const match = String(x.memberId || "").match(/(\d+)$/); return match ? Math.max(m, Number(match[1])) : m; }, 1000);
+    const combined = [...(list || []), ...(Array.isArray(donationsData) ? donationsData : [])];
+    const maxSeq = combined.reduce((m, x) => {
+      const match = String(x.memberId || "").match(/(\d+)$/);
+      return match ? Math.max(m, Number(match[1])) : m;
+    }, 1000);
     return `JS-${year}-${maxSeq + 1}`;
   }
 
@@ -822,6 +826,48 @@ function buildDonationWhatsappMessage(donationData) {
     const badge = document.getElementById("memberLockBadge"); if (badge) badge.textContent = `✓ স্থায়ী আইডি: ${m.memberId}`;
     const st = document.getElementById("memberLookupStatus");
     if (st) { st.style.color = "#15803d"; st.textContent = statusMsg || `✅ সদস্য ${m.memberId} (${m.name}) — ফর্মে স্থায়ীভাবে সংরক্ষিত ও অটো-ফিল হয়েছে।`; }
+  }
+
+  function resetDonationFormAfterSubmit() {
+    const formEl = document.getElementById("onlineDonationForm");
+    if (formEl) formEl.reset();
+
+    const clearIds = [
+      "donorMemberId", "memberLookupInput", "donorFullName",
+      "donorWhatsappPhone", "donorEmail", "donorAmount",
+      "donorTrxId", "donorNote", "foreignAmountInput"
+    ];
+    clearIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+
+    const fxSel = document.getElementById("foreignCurrencySelect");
+    if (fxSel) fxSel.value = "BDT";
+    const fxPrev = document.getElementById("convertedBdtPreview");
+    if (fxPrev) fxPrev.value = "৳১ BDT = ৳১ BDT";
+    const tierSel = document.getElementById("donorTierQuickSelect");
+    if (tierSel) tierSel.value = "";
+
+    const nextAutoId = generateNextMemberId(membersData);
+    const memberIdEl = document.getElementById("donorMemberId");
+    if (memberIdEl) memberIdEl.value = nextAutoId;
+
+    const badge = document.getElementById("memberLockBadge");
+    if (badge) badge.textContent = `✓ অটো-আইডি প্রস্তুত: ${nextAutoId}`;
+    const st = document.getElementById("memberLookupStatus");
+    if (st) {
+      st.style.color = "#15803d";
+      st.textContent = `✅ ফর্ম খালি হয়েছে। পরবর্তী নতুন সদস্যের জন্য স্বয়ংক্রিয় আইডি ${nextAutoId} প্রস্তুত আছে।`;
+    }
+
+    try { localStorage.removeItem(STORAGE_LAST_MEMBER_KEY); } catch (_) {}
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.delete("member");
+      window.history.replaceState({}, "", u.toString());
+    } catch (_) {}
+    syncFormBanglaQrVisibility();
   }
 
   const formatBdtRate = (num) => { const n = Number(num) || 0; return n < 5 ? n.toFixed(3) : n.toFixed(2); };
@@ -1195,6 +1241,12 @@ function buildDonationWhatsappMessage(donationData) {
       const found = membersData.find((m) => m.memberId.toUpperCase() === targetId.toUpperCase()) || donationsData.find((d) => (d.memberId || "").toUpperCase() === targetId.toUpperCase());
       if (found) applyMemberToForm({ memberId: found.memberId, name: found.name, phone: found.phone, email: found.email || "", purpose: found.purpose || "নিত্য সেবা", amount: found.amount || "", note: found.note || "" });
       else { document.getElementById("donorMemberId").value = targetId; document.getElementById("memberLookupInput").value = targetId; }
+    } else {
+      const autoMid = generateNextMemberId(membersData);
+      const midEl = document.getElementById("donorMemberId");
+      if (midEl) midEl.value = autoMid;
+      const badge = document.getElementById("memberLockBadge");
+      if (badge) badge.textContent = `✓ অটো-আইডি: ${autoMid}`;
     }
 
     renderInspirationAndReminderText(); renderPromoSlide(0);
@@ -1394,6 +1446,9 @@ function buildDonationWhatsappMessage(donationData) {
       document.getElementById("donationResultPanel").style.display = "block";
       document.getElementById("donationResultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
       showToast("অনুদান যাচাইয়ের জন্য জমা হয়েছে!", "success");
+
+      await saveKV(STORAGE_LAST_MEMBER_KEY, "");
+      resetDonationFormAfterSubmit();
 
       document.getElementById("copyBothMsgsBtn").onclick = async () => {
         try { await navigator.clipboard.writeText(document.getElementById("donorBlessingBox").textContent + "\n\n---\n\n" + adminMsg); showToast("উভয় বার্তা কপি হয়েছে!", "success"); } catch (_) {}
