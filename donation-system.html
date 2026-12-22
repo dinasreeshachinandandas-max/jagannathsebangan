@@ -625,6 +625,30 @@
     </div>
   </section>
 
+  <!-- সংযোজিত: অ্যাডমিন অটো-ভেরিফিকেশন ও SMS ফরওয়ার্ডার হেল্পার -->
+  <section class="card">
+    <div class="title-with-logo">
+      <img class="section-logo" data-temple-logo src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" />
+      <div class="card-title">⚡ অটো-ভেরিফিকেশন (TrxID / SMS) ও Webhook কনফিগ হেল্পার</div>
+    </div>
+    <div class="card-sub">Apps Script-এর auto_verify_trx ও auto_verify_sms_raw রুটে Secret দিয়ে ভেরিফিকেশন পাঠানোর টুল (Android SMS Forwarder / Tasker-এর জন্য রেডি)</div>
+    <div class="form-row cols-3">
+      <div><label for="autoVerifySecretInput">AUTO_VERIFY_SECRET</label><input type="password" id="autoVerifySecretInput" placeholder="Script Properties-এর সিক্রেট লিখুন" /></div>
+      <div><label for="autoVerifyTrxInput">TrxID (সরাসরি ভেরিফাই)</label><input type="text" id="autoVerifyTrxInput" placeholder="যেমন: TXN987654" /></div>
+      <div><label for="autoVerifyAmtInput">পরিমাণ (৳ BDT)</label><input type="number" id="autoVerifyAmtInput" min="1" placeholder="যেমন: 501" /></div>
+    </div>
+    <div class="form-row">
+      <label for="autoVerifyRawSmsInput">অথবা ব্যাংক / Rocket / bKash / Nagad SMS টেক্সট</label>
+      <textarea id="autoVerifyRawSmsInput" rows="2" placeholder="যেমন: Cash In Tk 501.00 to 01311600911. TrxID: TXN987654"></textarea>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="runAutoVerifyTrxBtn" class="btn btn-green">✅ TrxID দিয়ে Auto-Verify</button>
+      <button type="button" id="runAutoVerifySmsBtn" class="btn btn-blue">📩 SMS টেক্সট দিয়ে Auto-Verify</button>
+      <button type="button" id="copyWebhookPayloadBtn" class="btn btn-outline">📋 Tasker/Forwarder JSON কপি</button>
+    </div>
+    <div id="autoVerifyStatusBox" class="msg-box" style="display:none;"></div>
+  </section>
+
 </div>
 
 <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
@@ -749,6 +773,7 @@ function buildDonationWhatsappMessage(donationData) {
   const STORAGE_FX_RATES_KEY = "sebangan_fx_bdt_rates_v1";
   const STORAGE_MEMBERS_KEY = "sebangan_members_registry_v1";
   const STORAGE_LAST_MEMBER_KEY = "sebangan_last_member_id_v1";
+  const STORAGE_VERIFY_SECRET_KEY = "sebangan_auto_verify_secret_v1";
 
   const CURRENCY_CATALOG = [
     { code: "USD", country: "🇺🇸 আমেরিকা (USA)", fallbackBdt: 121.5 },
@@ -783,6 +808,7 @@ function buildDonationWhatsappMessage(donationData) {
   let promoSlideIdx = 0;
   let promoAutoTimer = null;
   let lastTrackedSubmissionId = "";
+  let lastTrackedTrxId = "";
   let currentReceiptRecord = null;
   let autoUnlockedForId = "";
   let activeQuickMethod = "Bangla QR (IFIC - SREE JAGANNATH SEBANGON)";
@@ -830,11 +856,6 @@ function buildDonationWhatsappMessage(donationData) {
     if (pill) pill.textContent = `কিউ: ${toBn(q.length)}`;
   }
 
-  /**
-   * সদস্য নম্বর ফরম্যাট: JS-YYYY-MM-NNN
-   * উদাহরণ: ডিসেম্বর ২০২৬ -> JS-2026-12-001, JS-2026-12-002
-   * জানুয়ারি ২০২৭ -> JS-2027-01-003, JS-2027-01-004 (ক্রমিক ধারাবাহিকতা বজায় রাখে)
-   */
   function generateNextMemberId(list, dateRef = new Date()) {
     const d = dateRef instanceof Date && !Number.isNaN(dateRef.getTime()) ? dateRef : new Date();
     const year = d.getFullYear();
@@ -1181,13 +1202,13 @@ function buildDonationWhatsappMessage(donationData) {
     const form = new URLSearchParams();
     Object.entries(payload).forEach(([k, v]) => form.append(k, String(v ?? "")));
     if (!navigator.onLine) {
-      queue.push(payload); await saveKV(STORAGE_QUEUE_KEY, queue); await refreshQueueCountPill(); return { queued: true };
+      queue.push({ ...payload, retryCount: 0 }); await saveKV(STORAGE_QUEUE_KEY, queue); await refreshQueueCountPill(); return { queued: true };
     }
     try {
       await fetch(SCRIPT_WEB_APP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: form.toString() });
       return { queued: false };
     } catch (_) {
-      queue.push(payload); await saveKV(STORAGE_QUEUE_KEY, queue); await refreshQueueCountPill(); return { queued: true };
+      queue.push({ ...payload, retryCount: 0 }); await saveKV(STORAGE_QUEUE_KEY, queue); await refreshQueueCountPill(); return { queued: true };
     }
   }
 
@@ -1198,10 +1219,14 @@ function buildDonationWhatsappMessage(donationData) {
     const remaining = [];
     for (const item of queue) {
       try {
+        const cleanItem = { ...item };
+        delete cleanItem.retryCount;
         const form = new URLSearchParams();
-        Object.entries(item).forEach(([k, v]) => form.append(k, String(v ?? "")));
+        Object.entries(cleanItem).forEach(([k, v]) => form.append(k, String(v ?? "")));
         await fetch(SCRIPT_WEB_APP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: form.toString() });
-      } catch (_) { remaining.push(item); }
+      } catch (_) {
+        remaining.push({ ...item, retryCount: (item.retryCount || 0) + 1 });
+      }
     }
     await saveKV(STORAGE_QUEUE_KEY, remaining);
     await refreshQueueCountPill();
@@ -1217,18 +1242,25 @@ function buildDonationWhatsappMessage(donationData) {
         const norm = rawArr.map(normalizeRow).filter(Boolean);
         if (norm.length) {
           donationsData = norm;
-          norm.forEach((r) => { if (r.trxId) usedTrxSet.add(r.trxId); });
+          norm.forEach((r) => {
+            if (r.trxId) usedTrxSet.add(r.trxId);
+            if (r.memberId && !membersData.some((m) => m.memberId === r.memberId)) {
+              membersData.push({ memberId: r.memberId, name: r.name, phone: r.phone, email: r.email || "", amount: r.amount || "", purpose: r.purpose || "নিত্য সেবা", note: r.note || "" });
+            }
+          });
+          await saveKV(STORAGE_MEMBERS_KEY, membersData);
           await saveKV(STORAGE_USED_TRX_KEY, Array.from(usedTrxSet));
           await saveKV(STORAGE_DONATIONS_KEY, donationsData);
           renderAccounts();
 
-          if (lastTrackedSubmissionId) {
-            const tracked = donationsData.find((x) => x.submissionId === lastTrackedSubmissionId);
-            if (tracked && tracked.status === "Verified") {
-              const note = document.getElementById("submitSyncFeedback");
-              if (note) { note.className = "sync-note"; note.textContent = "✅ Verified! অনুমোদিত অ্যাকাউন্টে টাকা নিশ্চিত হয়েছে; WhatsApp ও PDF রসিদ সক্রিয় হয়েছে।"; }
-              setDonorWhatsappState(tracked, toWaDigits(tracked.phone), true);
-            }
+          const tracked = donationsData.find((x) =>
+            (lastTrackedSubmissionId && x.submissionId === lastTrackedSubmissionId) ||
+            (lastTrackedTrxId && x.trxId === lastTrackedTrxId)
+          );
+          if (tracked && tracked.status === "Verified") {
+            const note = document.getElementById("submitSyncFeedback");
+            if (note) { note.className = "sync-note"; note.textContent = "✅ Verified! অনুমোদিত অ্যাকাউন্টে টাকা নিশ্চিত হয়েছে; WhatsApp ও PDF রসিদ সক্রিয় হয়েছে।"; }
+            setDonorWhatsappState(tracked, toWaDigits(tracked.phone), true);
           }
         }
       }
@@ -1269,6 +1301,7 @@ function buildDonationWhatsappMessage(donationData) {
     });
 
     lastTrackedSubmissionId = norm.submissionId;
+    lastTrackedTrxId = norm.trxId;
     usedTrxSet.add(cleanTrx);
     await saveKV(STORAGE_USED_TRX_KEY, Array.from(usedTrxSet));
 
@@ -1285,7 +1318,7 @@ function buildDonationWhatsappMessage(donationData) {
 
     const sendRes = await sendToAppsScriptAndQueue({
       action: "create_donation", status: "Pending_Verification",
-      "Submission ID": norm.submissionId, "সদস্য নিবন্ধন নম্বর": norm.memberId, "দাতার নাম": norm.name,
+      "Submission ID": norm.submissionId, "সদস্য নিবন্ধন নম্বর": norm.memberId, memberId: norm.memberId, "দাতার নাম": norm.name,
       "ফোন নম্বর": norm.phone, "ইমেইল": norm.email, "অনুদানের খাত": norm.purpose, "দানের পরিমাণ": norm.amount,
       "টাকা পাঠানোর মাধ্যম": norm.method, "ট্রানজেকশন আইডি": norm.trxId, "তারিখ ও সময়": norm.dateTime, "মন্তব্য": norm.note,
       monogramUrl: DONATION_MONOGRAM_URL, adminWhatsapp: adminWaPhone, donorWhatsapp: donorWaPhone,
@@ -1315,6 +1348,41 @@ function buildDonationWhatsappMessage(donationData) {
       try { await navigator.clipboard.writeText(document.getElementById("donorBlessingBox").textContent + "\n\n---\n\n" + adminMsg); showToast("উভয় বার্তা কপি হয়েছে!", "success"); } catch (_) {}
     };
     return true;
+  }
+
+  async function postAutoVerify(bodyObj) {
+    const statusBox = document.getElementById("autoVerifyStatusBox");
+    if (!navigator.onLine) {
+      showToast("ইন্টারনেট সংযোগ নেই।", "error");
+      return;
+    }
+    try {
+      const res = await fetch(SCRIPT_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyObj)
+      });
+      const text = await res.text();
+      if (statusBox) { statusBox.style.display = "block"; statusBox.textContent = text; }
+      try {
+        const json = JSON.parse(text);
+        if (json && json.ok) {
+          showToast("Auto-Verify সফল! শিট ও Telegram আপডেট হয়েছে।", "success");
+          await fetchRemoteDonations();
+        } else {
+          showToast(`Auto-Verify রেসপন্স: ${json?.error || "FAILED"}`, "error");
+        }
+      } catch (_) {
+        await fetchRemoteDonations();
+      }
+    } catch (err) {
+      if (statusBox) { statusBox.style.display = "block"; statusBox.textContent = "CORS/নেটওয়ার্ক নোট: Apps Script no-cors ফর্ম মোডে পাঠানো হচ্ছে..."; }
+      const form = new URLSearchParams();
+      Object.entries(bodyObj).forEach(([k, v]) => form.append(k, String(v ?? "")));
+      await fetch(SCRIPT_WEB_APP_URL, { method: "POST", mode: "no-cors", body: form.toString() });
+      showToast("Auto-Verify রিকোয়েস্ট পাঠানো হয়েছে; সিঙ্ক হচ্ছে...", "success");
+      setTimeout(fetchRemoteDonations, 2500);
+    }
   }
 
   function updateNetBadge() {
@@ -1354,6 +1422,14 @@ function buildDonationWhatsappMessage(donationData) {
     document.getElementById("printVerifiedReceiptBtn")?.addEventListener("click", () => printVerifiedReceipt(currentReceiptRecord));
     document.getElementById("ledgerSearchInput")?.addEventListener("input", renderAccounts);
     document.getElementById("ledgerStatusFilter")?.addEventListener("change", renderAccounts);
+
+    const savedSecret = await loadKV(STORAGE_VERIFY_SECRET_KEY);
+    if (savedSecret && document.getElementById("autoVerifySecretInput")) {
+      document.getElementById("autoVerifySecretInput").value = savedSecret;
+    }
+    document.getElementById("autoVerifySecretInput")?.addEventListener("change", async (e) => {
+      await saveKV(STORAGE_VERIFY_SECRET_KEY, e.target.value.trim());
+    });
 
     document.querySelectorAll("#quickChannelChips .quick-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -1420,11 +1496,40 @@ function buildDonationWhatsappMessage(donationData) {
       const found = remoteFound || donationsData.find((r) => r.submissionId.toUpperCase() === q || r.trxId.toUpperCase() === q);
       if (!found) { out.style.color = "#b91c1c"; out.textContent = "⚠️ পাওয়া যায়নি। সঠিক Submission ID বা TrxID দিন।"; return; }
       lastTrackedSubmissionId = found.submissionId;
+      lastTrackedTrxId = found.trxId;
       out.style.color = found.status === "Verified" ? "#15803d" : "#92400e";
       out.textContent = found.status === "Verified" ? `✅ Verified — ৳${toBn(found.amount)} (${found.name}) • রসিদ বৈধ।` : `⏳ Pending_Verification — অনুমোদিত অ্যাকাউন্টে টাকা যাচাইয়ের অপেক্ষায়।`;
       document.getElementById("adminAlertBox").textContent = buildAdminNotificationMessage(found, toWaDigits(found.phone));
       setDonorWhatsappState(found, toWaDigits(found.phone), true);
       document.getElementById("donationResultPanel").style.display = "block";
+    });
+
+    document.getElementById("runAutoVerifyTrxBtn")?.addEventListener("click", async () => {
+      const secret = cleanText(document.getElementById("autoVerifySecretInput").value, 120);
+      const trxId = cleanText(document.getElementById("autoVerifyTrxInput").value, 80).toUpperCase();
+      const amount = Number(document.getElementById("autoVerifyAmtInput").value || 0);
+      if (!secret || !trxId || !(amount > 0)) return showToast("Secret, TrxID এবং পরিমাণ দিন।", "error");
+      await saveKV(STORAGE_VERIFY_SECRET_KEY, secret);
+      await postAutoVerify({ action: "auto_verify_trx", secret, trxId, amount });
+    });
+
+    document.getElementById("runAutoVerifySmsBtn")?.addEventListener("click", async () => {
+      const secret = cleanText(document.getElementById("autoVerifySecretInput").value, 120);
+      const rawText = cleanText(document.getElementById("autoVerifyRawSmsInput").value, 500);
+      if (!secret || !rawText) return showToast("Secret এবং SMS টেক্সট দিন।", "error");
+      await saveKV(STORAGE_VERIFY_SECRET_KEY, secret);
+      await postAutoVerify({ action: "auto_verify_sms_raw", secret, rawText });
+    });
+
+    document.getElementById("copyWebhookPayloadBtn")?.addEventListener("click", async () => {
+      const secret = cleanText(document.getElementById("autoVerifySecretInput").value, 120) || "YOUR_AUTO_VERIFY_SECRET";
+      const sample = JSON.stringify({
+        url: SCRIPT_WEB_APP_URL,
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: { action: "auto_verify_sms_raw", secret, rawText: "%SMSRB" }
+      }, null, 2);
+      try { await navigator.clipboard.writeText(sample); showToast("SMS Forwarder/Tasker JSON কপি হয়েছে!", "success"); } catch (_) {}
     });
 
     document.getElementById("toggleMemberRegBtn")?.addEventListener("click", () => { const box = document.getElementById("memberRegBox"); box.style.display = box.style.display === "none" ? "block" : "none"; });
