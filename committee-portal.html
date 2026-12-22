@@ -27,7 +27,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: "Hind Siliguri", system-ui, sans-serif;
-  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 60%, #fef3c7 100%);
+  background: radial-gradient(circle at top, #fef3c7 0%, #fff8eb 38%, #fffdf7 100%);
   color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
@@ -40,6 +40,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 50;
+  box-shadow: 0 6px 24px rgba(59, 14, 5, 0.22);
 }
 .wrap {
   max-width: 1180px;
@@ -130,6 +131,23 @@ header {
 @media (min-width: 768px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
 }
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (min-width: 768px) {
+  .kpi-strip { grid-template-columns: repeat(4, 1fr); }
+}
+.kpi-box {
+  background: linear-gradient(145deg, #fffdf7, #fff4dc);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.kpi-label { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+.kpi-val { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
 label {
   display: block;
   font-size: 0.85rem;
@@ -150,6 +168,7 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
 }
 .tabs {
   display: flex;
@@ -291,6 +310,20 @@ tr:nth-child(even) { background: #fffcf5; }
   padding: 12px;
   margin-top: 12px;
 }
+.queue-progress {
+  height: 6px;
+  background: #fde68a;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.queue-progress > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--wa), var(--accent));
+  width: 0%;
+  transition: width 0.25s ease;
+}
 .status-bar {
   background: #fafaf9;
   border: 1px dashed #c8b6a6;
@@ -403,7 +436,7 @@ body.is-admin div.admin-only-block { display: block !important; }
           👥 কমিটি ও এক ক্লিকে রিমাইন্ডার পোর্টাল (৭১ + ২১ + ১১)
         </div>
         <div style="font-size:0.81rem; color:#fde68a;">
-          শ্রী শ্রী জগন্নাথ সেবাঙ্গন • অনলাইন ও অফলাইন ১০০% কার্যকরী • গুগল শিট + ছবি সংযুক্তি + WhatsApp + টেলিগ্রাম + CSV/Excel
+          শ্রী শ্রী জগন্নাথ সেবাঙ্গন • অনলাইন ও অফলাইন ১০০% কার্যকরী • গুগল শিট + Drive ছবি সংযুক্তি + IndexedDB + WhatsApp + টেলিগ্রাম + CSV/Excel
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -419,6 +452,25 @@ body.is-admin div.admin-only-block { display: block !important; }
 
 <main class="wrap">
   <div id="liveFeedbackBanner" class="toast-banner" role="status"></div>
+
+  <div class="kpi-strip">
+    <div class="kpi-box">
+      <div class="kpi-label">মোট সদস্য (৩ মন্ডলী)</div>
+      <div class="kpi-val" id="kpiTotalMembers">০</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">নম্বরযুক্ত সদস্য</div>
+      <div class="kpi-val" id="kpiPhoneMembers">০</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">ছবিসহ সদস্য (Drive/Cache)</div>
+      <div class="kpi-val" id="kpiPhotoMembers">০</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">অফলাইন/সিংক কিউ</div>
+      <div class="kpi-val" id="kpiQueueTotal">০</div>
+    </div>
+  </div>
 
   <div class="grid-3">
     <div class="card">
@@ -501,6 +553,7 @@ body.is-admin div.admin-only-block { display: block !important; }
     </div>
 
     <div id="waQueueContainer" class="queue-box" style="display:none;">
+      <div class="queue-progress"><span id="waQueueProgressBar"></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
         <strong id="waQueueTitle" style="color:#5d190b;">হোয়াটসঅ্যাপ প্রেরণ কিউ</strong>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -570,7 +623,15 @@ body.is-admin div.admin-only-block { display: block !important; }
 
     <div class="status-bar">
       <span id="syncStatus">অফলাইন ক্যাশ ও গুগল শিট সিংক প্রস্তুত...</span>
-      <input type="search" id="searchInput" placeholder="🔍 নাম, পদবি, ঠিকানা বা নম্বর দিয়ে খুঁজুন..." style="max-width:300px; padding:6px 10px;" />
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <select id="quickFilterSelect" style="max-width:170px; padding:6px 9px; font-size:0.84rem;">
+          <option value="ALL">সব সদস্য</option>
+          <option value="HAS_PHONE">নম্বর আছে</option>
+          <option value="HAS_PHOTO">ছবি আছে</option>
+          <option value="MISSING_PHOTO">ছবি নেই</option>
+        </select>
+        <input type="search" id="searchInput" placeholder="🔍 নাম, পদবি, ঠিকানা বা নম্বর দিয়ে খুঁজুন..." style="max-width:280px; padding:6px 10px;" />
+      </div>
     </div>
 
     <input type="file" id="memberPhotoPicker" accept="image/*" style="display:none;" />
@@ -699,6 +760,7 @@ const SAMPLE_DATA = {
 };
 
 let stateData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+let photoMemoryCache = {};
 let activeTab = "Executive";
 let waQueue = [];
 let waQueueIndex = 0;
@@ -726,9 +788,61 @@ function writeJson(key, val) {
     localStorage.setItem(key, JSON.stringify(val));
     return true;
   } catch (_) {
-    showBanner("err", "⚠️ ব্রাউজার স্টোরেজ পূর্ণ! অনুগ্রহ করে 'ছবি ব্যাকআপ' নিয়ে নিন।");
+    showBanner("err", "⚠️ localStorage পূর্ণ! IndexedDB ও 'ছবি ব্যাকআপ' সক্রিয় রয়েছে।");
     return false;
   }
+}
+
+/* ===== IndexedDB (১৫০+ ছবির জন্য নিরাপদ অফলাইন স্টোরেজ) ===== */
+function openPhotoDb() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("no idb"));
+    const req = indexedDB.open("sebangan_photos_db_v1", 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("photos")) db.createObjectStore("photos");
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGetAllPhotos() {
+  try {
+    const db = await openPhotoDb();
+    return await new Promise((resolve) => {
+      const tx = db.transaction("photos", "readonly");
+      const store = tx.objectStore("photos");
+      const out = {};
+      store.openCursor().onsuccess = (e) => {
+        const cur = e.target.result;
+        if (cur) { out[cur.key] = cur.value; cur.continue(); }
+        else resolve(out);
+      };
+    });
+  } catch (_) { return {}; }
+}
+
+async function idbSetPhoto(key, val) {
+  try {
+    const db = await openPhotoDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("photos", "readwrite");
+      tx.objectStore("photos").put(val, key);
+      tx.oncomplete = resolve; tx.onerror = reject;
+    });
+  } catch (_) {}
+}
+
+async function idbDeletePhoto(key) {
+  try {
+    const db = await openPhotoDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("photos", "readwrite");
+      tx.objectStore("photos").delete(key);
+      tx.oncomplete = resolve; tx.onerror = reject;
+    });
+  } catch (_) {}
 }
 
 function updatePendingSyncCounter() {
@@ -738,13 +852,15 @@ function updatePendingSyncCounter() {
     readJson(PHONE_OUTBOX_KEY, []).length;
   const el = document.getElementById("pendingSyncCount");
   if (el) el.textContent = String(total);
+  const kpi = document.getElementById("kpiQueueTotal");
+  if (kpi) kpi.textContent = String(total);
 }
 
 /* ===== অফলাইন Service Worker (HTTPS/localhost-এ কাজ করে) ===== */
 function registerOfflineSW() {
   if (!("serviceWorker" in navigator)) return;
   const swCode = `
-    const CACHE = 'sebangan-portal-v1';
+    const CACHE = 'sebangan-portal-v2';
     self.addEventListener('install', e => {
       e.waitUntil(caches.open(CACHE).then(c => c.addAll([self.registration.scope])));
       self.skipWaiting();
@@ -845,13 +961,17 @@ function getMemberKey(m) {
   return `${grp}_${cleanSerial || "0"}_${cleanName}`;
 }
 
-function getPhotosMap() { return readJson(PHOTOS_KEY, {}); }
+function getPhotosMap() {
+  const ls = readJson(PHOTOS_KEY, {});
+  return { ...ls, ...photoMemoryCache };
+}
 function getPhonesMap() { return readJson(PHONES_KEY, {}); }
 
 function getMemberPhoto(m) {
-  const map = getPhotosMap();
   const key = getMemberKey(m);
-  if (map[key]) return map[key];
+  if (photoMemoryCache[key]) return photoMemoryCache[key];
+  const lsMap = readJson(PHOTOS_KEY, {});
+  if (lsMap[key]) return lsMap[key];
   if (m.photo) return m.photo;
   return "";
 }
@@ -886,23 +1006,34 @@ window.closePhoneEditModal = function() {
 async function postToAppsScript(payload) {
   const cfg = getSettings();
   const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
-  if (!navigator.onLine || !scriptUrl) return false;
+  if (!navigator.onLine || !scriptUrl) return { ok: false };
   try {
-    await fetch(scriptUrl, {
+    const res = await fetch(scriptUrl, {
       method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     });
-    return true;
+    const txt = await res.text();
+    const json = JSON.parse(txt || "{}");
+    return { ok: Boolean(json.ok), updated: Boolean(json.updated), data: json };
   } catch (_) {
-    return false;
+    try {
+      await fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      return { ok: true, updated: true, opaque: true };
+    } catch (_) {
+      return { ok: false };
+    }
   }
 }
 
 async function syncPhoneToSheet(payload) {
-  const ok = await postToAppsScript({ action: "save_member_phone", ...payload });
-  if (!ok) {
+  const res = await postToAppsScript({ action: "save_member_phone", ...payload });
+  if (!res.ok) {
     const outbox = readJson(PHONE_OUTBOX_KEY, []);
     outbox.push(payload);
     writeJson(PHONE_OUTBOX_KEY, outbox);
@@ -918,8 +1049,8 @@ async function flushPhoneOutbox() {
   if (!outbox.length) return;
   const remaining = [];
   for (const item of outbox) {
-    const ok = await postToAppsScript({ action: "save_member_phone", ...item });
-    if (!ok) remaining.push(item);
+    const res = await postToAppsScript({ action: "save_member_phone", ...item });
+    if (!res.ok) remaining.push(item);
   }
   writeJson(PHONE_OUTBOX_KEY, remaining);
   updatePendingSyncCounter();
@@ -965,7 +1096,7 @@ window.saveEditedPhone = async function() {
 };
 
 /* ===== ছবি কম্প্রেশন ও সিংক ===== */
-function compressImageToDataUrl(file, maxSize = 220, quality = 0.78) {
+function compressImageToDataUrl(file, maxSize = 240, quality = 0.78) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("ফাইল পড়া যায়নি"));
@@ -996,10 +1127,11 @@ window.triggerPhotoUpload = function(key, name, role, group, serial, phone) {
 
 window.removeMemberPhoto = async function(key, name) {
   if (!requireAdmin()) return;
-  const map = getPhotosMap();
-  if (!map[key]) return;
-  delete map[key];
-  writeJson(PHOTOS_KEY, map);
+  delete photoMemoryCache[key];
+  await idbDeletePhoto(key);
+  const lsMap = readJson(PHOTOS_KEY, {});
+  delete lsMap[key];
+  writeJson(PHOTOS_KEY, lsMap);
   updatePhotoCounter();
   renderTable();
   await postToAppsScript({ action: "save_member_photo", key, name, photoDataUrl: "" });
@@ -1020,15 +1152,15 @@ window.closePhotoModal = function() {
 };
 
 async function syncPhotoToSheet(payload) {
-  const ok = await postToAppsScript({ action: "save_member_photo", ...payload });
-  if (!ok) {
+  const res = await postToAppsScript({ action: "save_member_photo", ...payload });
+  if (!res.ok) {
     const outbox = readJson(PHOTO_OUTBOX_KEY, []);
     outbox.push(payload);
     writeJson(PHOTO_OUTBOX_KEY, outbox);
     updatePendingSyncCounter();
-    return false;
+    return { ok: false };
   }
-  return true;
+  return res;
 }
 
 async function flushPhotoOutbox() {
@@ -1037,8 +1169,8 @@ async function flushPhotoOutbox() {
   if (!outbox.length) return;
   const remaining = [];
   for (const item of outbox) {
-    const ok = await postToAppsScript({ action: "save_member_photo", ...item });
-    if (!ok) remaining.push(item);
+    const res = await postToAppsScript({ action: "save_member_photo", ...item });
+    if (!res.ok) remaining.push(item);
   }
   writeJson(PHOTO_OUTBOX_KEY, remaining);
   updatePendingSyncCounter();
@@ -1128,9 +1260,7 @@ function normalizeGroup(raw) {
 
 function ingestMembers(payload) {
   const next = { Executive: [], Advisory: [], Patron: [] };
-  const photosMap = getPhotosMap();
   const phonesMap = getPhonesMap();
-  let photosFromSheet = 0;
 
   const addItem = (item, hint) => {
     if (!item || typeof item !== "object") return;
@@ -1146,9 +1276,8 @@ function ingestMembers(payload) {
     next[grp].push(member);
 
     const key = getMemberKey(member);
-    if (photo && photo.startsWith("data:image")) {
-      photosMap[key] = photo;
-      photosFromSheet++;
+    if (photo && (photo.startsWith("data:image") || /^https?:\/\//i.test(photo))) {
+      if (!photoMemoryCache[key]) photoMemoryCache[key] = photo;
     }
     if (phone && phonesMap[key] === undefined) {
       phonesMap[key] = phone;
@@ -1173,7 +1302,6 @@ function ingestMembers(payload) {
       count += next[k].length;
     }
   });
-  if (photosFromSheet > 0) writeJson(PHOTOS_KEY, photosMap);
   writeJson(PHONES_KEY, phonesMap);
   return count;
 }
@@ -1211,11 +1339,11 @@ function exportMembersToCsv(grp, fileLabel) {
   const rows = getMembersForGroup(grp);
   if (!rows.length) return showBanner("warn", "⚠️ এক্সপোর্ট করার মতো কোনো সদস্য পাওয়া যায়নি।");
   const csvCell = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-  const lines = [["Serial", "Group", "Name", "Designation", "Address", "Phone", "HasPhoto"].map(csvCell).join(",")];
+  const lines = [["Serial", "Group", "Name", "Designation", "Address", "Phone", "Photo"].map(csvCell).join(",")];
   rows.forEach((m, idx) => {
     lines.push([
       m.serial || (idx + 1), m.group || grp, m.name || "", m.role || "", m.address || "",
-      getMemberPhone(m) || "", getMemberPhoto(m) ? "YES" : "NO"
+      getMemberPhone(m) || "", getMemberPhoto(m) || ""
     ].map(csvCell).join(","));
   });
   const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
@@ -1230,9 +1358,20 @@ function exportMembersToCsv(grp, fileLabel) {
 }
 
 function updateGroupCounts() {
-  document.getElementById("countExecutive").textContent = `মোট সদস্য: ${stateData.Executive.length} জন (লক্ষ্য: ৭১)`;
-  document.getElementById("countAdvisory").textContent = `মোট সদস্য: ${stateData.Advisory.length} জন (লক্ষ্য: ২১)`;
-  document.getElementById("countPatron").textContent = `মোট সদস্য: ${stateData.Patron.length} জন (লক্ষ্য: ১১)`;
+  const ex = stateData.Executive.length;
+  const ad = stateData.Advisory.length;
+  const pa = stateData.Patron.length;
+  document.getElementById("countExecutive").textContent = `মোট সদস্য: ${ex} জন (লক্ষ্য: ৭১)`;
+  document.getElementById("countAdvisory").textContent = `মোট সদস্য: ${ad} জন (লক্ষ্য: ২১)`;
+  document.getElementById("countPatron").textContent = `মোট সদস্য: ${pa} জন (লক্ষ্য: ১১)`;
+
+  const all = [...stateData.Executive, ...stateData.Advisory, ...stateData.Patron];
+  const phoneCnt = all.filter((m) => Boolean(getMemberPhone(m))).length;
+  const photoCnt = all.filter((m) => Boolean(getMemberPhoto(m))).length;
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+  setTxt("kpiTotalMembers", all.length);
+  setTxt("kpiPhoneMembers", phoneCnt);
+  setTxt("kpiPhotoMembers", photoCnt);
 }
 
 function renderTable() {
@@ -1242,6 +1381,7 @@ function renderTable() {
   const tbody = document.getElementById("memberTableBody");
   const heading = document.getElementById("listHeading");
   const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+  const qFilter = document.getElementById("quickFilterSelect")?.value || "ALL";
 
   const labelMap = {
     Executive: "📋 পরিচালনা পর্ষদ (৭১) — সদস্য তালিকা",
@@ -1251,9 +1391,14 @@ function renderTable() {
   };
   if (heading) heading.textContent = labelMap[activeTab] || labelMap.Executive;
 
-  const list = getMembersForGroup(activeTab).filter((m) =>
-    !q || [m.serial, m.name, m.role, m.address, getMemberPhone(m)].some((v) => String(v || "").toLowerCase().includes(q))
-  );
+  const list = getMembersForGroup(activeTab).filter((m) => {
+    const phone = getMemberPhone(m);
+    const photo = getMemberPhoto(m);
+    if (qFilter === "HAS_PHONE" && !phone) return false;
+    if (qFilter === "HAS_PHOTO" && !photo) return false;
+    if (qFilter === "MISSING_PHOTO" && photo) return false;
+    return !q || [m.serial, m.name, m.role, m.address, phone].some((v) => String(v || "").toLowerCase().includes(q));
+  });
 
   if (!tbody) return;
   if (!list.length) {
@@ -1298,7 +1443,7 @@ function renderTable() {
         <td style="text-align:center;">
           <div class="photo-cell">
             ${photoSrc
-              ? `<img src="${esc(photoSrc)}" alt="${esc(m.name)}" class="member-avatar" onclick="window.openPhotoModal(this.src, '${safeName}', '${safeRole}')" />`
+              ? `<img src="${esc(photoSrc)}" alt="${esc(m.name)}" class="member-avatar" loading="lazy" onclick="window.openPhotoModal(this.src, '${safeName}', '${safeRole}')" />`
               : `<div class="member-avatar-placeholder">👤</div>`
             }
             <div class="photo-btn-row">
@@ -1390,8 +1535,8 @@ async function syncFromSheet(showAlert = false) {
   if (cached) { ingestMembers(cached); renderTable(); }
 
   if (!navigator.onLine) {
-    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড: লোকাল ক্যাশ ও ছবি সক্রিয়";
-    if (showAlert) showBanner("warn", "📦 অফলাইনে আছেন; লোকাল স্টোরেজের ডাটা ও ছবি দেখানো হচ্ছে।");
+    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড: IndexedDB ও ক্যাশ সক্রিয়";
+    if (showAlert) showBanner("warn", "📦 অফলাইনে আছেন; লোকাল/IndexedDB ডাটা ও ছবি দেখানো হচ্ছে।");
     return;
   }
 
@@ -1433,6 +1578,14 @@ async function syncFromSheet(showAlert = false) {
   }
 }
 
+function updateQueueProgressBar() {
+  const bar = document.getElementById("waQueueProgressBar");
+  if (!bar) return;
+  if (!waQueue.length) { bar.style.width = "0%"; return; }
+  const pct = Math.min(100, Math.round((waQueueIndex / waQueue.length) * 100));
+  bar.style.width = `${pct}%`;
+}
+
 function buildWaQueue(silent = false) {
   const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
   const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
@@ -1450,6 +1603,7 @@ function buildWaQueue(silent = false) {
     }))}`
   }));
   waQueueIndex = 0;
+  updateQueueProgressBar();
 
   const box = document.getElementById("waQueueContainer");
   box.style.display = "block";
@@ -1466,14 +1620,20 @@ function buildWaQueue(silent = false) {
 
 function markWaSent(i) {
   const item = waQueue[i];
-  if (item) addReminderLog({ title: `✓ WhatsApp খোলা হয়েছে: ${item.name}`, message: item.phone, status: "WhatsApp প্রেরিত/খোলা" });
+  if (item) {
+    waQueueIndex = Math.max(waQueueIndex, i + 1);
+    updateQueueProgressBar();
+    addReminderLog({ title: `✓ WhatsApp খোলা হয়েছে: ${item.name}`, message: item.phone, status: "WhatsApp প্রেরিত/খোলা" });
+  }
 }
 
 function openNextWaInQueue() {
   if (!waQueue.length && !buildWaQueue(true)) return;
-  const item = waQueue[waQueueIndex % waQueue.length];
-  markWaSent(waQueueIndex % waQueue.length);
+  const idx = waQueueIndex % waQueue.length;
+  const item = waQueue[idx];
+  markWaSent(idx);
   waQueueIndex++;
+  updateQueueProgressBar();
   window.open(item.url, "_blank", "noopener");
 }
 
@@ -1563,17 +1723,34 @@ window.copyBroadcastNow = async () => {
   } catch (_) {}
 };
 
-function initPortal() {
+async function initPortal() {
   registerOfflineSW();
   try { isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (_) { isAdmin = false; }
   applyAdminUI();
   updateNetworkPill();
+
+  photoMemoryCache = await idbGetAllPhotos();
+  const lsPhotos = readJson(PHOTOS_KEY, {});
+  for (const [k, v] of Object.entries(lsPhotos)) {
+    if (!photoMemoryCache[k] && v) {
+      photoMemoryCache[k] = v;
+      await idbSetPhoto(k, v);
+    }
+  }
 
   const cfg = getSettings();
   if (document.getElementById("sheetScriptUrl")) document.getElementById("sheetScriptUrl").value = cfg.scriptUrl;
   if (cfg.csvUrl && document.getElementById("sheetCsvUrl")) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
   if (document.getElementById("tgBotToken")) document.getElementById("tgBotToken").value = cfg.tgToken;
   if (document.getElementById("tgChatId")) document.getElementById("tgChatId").value = cfg.tgChatId;
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      window.closePhotoModal();
+      window.closeAdminModal();
+      window.closePhoneEditModal();
+    }
+  });
 
   document.getElementById("adminPinInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") window.submitAdminPin(); });
   document.getElementById("phoneEditInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") window.saveEditedPhone(); });
@@ -1582,18 +1759,21 @@ function initPortal() {
     const file = e.target.files?.[0];
     if (!file || !pendingPhotoTarget || !requireAdmin()) return;
     try {
-      const dataUrl = await compressImageToDataUrl(file, 220, 0.78);
-      const map = getPhotosMap();
-      map[pendingPhotoTarget.key] = dataUrl;
-      if (writeJson(PHOTOS_KEY, map)) {
+      const dataUrl = await compressImageToDataUrl(file, 240, 0.78);
+      photoMemoryCache[pendingPhotoTarget.key] = dataUrl;
+      await idbSetPhoto(pendingPhotoTarget.key, dataUrl);
+      renderTable();
+      const syncRes = await syncPhotoToSheet({
+        key: pendingPhotoTarget.key, group: pendingPhotoTarget.group, serial: pendingPhotoTarget.serial,
+        name: pendingPhotoTarget.name, phone: pendingPhotoTarget.phone, photoDataUrl: dataUrl
+      });
+      if (syncRes && syncRes.data && syncRes.data.photoUrl) {
+        photoMemoryCache[pendingPhotoTarget.key] = syncRes.data.photoUrl;
+        await idbSetPhoto(pendingPhotoTarget.key, syncRes.data.photoUrl);
         renderTable();
-        const synced = await syncPhotoToSheet({
-          key: pendingPhotoTarget.key, group: pendingPhotoTarget.group, serial: pendingPhotoTarget.serial,
-          name: pendingPhotoTarget.name, phone: pendingPhotoTarget.phone, photoDataUrl: dataUrl
-        });
-        addReminderLog({ title: `📷 ছবি সংযুক্ত: ${pendingPhotoTarget.name}`, message: synced ? "গুগল শিটে সিংক হয়েছে।" : "অফলাইনে সংরক্ষিত।", status: synced ? "প্রকাশিত" : "অফলাইন" });
-        showBanner("ok", synced ? `✅ ${pendingPhotoTarget.name}-এর ছবি লাইভ ও গুগল শিটে সিংক হয়েছে!` : `📦 ${pendingPhotoTarget.name}-এর ছবি অফলাইনে সংরক্ষিত হয়েছে!`);
       }
+      addReminderLog({ title: `📷 ছবি সংযুক্ত: ${pendingPhotoTarget.name}`, message: syncRes.ok ? "Drive ও গুগল শিটে সিংক হয়েছে।" : "অফলাইনে IndexedDB-তে সংরক্ষিত।", status: syncRes.ok ? "প্রকাশিত" : "অফলাইন" });
+      showBanner("ok", syncRes.ok ? `✅ ${pendingPhotoTarget.name}-এর ছবি Drive ও গুগল শিটে সিংক হয়েছে!` : `📦 ${pendingPhotoTarget.name}-এর ছবি অফলাইনে সংরক্ষিত হয়েছে!`);
     } catch (_) {
       showBanner("err", "⚠️ সঠিক ছবি ফাইল নির্বাচন করুন।");
     } finally { pendingPhotoTarget = null; }
@@ -1622,11 +1802,14 @@ function initPortal() {
     const file = e.target.files?.[0];
     if (!file || !requireAdmin()) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const parsed = JSON.parse(String(reader.result || "{}"));
         if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
-        writeJson(PHOTOS_KEY, { ...getPhotosMap(), ...parsed });
+        for (const [k, v] of Object.entries(parsed)) {
+          photoMemoryCache[k] = v;
+          await idbSetPhoto(k, v);
+        }
         renderTable();
         showBanner("ok", `✅ ${Object.keys(parsed).length} জন সদস্যের ছবি রিস্টোর হয়েছে!`);
       } catch (_) { showBanner("err", "⚠️ সঠিক .json ব্যাকআপ ফাইল দিন।"); }
@@ -1643,6 +1826,7 @@ function initPortal() {
     });
   });
 
+  document.getElementById("quickFilterSelect")?.addEventListener("change", renderTable);
   document.getElementById("exportCurrentCsvBtn")?.addEventListener("click", () => exportMembersToCsv(activeTab, activeTab.toLowerCase()));
   document.getElementById("exportAllCsvBtn")?.addEventListener("click", () => exportMembersToCsv("ALL", "all-committee"));
   document.getElementById("searchInput")?.addEventListener("input", renderTable);
