@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#5d190b" />
 <title>কমিটি ও এক ক্লিকে রিমাইন্ডার পোর্টাল | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -66,6 +67,23 @@ header {
 .net-pill.offline {
   background: #b91c1c;
   color: #fff;
+}
+.admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+}
+.admin-pill.unlocked {
+  background: #dcfce7;
+  color: #14532d;
+  border-color: #22c55e;
 }
 .badge {
   display: inline-block;
@@ -338,7 +356,12 @@ tr:nth-child(even) { background: #fffcf5; }
   white-space: pre-wrap;
   color: var(--text);
 }
-/* লাইটবক্স (বড় ছবি দেখার জন্য) */
+.admin-only { display: none !important; }
+body.is-admin .admin-only { display: inline-flex !important; }
+body.is-admin .card.admin-only,
+body.is-admin div.admin-only-block { display: block !important; }
+.admin-only-block { display: none !important; }
+
 .photo-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -356,7 +379,7 @@ tr:nth-child(even) { background: #fffcf5; }
   border-radius: 18px;
   max-width: 360px;
   width: 100%;
-  padding: 16px;
+  padding: 18px;
   text-align: center;
   box-shadow: 0 20px 50px rgba(0,0,0,0.35);
 }
@@ -385,8 +408,10 @@ tr:nth-child(even) { background: #fffcf5; }
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <span id="netStatusPill" class="net-pill">● অনলাইন</span>
+        <span id="adminStatusPill" class="admin-pill">🔒 ভিউ মোড</span>
+        <button type="button" class="btn btn-outline" id="adminToggleBtn" onclick="window.toggleAdminAuth()">🔐 অ্যাডমিন লগইন</button>
         <a href="index.html" class="btn btn-gold">🏠 মূল পোর্টাল</a>
-        <button type="button" class="btn btn-wa" id="refreshAllBtn" onclick="window.refreshAllNow && window.refreshAllNow()">↻ শিট ও কিউ সিংক</button>
+        <button type="button" class="btn btn-wa" id="refreshAllBtn" onclick="window.refreshAllNow && window.refreshAllNow()">↻ শিট ও কিউ সিংক (<span id="pendingSyncCount">0</span>)</button>
       </div>
     </div>
   </div>
@@ -487,11 +512,11 @@ tr:nth-child(even) { background: #fffcf5; }
     </div>
   </div>
 
-  <!-- গুগল শিট ও টেলিগ্রাম বট সেটিংস -->
-  <div class="card">
-    <div class="card-title">⚙️ গুগল শিট ও টেলিগ্রাম বট কনফিগারেশন</div>
+  <!-- গুগল শিট ও টেলিগ্রাম বট সেটিংস (শুধু অ্যাডমিন) -->
+  <div class="card admin-only-block" id="adminSettingsCard">
+    <div class="card-title">⚙️ গুগল শিট ও টেলিগ্রাম বট কনফিগারেশন (শুধু অ্যাডমিন)</div>
     <div class="card-desc">
-      গুগল শিটে `Serial`, `Name`, `Designation`, `Address`, `Phone` ও ঐচ্ছিকভাবে `Photo` কলামে লিখলে Apps Script বা Published CSV থেকে তা ওয়েবসাইটে প্রকাশ পাবে।
+      গুগল শিটে `Serial`, `Name`, `Designation`, `Address`, `Phone` ও `Photo` কলামে লিখলে Apps Script বা Published CSV থেকে তা সবার মোবাইলে লাইভ প্রকাশ পাবে।
     </div>
 
     <div class="grid-2">
@@ -523,13 +548,13 @@ tr:nth-child(even) { background: #fffcf5; }
     <div id="settingsActionFeedback" style="margin-top:8px; font-size:0.84rem; font-weight:700; color:#15803d;"></div>
   </div>
 
-  <!-- সদস্য তালিকা ডিরেক্টরি + ছবি সংযুক্তি + ব্যাকআপ/রিস্টোর + CSV/Excel -->
+  <!-- সদস্য তালিকা ডিরেক্টরি -->
   <div class="card">
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
       <div class="card-title" id="listHeading" style="margin-bottom:0;">📋 পরিচালনা পর্ষদ (৭১) — সদস্য তালিকা</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline" id="backupPhotosBtn" title="সকল সদস্যের ছবি এক ফাইলে ব্যাকআপ নিন">🖼️ ছবি ব্যাকআপ (<span id="photoSavedCount">0</span>)</button>
-        <button type="button" class="btn btn-outline" id="restorePhotosBtn" title="আগের ব্যাকআপ ফাইল থেকে ছবি ফিরিয়ে আনুন">📂 ছবি রিস্টোর</button>
+        <button type="button" class="btn btn-outline admin-only" id="backupPhotosBtn">🖼️ ছবি ব্যাকআপ (<span id="photoSavedCount">0</span>)</button>
+        <button type="button" class="btn btn-outline admin-only" id="restorePhotosBtn">📂 ছবি রিস্টোর</button>
         <input type="file" id="restorePhotosInput" accept="application/json,.json" style="display:none;" />
         <button type="button" class="btn btn-gold" id="exportCurrentCsvBtn">📥 বর্তমান তালিকা CSV</button>
         <button type="button" class="btn btn-primary" id="exportAllCsvBtn">📊 সকল মন্ডলী CSV</button>
@@ -548,7 +573,6 @@ tr:nth-child(even) { background: #fffcf5; }
       <input type="search" id="searchInput" placeholder="🔍 নাম, পদবি, ঠিকানা বা নম্বর দিয়ে খুঁজুন..." style="max-width:300px; padding:6px 10px;" />
     </div>
 
-    <!-- গোপন ফাইল ইনপুট: সদস্যের ছবি আপলোড করার জন্য -->
     <input type="file" id="memberPhotoPicker" accept="image/*" style="display:none;" />
 
     <div class="table-wrap">
@@ -559,15 +583,15 @@ tr:nth-child(even) { background: #fffcf5; }
             <th>সদস্যের নাম</th>
             <th>পদবি / দায়িত্ব</th>
             <th>ঠিকানা</th>
-            <th style="width:160px; text-align:center;">মোবাইল ও WhatsApp</th>
-            <th style="width:110px; text-align:center;">সদস্যের ছবি</th>
+            <th style="width:185px; text-align:center;">মোবাইল ও WhatsApp</th>
+            <th style="width:115px; text-align:center;">সদস্যের ছবি</th>
           </tr>
         </thead>
         <tbody id="memberTableBody"></tbody>
       </table>
     </div>
     <div style="font-size:0.78rem; color:#6b5349; margin-top:6px;">
-      💡 টিপস: মোবাইলে ডানপাশের কলাম দেখতে টেবিলটি বামে-ডানে স্ক্রল করুন। প্রতিটি ছবি স্বয়ংক্রিয়ভাবে ছোট (কম্প্রেস) হয়ে অফলাইনে সেভ থাকে এবং অনলাইনে `Google Apps Script`-এ সিংক হওয়ার চেষ্টা করে।
+      💡 টিপস: মোবাইলে ডানপাশের কলাম দেখতে টেবিলটি বামে-ডানে স্ক্রল করুন। ছবিতে ক্লিক করলে বড় করে দেখা যাবে। <strong>মোবাইল নম্বর ও ছবি পরিবর্তন করতে উপরের '🔐 অ্যাডমিন লগইন' বাটন ব্যবহার করুন।</strong>
     </div>
   </div>
 
@@ -575,7 +599,7 @@ tr:nth-child(even) { background: #fffcf5; }
   <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
       <div class="card-title" style="margin-bottom:0;">📜 রিমাইন্ডার ও বার্তা প্রেরণের ইতিহাস (লগ)</div>
-      <button type="button" class="btn btn-outline" id="clearLogsBtn" style="padding:5px 10px; font-size:0.78rem;">লগ পরিষ্কার</button>
+      <button type="button" class="btn btn-outline admin-only" id="clearLogsBtn" style="padding:5px 10px; font-size:0.78rem;">লগ পরিষ্কার</button>
     </div>
     <div id="reminderLogsList" style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;"></div>
   </div>
@@ -591,7 +615,42 @@ tr:nth-child(even) { background: #fffcf5; }
   </div>
 </div>
 
+<!-- অ্যাডমিন লগইন মোডাল -->
+<div id="adminLoginModal" class="photo-modal-backdrop" onclick="if(event.target===this) window.closeAdminModal()">
+  <div class="photo-modal-card" style="text-align:left;">
+    <div style="font-weight:800; color:#3b0e05; font-size:1.1rem; margin-bottom:6px; text-align:center;">🔐 অ্যাডমিন লগইন</div>
+    <div style="font-size:0.84rem; color:#6b5349; margin-bottom:12px; text-align:center;">
+      শুধু অ্যাডমিনই সদস্যদের মোবাইল নম্বর, ছবি ও সেটিংস পরিবর্তন করতে পারবেন।
+    </div>
+    <label for="adminPinInput">অ্যাডমিন পিন (PIN) লিখুন</label>
+    <input type="password" id="adminPinInput" inputmode="numeric" placeholder="পিন লিখুন..." style="margin-bottom:10px; text-align:center; font-weight:800; letter-spacing:2px;" />
+    <div id="adminLoginError" style="color:#b91c1c; font-size:0.82rem; font-weight:700; margin-bottom:8px; display:none; text-align:center;"></div>
+    <div style="display:flex; gap:8px; justify-content:center;">
+      <button type="button" class="btn btn-primary" onclick="window.submitAdminPin()">🔓 লগইন করুন</button>
+      <button type="button" class="btn btn-outline" onclick="window.closeAdminModal()">বাতিল</button>
+    </div>
+  </div>
+</div>
+
+<!-- মোবাইল নম্বর এডিট মোডাল -->
+<div id="phoneEditModal" class="photo-modal-backdrop" onclick="if(event.target===this) window.closePhoneEditModal()">
+  <div class="photo-modal-card" style="text-align:left;">
+    <div style="font-weight:800; color:#3b0e05; font-size:1.06rem; margin-bottom:4px; text-align:center;">✏️ মোবাইল নম্বর পরিবর্তন</div>
+    <div id="phoneEditMemberName" style="font-size:0.86rem; color:#6b5349; font-weight:700; margin-bottom:10px; text-align:center;"></div>
+    <label for="phoneEditInput">নতুন মোবাইল / WhatsApp নম্বর</label>
+    <input type="tel" id="phoneEditInput" placeholder="যেমন: 017XXXXXXXX" style="margin-bottom:12px; font-weight:800;" />
+    <div style="display:flex; gap:8px; justify-content:center;">
+      <button type="button" class="btn btn-wa" onclick="window.saveEditedPhone()">💾 সংরক্ষণ করুন</button>
+      <button type="button" class="btn btn-outline" onclick="window.closePhoneEditModal()">বাতিল</button>
+    </div>
+  </div>
+</div>
+
 <script>
+// 🔒 আপনার অ্যাডমিন পিন এখানে পরিবর্তন করতে পারবেন
+const ADMIN_PIN = "108108";
+const ADMIN_SESSION_KEY = "sebangan_admin_unlocked_v1";
+
 const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkXX_VvtzYAu7O8oIiXS1PlmT0i3Qrbg_iKn3Qj6-6XGWfZSP43snIDH07HPXFM1o/exec";
 const DEFAULT_TG_TOKEN = "8700231804:AAGT1GJ4ueeIouoRnP7IJ2aNDQ-5QallC5Y";
 const DEFAULT_TG_CHAT_ID = "6921273514";
@@ -600,7 +659,9 @@ const STORAGE_KEY = "sebangan_committee_test_v1";
 const SETTINGS_KEY = "sebangan_committee_test_settings_v1";
 const OUTBOX_KEY = "sebangan_reminder_outbox_v1";
 const PHOTO_OUTBOX_KEY = "sebangan_photo_outbox_v1";
+const PHONE_OUTBOX_KEY = "sebangan_phone_outbox_v1";
 const PHOTOS_KEY = "sebangan_member_photos_v1";
+const PHONES_KEY = "sebangan_member_phones_v1";
 const LOGS_KEY = "sebangan_reminder_logs_v1";
 
 const SAMPLE_DATA = {
@@ -641,12 +702,130 @@ let stateData = JSON.parse(JSON.stringify(SAMPLE_DATA));
 let activeTab = "Executive";
 let waQueue = [];
 let waQueueIndex = 0;
-let pendingPhotoTarget = null; // ছবি আপলোডের সময় নির্বাচিত সদস্যের তথ্য
+let pendingPhotoTarget = null;
+let pendingPhoneTarget = null;
+let isAdmin = false;
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (m) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[m]));
+}
+
+function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function writeJson(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+    return true;
+  } catch (_) {
+    showBanner("err", "⚠️ ব্রাউজার স্টোরেজ পূর্ণ! অনুগ্রহ করে 'ছবি ব্যাকআপ' নিয়ে নিন।");
+    return false;
+  }
+}
+
+function updatePendingSyncCounter() {
+  const total =
+    readJson(OUTBOX_KEY, []).length +
+    readJson(PHOTO_OUTBOX_KEY, []).length +
+    readJson(PHONE_OUTBOX_KEY, []).length;
+  const el = document.getElementById("pendingSyncCount");
+  if (el) el.textContent = String(total);
+}
+
+/* ===== অফলাইন Service Worker (HTTPS/localhost-এ কাজ করে) ===== */
+function registerOfflineSW() {
+  if (!("serviceWorker" in navigator)) return;
+  const swCode = `
+    const CACHE = 'sebangan-portal-v1';
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll([self.registration.scope])));
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(clients.claim());
+    });
+    self.addEventListener('fetch', e => {
+      if (e.request.method !== 'GET') return;
+      if (e.request.url.includes('script.google.com') || e.request.url.includes('api.telegram.org')) return;
+      e.respondWith(
+        fetch(e.request).then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy)).catch(()=>{});
+          return res;
+        }).catch(() => caches.match(e.request).then(r => r || caches.match('./')))
+      );
+    });
+  `;
+  const blob = new Blob([swCode], { type: "application/javascript" });
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+
+/* ===== অ্যাডমিন অথেনটিকেশন ===== */
+function applyAdminUI() {
+  document.body.classList.toggle("is-admin", isAdmin);
+  const pill = document.getElementById("adminStatusPill");
+  const btn = document.getElementById("adminToggleBtn");
+  if (pill) {
+    pill.className = isAdmin ? "admin-pill unlocked" : "admin-pill";
+    pill.textContent = isAdmin ? "🔓 অ্যাডমিন মোড" : "🔒 ভিউ মোড";
+  }
+  if (btn) {
+    btn.textContent = isAdmin ? "🔒 লগআউট" : "🔐 অ্যাডমিন লগইন";
+    btn.className = isAdmin ? "btn btn-danger" : "btn btn-outline";
+  }
+}
+
+window.toggleAdminAuth = function() {
+  if (isAdmin) {
+    isAdmin = false;
+    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+    applyAdminUI();
+    renderTable();
+    showBanner("ok", "🔒 অ্যাডমিন মোড বন্ধ করা হয়েছে। এখন সবাই শুধু দেখতে পারবে।");
+  } else {
+    document.getElementById("adminLoginError").style.display = "none";
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("adminLoginModal").classList.add("open");
+    setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+  }
+};
+
+window.closeAdminModal = function() {
+  document.getElementById("adminLoginModal")?.classList.remove("open");
+};
+
+window.submitAdminPin = function() {
+  const pin = (document.getElementById("adminPinInput")?.value || "").trim();
+  const errEl = document.getElementById("adminLoginError");
+  if (pin === ADMIN_PIN) {
+    isAdmin = true;
+    try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (_) {}
+    window.closeAdminModal();
+    applyAdminUI();
+    renderTable();
+    showBanner("ok", "✅ অ্যাডমিন লগইন সফল! এখন আপনি মোবাইল নম্বর, ছবি ও সেটিংস পরিবর্তন করতে পারবেন।");
+  } else if (errEl) {
+    errEl.textContent = "❌ ভুল পিন! সঠিক অ্যাডমিন পিন দিন।";
+    errEl.style.display = "block";
+  }
+};
+
+function requireAdmin() {
+  if (!isAdmin) {
+    showBanner("warn", "🔒 এই পরিবর্তনের জন্য আগে 'অ্যাডমিন লগইন' করুন।");
+    window.toggleAdminAuth();
+    return false;
+  }
+  return true;
 }
 
 function getGroupBanglaLabel(grp) {
@@ -660,16 +839,14 @@ function getGroupBanglaLabel(grp) {
 }
 
 function getMemberKey(m) {
-  const cleanPhone = String(m.phone || "").replace(/[^0-9]/g, "");
   const cleanSerial = String(m.serial || "").trim();
   const cleanName = String(m.name || "").trim();
   const grp = String(m.group || "Executive").trim();
-  return `${grp}_${cleanSerial || "0"}_${cleanPhone || cleanName}`;
+  return `${grp}_${cleanSerial || "0"}_${cleanName}`;
 }
 
-function getPhotosMap() {
-  return readJson(PHOTOS_KEY, {});
-}
+function getPhotosMap() { return readJson(PHOTOS_KEY, {}); }
+function getPhonesMap() { return readJson(PHONES_KEY, {}); }
 
 function getMemberPhoto(m) {
   const map = getPhotosMap();
@@ -679,12 +856,115 @@ function getMemberPhoto(m) {
   return "";
 }
 
-function updatePhotoCounter() {
-  const map = getPhotosMap();
-  const el = document.getElementById("photoSavedCount");
-  if (el) el.textContent = String(Object.keys(map).length);
+function getMemberPhone(m) {
+  const map = getPhonesMap();
+  const key = getMemberKey(m);
+  if (map[key] !== undefined) return map[key];
+  return m.phone || "";
 }
 
+function updatePhotoCounter() {
+  const el = document.getElementById("photoSavedCount");
+  if (el) el.textContent = String(Object.keys(getPhotosMap()).length);
+}
+
+/* ===== মোবাইল নম্বর এডিট ও গুগল শিট সিংক ===== */
+window.openPhoneEditModal = function(key, name, currentPhone, group, serial) {
+  if (!requireAdmin()) return;
+  pendingPhoneTarget = { key, name, group, serial };
+  document.getElementById("phoneEditMemberName").textContent = name || "";
+  document.getElementById("phoneEditInput").value = currentPhone || "";
+  document.getElementById("phoneEditModal").classList.add("open");
+  setTimeout(() => document.getElementById("phoneEditInput").focus(), 100);
+};
+
+window.closePhoneEditModal = function() {
+  document.getElementById("phoneEditModal")?.classList.remove("open");
+  pendingPhoneTarget = null;
+};
+
+async function postToAppsScript(payload) {
+  const cfg = getSettings();
+  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
+  if (!navigator.onLine || !scriptUrl) return false;
+  try {
+    await fetch(scriptUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function syncPhoneToSheet(payload) {
+  const ok = await postToAppsScript({ action: "save_member_phone", ...payload });
+  if (!ok) {
+    const outbox = readJson(PHONE_OUTBOX_KEY, []);
+    outbox.push(payload);
+    writeJson(PHONE_OUTBOX_KEY, outbox);
+    updatePendingSyncCounter();
+    return false;
+  }
+  return true;
+}
+
+async function flushPhoneOutbox() {
+  if (!navigator.onLine) return;
+  const outbox = readJson(PHONE_OUTBOX_KEY, []);
+  if (!outbox.length) return;
+  const remaining = [];
+  for (const item of outbox) {
+    const ok = await postToAppsScript({ action: "save_member_phone", ...item });
+    if (!ok) remaining.push(item);
+  }
+  writeJson(PHONE_OUTBOX_KEY, remaining);
+  updatePendingSyncCounter();
+}
+
+window.saveEditedPhone = async function() {
+  if (!requireAdmin() || !pendingPhoneTarget) return;
+  const newPhone = (document.getElementById("phoneEditInput")?.value || "").trim();
+  const target = pendingPhoneTarget;
+
+  const map = getPhonesMap();
+  map[target.key] = newPhone;
+  writeJson(PHONES_KEY, map);
+
+  ["Executive", "Advisory", "Patron"].forEach((g) => {
+    stateData[g].forEach((m) => {
+      if (getMemberKey(m) === target.key) m.phone = newPhone;
+    });
+  });
+  writeJson(STORAGE_KEY, stateData);
+
+  window.closePhoneEditModal();
+  renderTable();
+
+  const synced = await syncPhoneToSheet({
+    key: target.key,
+    group: target.group,
+    serial: target.serial,
+    name: target.name,
+    phone: newPhone
+  });
+
+  addReminderLog({
+    title: `✏️ মোবাইল নম্বর আপডেট: ${target.name}`,
+    message: `নতুন নম্বর: ${newPhone || "মুছে ফেলা হয়েছে"}`,
+    status: synced ? "সিংক সম্পন্ন" : "অফলাইন সংরক্ষিত"
+  });
+
+  showBanner("ok", synced
+    ? `✅ ${target.name}-এর মোবাইল নম্বর আপডেট ও গুগল শিটে সিংক হয়েছে!`
+    : `📦 ${target.name}-এর মোবাইল নম্বর অফলাইনে সংরক্ষিত হয়েছে; অনলাইন হলেই সিংক হবে!`
+  );
+};
+
+/* ===== ছবি কম্প্রেশন ও সিংক ===== */
 function compressImageToDataUrl(file, maxSize = 220, quality = 0.78) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -693,20 +973,12 @@ function compressImageToDataUrl(file, maxSize = 220, quality = 0.78) {
       const img = new Image();
       img.onerror = () => reject(new Error("সঠিক ছবি ফাইল নয়"));
       img.onload = () => {
-        let w = img.width;
-        let h = img.height;
-        if (w > h && w > maxSize) {
-          h = Math.round((h * maxSize) / w);
-          w = maxSize;
-        } else if (h >= w && h > maxSize) {
-          w = Math.round((w * maxSize) / h);
-          h = maxSize;
-        }
+        let w = img.width, h = img.height;
+        if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+        else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
         const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
         resolve(canvas.toDataURL("image/jpeg", quality));
       };
       img.src = ev.target.result;
@@ -716,36 +988,31 @@ function compressImageToDataUrl(file, maxSize = 220, quality = 0.78) {
 }
 
 window.triggerPhotoUpload = function(key, name, role, group, serial, phone) {
+  if (!requireAdmin()) return;
   pendingPhotoTarget = { key, name, role, group, serial, phone };
   const picker = document.getElementById("memberPhotoPicker");
-  if (picker) {
-    picker.value = "";
-    picker.click();
-  }
+  if (picker) { picker.value = ""; picker.click(); }
 };
 
-window.removeMemberPhoto = function(key, name) {
+window.removeMemberPhoto = async function(key, name) {
+  if (!requireAdmin()) return;
   const map = getPhotosMap();
   if (!map[key]) return;
   delete map[key];
   writeJson(PHOTOS_KEY, map);
   updatePhotoCounter();
   renderTable();
-  addReminderLog({
-    title: `🗑️ ছবি মুছে ফেলা হয়েছে: ${name}`,
-    message: "সদস্যের সংযুক্ত ছবি লোকাল তালিকা থেকে সরানো হয়েছে।",
-    status: "সম্পন্ন"
-  });
+  await postToAppsScript({ action: "save_member_photo", key, name, photoDataUrl: "" });
+  addReminderLog({ title: `🗑️ ছবি মুছে ফেলা হয়েছে: ${name}`, message: "ছবি সরানো হয়েছে।", status: "সম্পন্ন" });
   showBanner("ok", `✓ ${name}-এর ছবি সরানো হয়েছে।`);
 };
 
 window.openPhotoModal = function(src, name, role) {
   if (!src) return;
-  const modal = document.getElementById("photoPreviewModal");
   document.getElementById("photoModalImg").src = src;
   document.getElementById("photoModalName").textContent = name || "";
   document.getElementById("photoModalRole").textContent = role || "";
-  modal.classList.add("open");
+  document.getElementById("photoPreviewModal").classList.add("open");
 };
 
 window.closePhotoModal = function() {
@@ -753,61 +1020,34 @@ window.closePhotoModal = function() {
 };
 
 async function syncPhotoToSheet(payload) {
-  const cfg = getSettings();
-  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
-  if (!navigator.onLine || !scriptUrl) {
+  const ok = await postToAppsScript({ action: "save_member_photo", ...payload });
+  if (!ok) {
     const outbox = readJson(PHOTO_OUTBOX_KEY, []);
     outbox.push(payload);
     writeJson(PHOTO_OUTBOX_KEY, outbox);
+    updatePendingSyncCounter();
     return false;
   }
-  try {
-    await fetch(scriptUrl, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "save_member_photo",
-        ...payload
-      })
-    });
-    return true;
-  } catch (_) {
-    const outbox = readJson(PHOTO_OUTBOX_KEY, []);
-    outbox.push(payload);
-    writeJson(PHOTO_OUTBOX_KEY, outbox);
-    return false;
-  }
+  return true;
 }
 
 async function flushPhotoOutbox() {
   if (!navigator.onLine) return;
   const outbox = readJson(PHOTO_OUTBOX_KEY, []);
   if (!outbox.length) return;
-  const cfg = getSettings();
-  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
-  if (!scriptUrl) return;
   const remaining = [];
   for (const item of outbox) {
-    try {
-      await fetch(scriptUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "save_member_photo", ...item })
-      });
-    } catch (_) {
-      remaining.push(item);
-    }
+    const ok = await postToAppsScript({ action: "save_member_photo", ...item });
+    if (!ok) remaining.push(item);
   }
   writeJson(PHOTO_OUTBOX_KEY, remaining);
+  updatePendingSyncCounter();
 }
 
 function buildDigitalVaishnavaMessage({ recipientName = "সম্মানিত সদস্য মহোদয়", role = "", groupLabel = "", rawMessage = "" }) {
   const body = String(rawMessage || "").trim() || "[এখানে আপনার রিমাইন্ডার বা বিজ্ঞপ্তির মূল বার্তা যুক্ত হবে]";
   const timeBn = new Date().toLocaleString("bn-BD");
   const titleLine = role ? `🌸 পরম শ্রদ্ধেয় ${recipientName} (${role}),` : `🌸 পরম শ্রদ্ধেয় ${recipientName},`;
-
   return [
     "╔══════════════════════════════╗",
     "🛕✨ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ✨🛕",
@@ -871,25 +1111,6 @@ function updateNetworkPill() {
   }
 }
 
-function readJson(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (_) {
-    return fallback;
-  }
-}
-
-function writeJson(key, val) {
-  try {
-    localStorage.setItem(key, JSON.stringify(val));
-    return true;
-  } catch (_) {
-    showBanner("err", "⚠️ ব্রাউজার স্টোরেজ পূর্ণ! অনুগ্রহ করে 'ছবি ব্যাকআপ' নিয়ে নিন।");
-    return false;
-  }
-}
-
 function toWaNumber(phone) {
   const digits = String(phone || "").replace(/[^0-9]/g, "");
   if (!digits) return "";
@@ -907,6 +1128,10 @@ function normalizeGroup(raw) {
 
 function ingestMembers(payload) {
   const next = { Executive: [], Advisory: [], Patron: [] };
+  const photosMap = getPhotosMap();
+  const phonesMap = getPhonesMap();
+  let photosFromSheet = 0;
+
   const addItem = (item, hint) => {
     if (!item || typeof item !== "object") return;
     const name = String(item.name || item.Name || item.সদস্যের_নাম || item["সদস্যের নাম"] || item.নাম || "").trim();
@@ -917,7 +1142,17 @@ function ingestMembers(payload) {
     const photo = String(item.photo || item.Photo || item.image || item.Image || item.ছবি || "").trim();
     const grp = normalizeGroup(item.group || item.মন্ডলী || hint);
     const serial = String(item.serial || item.Serial || item.ক্রমিক || "").trim() || String(next[grp].length + 1);
-    next[grp].push({ serial, name, role, address, phone, photo, group: grp });
+    const member = { serial, name, role, address, phone, photo, group: grp };
+    next[grp].push(member);
+
+    const key = getMemberKey(member);
+    if (photo && photo.startsWith("data:image")) {
+      photosMap[key] = photo;
+      photosFromSheet++;
+    }
+    if (phone && phonesMap[key] === undefined) {
+      phonesMap[key] = phone;
+    }
   };
 
   if (Array.isArray(payload)) {
@@ -938,6 +1173,8 @@ function ingestMembers(payload) {
       count += next[k].length;
     }
   });
+  if (photosFromSheet > 0) writeJson(PHOTOS_KEY, photosMap);
+  writeJson(PHONES_KEY, phonesMap);
   return count;
 }
 
@@ -945,9 +1182,7 @@ function parseCsv(csvText) {
   const lines = csvText.split(/\r?\n/).filter((l) => l.trim());
   if (lines.length < 2) return [];
   const splitRow = (line) => {
-    const out = [];
-    let cur = "";
-    let q = false;
+    const out = []; let cur = ""; let q = false;
     for (let i = 0; i < line.length; i++) {
       const ch = line[i];
       if (q && ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
@@ -968,67 +1203,42 @@ function parseCsv(csvText) {
 }
 
 function getMembersForGroup(grp) {
-  if (grp === "ALL") {
-    return [...stateData.Executive, ...stateData.Advisory, ...stateData.Patron];
-  }
+  if (grp === "ALL") return [...stateData.Executive, ...stateData.Advisory, ...stateData.Patron];
   return stateData[grp] || [];
 }
 
 function exportMembersToCsv(grp, fileLabel) {
   const rows = getMembersForGroup(grp);
-  if (!rows.length) {
-    showBanner("warn", "⚠️ এক্সপোর্ট করার মতো কোনো সদস্য পাওয়া যায়নি।");
-    return;
-  }
-  const csvCell = (val) => {
-    const s = String(val ?? "");
-    return `"${s.replace(/"/g, '""')}"`;
-  };
-  const header = ["Serial", "Group", "Name", "Designation", "Address", "Phone", "HasPhoto"];
-  const lines = [header.map(csvCell).join(",")];
+  if (!rows.length) return showBanner("warn", "⚠️ এক্সপোর্ট করার মতো কোনো সদস্য পাওয়া যায়নি।");
+  const csvCell = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+  const lines = [["Serial", "Group", "Name", "Designation", "Address", "Phone", "HasPhoto"].map(csvCell).join(",")];
   rows.forEach((m, idx) => {
     lines.push([
-      m.serial || (idx + 1),
-      m.group || grp,
-      m.name || "",
-      m.role || "",
-      m.address || "",
-      m.phone || "",
-      getMemberPhoto(m) ? "YES" : "NO"
+      m.serial || (idx + 1), m.group || grp, m.name || "", m.role || "", m.address || "",
+      getMemberPhone(m) || "", getMemberPhoto(m) ? "YES" : "NO"
     ].map(csvCell).join(","));
   });
-
   const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  const datePart = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `jagannath-sebangan-${fileLabel}-${datePart}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.download = `jagannath-sebangan-${fileLabel}-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-  addReminderLog({
-    title: `📥 CSV/Excel এক্সপোর্ট (${fileLabel})`,
-    message: `${rows.length} জন সদস্যের তালিকা ডাউনলোড করা হয়েছে।`,
-    status: "সম্পন্ন"
-  });
+  addReminderLog({ title: `📥 CSV/Excel এক্সপোর্ট (${fileLabel})`, message: `${rows.length} জন সদস্যের তালিকা ডাউনলোড হয়েছে।`, status: "সম্পন্ন" });
   showBanner("ok", `📥 ${rows.length} জন সদস্যের তালিকা CSV/Excel ফাইলে ডাউনলোড হয়েছে!`);
 }
 
 function updateGroupCounts() {
-  const eEl = document.getElementById("countExecutive");
-  const aEl = document.getElementById("countAdvisory");
-  const pEl = document.getElementById("countPatron");
-  if (eEl) eEl.textContent = `মোট সদস্য: ${stateData.Executive.length} জন (লক্ষ্য: ৭১)`;
-  if (aEl) aEl.textContent = `মোট সদস্য: ${stateData.Advisory.length} জন (লক্ষ্য: ২১)`;
-  if (pEl) pEl.textContent = `মোট সদস্য: ${stateData.Patron.length} জন (লক্ষ্য: ১১)`;
+  document.getElementById("countExecutive").textContent = `মোট সদস্য: ${stateData.Executive.length} জন (লক্ষ্য: ৭১)`;
+  document.getElementById("countAdvisory").textContent = `মোট সদস্য: ${stateData.Advisory.length} জন (লক্ষ্য: ২১)`;
+  document.getElementById("countPatron").textContent = `মোট সদস্য: ${stateData.Patron.length} জন (লক্ষ্য: ১১)`;
 }
 
 function renderTable() {
   updateGroupCounts();
   updatePhotoCounter();
+  updatePendingSyncCounter();
   const tbody = document.getElementById("memberTableBody");
   const heading = document.getElementById("listHeading");
   const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
@@ -1042,25 +1252,23 @@ function renderTable() {
   if (heading) heading.textContent = labelMap[activeTab] || labelMap.Executive;
 
   const list = getMembersForGroup(activeTab).filter((m) =>
-    !q || [m.serial, m.name, m.role, m.address, m.phone].some((v) => String(v || "").toLowerCase().includes(q))
+    !q || [m.serial, m.name, m.role, m.address, getMemberPhone(m)].some((v) => String(v || "").toLowerCase().includes(q))
   );
 
   if (!tbody) return;
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:16px;">কোনো সদস্য পাওয়া যায়নি। 'নমুনা তালিকা লোড' বা 'শিট ও কিউ সিংক' চাপুন।</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:16px;">কোনো সদস্য পাওয়া যায়নি।</td></tr>`;
     return;
   }
 
   tbody.innerHTML = list.map((m, idx) => {
-    const telHref = `tel:${String(m.phone || "").replace(/[^+0-9]/g, "")}`;
-    const waNum = toWaNumber(m.phone);
+    const phone = getMemberPhone(m);
+    const telHref = `tel:${String(phone || "").replace(/[^+0-9]/g, "")}`;
+    const waNum = toWaNumber(phone);
     const customBody = (document.getElementById("broadcastMessageInput")?.value || "").trim()
       || "শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পক্ষ থেকে আপনার ও আপনার পরিবার-পরিজনের প্রতি রইল আন্তরিক প্রণাম ও সেবা রিমাইন্ডার।";
     const digitalDirectMsg = buildDigitalVaishnavaMessage({
-      recipientName: m.name,
-      role: m.role,
-      groupLabel: getGroupBanglaLabel(m.group || activeTab),
-      rawMessage: customBody
+      recipientName: m.name, role: m.role, groupLabel: getGroupBanglaLabel(m.group || activeTab), rawMessage: customBody
     });
     const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(digitalDirectMsg)}` : "#";
 
@@ -1070,7 +1278,7 @@ function renderTable() {
     const safeRole = String(m.role || "").replace(/'/g, "\\'");
     const safeGroup = String(m.group || activeTab).replace(/'/g, "\\'");
     const safeSerial = String(m.serial || (idx + 1)).replace(/'/g, "\\'");
-    const safePhone = String(m.phone || "").replace(/'/g, "\\'");
+    const safePhone = String(phone || "").replace(/'/g, "\\'");
     const photoSrc = getMemberPhoto(m);
 
     return `
@@ -1080,21 +1288,22 @@ function renderTable() {
         <td>${esc(m.role)}</td>
         <td>${esc(m.address)}</td>
         <td style="text-align:center;">
-          <span class="phone-txt">${esc(m.phone || "নম্বর নেই")}</span>
+          <span class="phone-txt">${esc(phone || "নম্বর নেই")}</span>
           <div class="contact-actions">
-            ${m.phone ? `<a href="${esc(telHref)}" class="btn btn-call btn-xs">📞 কল</a>` : ""}
+            ${phone ? `<a href="${esc(telHref)}" class="btn btn-call btn-xs">📞 কল</a>` : ""}
             ${waNum ? `<a href="${esc(waHref)}" target="_blank" rel="noopener" class="btn btn-wa btn-xs">💬 WhatsApp</a>` : ""}
+            <button type="button" class="btn btn-outline btn-xs admin-only" onclick="window.openPhoneEditModal('${safeKey}', '${safeName}', '${safePhone}', '${safeGroup}', '${safeSerial}')">✏️ নম্বর</button>
           </div>
         </td>
         <td style="text-align:center;">
           <div class="photo-cell">
             ${photoSrc
-              ? `<img src="${esc(photoSrc)}" alt="${esc(m.name)}" class="member-avatar" title="বড় করে দেখতে ক্লিক করুন" onclick="window.openPhotoModal(this.src, '${safeName}', '${safeRole}')" />`
-              : `<div class="member-avatar-placeholder" title="এখনও ছবি সংযুক্ত করা হয়নি">👤</div>`
+              ? `<img src="${esc(photoSrc)}" alt="${esc(m.name)}" class="member-avatar" onclick="window.openPhotoModal(this.src, '${safeName}', '${safeRole}')" />`
+              : `<div class="member-avatar-placeholder">👤</div>`
             }
             <div class="photo-btn-row">
-              <button type="button" class="btn btn-gold btn-xs" onclick="window.triggerPhotoUpload('${safeKey}', '${safeName}', '${safeRole}', '${safeGroup}', '${safeSerial}', '${safePhone}')">📷 ${photoSrc ? "পরিবর্তন" : "ছবি"}</button>
-              ${photoSrc ? `<button type="button" class="btn btn-danger btn-xs" title="ছবি মুছুন" onclick="window.removeMemberPhoto('${safeKey}', '${safeName}')">✕</button>` : ""}
+              <button type="button" class="btn btn-gold btn-xs admin-only" onclick="window.triggerPhotoUpload('${safeKey}', '${safeName}', '${safeRole}', '${safeGroup}', '${safeSerial}', '${safePhone}')">📷 ${photoSrc ? "পরিবর্তন" : "ছবি"}</button>
+              ${photoSrc ? `<button type="button" class="btn btn-danger btn-xs admin-only" onclick="window.removeMemberPhoto('${safeKey}', '${safeName}')">✕</button>` : ""}
             </div>
           </div>
         </td>
@@ -1105,16 +1314,13 @@ function renderTable() {
 
 function addReminderLog(entry) {
   const logs = readJson(LOGS_KEY, []);
-  logs.unshift({
-    id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-    time: new Date().toLocaleString("bn-BD"),
-    ...entry
-  });
+  logs.unshift({ id: Date.now() + "_" + Math.random().toString(36).slice(2, 6), time: new Date().toLocaleString("bn-BD"), ...entry });
   writeJson(LOGS_KEY, logs.slice(0, 60));
   renderLogs();
 }
 
 function renderLogs() {
+  updatePendingSyncCounter();
   const outbox = readJson(OUTBOX_KEY, []);
   const outCnt = document.getElementById("offlineOutboxCount");
   if (outCnt) outCnt.textContent = String(outbox.length);
@@ -1139,13 +1345,7 @@ function renderLogs() {
 
 function enqueueOfflineReminder(grp, msg, channel) {
   const outbox = readJson(OUTBOX_KEY, []);
-  outbox.push({
-    id: "rem_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-    group: grp,
-    message: msg,
-    channel,
-    createdAt: new Date().toISOString()
-  });
+  outbox.push({ id: "rem_" + Date.now(), group: grp, message: msg, channel, createdAt: new Date().toISOString() });
   writeJson(OUTBOX_KEY, outbox);
   renderLogs();
 }
@@ -1161,6 +1361,7 @@ function getSettings() {
 }
 
 function saveSettings() {
+  if (!requireAdmin()) return;
   const cfg = {
     scriptUrl: (document.getElementById("sheetScriptUrl")?.value || DEFAULT_SCRIPT_URL).trim(),
     csvUrl: (document.getElementById("sheetCsvUrl")?.value || "").trim(),
@@ -1168,26 +1369,17 @@ function saveSettings() {
     tgChatId: (document.getElementById("tgChatId")?.value || DEFAULT_TG_CHAT_ID).trim()
   };
   writeJson(SETTINGS_KEY, cfg);
-  addReminderLog({
-    title: "💾 সেটিংস সংরক্ষিত",
-    message: `Chat ID: ${cfg.tgChatId} | Script URL আপডেট হয়েছে`,
-    status: "সংরক্ষিত"
-  });
+  addReminderLog({ title: "💾 সেটিংস সংরক্ষিত", message: `Chat ID: ${cfg.tgChatId}`, status: "সংরক্ষিত" });
   showBanner("ok", "✅ সেটিংস সফলভাবে সংরক্ষিত হয়েছে!");
   syncFromSheet(false);
 }
 
 function loadSampleNow() {
+  if (!requireAdmin()) return;
   stateData = JSON.parse(JSON.stringify(SAMPLE_DATA));
   writeJson(STORAGE_KEY, stateData);
   renderTable();
-  const totalLoaded = stateData.Executive.length + stateData.Advisory.length + stateData.Patron.length;
-  addReminderLog({
-    title: "📋 নমুনা সদস্য তালিকা লোড",
-    message: `পরিচালনা (${stateData.Executive.length}), উপদেষ্টা (${stateData.Advisory.length}) ও পৃষ্ঠপোষক (${stateData.Patron.length}) — মোট ${totalLoaded} জন সদস্য লোড হয়েছে।`,
-    status: "প্রকাশিত"
-  });
-  showBanner("ok", `✓ নমুনা সদস্য তালিকা (${totalLoaded} জন) প্রকাশিত হয়েছে! নিচের টেবিলে তালিকা দেখুন।`);
+  showBanner("ok", "✓ নমুনা সদস্য তালিকা প্রকাশিত হয়েছে!");
 }
 
 async function syncFromSheet(showAlert = false) {
@@ -1195,16 +1387,16 @@ async function syncFromSheet(showAlert = false) {
   const statusEl = document.getElementById("syncStatus");
 
   const cached = readJson(STORAGE_KEY, null);
-  if (cached) {
-    ingestMembers(cached);
-    renderTable();
-  }
+  if (cached) { ingestMembers(cached); renderTable(); }
 
   if (!navigator.onLine) {
-    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড: লোকাল স্টোরেজের সদস্য তালিকা ও ছবি সক্রিয় রয়েছে";
-    if (showAlert) showBanner("warn", "📦 আপনি বর্তমানে অফলাইনে আছেন; লোকাল স্টোরেজের ডাটা ও ছবি দেখানো হচ্ছে।");
+    if (statusEl) statusEl.textContent = "📦 অফলাইন মোড: লোকাল ক্যাশ ও ছবি সক্রিয়";
+    if (showAlert) showBanner("warn", "📦 অফলাইনে আছেন; লোকাল স্টোরেজের ডাটা ও ছবি দেখানো হচ্ছে।");
     return;
   }
+
+  await flushPhoneOutbox();
+  await flushPhotoOutbox();
 
   const cfg = getSettings();
   const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
@@ -1224,11 +1416,8 @@ async function syncFromSheet(showAlert = false) {
       if (!res.ok) continue;
       const txt = await res.text();
       if (!txt || txt.trim().startsWith("<")) continue;
-      try {
-        loaded = ingestMembers(JSON.parse(txt));
-      } catch (_) {
-        loaded = ingestMembers(parseCsv(txt));
-      }
+      try { loaded = ingestMembers(JSON.parse(txt)); }
+      catch (_) { loaded = ingestMembers(parseCsv(txt)); }
       if (loaded > 0) break;
     } catch (_) {}
   }
@@ -1240,86 +1429,51 @@ async function syncFromSheet(showAlert = false) {
     if (showAlert) showBanner("ok", `✓ গুগল শিট থেকে ${loaded} জন সদস্যের তথ্য আপডেট হয়েছে!`);
   } else {
     renderTable();
-    if (statusEl) statusEl.textContent = "✓ লোকাল/শিট সিংক প্রস্তুত (গুগল শিটে লিখলে সিংক হবে)";
-    if (showAlert) showBanner("warn", "বর্তমানে সংরক্ষিত/নমুনা তালিকা সক্রিয় রয়েছে; শিটে নতুন রো থাকলে সিংক হবে।");
+    if (statusEl) statusEl.textContent = "✓ লোকাল/শিট সিংক প্রস্তুত";
   }
 }
 
 function buildWaQueue(silent = false) {
   const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
   const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
-  if (!msg) {
-    showBanner("warn", "⚠️ অনুগ্রহ করে আগে ম্যাসেজ বা রিমাইন্ডার বার্তা লিখুন!");
-    return 0;
-  }
+  if (!msg) { showBanner("warn", "⚠️ অনুগ্রহ করে আগে ম্যাসেজ বা রিমাইন্ডার বার্তা লিখুন!"); return 0; }
   const members = getMembersForGroup(grp)
-    .map((m) => ({ ...m, waNum: toWaNumber(m.phone) }))
+    .map((m) => ({ ...m, phone: getMemberPhone(m), waNum: toWaNumber(getMemberPhone(m)) }))
     .filter((m) => Boolean(m.waNum));
+  if (!members.length) { showBanner("warn", "⚠️ কোনো বৈধ WhatsApp নম্বর পাওয়া যায়নি।"); return 0; }
 
-  if (!members.length) {
-    showBanner("warn", "⚠️ নির্বাচিত দলে কোনো বৈধ WhatsApp নম্বর পাওয়া যায়নি।");
-    return 0;
-  }
-
-  waQueue = members.map((m) => {
-    const fullVaishnavaText = buildDigitalVaishnavaMessage({
-      recipientName: m.name,
-      role: m.role,
-      groupLabel: getGroupBanglaLabel(m.group || grp),
-      rawMessage: msg
-    });
-    return {
-      name: m.name,
-      phone: m.phone,
-      url: `https://wa.me/${m.waNum}?text=${encodeURIComponent(fullVaishnavaText)}`
-    };
-  });
+  waQueue = members.map((m) => ({
+    name: m.name,
+    phone: m.phone,
+    url: `https://wa.me/${m.waNum}?text=${encodeURIComponent(buildDigitalVaishnavaMessage({
+      recipientName: m.name, role: m.role, groupLabel: getGroupBanglaLabel(m.group || grp), rawMessage: msg
+    }))}`
+  }));
   waQueueIndex = 0;
 
   const box = document.getElementById("waQueueContainer");
-  const title = document.getElementById("waQueueTitle");
-  const listEl = document.getElementById("waQueueList");
   box.style.display = "block";
-  title.textContent = `📲 WhatsApp ডিজিটাল বৈষ্ণবীয় রিমাইন্ডার কিউ প্রস্তুত (${waQueue.length} জন সদস্য)`;
-
-  listEl.innerHTML = waQueue.map((item, i) => `
+  document.getElementById("waQueueTitle").textContent = `📲 WhatsApp ডিজিটাল বৈষ্ণবীয় রিমাইন্ডার কিউ প্রস্তুত (${waQueue.length} জন সদস্য)`;
+  document.getElementById("waQueueList").innerHTML = waQueue.map((item, i) => `
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:7px 10px; border-radius:8px; border:1px solid #f3d08a; font-size:0.84rem;">
       <span><strong>${i + 1}. ${esc(item.name)}</strong> (${esc(item.phone)})</span>
       <a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn btn-wa btn-xs" onclick="markWaSent(${i})">WhatsApp খুলুন</a>
     </div>
   `).join("");
-
-  if (!silent) {
-    addReminderLog({
-      title: `📲 WhatsApp ডিজিটাল বৈষ্ণবীয় কিউ প্রস্তুত (${grp})`,
-      message: msg,
-      status: `${waQueue.length} জন সদস্য প্রস্তুত`
-    });
-    showBanner("ok", `📲 ${waQueue.length} জন সদস্যের জন্য মনোগ্রাম ও জয় নিতাই-গৌর-রাধে রাধে যুক্ত WhatsApp রিমাইন্ডার কিউ প্রস্তুত হয়েছে!`);
-  }
+  if (!silent) showBanner("ok", `📲 ${waQueue.length} জন সদস্যের WhatsApp কিউ প্রস্তুত!`);
   return waQueue.length;
 }
 
 function markWaSent(i) {
   const item = waQueue[i];
-  if (item) {
-    addReminderLog({
-      title: `✓ WhatsApp খোলা হয়েছে: ${item.name}`,
-      message: item.phone,
-      status: "WhatsApp প্রেরিত/খোলা"
-    });
-  }
+  if (item) addReminderLog({ title: `✓ WhatsApp খোলা হয়েছে: ${item.name}`, message: item.phone, status: "WhatsApp প্রেরিত/খোলা" });
 }
 
 function openNextWaInQueue() {
-  if (!waQueue.length) {
-    const cnt = buildWaQueue(true);
-    if (!cnt) return;
-  }
-  const idx = waQueueIndex % waQueue.length;
-  const item = waQueue[idx];
+  if (!waQueue.length && !buildWaQueue(true)) return;
+  const item = waQueue[waQueueIndex % waQueue.length];
+  markWaSent(waQueueIndex % waQueue.length);
   waQueueIndex++;
-  markWaSent(idx);
   window.open(item.url, "_blank", "noopener");
 }
 
@@ -1327,31 +1481,17 @@ async function sendToTelegramBot(silent = false) {
   const cfg = getSettings();
   const token = (document.getElementById("tgBotToken")?.value || cfg.tgToken || DEFAULT_TG_TOKEN).trim();
   const chatId = (document.getElementById("tgChatId")?.value || cfg.tgChatId || DEFAULT_TG_CHAT_ID).trim();
-  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
   const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
   const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
-
-  if (!msg) {
-    showBanner("warn", "⚠️ অনুগ্রহ করে টেলিগ্রামে পাঠানোর বার্তা লিখুন!");
-    return false;
-  }
+  if (!msg) { showBanner("warn", "⚠️ অনুগ্রহ করে টেলিগ্রামে পাঠানোর বার্তা লিখুন!"); return false; }
 
   const textToSend = buildDigitalVaishnavaMessage({
-    recipientName: "সকল সম্মানিত সদস্যবৃন্দ",
-    groupLabel: getGroupBanglaLabel(grp),
-    rawMessage: msg
+    recipientName: "সকল সম্মানিত সদস্যবৃন্দ", groupLabel: getGroupBanglaLabel(grp), rawMessage: msg
   });
 
   if (!navigator.onLine) {
     enqueueOfflineReminder(grp, msg, "telegram");
-    if (!silent) {
-      addReminderLog({
-        title: `📦 অফলাইন কিউতে যুক্ত (${grp})`,
-        message: textToSend,
-        status: "অফলাইন আউটবক্স"
-      });
-      showBanner("warn", "📦 অফলাইনে আছেন; বার্তাটি অফলাইন আউটবক্সে সংরক্ষিত হয়েছে এবং অনলাইন হলেই পাঠানো যাবে।");
-    }
+    if (!silent) showBanner("warn", "📦 অফলাইনে আছেন; বার্তাটি আউটবক্সে সংরক্ষিত হয়েছে।");
     return false;
   }
 
@@ -1360,95 +1500,48 @@ async function sendToTelegramBot(silent = false) {
       const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: textToSend
-        })
+        body: JSON.stringify({ chat_id: chatId, text: textToSend })
       });
       const data = await res.json();
       if (data && data.ok) {
-        addReminderLog({
-          title: `✈️ টেলিগ্রামে ডিজিটাল বৈষ্ণবীয় বার্তা পাঠানো হয়েছে (${grp})`,
-          message: textToSend,
-          status: "সফল"
-        });
-        if (!silent) showBanner("ok", "✅ টেলিগ্রাম বটের মাধ্যমে মনোগ্রাম ও জয় নিতাই-গৌর-রাধে রাধে যুক্ত বার্তা পাঠানো হয়েছে!");
-        return true;
-      }
-    } catch (_) {}
-  }
-
-  if (scriptUrl) {
-    try {
-      const u = `${scriptUrl}?action=send_telegram&chat_id=${encodeURIComponent(chatId)}&message=${encodeURIComponent(textToSend)}`;
-      const res = await fetch(u, { cache: "no-store" });
-      const data = await res.json();
-      if (data && data.ok) {
-        addReminderLog({
-          title: `✈️ টেলিগ্রামে পাঠানো হয়েছে (${grp})`,
-          message: textToSend,
-          status: "সফল (Apps Script)"
-        });
+        addReminderLog({ title: `✈️ টেলিগ্রামে বার্তা পাঠানো হয়েছে (${grp})`, message: textToSend, status: "সফল" });
         if (!silent) showBanner("ok", "✅ টেলিগ্রাম বটের মাধ্যমে বার্তা পাঠানো হয়েছে!");
         return true;
       }
     } catch (_) {}
   }
-
   enqueueOfflineReminder(grp, msg, "telegram");
-  addReminderLog({
-    title: `📦 আউটবক্সে সংরক্ষিত (${grp})`,
-    message: textToSend,
-    status: "পরে সিঙ্ক হবে"
-  });
-  if (!silent) {
-    showBanner("warn", "⚠️ টেলিগ্রাম Token/Chat ID সেট না থাকায় বার্তাটি আউটবক্সে রাখা হয়েছে এবং WhatsApp কিউ প্রস্তুত করা হয়েছে।");
-  }
+  if (!silent) showBanner("warn", "⚠️ টেলিগ্রাম পাঠানো যায়নি; আউটবক্সে রাখা হয়েছে।");
   return false;
 }
 
 async function oneClickSendAll() {
   const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
-  if (!msg) {
-    showBanner("warn", "⚠️ এক ক্লিকে পাঠাতে আগে ম্যাসেজ বা রিমাইন্ডার বার্তা লিখুন!");
-    return;
-  }
+  if (!msg) return showBanner("warn", "⚠️ আগে ম্যাসেজ বা রিমাইন্ডার বার্তা লিখুন!");
   const waCount = buildWaQueue(true);
   const tgOk = await sendToTelegramBot(true);
-
-  if (tgOk && waCount > 0) {
-    showBanner("ok", `⚡ এক ক্লিকে টেলিগ্রামে ডিজিটাল বৈষ্ণবীয় বার্তা পাঠানো হয়েছে এবং ${waCount} জন সদস্যের WhatsApp রিমাইন্ডার কিউ প্রস্তুত হয়েছে!`);
-  } else if (waCount > 0) {
-    showBanner("ok", `⚡ ${waCount} জন সদস্যের WhatsApp রিমাইন্ডার কিউ প্রস্তুত হয়েছে; নিচের বাটন থেকে একের পর এক পাঠাতে পারবেন।`);
-  }
+  if (tgOk && waCount > 0) showBanner("ok", `⚡ টেলিগ্রামে পাঠানো হয়েছে এবং ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
+  else if (waCount > 0) showBanner("ok", `⚡ ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
 }
 
 async function flushOfflineOutbox() {
   updateNetworkPill();
   await flushPhotoOutbox();
+  await flushPhoneOutbox();
   const outbox = readJson(OUTBOX_KEY, []);
-  if (!outbox.length) {
-    showBanner("ok", "✓ অফলাইন আউটবক্সে কোনো পেন্ডিং বার্তা নেই।");
-    return;
-  }
-  if (!navigator.onLine) {
-    showBanner("warn", `📦 বর্তমানে অফলাইনে আছেন; আউটবক্সে ${outbox.length}টি বার্তা নিরাপদ আছে।`);
-    return;
-  }
-
+  if (!outbox.length) return showBanner("ok", "✓ অফলাইন আউটবক্স ও ছবি/নম্বর সিংক সম্পন্ন!");
+  if (!navigator.onLine) return showBanner("warn", `📦 অফলাইনে আছেন; ${outbox.length}টি বার্তা নিরাপদ আছে।`);
   const remaining = [];
   let sentCount = 0;
   for (const item of outbox) {
     document.getElementById("broadcastMessageInput").value = item.message;
     document.getElementById("targetGroupSelect").value = item.group || "ALL";
-    const ok = await sendToTelegramBot(true);
-    if (ok) sentCount++;
+    if (await sendToTelegramBot(true)) sentCount++;
     else remaining.push(item);
   }
   writeJson(OUTBOX_KEY, remaining);
-  renderLogs();
-  updateVaishnavaPreview();
-  showBanner("ok", `🔄 অফলাইন আউটবক্স সিংক সম্পন্ন: ${sentCount}টি বার্তা পাঠানো হয়েছে, বাকি ${remaining.length}টি।`);
+  renderLogs(); updateVaishnavaPreview();
+  showBanner("ok", `🔄 সিংক সম্পন্ন: ${sentCount}টি পাঠানো হয়েছে, বাকি ${remaining.length}টি।`);
 }
 
 window.saveSettingsNow = saveSettings;
@@ -1462,104 +1555,81 @@ window.copyBroadcastNow = async () => {
   const val = (document.getElementById("broadcastMessageInput")?.value || "").trim();
   if (!val) return showBanner("warn", "⚠️ আগে বার্তা লিখুন!");
   const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
-  const fullCopyText = buildDigitalVaishnavaMessage({
-    recipientName: "শ্রদ্ধেয় সদস্য মহোদয়",
-    groupLabel: getGroupBanglaLabel(grp),
-    rawMessage: val
-  });
   try {
-    await navigator.clipboard.writeText(fullCopyText);
-    showBanner("ok", "📋 মন্দিরের মনোগ্রাম ও জয় নিতাই-গৌর-রাধে রাধে যুক্ত পূর্ণাঙ্গ ডিজিটাল বার্তা কপি হয়েছে!");
-  } catch (_) {
-    showBanner("warn", "⚠️ ক্লিপবোর্ডে কপি করা যায়নি; প্রিভিউ বক্স থেকে ম্যানুয়ালি কপি করুন।");
-  }
+    await navigator.clipboard.writeText(buildDigitalVaishnavaMessage({
+      recipientName: "শ্রদ্ধেয় সদস্য মহোদয়", groupLabel: getGroupBanglaLabel(grp), rawMessage: val
+    }));
+    showBanner("ok", "📋 পূর্ণাঙ্গ ডিজিটাল বার্তা কপি হয়েছে!");
+  } catch (_) {}
 };
 
 function initPortal() {
+  registerOfflineSW();
+  try { isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (_) { isAdmin = false; }
+  applyAdminUI();
   updateNetworkPill();
-  const cfg = getSettings();
-  if (document.getElementById("sheetScriptUrl")) document.getElementById("sheetScriptUrl").value = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
-  if (cfg.csvUrl && document.getElementById("sheetCsvUrl")) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
-  if (document.getElementById("tgBotToken")) document.getElementById("tgBotToken").value = cfg.tgToken || DEFAULT_TG_TOKEN;
-  if (document.getElementById("tgChatId")) document.getElementById("tgChatId").value = cfg.tgChatId || DEFAULT_TG_CHAT_ID;
 
-  // সদস্যের ছবি আপলোড হ্যান্ডলার
+  const cfg = getSettings();
+  if (document.getElementById("sheetScriptUrl")) document.getElementById("sheetScriptUrl").value = cfg.scriptUrl;
+  if (cfg.csvUrl && document.getElementById("sheetCsvUrl")) document.getElementById("sheetCsvUrl").value = cfg.csvUrl;
+  if (document.getElementById("tgBotToken")) document.getElementById("tgBotToken").value = cfg.tgToken;
+  if (document.getElementById("tgChatId")) document.getElementById("tgChatId").value = cfg.tgChatId;
+
+  document.getElementById("adminPinInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") window.submitAdminPin(); });
+  document.getElementById("phoneEditInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") window.saveEditedPhone(); });
+
   document.getElementById("memberPhotoPicker")?.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
-    if (!file || !pendingPhotoTarget) return;
+    if (!file || !pendingPhotoTarget || !requireAdmin()) return;
     try {
       const dataUrl = await compressImageToDataUrl(file, 220, 0.78);
       const map = getPhotosMap();
       map[pendingPhotoTarget.key] = dataUrl;
-      const saved = writeJson(PHOTOS_KEY, map);
-      if (saved) {
+      if (writeJson(PHOTOS_KEY, map)) {
         renderTable();
         const synced = await syncPhotoToSheet({
-          key: pendingPhotoTarget.key,
-          group: pendingPhotoTarget.group,
-          serial: pendingPhotoTarget.serial,
-          name: pendingPhotoTarget.name,
-          phone: pendingPhotoTarget.phone,
-          photoDataUrl: dataUrl
+          key: pendingPhotoTarget.key, group: pendingPhotoTarget.group, serial: pendingPhotoTarget.serial,
+          name: pendingPhotoTarget.name, phone: pendingPhotoTarget.phone, photoDataUrl: dataUrl
         });
-        addReminderLog({
-          title: `📷 ছবি সংযুক্ত: ${pendingPhotoTarget.name}`,
-          message: synced ? "ওয়েবসাইটে প্রকাশিত ও গুগল শিটে সিংক অনুরোধ পাঠানো হয়েছে।" : "অফলাইনে সংরক্ষিত হয়েছে; অনলাইন হলেই সিংক হবে।",
-          status: synced ? "প্রকাশিত" : "অফলাইন সংরক্ষিত"
-        });
-        showBanner("ok", synced
-          ? `✅ ${pendingPhotoTarget.name}-এর ছবি ওয়েবসাইটে প্রকাশিত হয়েছে এবং গুগল শিটে সিংক হয়েছে!`
-          : `📦 ${pendingPhotoTarget.name}-এর ছবি অফলাইনে নিরাপদে সংরক্ষিত হয়েছে!`
-        );
+        addReminderLog({ title: `📷 ছবি সংযুক্ত: ${pendingPhotoTarget.name}`, message: synced ? "গুগল শিটে সিংক হয়েছে।" : "অফলাইনে সংরক্ষিত।", status: synced ? "প্রকাশিত" : "অফলাইন" });
+        showBanner("ok", synced ? `✅ ${pendingPhotoTarget.name}-এর ছবি লাইভ ও গুগল শিটে সিংক হয়েছে!` : `📦 ${pendingPhotoTarget.name}-এর ছবি অফলাইনে সংরক্ষিত হয়েছে!`);
       }
-    } catch (err) {
-      showBanner("err", "⚠️ ছবিটি সংযুক্ত করা যায়নি। অনুগ্রহ করে একটি সঠিক JPG/PNG ছবি নির্বাচন করুন।");
-    } finally {
-      pendingPhotoTarget = null;
-    }
+    } catch (_) {
+      showBanner("err", "⚠️ সঠিক ছবি ফাইল নির্বাচন করুন।");
+    } finally { pendingPhotoTarget = null; }
   });
 
-  // সকল ছবি JSON ব্যাকআপ
   document.getElementById("backupPhotosBtn")?.addEventListener("click", () => {
+    if (!requireAdmin()) return;
     const map = getPhotosMap();
     const count = Object.keys(map).length;
-    if (!count) {
-      showBanner("warn", "⚠️ ব্যাকআপ নেওয়ার মতো কোনো সংযুক্ত ছবি নেই।");
-      return;
-    }
+    if (!count) return showBanner("warn", "⚠️ ব্যাকআপ নেওয়ার মতো কোনো ছবি নেই।");
     const blob = new Blob([JSON.stringify(map, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
+    const a = document.createElement("a"); a.href = url;
     a.download = `jagannath-sebangan-photos-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showBanner("ok", `🖼️ ${count} জন সদস্যের ছবির ব্যাকআপ ফাইল ডাউনলোড হয়েছে!`);
+    showBanner("ok", `🖼️ ${count} জন সদস্যের ছবির ব্যাকআপ ডাউনলোড হয়েছে!`);
   });
 
-  // ছবি JSON রিস্টোর
   document.getElementById("restorePhotosBtn")?.addEventListener("click", () => {
+    if (!requireAdmin()) return;
     document.getElementById("restorePhotosInput")?.click();
   });
+
   document.getElementById("restorePhotosInput")?.addEventListener("change", (e) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file || !requireAdmin()) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result || "{}"));
-        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-          throw new Error("Invalid format");
-        }
-        const merged = { ...getPhotosMap(), ...parsed };
-        writeJson(PHOTOS_KEY, merged);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
+        writeJson(PHOTOS_KEY, { ...getPhotosMap(), ...parsed });
         renderTable();
-        showBanner("ok", `✅ সফলভাবে ${Object.keys(parsed).length} জন সদস্যের ছবি রিস্টোর হয়েছে!`);
-      } catch (_) {
-        showBanner("err", "⚠️ সঠিক ছবি ব্যাকআপ (.json) ফাইল নির্বাচন করুন।");
-      }
+        showBanner("ok", `✅ ${Object.keys(parsed).length} জন সদস্যের ছবি রিস্টোর হয়েছে!`);
+      } catch (_) { showBanner("err", "⚠️ সঠিক .json ব্যাকআপ ফাইল দিন।"); }
     };
     reader.readAsText(file);
     e.target.value = "";
@@ -1573,50 +1643,22 @@ function initPortal() {
     });
   });
 
-  document.getElementById("exportCurrentCsvBtn")?.addEventListener("click", () => {
-    exportMembersToCsv(activeTab, activeTab.toLowerCase());
-  });
-  document.getElementById("exportAllCsvBtn")?.addEventListener("click", () => {
-    exportMembersToCsv("ALL", "all-committee");
-  });
-
+  document.getElementById("exportCurrentCsvBtn")?.addEventListener("click", () => exportMembersToCsv(activeTab, activeTab.toLowerCase()));
+  document.getElementById("exportAllCsvBtn")?.addEventListener("click", () => exportMembersToCsv("ALL", "all-committee"));
   document.getElementById("searchInput")?.addEventListener("input", renderTable);
-
   document.getElementById("reminderPreset")?.addEventListener("change", (e) => {
-    if (e.target.value) {
-      document.getElementById("broadcastMessageInput").value = e.target.value;
-      updateVaishnavaPreview();
-      renderTable();
-    }
+    if (e.target.value) { document.getElementById("broadcastMessageInput").value = e.target.value; updateVaishnavaPreview(); renderTable(); }
   });
-
   document.getElementById("targetGroupSelect")?.addEventListener("change", updateVaishnavaPreview);
-  document.getElementById("broadcastMessageInput")?.addEventListener("input", () => {
-    updateVaishnavaPreview();
-    renderTable();
-  });
-
+  document.getElementById("broadcastMessageInput")?.addEventListener("input", () => { updateVaishnavaPreview(); renderTable(); });
   document.getElementById("openNextWaBtn")?.addEventListener("click", openNextWaInQueue);
-
   document.getElementById("copyAllPhonesBtn")?.addEventListener("click", async () => {
     const phones = waQueue.map((x) => `${x.name}: ${x.phone}`).join("\n");
-    if (!phones) return;
-    try {
-      await navigator.clipboard.writeText(phones);
-      showBanner("ok", "📋 কিউতে থাকা সব সদস্যের নাম ও নম্বর কপি হয়েছে!");
-    } catch (_) {}
+    if (phones) try { await navigator.clipboard.writeText(phones); showBanner("ok", "📋 সব নম্বর কপি হয়েছে!"); } catch (_) {}
   });
+  document.getElementById("clearLogsBtn")?.addEventListener("click", () => { if (requireAdmin()) { writeJson(LOGS_KEY, []); renderLogs(); } });
 
-  document.getElementById("clearLogsBtn")?.addEventListener("click", () => {
-    writeJson(LOGS_KEY, []);
-    renderLogs();
-  });
-
-  window.addEventListener("online", () => {
-    updateNetworkPill();
-    syncFromSheet(false);
-    flushOfflineOutbox();
-  });
+  window.addEventListener("online", () => { updateNetworkPill(); syncFromSheet(false); flushOfflineOutbox(); });
   window.addEventListener("offline", updateNetworkPill);
 
   updateVaishnavaPreview();
@@ -1625,11 +1667,8 @@ function initPortal() {
   syncFromSheet(false);
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initPortal);
-} else {
-  initPortal();
-}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPortal);
+else initPortal();
 </script>
 </body>
 </html>
