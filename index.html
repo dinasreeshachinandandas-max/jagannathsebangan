@@ -6,11 +6,17 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="author" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
 <meta name="theme-color" content="#5d190b" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ | Global Portal</title>
 <meta name="description" content="International Sanatan Spiritual & Humanitarian Hub at Uttar Sahapur, Senbag, Noakhali, Bangladesh (Est. 1380 BS)." />
 <link rel="canonical" href="https://jagannathsebangan.vercel.app" />
+<link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
 <link rel="apple-touch-icon" sizes="196x196" href="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -25,8 +31,8 @@
   --text-main: #291711;
   --text-muted: #6b5349;
   --border-soft: #ead7c3;
-  --shadow: 0 10px 28px rgba(93, 25, 11, 0.12);
-  --radius: 16px;
+  --shadow: 0 12px 32px rgba(93, 25, 11, 0.11);
+  --radius: 18px;
 }
 body.night-darshan-theme {
   --bg-cream: #170d0a;
@@ -39,7 +45,9 @@ body.night-darshan-theme {
 }
 body.night-darshan-theme .card,
 body.night-darshan-theme .repo-files-vault-strip,
-body.night-darshan-theme .sector-hub-strip {
+body.night-darshan-theme .sector-hub-strip,
+body.night-darshan-theme .qr-card,
+body.night-darshan-theme .puja-slot {
   background: #241410 !important;
   color: #fff5e6 !important;
   border-color: #542818 !important;
@@ -52,12 +60,28 @@ body.night-darshan-theme .sector-option-link {
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, sans-serif;
+  font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif;
   background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 45%, #fef3c7 100%);
   color: var(--text-main);
   line-height: 1.65;
   min-height: 100vh;
 }
+.network-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.35);
+}
+.network-online { background: #065f46; color: #d1fae5; }
+.network-offline { background: #991b1b; color: #fee2e2; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.network-online .status-dot { background: #34d399; box-shadow: 0 0 6px #34d399; }
+.network-offline .status-dot { background: #f87171; }
+
 header.top-header {
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%);
   color: #fff;
@@ -91,6 +115,7 @@ header.top-header {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
 }
 .quick-lang-select {
   padding: 4px 8px;
@@ -123,6 +148,7 @@ header.top-header {
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
+  transition: all 0.15s ease;
 }
 .nav-pill:hover { background: var(--gold); color: var(--primary-dark); }
 .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip {
@@ -160,7 +186,7 @@ header.top-header {
   border: 1.5px solid #e6c89c; border-radius: 12px; padding: 10px 8px;
   font-size: 0.82rem; font-weight: 800; transition: all 0.16s ease;
 }
-.sector-option-link:hover { background: #5d190b; color: #fffbeb; }
+.sector-option-link:hover { background: #5d190b; color: #fffbeb; transform: translateY(-1px); }
 .sector-option-sub { font-size: 0.7rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
 .repo-files-grid {
   display: grid;
@@ -211,6 +237,53 @@ header.top-header {
   padding: 20px;
   box-shadow: var(--shadow);
 }
+.puja-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (min-width: 640px) { .puja-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .puja-grid { grid-template-columns: repeat(3, 1fr); } }
+.puja-slot {
+  background: #fffaf0;
+  border: 1.5px solid #e6c89c;
+  border-radius: 14px;
+  padding: 14px;
+}
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+@media (min-width: 640px) { .qr-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .qr-grid { grid-template-columns: repeat(3, 1fr); } }
+.qr-card {
+  background: #fffdf7;
+  border: 2px solid #e6c89c;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.qr-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(93,25,11,0.12); border-color: #d97706; }
+.qr-frame {
+  background: #fff;
+  padding: 8px;
+  border: 2px solid #d97706;
+  border-radius: 12px;
+  margin: 10px auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 156px;
+  min-height: 156px;
+}
 .name-with-photo-row { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .name-side-photo {
   width: 52px; height: 64px; object-fit: cover; border-radius: 8px;
@@ -224,6 +297,24 @@ header.top-header {
   display: inline-block; background: #fef3c7; color: #3e0f06;
   border: 1px solid #f59e0b; padding: 3px 10px; border-radius: 999px;
   font-size: 0.78rem; font-weight: 700;
+}
+.btn-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--primary); color: #fffbeb; font-size: 0.78rem; font-weight: 700;
+  padding: 6px 14px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer;
+}
+.btn-action:hover { background: var(--primary-dark); }
+.btn-copy {
+  background: #fef3c7; color: #5d190b; border: 1px solid #d97706;
+  font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+}
+.btn-copy:hover { background: #fde68a; }
+.audio-wave-box {
+  background: linear-gradient(135deg, #3e0f06 0%, #5d190b 65%, #7c2310 100%);
+  color: #fffbeb;
+  border: 2px solid #f59e0b;
+  border-radius: 18px;
+  padding: 20px;
 }
 footer.site-footer {
   max-width: 1120px;
@@ -243,16 +334,26 @@ footer.site-footer {
     <div class="brand-box">
       <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" class="brand-logo" onerror="this.src='https://jagannathsebangan.vercel.app/favicon.ico';" />
       <div>
-        <div class="brand-title">শ্রী শ্রী জগন্নাথ সেবাঙ্গন (Global Portal)</div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="brand-title">শ্রী শ্রী জগন্নাথ সেবাঙ্গন (Global Portal)</div>
+          <span id="networkStatusBadge" class="network-badge network-online" title="অফলাইন ও অনলাইন স্ট্যাটাস">
+            <span class="status-dot"></span>
+            <span id="networkStatusText">অনলাইন</span>
+          </span>
+        </div>
         <div class="brand-subtitle">রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ</div>
       </div>
     </div>
     <div class="translate-box">
+      <button type="button" id="installPwaBtn" class="quick-lang-select" style="display:none;background:#065f46;color:#fff;border-color:#047857;">📲 অ্যাপ ইনস্টল</button>
       <button type="button" id="toggleNightDarshanBtn" class="quick-lang-select">🌙 নাইট মোড</button>
       <div id="google_translate_element"></div>
     </div>
   </div>
   <nav class="portal-nav" aria-label="মূল নেভিগেশন">
+    <a href="#audio-welcome-section" class="nav-pill">🎧 অডিও বার্তা</a>
+    <a href="#daily-puja-section" class="nav-pill">🪔 নিত্য ৬ বেলা পূজা</a>
+    <a href="#qr-hub-section" class="nav-pill">📱 সকল QR কোড</a>
     <a href="#sector-option-hub" class="nav-pill">🧭 সেক্টর</a>
     <a href="#repo-files-directory" class="nav-pill">📁 সব ফাইল হাব</a>
     <a href="pad-voucher.html" class="nav-pill">🧾 প্যাড ও ভাউচার</a>
@@ -263,16 +364,21 @@ footer.site-footer {
     <a href="panjika.html" class="nav-pill">📖 পঞ্জিকা</a>
     <a href="bhakti-media-player.html" class="nav-pill">🎵 ভক্তি মিডিয়া</a>
     <a href="video-showcase.html" class="nav-pill">🎬 ভিডিও শোকেস</a>
+    <a href="#principal-profile" class="nav-pill">🙏 অধ্যক্ষ</a>
     <a href="#founder-tribute" class="nav-pill">🚩 প্রতিষ্ঠাতা ও সেবায়েত</a>
-    <a href="#contact-section" class="nav-pill">📱 যোগাযোগ ও QR</a>
+    <a href="#contact-section" class="nav-pill">📍 লোকেশন ও যোগাযোগ</a>
   </nav>
 </header>
+
+<div id="offlineNoticeBanner" style="display:none; max-width:1120px; margin:10px auto 0; padding:10px 14px; background:#fef2f2; color:#991b1b; border:1.5px solid #f87171; border-radius:12px; font-size:0.84rem; font-weight:700; text-align:center;">
+  ⚠️ আপনি বর্তমানে অফলাইনে আছেন। এই পোর্টালের মূল তথ্য, ওয়ার্ল্ড ঘড়ি, অডিও বার্তা ও সকল QR কোড অফলাইনেও সচল রয়েছে।
+</div>
 
 <section id="sector-option-hub" class="sector-hub-strip">
   <div class="flex flex-wrap items-center justify-between gap-2">
     <div>
       <div style="font-size:0.96rem; font-weight:800; color:#5d190b;">🧭 মূল সেক্টরসমূহ (হালকা ও দ্রুত নেভিগেশন)</div>
-      <div style="font-size:0.78rem; color:#6b5349;">ভারী মডিউলগুলো আলাদা HTML ফাইলে রাখা হয়েছে যাতে মূল পোর্টাল দ্রুত লোড হয়।</div>
+      <div style="font-size:0.78rem; color:#6b5349;">অনলাইন ও অফলাইন — উভয় পরিবেশেই দ্রুত লোড হওয়ার উপযোগী আন্তর্জাতিক পোর্টাল।</div>
     </div>
     <span class="badge-tag">✓ ৬টি মূল সেক্টর</span>
   </div>
@@ -320,7 +426,7 @@ footer.site-footer {
 
 <section class="world-clock-strip" aria-label="ওয়ার্ল্ড ঘড়ি">
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <div style="font-size:0.95rem; font-weight:800; color:#fde68a;">🌍 ওয়ার্ল্ড ঘড়ি (Live Global Time Zones)</div>
+    <div style="font-size:0.95rem; font-weight:800; color:#fde68a;">🌍 ওয়ার্ল্ড ঘড়ি (Live Global Time Zones • Offline-Ready)</div>
     <span style="background:#f59e0b; color:#291711; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px;">🕒 প্রতি সেকেন্ডে লাইভ</span>
   </div>
   <div id="worldClockGrid" class="world-clock-grid"></div>
@@ -336,7 +442,69 @@ footer.site-footer {
     <p class="text-sm text-gray-700 max-w-3xl mx-auto">শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর শাখা মন্দির এবং <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong> কর্তৃক পরিচালিত।</p>
   </section>
 
-  <!-- ✅ প্রতিষ্ঠাতা ও সেবায়েত (বাবার ছবি: images/uploads/IMG-20261219-WA0006.jpg) -->
+  <!-- ✅ অত্যাধুনিক ডিজিটালাইজড অডিও বার্তা (নিত্য ৬ বেলা পূজা, সেবা সংকল্প ও দর্শনের আমন্ত্রণ) -->
+  <section id="audio-welcome-section" class="audio-wave-box">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+      <div>
+        <span style="background:#f59e0b; color:#291711; font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:999px;">🎧 ডিজিটাল ভয়েস গাইড ও স্বাগত অডিও বার্তা</span>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-amber-50 mt-2">মন্দির পরিচিতি, নিত্য ছয় বেলা সেবা ও দর্শনের আন্তরিক আমন্ত্রণ</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="playAudioMsgBtn" class="btn-action" style="background:#f59e0b; color:#291711;">▶️ অডিও বার্তা শুনুন</button>
+        <button type="button" id="pauseAudioMsgBtn" class="btn-action" style="background:#7c2310; border:1px solid #fde68a;">⏸️ বিরতি</button>
+        <button type="button" id="stopAudioMsgBtn" class="btn-action" style="background:#450a0a; border:1px solid #f87171;">⏹️ বন্ধ</button>
+      </div>
+    </div>
+    <p id="audioStatusText" style="font-size:0.78rem; color:#fde68a; margin-bottom:8px;">✓ প্রস্তুত — উপরের “অডিও বার্তা শুনুন” বাটনে ক্লিক করে বাংলা ভয়েসে সম্পূর্ণ বর্ণনা শুনুন। (অনলাইন ও অফলাইন উভয় অবস্থায় আপনার ডিভাইসের ভয়েস সিস্টেমে কাজ করবে।)</p>
+    <div style="background:rgba(255,251,235,0.08); border:1px solid rgba(253,230,138,0.3); border-radius:12px; padding:12px; font-size:0.86rem; line-height:1.8; color:#fff7ed;" id="audioScriptText">
+      হরে কৃষ্ণ! রাধে রাধে! উত্তর সাহাপুর, সেনবাগ, নোয়াখালীস্থিত ঐতিহ্যবাহী শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জের গ্লোবাল পোর্টালে আপনাকে আন্তরিক স্বাগতম। এই পবিত্র তীর্থক্ষেত্রে প্রতিদিন নিত্য ছয় বেলা পূজা, অর্চন, মঙ্গল ও সন্ধ্যা আরতি, ভোগরাগ এবং অবিচ্ছিন্ন হরিনাম সংকীর্তন অনুষ্ঠিত হয়। আমাদের চলমান ও ভবিষ্যৎ সেবা সংকল্পের মধ্যে রয়েছে—নিত্য ভোগ ও প্রসাদ বিতরণ, মন্দিরের ধারাবাহিক অবকাঠামোগত উন্নয়ন, পারমার্থিক পাঠশালা পরিচালনা, বৈষ্ণবীয় উৎসব উদযাপন এবং মানবসেবামূলক কার্যক্রম। সেনবাগ বাজার থেকে ২.৫ কিলোমিটার দক্ষিণে এবং সেনবাগ রাস্তার মাথা থেকে ১.৫ কিলোমিটার উত্তরে স্টীল ব্রীজের পূর্ব পাশে সাহা বাড়ি সংলগ্ন এই পবিত্র ধামে আপনাদের সপরিবারে দর্শনের জন্য সাদর আমন্ত্রণ জানাচ্ছি। নিত্য নৈমিত্তিক সেবা, অবকাঠামোগত উন্নয়ন ও বাৎসরিক উৎসবসমূহ সফলভাবে পরিচালনার জন্য আপনার সামর্থ্য অনুযায়ী অনুদান প্রদান করে এই পুণ্যকর্মে অংশীদার হোন। জয় জগন্নাথ! জয় রাধে শ্যাম!
+    </div>
+  </section>
+
+  <!-- ✅ নিত্য ছয় বেলা পূজা, অর্চন, আরতি, ভোগরাগ ও সেবা সংকল্প -->
+  <section id="daily-puja-section" class="card" style="border:2px solid #f59e0b;">
+    <div class="text-center mb-3">
+      <span class="badge-tag mb-1">🪔 নিত্য সেবা ও আধ্যাত্মিক সূচি</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">মন্দিরের নিত্য ছয় বেলা পূজা, আরতি, ভোগরাগ ও কীর্তন</h2>
+    </div>
+    <div class="puja-grid">
+      <div class="puja-slot">
+        <div class="font-bold text-amber-950">১. মঙ্গল আরতি ও বাল্যভোগ</div>
+        <div class="text-xs text-rose-800 font-semibold mb-1">প্রাতঃকালীন সেবা</div>
+        <p class="text-xs text-gray-700">শঙ্খ-ঘণ্টা ধ্বনি, মঙ্গল আরতি, তুলসী অর্চন ও প্রভাতী বাল্যভোগ নিবেদন।</p>
+      </div>
+      <div class="puja-slot">
+        <div class="font-bold text-amber-950">২. শৃঙ্গার দর্শন ও ধূপ আরতি</div>
+        <div class="text-xs text-rose-800 font-semibold mb-1">সকালের সেবা</div>
+        <p class="text-xs text-gray-700">বিগ্রহের নূতন বেশভুষা, পুষ্পাঞ্জলি, গুরুপূজা ও ধূপ-দীপ আরতি।</p>
+      </div>
+      <div class="puja-slot">
+        <div class="font-bold text-amber-950">৩. রাজভোগ অর্চন ও আরতি</div>
+        <div class="text-xs text-rose-800 font-semibold mb-1">মধ্যাহ্ন সেবা</div>
+        <p class="text-xs text-gray-700">বিবিধ ব্যঞ্জনসহ রাজভোগ নিবেদন, ভোগ আরতি ও ভক্তদের মাঝে প্রসাদ বিতরণ।</p>
+      </div>
+      <div class="puja-slot">
+        <div class="font-bold text-amber-950">৪. বৈকালিক সেবা ও উত্তাপন</div>
+        <div class="text-xs text-rose-800 font-semibold mb-1">অপরাহ্ণ সেবা</div>
+        <p class="text-xs text-gray-700">বিগ্রহের শয়নোত্থান, বৈকালিক ভোগ ও শাস্ত্রীয় পাঠ-আলোচনা।</p>
+      </div>
+      <div class="puja-slot">
+        <div class="font-bold text-amber-950">৫. সন্ধ্যা আরতি ও নাম-সংকীর্তন</div>
+        <div class="text-xs text-rose-800 font-semibold mb-1">সান্ধ্যকালীন সেবা</div>
+        <p class="text-xs text-gray-700">গৌর আরতি, প্রদীপ প্রজ্বালন এবং সমবেত হরিনাম সংকীর্তন।</p>
+      </div>
+      <div class="puja-slot">
+        <div class="font-bold text-amber-950">৬. শয়নভোগ ও শয়ন আরতি</div>
+        <div class="text-xs text-rose-800 font-semibold mb-1">রাত্রিকালীন সেবা</div>
+        <p class="text-xs text-gray-700">নৈশ ভোগ নিবেদন, শয়ন আরতি ও শান্তি মন্ত্রের মাধ্যমে দিনের সেবা সমাপ্তি।</p>
+      </div>
+    </div>
+    <div class="mt-4 bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm text-gray-800">
+      <strong>🌱 চলমান ও ভবিষ্যৎ সেবা সংকল্প:</strong> নিত্য ভোগ ও অন্নপ্রসাদ সেবা সম্প্রসারণ, মন্দিরের ধারাবাহিক অবকাঠামোগত উন্নয়ন ও সংস্কার, শিশু-কিশোরদের জন্য <em>“পারমার্থিক পাঠশালা”</em> পরিচালনা, বাৎসরিক রথযাত্রা-জন্মাষ্টমী-দোলযাত্রা ও অষ্টপ্রহর হরিনাম মহাযজ্ঞ উদযাপন এবং আর্তমানবতার সেবায় নিরবচ্ছিন্ন অংশগ্রহণ। আপনার সামর্থ্য অনুযায়ী অনুদান প্রদান করে এই শাশ্বত সেবাযজ্ঞে শরিক হোন।
+    </div>
+  </section>
+
+  <!-- ✅ প্রতিষ্ঠাতা ও সেবায়েত -->
   <section id="founder-tribute" class="card text-center" style="border:2px solid #f59e0b;">
     <span class="bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-3 inline-block">
       🚩 প্রতিষ্ঠাতা ও সেবায়েত স্মৃতিতর্পণ 🚩
@@ -408,29 +576,141 @@ footer.site-footer {
     </div>
   </section>
 
+  <!-- ✅ সম্পূর্ণ QR কোড হাব (ব্যাংক, বাংলা QR, সোশ্যাল মিডিয়া, ব্লগ, ইউটিউব, লোকেশন ম্যাপ, ইত্যাদি) -->
+  <section id="qr-hub-section" class="card" style="border:2px solid #d97706;">
+    <div class="text-center mb-4">
+      <span class="badge-tag mb-2">📱 ডিজিটাল পেমেন্ট, মিডিয়া ও লোকেশন স্ক্যান</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">সকল অফিশিয়াল ও সোশ্যাল QR কোড হাব</h2>
+      <p class="text-xs sm:text-sm text-gray-600 mt-1">বিশ্বের যেকোনো স্থান থেকে স্ক্যান করে পোর্টাল ভিজিট, অনুদান, ব্যাংক/বাংলা QR তথ্য, ইউটিউব, ফেসবুক, ব্লগ ও লোকেশন ম্যাপে যুক্ত হোন।</p>
+    </div>
+
+    <div class="qr-grid" id="allQrGrid">
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">🌐 গ্লোবাল ওয়েব পোর্টাল (Official Hub)</div>
+        <div class="qr-frame" data-qr="https://jagannathsebangan.vercel.app"></div>
+        <div class="text-xs text-gray-600 mb-2">jagannathsebangan.vercel.app</div>
+        <button type="button" class="btn-copy" onclick="copyText('https://jagannathsebangan.vercel.app', this)">লিংক কপি</button>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">🏦 Bangla QR (IFIC Bank)</div>
+        <div class="qr-frame" data-qr="SREE JAGANNATH SEBANGON | IFIC Bank Bangla QR | Merchant/Ref: 01711369035"></div>
+        <div class="text-xs text-gray-700 font-semibold mb-1">SREE JAGANNATH SEBANGON</div>
+        <div class="text-xs text-gray-600 mb-2">মোবাইল: 01711369035</div>
+        <button type="button" class="btn-copy" onclick="copyText('01711369035', this)">নম্বর কপি</button>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">💝 অনলাইন ডোনেশন (Jotform)</div>
+        <div class="qr-frame" data-qr="https://form.jotform.com/262480864636062"></div>
+        <div class="text-xs text-gray-600 mb-2">সরাসরি অনলাইন অনুদান ফর্ম</div>
+        <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="btn-action">ফর্ম খুলুন</a>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">🏛️ অগ্রণী ব্যাংক পিএলসি, সেনবাগ</div>
+        <div class="qr-frame" data-qr="Agrani Bank PLC, Senbag Branch | A/C: 0200016213678 | Sree Sree Jagannath Sebangan"></div>
+        <div class="text-xs text-gray-700 font-semibold mb-1">A/C: 0200016213678</div>
+        <div class="text-xs text-gray-600 mb-2">সেনবাগ শাখা, নোয়াখালী</div>
+        <button type="button" class="btn-copy" onclick="copyText('0200016213678', this)">হিসাব নং কপি</button>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">📍 লোকেশন ম্যাপ (Google Maps)</div>
+        <div class="qr-frame" data-qr="https://www.google.com/maps/search/?api=1&query=Sree+Sree+Jagannath+Sebangan+Uttar+Sahapur+Senbag+Noakhali"></div>
+        <div class="text-xs text-gray-600 mb-2">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Sree+Sree+Jagannath+Sebangan+Uttar+Sahapur+Senbag+Noakhali" target="_blank" rel="noopener" class="btn-action" style="background:#b45309;">ম্যাপ দেখুন</a>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">💬 হোয়াটসঅ্যাপ হেল্পলাইন ও গ্রুপ</div>
+        <div class="qr-frame" data-qr="https://wa.me/8801711369035"></div>
+        <div class="text-xs text-gray-600 mb-2">+880 1711-369035</div>
+        <a href="https://wa.me/8801711369035" target="_blank" rel="noopener" class="btn-action" style="background:#047857;">চ্যাট করুন</a>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">📺 ইউটিউব (পারমার্থিক পাঠশালা)</div>
+        <div class="qr-frame" data-qr="https://www.youtube.com/results?search_query=পারমার্থিক+পাঠশালা+শ্রী+জগন্নাথ+সেবাঙ্গন"></div>
+        <div class="text-xs text-gray-600 mb-2">YouTube চ্যানেল • পারমার্থিক পাঠশালা</div>
+        <a href="https://www.youtube.com/results?search_query=পারমার্থিক+পাঠশালা+শ্রী+জগন্নাথ+সেবাঙ্গন" target="_blank" rel="noopener" class="btn-action" style="background:#b91c1c;">চ্যানেল</a>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">📘 ফেসবুক আইডি / পেইজ / গ্রুপ</div>
+        <div class="qr-frame" data-qr="https://www.facebook.com/search/top?q=শ্রী+শ্রী+জগন্নাথ+সেবাঙ্গন+সেনবাগ"></div>
+        <div class="text-xs text-gray-600 mb-2">অফিশিয়াল ফেসবুক কমিউনিটি</div>
+        <a href="https://www.facebook.com/search/top?q=শ্রী+শ্রী+জগন্নাথ+সেবাঙ্গন+সেনবাগ" target="_blank" rel="noopener" class="btn-action" style="background:#1d4ed8;">ফেসবুক</a>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">✍️ ব্লগ পেইজ (Blogger)</div>
+        <div class="qr-frame" data-qr="https://www.blogger.com/blog/posts/5442092149499047086"></div>
+        <div class="text-xs text-gray-600 mb-2">মন্দিরের সংবাদ ও প্রবন্ধ ব্লগ</div>
+        <a href="https://www.blogger.com/blog/posts/5442092149499047086" target="_blank" rel="noopener" class="btn-action" style="background:#c2410c;">ব্লগ খুলুন</a>
+      </div>
+
+      <div class="qr-card">
+        <div class="font-bold text-amber-950 text-sm">📜 মন্দিরের গঠনতন্ত্র</div>
+        <div class="qr-frame" data-qr="https://docs.google.com/document/d/18C2rIzzWp3O_TT-h965It1ccmXVRbFZsyeq3zrQhn88/edit?usp=drivesdk"></div>
+        <div class="text-xs text-gray-600 mb-2">অফিশিয়াল সংবিধান (Google Doc)</div>
+        <a href="https://docs.google.com/document/d/18C2rIzzWp3O_TT-h965It1ccmXVRbFZsyeq3zrQhn88/edit?usp=drivesdk" target="_blank" rel="noopener" class="btn-action" style="background:#374151;">পড়ুন</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ লোকেশন ও যোগাযোগ -->
   <section id="contact-section" class="card">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
       <div>
-        <h3 class="text-xl font-bold text-amber-950 mb-2">📱 যোগাযোগ ও গুরুত্বপূর্ণ লিংক</h3>
+        <h3 class="text-xl font-bold text-amber-950 mb-2">📍 মন্দিরের লোকেশন ও যোগাযোগ</h3>
+        <div class="bg-amber-50 border-l-4 border-amber-600 p-3 rounded-r-lg text-sm text-gray-800 mb-3">
+          সেনবাগ বাজার থেকে <strong>২.৫ কিলোমিটার দক্ষিণে</strong>, সেনবাগ রাস্তার মাথা থেকে <strong>১.৫ কিলোমিটার উত্তরে</strong> ষ্টিল ব্রীজের পূর্ব পাশে <strong>সাহা বাড়ি সংলগ্ন</strong> শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ মন্দির অবস্থিত।
+        </div>
         <p class="text-sm mb-1"><strong>ঠিকানা:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
         <p class="text-sm mb-1">📞 <strong>হেল্পলাইন:</strong> <a href="tel:+8801711369035" class="text-rose-700 font-bold">+880 1711-369035</a></p>
-        <p class="text-sm mb-1">💬 <strong>হোয়াটসঅ্যাপ:</strong> <a href="https://wa.me/8801711369035" target="_blank" rel="noopener" class="text-emerald-700 font-bold">WhatsApp চ্যাট</a></p>
+        <p class="text-sm mb-1">💬 <strong>হোয়াটসঅ্যাপ:</strong> <a href="https://wa.me/8801711369035" target="_blank" rel="noopener" class="text-emerald-700 font-bold">+8801711369035 (চ্যাট করুন)</a></p>
         <p class="text-sm mb-1">🏦 <strong>Bangla QR (IFIC):</strong> SREE JAGANNATH SEBANGON (01711369035)</p>
         <p class="text-sm mb-1">🏦 <strong>ব্যাংক:</strong> অগ্রণী ব্যাংক পিএলসি, সেনবাগ (A/C: 0200016213678)</p>
-        <p class="text-sm mb-1">📜 <strong>গঠনতন্ত্র:</strong> <a href="https://docs.google.com/document/d/18C2rIzzWp3O_TT-h965It1ccmXVRbFZsyeq3zrQhn88/edit?usp=drivesdk" target="_blank" rel="noopener" class="underline text-blue-700">সংবিধান ডকুমেন্ট</a></p>
-        <p class="text-sm mb-1">💝 <strong>Jotform ডোনেশন:</strong> <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="underline text-rose-700">অনলাইন ডোনেশন ফর্ম</a></p>
       </div>
       <div class="text-center">
-        <div id="portalQrContainer" style="display:inline-block; padding:10px; background:#fff; border:2px solid #d97706; border-radius:14px;"></div>
+        <div class="qr-frame" data-qr="https://jagannathsebangan.vercel.app" style="margin:0 auto;"></div>
         <div class="text-xs text-gray-700 mt-2"><strong>jagannathsebangan.vercel.app</strong></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ✅ ব্যবস্থাপনায়: অধ্যক্ষের ছবি ও পরিচিতি (প্রথম পাতার নিচের অংশে) -->
+  <section id="principal-profile" class="card text-center" style="border:3px solid #d97706; background:linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);">
+    <span class="bg-amber-900 text-amber-50 text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-3 inline-block">
+      🙏 ব্যবস্থাপনায়
+    </span>
+    <div class="my-4 max-w-sm mx-auto overflow-hidden rounded-2xl border-4 border-amber-400 shadow-xl bg-white p-2">
+      <img
+        src="images/uploads/1797480332317.jpg"
+        onerror="this.onerror=null;this.src='images/uploads/1000084455.jpg';"
+        alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস — অধ্যক্ষ"
+        class="w-full h-auto rounded-xl object-cover"
+      />
+    </div>
+    <h3 class="text-xl sm:text-3xl font-extrabold text-amber-950 mb-1">
+      দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস
+    </h3>
+    <p class="text-base sm:text-lg font-bold text-rose-800 mb-2">অধ্যক্ষ</p>
+    <p class="text-sm sm:text-base text-amber-900 font-semibold">
+      শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ<br />
+      উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ।
+    </p>
+    <div class="mt-4 inline-flex items-center gap-2 bg-emerald-800 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow">
+      <span>💬 আপনার যেকোনো সনাতনী জিজ্ঞাসায় হোয়াটসঅ্যাপ করুন:</span>
+      <a href="https://wa.me/8801711369035" target="_blank" rel="noopener" class="underline text-amber-200">+8801711369035</a>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong> • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ<br />
-  <span style="font-size:0.78rem;">হরে কৃষ্ণ! রাধে রাধে।</span>
+  <span style="font-size:0.78rem;">হরে কৃষ্ণ! রাধে রাধে। • আন্তর্জাতিক সনাতন আধ্যাত্মিক ও মানবসেবা পোর্টাল</span>
 </footer>
 
 <script>
@@ -444,16 +724,108 @@ function googleTranslateElementInit() {
   }
 }
 
+function copyText(text, btn) {
+  const original = btn.textContent;
+  const done = () => {
+    btn.textContent = "✓ কপি হয়েছে";
+    setTimeout(() => { btn.textContent = original; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (_) {}
+  document.body.removeChild(ta);
+  cb();
+}
+
 (function () {
   "use strict";
+
+  // 1. Night Darshan Mode
   const themeBtn = document.getElementById("toggleNightDarshanBtn");
+  const applyTheme = (isNight) => {
+    document.body.classList.toggle("night-darshan-theme", isNight);
+    if (themeBtn) themeBtn.textContent = isNight ? "☀️ ডে মোড" : "🌙 নাইট মোড";
+  };
+  try { if (localStorage.getItem("js_theme_night") === "1") applyTheme(true); } catch (_) {}
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const isNight = document.body.classList.toggle("night-darshan-theme");
-      themeBtn.textContent = isNight ? "☀️ ডে মোড" : "🌙 নাইট মোড";
+      const next = !document.body.classList.contains("night-darshan-theme");
+      applyTheme(next);
+      try { localStorage.setItem("js_theme_night", next ? "1" : "0"); } catch (_) {}
     });
   }
 
+  // 2. Online / Offline Live Status
+  const badge = document.getElementById("networkStatusBadge");
+  const badgeText = document.getElementById("networkStatusText");
+  const offlineBanner = document.getElementById("offlineNoticeBanner");
+  function updateNetworkStatus() {
+    const online = navigator.onLine;
+    if (badge && badgeText) {
+      badge.className = "network-badge " + (online ? "network-online" : "network-offline");
+      badgeText.textContent = online ? "অনলাইন" : "অফলাইন";
+    }
+    if (offlineBanner) offlineBanner.style.display = online ? "none" : "block";
+  }
+  window.addEventListener("online", updateNetworkStatus);
+  window.addEventListener("offline", updateNetworkStatus);
+  updateNetworkStatus();
+
+  // 3. Digital Audio Welcome Message (Web Speech API - Works Online & Offline)
+  const playBtn = document.getElementById("playAudioMsgBtn");
+  const pauseBtn = document.getElementById("pauseAudioMsgBtn");
+  const stopBtn = document.getElementById("stopAudioMsgBtn");
+  const statusEl = document.getElementById("audioStatusText");
+  const scriptEl = document.getElementById("audioScriptText");
+  if (playBtn && scriptEl && "speechSynthesis" in window) {
+    playBtn.addEventListener("click", () => {
+      const synth = window.speechSynthesis;
+      if (synth.paused) {
+        synth.resume();
+        if (statusEl) statusEl.textContent = "🔊 পুনরায় চলছে...";
+        return;
+      }
+      synth.cancel();
+      const utter = new SpeechSynthesisUtterance(scriptEl.innerText.trim());
+      utter.lang = "bn-BD";
+      utter.rate = 0.92;
+      utter.pitch = 1.0;
+      const voices = synth.getVoices();
+      const bnVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("bn"));
+      if (bnVoice) utter.voice = bnVoice;
+      utter.onstart = () => { if (statusEl) statusEl.textContent = "🔊 অডিও বার্তা চলছে..."; };
+      utter.onend = () => { if (statusEl) statusEl.textContent = "✓ অডিও বার্তা সম্পন্ন হয়েছে।"; };
+      utter.onerror = () => { if (statusEl) statusEl.textContent = "⚠️ এই ব্রাউজারে বাংলা ভয়েস প্লে করা যায়নি।"; };
+      synth.speak(utter);
+    });
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.pause();
+          if (statusEl) statusEl.textContent = "⏸️ বিরতিতে আছে।";
+        }
+      });
+    }
+    if (stopBtn) {
+      stopBtn.addEventListener("click", () => {
+        window.speechSynthesis.cancel();
+        if (statusEl) statusEl.textContent = "⏹️ বন্ধ করা হয়েছে।";
+      });
+    }
+  } else if (statusEl && !("speechSynthesis" in window)) {
+    statusEl.textContent = "এই ডিভাইসে স্বয়ংক্রিয় ভয়েস সাপোর্ট নেই; নিচের বর্ণনা পড়তে পারেন।";
+  }
+
+  // 4. World Clock
   const zones = [
     { city: "🇧🇩 ঢাকা", tz: "Asia/Dhaka" },
     { city: "🇮🇳 বৃন্দাবন", tz: "Asia/Kolkata" },
@@ -475,16 +847,52 @@ function googleTranslateElementInit() {
   renderClocks();
   setInterval(renderClocks, 1000);
 
-  const qrBox = document.getElementById("portalQrContainer");
-  if (qrBox) {
-    try {
-      const qr = window.qrcode(0, "M");
-      qr.addData("https://jagannathsebangan.vercel.app");
-      qr.make();
-      qrBox.innerHTML = `<img src="${qr.createDataURL(4, 2)}" alt="Portal QR" width="150" height="150" style="display:block;border-radius:8px;" />`;
-    } catch (_) {
-      qrBox.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://jagannathsebangan.vercel.app" alt="Portal QR" width="150" height="150" />`;
-    }
+  // 5. Generate ALL QR Codes
+  function renderAllQRCodes() {
+    const frames = document.querySelectorAll(".qr-frame[data-qr]");
+    frames.forEach((box) => {
+      const data = box.getAttribute("data-qr");
+      if (!data) return;
+      if (typeof window.qrcode === "function") {
+        try {
+          const qr = window.qrcode(0, "M");
+          qr.addData(data);
+          qr.make();
+          box.innerHTML = `<img src="${qr.createDataURL(4, 2)}" alt="QR Code" width="144" height="144" style="display:block;border-radius:6px;" />`;
+          return;
+        } catch (_) {}
+      }
+      if (navigator.onLine) {
+        box.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=144x144&data=${encodeURIComponent(data)}" alt="QR Code" width="144" height="144" style="display:block;border-radius:6px;" />`;
+      } else {
+        box.innerHTML = `<div style="font-size:0.7rem;color:#6b5349;padding:12px;">অফলাইন QR<br/>তথ্য সংরক্ষিত</div>`;
+      }
+    });
+  }
+  renderAllQRCodes();
+  window.addEventListener("load", renderAllQRCodes);
+
+  // 6. PWA Install & Service Worker
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("installPwaBtn");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = "inline-block";
+  });
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (_) {}
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
   }
 })();
 </script>
