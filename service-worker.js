@@ -1,14 +1,20 @@
-const CACHE_NAME = "jagannath-sebangan-v2";
+const CACHE_NAME = "jagannath-sebangan-v3";
 const CORE_ASSETS = [
-  "/",
-  "/index.html",
-  "/panjika.html",
-  "/manifest.json",
-  "/Temple_logo_192.png",
-  "/Temple_logo_512.png",
-  "/festivals-ekadashi.json",
-  "/panjika-data.json",
-  "/timezone-location.js"
+  "./",
+  "./index.html",
+  "./panjika.html",
+  "./manifest.json",
+  "./Temple_logo_192.png",
+  "./Temple_logo_512.png",
+  "./festivals-ekadashi.json",
+  "./panjika-data.json",
+  "./timezone-location.js",
+  "./images/uploads/1000079822.jpg",
+  "./images/uploads/1000082760.jpg",
+  "./images/uploads/1000082759.png",
+  "./images/uploads/IMG-20261219-WA0006.jpg",
+  "./images/uploads/1797480332317.jpg",
+  "./images/uploads/IMG_20260929_022604.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -49,7 +55,7 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(event.request).then((cached) => cached || caches.match("/index.html"))
+          caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
         )
     );
     return;
