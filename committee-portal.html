@@ -438,7 +438,7 @@ body.is-admin div.admin-only-block { display: block !important; }
           👥 কমিটি ও এক ক্লিকে রিমাইন্ডার পোর্টাল (৭১ + ২১ + ১১)
         </div>
         <div style="font-size:0.81rem; color:#fde68a;">
-          শ্রী শ্রী জগন্নাথ সেবাঙ্গন • অনলাইন ও অফলাইন ১০০% কার্যকরী • গুগল শিট + Drive ছবি সংযুক্তি + IndexedDB + WhatsApp + টেলিগ্রাম + CSV/Excel
+          শ্রী শ্রী জগন্নাথ সেবাঙ্গন • অনলাইন ও অফলাইন ১০০% কার্যকরী • গুগল শিট + Drive ছবি সংযুক্তি + IndexedDB + WhatsApp + টেলিগ্রাম (sendPhoto) + CSV/Excel
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -496,7 +496,7 @@ body.is-admin div.admin-only-block { display: block !important; }
   <div class="card">
     <div class="card-title">⚡ এক ক্লিকে সকলকে ম্যাসেজ ও রিমাইন্ডার পাঠান (Online + Offline Ready)</div>
     <div class="card-desc">
-      যেকোনো মন্ডলী বা <strong>সকল সদস্য</strong> নির্বাচন করে বার্তা লিখুন। অফলাইনে থাকলেও বার্তা কিউ/আউটবক্সে সংরক্ষিত হবে; অনলাইন হলেই এক ক্লিকে টেলিগ্রামে যাবে এবং WhatsApp রিমাইন্ডার কিউ থেকে দ্রুত সবার কাছে পাঠানো যাবে।
+      যেকোনো মন্ডলী বা <strong>সকল সদস্য</strong> নির্বাচন করে বার্তা লিখুন। অনলাইনে টেলিগ্রামে <strong>মনোগ্রাম ছবিসহ (sendPhoto)</strong> যাবে এবং WhatsApp রিমাইন্ডার কিউ প্রস্তুত হবে; অফলাইনে থাকলে আউটবক্সে সংরক্ষিত থাকবে।
     </div>
 
     <div class="grid-2">
@@ -527,10 +527,10 @@ body.is-admin div.admin-only-block { display: block !important; }
 
     <div class="vaishnava-preview-card">
       <div class="vaishnava-preview-head">
-        <img src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন মনোগ্রাম" />
+        <img src="https://jagannathsebangan.vercel.app/Temple_logo_192.png" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন মনোগ্রাম" />
         <div>
           <div style="font-weight:800; color:#3b0e05; font-size:0.94rem;">🛕✨ ডিজিটালাইজড বৈষ্ণবীয় বার্তা প্রিভিউ (মনোগ্রাম, সিম্বল ও ইমোজি যুক্ত)</div>
-          <div style="font-size:0.79rem; color:#6b5349;">WhatsApp, Telegram ও কপি করা প্রতিটি বার্তায় স্বয়ংক্রিয়ভাবে মন্দিরের মনোগ্রাম ও <strong>🙏 জয় নিতাই 🙏 জয় গৌর 🙏 জয় শ্রী রাধে রাধে 🙏</strong> যুক্ত হয়ে যাবে</div>
+          <div style="font-size:0.79rem; color:#6b5349;">Telegram-এ <strong>sendPhoto</strong> দিয়ে মনোগ্রামের সাথে ক্যাপশন যাবে; WhatsApp ও কপি বার্তায় লিংক ও <strong>🙏 জয় নিতাই 🙏 জয় গৌর 🙏 জয় শ্রী রাধে রাধে 🙏</strong> যুক্ত থাকবে</div>
         </div>
       </div>
       <div id="vaishnavaMessagePreview" class="vaishnava-preview-text"></div>
@@ -544,7 +544,7 @@ body.is-admin div.admin-only-block { display: block !important; }
         📲 শুধু WhatsApp রিমাইন্ডার কিউ
       </button>
       <button type="button" class="btn btn-tg" id="sendTelegramBtn" onclick="window.sendTelegramNow && window.sendTelegramNow()">
-        ✈️ শুধু টেলিগ্রাম বটে পাঠান
+        ✈️ শুধু টেলিগ্রাম বটে পাঠান (ছবিসহ)
       </button>
       <button type="button" class="btn btn-outline" id="copyBroadcastBtn" onclick="window.copyBroadcastNow && window.copyBroadcastNow()">
         📋 ডিজিটাল বার্তা কপি করুন
@@ -724,14 +724,15 @@ body.is-admin div.admin-only-block { display: block !important; }
 </div>
 
 <script>
-// 🔒 আপনার অ্যাডমিন পিন এখানে পরিবর্তন করতে পারবেন
 const ADMIN_PIN = "108108";
 const ADMIN_SESSION_KEY = "sebangan_admin_unlocked_v1";
 
 const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWCvm7E35rFju3aAxIq4hHog6g9-MaVGM-lEx34kVHf-kWiaPONXEA8Rt-ATjkN3E2/exec";
 const DEFAULT_TG_TOKEN = "8700231804:AAGT1GJ4ueeIouoRnP7IJ2aNDQ-5QallC5Y";
 const DEFAULT_TG_CHAT_ID = "6921273514";
-const TEMPLE_MONOGRAM_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
+const TEMPLE_MONOGRAM_URL = "https://jagannathsebangan.vercel.app/Temple_logo_192.png";
+const TG_CAPTION_LIMIT = 1024;
+
 const STORAGE_KEY = "sebangan_committee_test_v1";
 const SETTINGS_KEY = "sebangan_committee_test_settings_v1";
 const OUTBOX_KEY = "sebangan_reminder_outbox_v1";
@@ -822,7 +823,6 @@ function normalizePhotoUrl(url) {
   return raw;
 }
 
-/* ===== IndexedDB (১৫০+ ছবির জন্য নিরাপদ অফলাইন স্টোরেজ) ===== */
 function openPhotoDb() {
   return new Promise((resolve, reject) => {
     if (!("indexedDB" in window)) return reject(new Error("no idb"));
@@ -885,7 +885,6 @@ function updatePendingSyncCounter() {
   if (kpi) kpi.textContent = String(total);
 }
 
-/* ===== অফলাইন Service Worker (HTTPS/localhost-এ কাজ করে) ===== */
 function registerOfflineSW() {
   if (!("serviceWorker" in navigator)) return;
   const swCode = `
@@ -914,7 +913,6 @@ function registerOfflineSW() {
   navigator.serviceWorker.register(swUrl).catch(() => {});
 }
 
-/* ===== অ্যাডমিন অথেনটিকেশন ===== */
 function applyAdminUI() {
   document.body.classList.toggle("is-admin", isAdmin);
   const pill = document.getElementById("adminStatusPill");
@@ -1017,7 +1015,6 @@ function updatePhotoCounter() {
   if (el) el.textContent = String(Object.keys(getPhotosMap()).length);
 }
 
-/* ===== মোবাইল নম্বর এডিট ও গুগল শিট সিংক ===== */
 window.openPhoneEditModal = function(key, name, currentPhone, group, serial) {
   if (!requireAdmin()) return;
   pendingPhoneTarget = { key, name, group, serial };
@@ -1125,7 +1122,6 @@ window.saveEditedPhone = async function() {
   );
 };
 
-/* ===== ছবি স্কয়ার-ক্রপ + কম্প্রেশন ও সিংক ===== */
 function compressImageToDataUrl(file, maxSize = 240, quality = 0.78) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -1718,12 +1714,23 @@ function openNextWaInQueue() {
   window.open(item.url, "_blank", "noopener");
 }
 
-async function sendToTelegramBot(silent = false) {
+/* ===== Telegram sendPhoto (মনোগ্রাম ছবিসহ ক্যাপশন + ফলব্যাক) ===== */
+async function postTelegramMessage(token, chatId, text) {
+  const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text })
+  });
+  const data = await res.json();
+  return Boolean(data && data.ok);
+}
+
+async function sendToTelegramBot(silent = false, customRawMessage = null, customGroup = null) {
   const cfg = getSettings();
   const token = (document.getElementById("tgBotToken")?.value || cfg.tgToken || DEFAULT_TG_TOKEN).trim();
   const chatId = (document.getElementById("tgChatId")?.value || cfg.tgChatId || DEFAULT_TG_CHAT_ID).trim();
-  const grp = document.getElementById("targetGroupSelect")?.value || "ALL";
-  const msg = (document.getElementById("broadcastMessageInput")?.value || "").trim();
+  const grp = customGroup || document.getElementById("targetGroupSelect")?.value || "ALL";
+  const msg = (customRawMessage !== null ? customRawMessage : (document.getElementById("broadcastMessageInput")?.value || "")).trim();
   if (!msg) { showBanner("warn", "⚠️ অনুগ্রহ করে টেলিগ্রামে পাঠানোর বার্তা লিখুন!"); return false; }
 
   const textToSend = buildDigitalVaishnavaMessage({
@@ -1738,19 +1745,47 @@ async function sendToTelegramBot(silent = false) {
 
   if (token && chatId) {
     try {
-      const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+      const caption = textToSend.slice(0, TG_CAPTION_LIMIT);
+      const overflow = textToSend.slice(TG_CAPTION_LIMIT).trim();
+
+      const photoRes = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text: textToSend })
+        body: JSON.stringify({
+          chat_id: chatId,
+          photo: TEMPLE_MONOGRAM_URL,
+          caption
+        })
       });
-      const data = await res.json();
-      if (data && data.ok) {
-        addReminderLog({ title: `✈️ টেলিগ্রামে বার্তা পাঠানো হয়েছে (${grp})`, message: textToSend, status: "সফল" });
-        if (!silent) showBanner("ok", "✅ টেলিগ্রাম বটের মাধ্যমে বার্তা পাঠানো হয়েছে!");
+      const photoData = await photoRes.json();
+
+      if (photoData && photoData.ok) {
+        if (overflow) {
+          await postTelegramMessage(token, chatId, `📜 অবশিষ্ট বার্তা:\n${overflow}`).catch(() => {});
+        }
+        addReminderLog({
+          title: `🖼️✈️ টেলিগ্রামে মনোগ্রামসহ বার্তা পাঠানো হয়েছে (${grp})`,
+          message: textToSend,
+          status: "sendPhoto সফল"
+        });
+        if (!silent) showBanner("ok", "✅ টেলিগ্রামে মনোগ্রাম ছবিসহ বার্তা পাঠানো হয়েছে!");
+        return true;
+      }
+
+      // sendPhoto ব্যর্থ হলে sendMessage-এ ফলব্যাক
+      const fallbackOk = await postTelegramMessage(token, chatId, textToSend);
+      if (fallbackOk) {
+        addReminderLog({
+          title: `✈️ টেলিগ্রামে টেক্সট বার্তা পাঠানো হয়েছে (${grp})`,
+          message: textToSend,
+          status: "sendMessage ফলব্যাক"
+        });
+        if (!silent) showBanner("ok", "✅ ছবি ছাড়া টেলিগ্রামে বার্তা পাঠানো হয়েছে (ফলব্যাক)।");
         return true;
       }
     } catch (_) {}
   }
+
   enqueueOfflineReminder(grp, msg, "telegram");
   if (!silent) showBanner("warn", "⚠️ টেলিগ্রাম পাঠানো যায়নি; আউটবক্সে রাখা হয়েছে।");
   return false;
@@ -1761,7 +1796,8 @@ async function oneClickSendAll() {
   if (!msg) return showBanner("warn", "⚠️ আগে ম্যাসেজ বা রিমাইন্ডার বার্তা লিখুন!");
   const waCount = buildWaQueue(true);
   const tgOk = await sendToTelegramBot(true);
-  if (tgOk && waCount > 0) showBanner("ok", `⚡ টেলিগ্রামে পাঠানো হয়েছে এবং ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
+  if (tgOk && waCount > 0) showBanner("ok", `⚡ টেলিগ্রামে মনোগ্রামসহ পাঠানো হয়েছে এবং ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
+  else if (tgOk) showBanner("ok", "⚡ টেলিগ্রামে মনোগ্রামসহ বার্তা পাঠানো হয়েছে!");
   else if (waCount > 0) showBanner("ok", `⚡ ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
 }
 
@@ -1775,9 +1811,7 @@ async function flushOfflineOutbox() {
   const remaining = [];
   let sentCount = 0;
   for (const item of outbox) {
-    document.getElementById("broadcastMessageInput").value = item.message;
-    document.getElementById("targetGroupSelect").value = item.group || "ALL";
-    if (await sendToTelegramBot(true)) sentCount++;
+    if (await sendToTelegramBot(true, item.message, item.group || "ALL")) sentCount++;
     else remaining.push(item);
   }
   writeJson(OUTBOX_KEY, remaining);
