@@ -23,7 +23,7 @@
   <style>
     :root { --primary: #5d190b; --primary-dark: #3e0f06; --accent: #d97706; --gold: #f59e0b; --bg-cream: #fffdf7; --card-bg: #ffffff; --text-main: #291711; --text-muted: #6b5349; --border-soft: #ead7c3; --shadow: 0 12px 32px rgba(93, 25, 11, 0.11); --radius: 18px; }
     body.night-darshan-theme { --bg-cream: #170d0a; --card-bg: #241410; --text-main: #fff5e6; --text-muted: #e0c2a8; --border-soft: #542818; background: linear-gradient(180deg, #140a08 0%, #20100c 55%, #160b08 100%) !important; color: #fff5e6 !important; }
-    body.night-darshan-theme .card, body.night-darshan-theme .repo-files-vault-strip, body.night-darshan-theme .sector-hub-strip, body.night-darshan-theme .qr-card, body.night-darshan-theme .puja-slot, body.night-darshan-theme .payment-box, body.night-darshan-theme .endorsement-card { background: #241410 !important; color: #fff5e6 !important; border-color: #542818 !important; }
+    body.night-darshan-theme .card, body.night-darshan-theme .repo-files-vault-strip, body.night-darshan-theme .sector-hub-strip, body.night-darshan-theme .qr-card, body.night-darshan-theme .puja-slot, body.night-darshan-theme .payment-box, body.night-darshan-theme .endorsement-card, body.night-darshan-theme .donor-highlight-column { background: #241410 !important; color: #fff5e6 !important; border-color: #542818 !important; }
     body.night-darshan-theme .repo-file-chip, body.night-darshan-theme .sector-option-link { background: #1a0e0b !important; color: #fff5e6 !important; border-color: #6b3420 !important; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif; background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 45%, #fef3c7 100%); color: var(--text-main); line-height: 1.65; min-height: 100vh; }
@@ -81,6 +81,12 @@
     .endorsement-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
     @media (min-width: 768px) { .endorsement-grid { grid-template-columns: repeat(2, 1fr); } }
     .endorsement-card { background: #fffdf7; border: 1.5px solid #e6c89c; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .donor-single-column-list { display: flex; flex-direction: column; gap: 18px; }
+    .donor-highlight-column { background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border: 2.5px solid #047857; border-radius: 20px; padding: 22px; box-shadow: 0 12px 28px rgba(4, 120, 87, 0.12); display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
+    @media (min-width: 768px) { .donor-highlight-column { grid-template-columns: 240px 1fr; padding: 26px; } }
+    .donor-highlight-photo { width: 100%; max-width: 230px; height: 280px; object-fit: cover; border-radius: 16px; margin: 0 auto; display: block; border: 4px solid #d97706; background: #fffdf7; box-shadow: 0 8px 20px rgba(93, 25, 11, 0.16); }
+    .donor-highlight-badge { display: inline-block; background: #065f46; color: #ecfdf5; border: 2px solid #f59e0b; padding: 5px 16px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.3px; }
+    .donor-highlight-name { font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 900; color: #3e0f06; line-height: 1.25; margin-top: 10px; text-shadow: 0 1px 0 rgba(245, 158, 11, 0.35); }
     .qr-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 14px; }
     @media (min-width: 640px) { .qr-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .qr-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -90,7 +96,6 @@
     .qr-image-img { width: 152px; height: 184px; object-fit: contain; border-radius: 8px; border: 2px solid #d97706; background: #fff; display: block; margin: 8px auto; }
     .name-with-photo-row { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .name-side-photo { width: 52px; height: 64px; object-fit: cover; border-radius: 8px; border: 2px solid #d97706; background: #fffdf7; flex-shrink: 0; }
-    .donor-card-photo { width: 96px; height: 116px; object-fit: cover; border-radius: 12px; margin: 0 auto 10px; display: block; border: 2px solid #d97706; background: #fffdf7; }
     .badge-tag { display: inline-block; background: #fef3c7; color: #3e0f06; border: 1px solid #f59e0b; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .btn-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fffbeb; font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer; }
     .btn-action:hover { background: var(--primary-dark); }
@@ -106,7 +111,7 @@
   <header class="top-header">
     <div class="header-inner">
       <div class="brand-box">
-        <img src="images/uploads/1000079822.jpg" onerror="this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Temple_logo_192.png';" alt="মনোগ্রাম" class="brand-logo" />
+        <img src="Tample_logo_512.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/1000079822.jpg';}else{this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Temple_logo_192.png';}" alt="মনোগ্রাম" class="brand-logo" />
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <div class="brand-title">শ্রী শ্রী জগন্নাথ সেবাঙ্গন (Global Portal)</div>
@@ -148,6 +153,7 @@
       <a href="accounts.html" class="nav-pill">📊 আয়-ব্যয় হিসাব</a>
       <a href="panjika.html" class="nav-pill">📖 পঞ্জিকা</a>
       <a href="#principal-profile" class="nav-pill">🙏 অধ্যক্ষ</a>
+      <a href="#transparency-accountability-section" class="nav-pill">🛡️ স্বচ্ছতা ও জবাবদিহিতা</a>
       <a href="#contact-section" class="nav-pill">📍 লোকেশন ও যোগাযোগ</a>
     </nav>
   </header>
@@ -217,7 +223,7 @@
   <main class="main-stack">
     <section class="card text-center">
       <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-4 rounded-full bg-amber-900 flex items-center justify-center shadow-lg border-4 border-amber-300 overflow-hidden">
-        <img src="images/uploads/1000079822.jpg" onerror="this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Temple_logo_192.png';" alt="মনোগ্রাম" class="w-full h-full object-cover" />
+        <img src="Tample_logo_512.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/1000079822.jpg';}else{this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Temple_logo_192.png';}" alt="মনোগ্রাম" class="w-full h-full object-cover" />
       </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold text-amber-950 mb-2">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</h1>
       <p class="text-sm sm:text-lg text-amber-900 font-bold mb-3">স্থাপিত: ১৩৮০ বঙ্গাব্দ | উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
@@ -228,9 +234,9 @@
       <span class="badge-tag mb-2">🌸 শ্রী শ্রী গুরুদেব — মহিমা প্রকাশ</span>
       <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950 mb-3">শ্রী শ্রী গুরুদেবের চরণকমলে ভক্তিপূর্ণ প্রণাম ও মহিমা</h2>
       <div class="my-3 max-w-xs mx-auto overflow-hidden rounded-2xl border-4 border-amber-400 shadow-lg bg-white p-2">
-        <img src="images/uploads/gurudev.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রী শ্রী গুরুদেব" class="w-full h-auto rounded-xl object-cover" />
+        <img src="images/uploads/1790439362853.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/gurudev.jpg';}else{this.onerror=null;this.src='images/uploads/1000079822.jpg';}" alt="শ্রী শ্রী গুরুদেব" class="w-full h-auto rounded-xl object-cover" />
       </div>
-      <p class="text-xs text-amber-900 font-semibold mb-3">দ্রষ্টব্য: আপনার রিপোজিটরিতে <code>images/uploads/gurudev.jpg</code> যুক্ত করলে স্বয়ংক্রিয়ভাবে গুরুদেবের ছবি প্রদর্শিত হবে।</p>
+      <p class="text-xs text-amber-900 font-semibold mb-3">দ্রষ্টব্য: আপনার রিপোজিটরিতে <code>images/uploads/1790439362853.png</code> (অথবা <code>gurudev.jpg</code>) যুক্ত করলে স্বয়ংক্রিয়ভাবে গুরুদেবের ছবি প্রদর্শিত হবে।</p>
       <div class="bg-white/95 border border-amber-300 rounded-xl p-4 text-sm sm:text-base text-gray-800 space-y-2 max-w-3xl mx-auto leading-relaxed">
         <p><strong>অজ্ঞান-তিমিরান্ধস্য জ্ঞানাঞ্জন-শলাকয়া। চক্ষুরুন্মীলিতং যেন তস্মৈ শ্রীগুরবে নমঃ।।</strong></p>
         <p>শ্রী শ্রী গুরুদেব হলেন সাধকের জীবনে ভক্তি, জ্ঞান, বৈরাগ্য ও নিত্য পরমার্থিক আলোকের উৎস। তাঁর অহৈতুকী কৃপা, শাস্ত্রীয় দিকনির্দেশনা এবং নাম-সংকীর্তনের আশ্রয়ে জীব সংসার-বন্ধন অতিক্রম করে শ্রীরাধা-গোবিন্দের চরণে আত্মসমর্পণের প্রেরণা লাভ করে।</p>
@@ -240,59 +246,74 @@
     <section id="chief-advisor-section" class="card text-center" style="border:3px solid #b45309; background:linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);">
       <span class="badge-tag mb-2">👑 প্রধান উপদেষ্টা ও ধাম-পরম্পরা</span>
       <div class="my-3 max-w-xs mx-auto overflow-hidden rounded-2xl border-4 border-amber-500 shadow-xl bg-white p-2">
-        <img src="images/uploads/mahanta_shyamasundar_das.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ" class="w-full h-auto rounded-xl object-cover" />
+        <img src="images/uploads/1797483118122.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/mahanta_shyamasundar_das.jpg';}else{this.onerror=null;this.src='images/uploads/1000079822.jpg';}" alt="জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ" class="w-full h-auto rounded-xl object-cover" />
       </div>
       <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950 mb-1">জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ</h2>
       <p class="text-sm sm:text-base font-bold text-rose-800 mb-2">প্রধান উপদেষ্টা • কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ, শ্রীধাম বৃন্দাবন</p>
-      <p class="text-xs text-amber-900 font-semibold mb-3">দ্রষ্টব্য: আপনার রিপোজিটরিতে <code>images/uploads/mahanta_shyamasundar_das.jpg</code> যুক্ত করলে মহারাজের ছবি প্রদর্শিত হবে।</p>
+      <p class="text-xs text-amber-900 font-semibold mb-3">দ্রষ্টব্য: আপনার রিপোজিটরিতে <code>images/uploads/1797483118122.jpg</code> (অথবা <code>mahanta_shyamasundar_das.jpg</code>) যুক্ত করলে মহারাজের ছবি প্রদর্শিত হবে।</p>
       <div class="bg-white/95 border border-amber-300 rounded-xl p-4 text-sm sm:text-base text-gray-800 space-y-2 max-w-3xl mx-auto leading-relaxed">
         <p>শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর মহান্ত ও <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong>-এর প্রধান উপদেষ্টা হিসেবে মহারাজজীর দিব্য সান্নিধ্য, তপস্যা ও আশীর্বাদ আমাদের এই শাখা মন্দিরের প্রাণশক্তি।</p>
         <p>তাঁর করুণায় নিত্য ভোগ-আরতি, হরিনাম সংকীর্তন, শাস্ত্রচর্চা ও আর্তমানবতার সেবা—সবকিছুই শুদ্ধ বৈষ্ণবীয় পরম্পরায় পরিচালিত হওয়ার দিকনির্দেশনা লাভ করে।</p>
       </div>
     </section>
 
-    <section id="land-donors-section" class="card" style="border:2px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #ecfdf5 100%);">
-      <div class="text-center mb-4">
-        <span class="badge-tag mb-2">🌾 ভূমি দাতা (০৪ জন) — চিরকৃতজ্ঞতা</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পবিত্র ভূমি দাতাবৃন্দের প্রতি কৃতজ্ঞতা প্রকাশ</h2>
+    <section id="land-donors-section" class="card" style="border:2.5px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #ecfdf5 100%);">
+      <div class="text-center mb-5">
+        <span class="badge-tag mb-2">🌾 ভূমি দাতা (০৪ জন) — একক হাইলাইট কলাম ও চিরকৃতজ্ঞতা</span>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950">শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পবিত্র ভূমি দাতাবৃন্দের প্রতি কৃতজ্ঞতা প্রকাশ</h2>
         <p class="text-xs sm:text-sm text-gray-700 mt-1 max-w-3xl mx-auto">যে পবিত্র ভূমিতে আজ নিত্য ছয় বেলা পূজা, হরিনাম সংকীর্তন ও মানবসেবা চলছে, সেই ভূমি দান করে যাঁরা চিরস্মরণীয় হয়ে আছেন—তাঁদের প্রতি আমাদের গভীর শ্রদ্ধা ও প্রণাম।</p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="endorsement-card text-center" style="border-color:#047857;">
+
+      <div class="donor-single-column-list">
+        <article class="donor-highlight-column">
+          <img src="images/uploads/IMG_20261202_224850.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/donor_nani_gopal_saha.jpg';}else{this.onerror=null;this.src='Tample_logo_512.png';}" alt="শ্রীযুক্ত ননী গোপাল সাহা" class="donor-highlight-photo" />
           <div>
-            <img src="images/uploads/donor_nani_gopal_saha.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রীযুক্ত ননী গোপাল সাহা" class="donor-card-photo" />
-            <span class="badge-tag mb-1">ভূমি দাতা ০১</span>
-            <h3 class="text-base font-extrabold text-amber-950">শ্রীযুক্ত ননী গোপাল সাহা</h3>
+            <span class="donor-highlight-badge">🌾 ভূমি দাতা ০১ • মহৎ প্রাণ স্মৃতিতর্পণ</span>
+            <h3 class="donor-highlight-name">শ্রীযুক্ত ননী গোপাল সাহা</h3>
+            <p class="text-sm sm:text-base text-gray-800 mt-3 leading-relaxed">ধাম-প্রতিষ্ঠার মহৎ সংকল্পে ভূমি দান করে অক্ষয় পুণ্যের অধিকারী; তাঁর স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি।</p>
+            <p class="text-xs text-emerald-900 font-semibold mt-2">ছবি সংযোজন: <code>images/uploads/IMG_20261202_224850.jpg</code></p>
           </div>
-          <p class="text-xs text-gray-700 mt-2">ধাম-প্রতিষ্ঠার মহৎ সংকল্পে ভূমি দান করে অক্ষয় পুণ্যের অধিকারী; তাঁর স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি।</p>
-        </div>
-        <div class="endorsement-card text-center" style="border-color:#047857;">
+        </article>
+
+        <article class="donor-highlight-column">
+          <img src="images/uploads/1793811028536.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/donor_anil_chandra_saha.jpg';}else{this.onerror=null;this.src='Tample_logo_512.png';}" alt="শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা" class="donor-highlight-photo" />
           <div>
-            <img src="images/uploads/donor_anil_chandra_saha.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা" class="donor-card-photo" />
-            <span class="badge-tag mb-1">ভূমি দাতা ০২</span>
-            <h3 class="text-base font-extrabold text-amber-950">শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
+            <span class="donor-highlight-badge">🌾 ভূমি দাতা ০২ • মহৎ প্রাণ স্মৃতিতর্পণ</span>
+            <h3 class="donor-highlight-name">শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
+            <p class="text-sm sm:text-base text-gray-800 mt-3 leading-relaxed">সেবাঙ্গনের ভিত্তি নির্মাণে পবিত্র ভূমি দানের মাধ্যমে ভক্তসমাজের চিরকৃতজ্ঞতা অর্জন করেছেন।</p>
+            <p class="text-xs text-emerald-900 font-semibold mt-2">ছবি সংযোজন: <code>images/uploads/1793811028536.jpg</code></p>
           </div>
-          <p class="text-xs text-gray-700 mt-2">সেবাঙ্গনের ভিত্তি নির্মাণে পবিত্র ভূমি দানের মাধ্যমে ভক্তসমাজের চিরকৃতজ্ঞতা অর্জন করেছেন।</p>
-        </div>
-        <div class="endorsement-card text-center" style="border-color:#047857;">
+        </article>
+
+        <article class="donor-highlight-column">
+          <img src="images/uploads/donor_parimal_chandra_saha.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Tample_logo_512.png';}else{this.onerror=null;this.src='images/uploads/1000079822.jpg';}" alt="শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা" class="donor-highlight-photo" />
           <div>
-            <img src="images/uploads/donor_parimal_chandra_saha.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা" class="donor-card-photo" />
-            <span class="badge-tag mb-1">ভূমি দাতা ০৩</span>
-            <h3 class="text-base font-extrabold text-amber-950">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
+            <span class="donor-highlight-badge">🌾 ভূমি দাতা ০৩ • ভক্তি ও দাক্ষিণ্য স্মরণ</span>
+            <h3 class="donor-highlight-name">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
+            <p class="text-sm sm:text-base text-gray-800 mt-3 leading-relaxed">সাহা পরিবারের ঐতিহ্য ও ভক্তি-দাক্ষিণ্যে মন্দির প্রাঙ্গণ সমৃদ্ধ করায় আন্তরিক কৃতজ্ঞতা প্রকাশ।</p>
+            <p class="text-xs text-emerald-900 font-semibold mt-2">ছবি সংযোজন: <code>images/uploads/donor_parimal_chandra_saha.jpg</code> (ফলব্যাক: <code>Tample_logo_512.png</code>)</p>
           </div>
-          <p class="text-xs text-gray-700 mt-2">সাহা পরিবারের ঐতিহ্য ও ভক্তি-দাক্ষিণ্যে মন্দির প্রাঙ্গণ সমৃদ্ধ করায় আন্তরিক কৃতজ্ঞতা প্রকাশ।</p>
-        </div>
-        <div class="endorsement-card text-center" style="border-color:#047857;">
+        </article>
+
+        <article class="donor-highlight-column">
+          <img src="images/uploads/donor_joydev_chandra_saha.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Tample_logo_512.png';}else{this.onerror=null;this.src='images/uploads/1000079822.jpg';}" alt="শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা" class="donor-highlight-photo" />
           <div>
-            <img src="images/uploads/donor_joydev_chandra_saha.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা" class="donor-card-photo" />
-            <span class="badge-tag mb-1">ভূমি দাতা ০৪</span>
-            <h3 class="text-base font-extrabold text-amber-950">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
+            <span class="donor-highlight-badge">🌾 ভূমি দাতা ০৪ • চিরস্মরণীয় অবদান</span>
+            <h3 class="donor-highlight-name">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
+            <p class="text-sm sm:text-base text-gray-800 mt-3 leading-relaxed">আধ্যাত্মিক ও মানবসেবামূলক কেন্দ্রের জন্য ভূমি প্রদানের এই মহৎ অবদান চিরকাল স্মরণীয় থাকবে।</p>
+            <p class="text-xs text-emerald-900 font-semibold mt-2">ছবি সংযোজন: <code>images/uploads/donor_joydev_chandra_saha.jpg</code> (ফলব্যাক: <code>Tample_logo_512.png</code>)</p>
           </div>
-          <p class="text-xs text-gray-700 mt-2">আধ্যাত্মিক ও মানবসেবামূলক কেন্দ্রের জন্য ভূমি প্রদানের এই মহৎ অবদান চিরকাল স্মরণীয় থাকবে।</p>
-        </div>
+        </article>
       </div>
-      <div class="mt-4 bg-white/95 border border-emerald-200 rounded-xl p-3 text-center text-xs sm:text-sm text-gray-800">
-        <strong>কৃতজ্ঞতা বার্তা:</strong> এই চারজন মহৎ ভূমি দাতার পরিবারের মঙ্গল, শান্তি ও ভগবৎ-কৃপা কামনায় শ্রী শ্রী জগন্নাথ সেবাঙ্গন পরিবার সদা কৃতজ্ঞ।
+
+      <div class="mt-5 bg-white/95 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 text-xs sm:text-base text-gray-800 leading-relaxed">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <strong class="text-amber-950">🙏 বৈষ্ণবীয় কৃতজ্ঞতা বার্তা:</strong>
+          <button type="button" class="btn-copy" onclick="copyText(document.getElementById('vaishnavaDonorGratitudeText').innerText.trim(), this)">📋 কৃতজ্ঞতা বার্তা কপি</button>
+        </div>
+        <p id="vaishnavaDonorGratitudeText">
+          হরে কৃষ্ণ! রাধে রাধে! যে পবিত্র ধরাধামে আজ নিত্য ছয় বেলা ভোগ-আরতি, তুলসী অর্চন, হরিনাম সংকীর্তন, শাস্ত্রচর্চা ও আর্তমানবতার সেবা অবিরাম প্রবাহিত হচ্ছে, সেই মহতী সেবার ভিত্তিভূমি যাঁরা নিঃস্বার্থ ভক্তি ও দাক্ষিণ্যে সমর্পণ করেছেন—সেই পরম পূজনীয় ভূমি দাতাবৃন্দের (শ্রীযুক্ত ননী গোপাল সাহা, শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা, শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা ও শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা) চরণকমলে আমাদের অশেষ প্রণাম ও চিরকৃতজ্ঞতা। শাস্ত্রের বাণী অনুযায়ী ধর্ম ও ভগবৎ-সেবার নিমিত্তে ভূমি দান অক্ষয় পুণ্যের হেতু। শ্রীরাধা-গোবিন্দ ও শ্রীগুরুদেবের অহৈতুকী কৃপায় তাঁদের পরিবারবর্গ সর্বদা শান্তি, সদ্ভাব ও বৈষ্ণবীয় মঙ্গলে অধিষ্ঠিত থাকুন।
+        </p>
       </div>
     </section>
 
@@ -634,6 +655,28 @@
       </div>
     </section>
 
+    <section id="transparency-accountability-section" class="card" style="border:2.5px solid #5d190b; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="badge-tag">🛡️ স্বচ্ছতা, নিরীক্ষা ও জবাবদিহিতা সনদ (Global Governance)</span>
+        <a href="accounts.html" class="btn-action">📊 লাইভ আয়-ব্যয় খাতা দেখুন</a>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950 mb-2">আন্তর্জাতিক আস্থা ও গ্রহণযোগ্যতার অঙ্গীকার</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-800">
+        <div class="bg-white/95 border border-amber-300 rounded-xl p-3">
+          <strong>১. খাতভিত্তিক রসিদ ও TrxID যাচাই:</strong> প্রতিটি অনুদানের বিপরীতে ডিজিটাল রসিদ (`receipt.html` / `category-receipt.html`) ও অফিশিয়াল ভাউচার (`pad-voucher.html`) সংরক্ষণ বাধ্যতামূলক।
+        </div>
+        <div class="bg-white/95 border border-amber-300 rounded-xl p-3">
+          <strong>২. উন্মুক্ত আয়-ব্যয় ও বার্ষিক অডিট:</strong> পরিচালনা পর্ষদ (`committee-portal.html`) ও নিরীক্ষা কমিটির তত্ত্বাবধানে ত্রৈমাসিক ও বার্ষিক হিসাব বিবরণী প্রকাশ।
+        </div>
+        <div class="bg-white/95 border border-amber-300 rounded-xl p-3">
+          <strong>৩. অনুমোদিত চ্যানেল নীতি:</strong> শুধুমাত্র তালিকাভুক্ত ব্যাংক হিসাব, Bangla QR ও মার্চেন্ট নম্বরে লেনদেন; কোনো ব্যক্তিগত বা অযাচিত নম্বরে অর্থ লেনদেন নিরুৎসাহিত।
+        </div>
+        <div class="bg-white/95 border border-amber-300 rounded-xl p-3">
+          <strong>৪. প্রকল্পভিত্তিক অর্থ ব্যবহার:</strong> নিত্য পূজা, অন্নদান, গো-সেবা ও অবকাঠামো নির্মাণের অর্থ স্বতন্ত্র খাতে বণ্টন ও প্রবাসী দাতাদের জন্য রিপোর্ট শেয়ার।
+        </div>
+      </div>
+    </section>
+
     <section id="global-sanatan-passport" class="card" style="border:2px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #f0fdf4 100%);">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span class="badge-tag">🌐 International Global Seva & Offline Passport</span>
@@ -779,7 +822,7 @@
             if (on) rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#291711"/>`;
           }
         }
-        return `<svg viewBox="0 0 ${size} ${size}" width="144" height="144" shape-rendering="crispEdges" style="display:block;background:#fff;border-radius:6px;" aria-label="QR Code">${rects}</svg>`;
+        return `<svg viewBox="0 0 ${size}${size}" width="144" height="144" shape-rendering="crispEdges" style="display:block;background:#fff;border-radius:6px;" aria-label="QR Code">${rects}</svg>`;
       }
 
       function renderAllQRCodes() {
@@ -792,92 +835,4 @@
               const qr = window.qrcode(0, "M");
               qr.addData(data);
               qr.make();
-              box.innerHTML = `<img src="${qr.createDataURL(4, 2)}" alt="QR Code" width="144" height="144" style="display:block;border-radius:6px;" />`;
-              return;
-            } catch (_) {}
-          }
-          box.innerHTML = buildFallbackQrSvg(data);
-        });
-      }
-      renderAllQRCodes();
-      window.addEventListener("load", () => { renderAllQRCodes(); setTimeout(renderAllQRCodes, 400); });
-
-      let deferredPrompt = null;
-      const installBtn = document.getElementById("installPwaBtn");
-      window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; if (installBtn) installBtn.style.display = "inline-block"; });
-      if (installBtn) {
-        installBtn.addEventListener("click", async () => {
-          if (!deferredPrompt) return;
-          deferredPrompt.prompt();
-          try { await deferredPrompt.userChoice; } catch (_) {}
-          deferredPrompt = null; installBtn.style.display = "none";
-        });
-      }
-
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("service-worker.js").catch(() => navigator.serviceWorker.register("sw.js").catch(() => {}));
-        });
-      }
-
-      (function initHarinamFluteAudio() {
-        const toggleBtn = document.getElementById("toggleHarinamAudioBtn");
-        let ctx = null; let isPlaying = false; let userStopped = false; let loopTimer = null; let masterGain = null;
-        const notes = [261.63, 293.66, 311.13, 349.23, 392.00, 415.30, 392.00, 349.23, 311.13, 293.66, 261.63, 392.00];
-        let step = 0;
-        function ensureContext() {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return null;
-          if (!ctx) {
-            ctx = new AudioCtx();
-            masterGain = ctx.createGain(); masterGain.gain.value = 0.16; masterGain.connect(ctx.destination);
-            [130.81, 196.00].forEach((freq) => {
-              const osc = ctx.createOscillator(); const g = ctx.createGain();
-              osc.type = "sine"; osc.frequency.value = freq; g.gain.value = 0.12;
-              osc.connect(g); g.connect(masterGain); osc.start();
-            });
-          }
-          return ctx;
-        }
-        function playFluteNote(freq, durationSec) {
-          if (!ctx || !masterGain || !isPlaying) return;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator(); const filter = ctx.createBiquadFilter(); const gain = ctx.createGain();
-          osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now);
-          filter.type = "lowpass"; filter.frequency.setValueAtTime(1400, now);
-          gain.gain.setValueAtTime(0.0001, now); gain.gain.exponentialRampToValueAtTime(0.35, now + 0.08); gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-          osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
-          osc.start(now); osc.stop(now + durationSec + 0.02);
-        }
-        function scheduleLoop() {
-          if (!isPlaying) return;
-          const freq = notes[step % notes.length];
-          playFluteNote(freq, 0.72);
-          step++;
-          loopTimer = setTimeout(scheduleLoop, 620);
-        }
-        function updateBtn() { if (!toggleBtn) return; toggleBtn.textContent = isPlaying ? "🔇 হরিনাম বন্ধ" : "🎶 হরিনাম চালু"; }
-        async function startHarinam() {
-          userStopped = false; const c = ensureContext(); if (!c) return;
-          if (c.state === "suspended") { try { await c.resume(); } catch (_) {} }
-          if (c.state === "running" && !isPlaying) { isPlaying = true; scheduleLoop(); updateBtn(); }
-        }
-        function stopHarinam() {
-          userStopped = true; isPlaying = false;
-          if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
-          if (ctx && ctx.state === "running") { ctx.suspend().catch(() => {}); }
-          updateBtn();
-        }
-        if (toggleBtn) { toggleBtn.addEventListener("click", () => { if (isPlaying) stopHarinam(); else startHarinam(); }); }
-        startHarinam();
-        const unlockOnce = () => { if (!userStopped && !isPlaying) startHarinam(); document.removeEventListener("pointerdown", unlockOnce); document.removeEventListener("keydown", unlockOnce); };
-        document.addEventListener("pointerdown", unlockOnce, { passive: true });
-        document.addEventListener("keydown", unlockOnce, { passive: true });
-      })();
-
-      (function(){try{if("storage"in navigator&&navigator.storage.persist){navigator.storage.persist().catch(function(){});}}catch(_){}})();
-    })();
-  </script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
-</body>
-</html>
+              box.innerHTML = `<img src="${qr.createDataURL(4, 2)}" alt="QR Code" width="144" height="144" style="display:block
