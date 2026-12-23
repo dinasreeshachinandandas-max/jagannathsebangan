@@ -21,83 +21,96 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
-    :root { --primary: #5d190b; --primary-dark: #3e0f06; --accent: #d97706; --gold: #f59e0b; --bg-cream: #fffdf7; --card-bg: #ffffff; --text-main: #291711; --text-muted: #6b5349; --border-soft: #ead7c3; --shadow: 0 12px 32px rgba(93, 25, 11, 0.11); --radius: 18px; }
+    :root { --primary: #5d190b; --primary-dark: #3e0f06; --accent: #d97706; --gold: #f59e0b; --bg-cream: #fffdf7; --card-bg: #ffffff; --text-main: #291711; --text-muted: #6b5349; --border-soft: #ead7c3; --shadow: 0 14px 36px rgba(93, 25, 11, 0.14); --radius: 20px; }
     body.night-darshan-theme { --bg-cream: #170d0a; --card-bg: #241410; --text-main: #fff5e6; --text-muted: #e0c2a8; --border-soft: #542818; background: linear-gradient(180deg, #140a08 0%, #20100c 55%, #160b08 100%) !important; color: #fff5e6 !important; }
     body.night-darshan-theme .card, body.night-darshan-theme .repo-files-vault-strip, body.night-darshan-theme .sector-hub-strip, body.night-darshan-theme .qr-card, body.night-darshan-theme .puja-slot, body.night-darshan-theme .payment-box, body.night-darshan-theme .endorsement-card { background: #241410 !important; color: #fff5e6 !important; border-color: #542818 !important; }
-    body.night-darshan-theme .repo-file-chip, body.night-darshan-theme .sector-option-link { background: #1a0e0b !important; color: #fff5e6 !important; border-color: #6b3420 !important; }
+    body.night-darshan-theme .repo-file-chip, body.night-darshan-theme .sector-option-link { background: #1a0e0b !important; color: #fff5e6 !important; border-color: #f59e0b !important; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif; background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 45%, #fef3c7 100%); color: var(--text-main); line-height: 1.65; min-height: 100vh; }
-    .network-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); }
+    body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif; background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 45%, #fef3c7 100%); color: var(--text-main); line-height: 1.72; min-height: 100vh; font-size: 16px; }
+
+    .network-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.45); }
     .network-online { background: #065f46; color: #d1fae5; }
     .network-offline { background: #991b1b; color: #fee2e2; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-    .network-online .status-dot { background: #34d399; box-shadow: 0 0 6px #34d399; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .network-online .status-dot { background: #34d399; box-shadow: 0 0 8px #34d399; }
     .network-offline .status-dot { background: #f87171; }
-    header.top-header { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%); color: #fff; padding: 14px 18px 10px; box-shadow: 0 4px 18px rgba(0,0,0,0.18); position: sticky; top: 0; z-index: 100; }
-    .header-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .brand-box { display: flex; align-items: center; gap: 12px; }
-    .brand-logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
-    .brand-title { font-size: 1.25rem; font-weight: 700; color: #fffbeb; }
-    .brand-subtitle { font-size: 0.82rem; color: #fde68a; }
-    .translate-box { background: rgba(255,255,255,0.96); color: var(--text-main); padding: 5px 9px; border-radius: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .quick-lang-select { padding: 4px 8px; border-radius: 8px; border: 1px solid #d97706; background: #fffdf7; color: #3e0f06; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .portal-nav { max-width: 1120px; margin: 10px auto 0; padding-top: 8px; border-top: 1px solid rgba(253,230,138,0.25); display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+
+    header.top-header { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%); color: #fff; padding: 16px 20px 12px; box-shadow: 0 6px 22px rgba(0,0,0,0.22); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+    .brand-logo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #fff; }
+    .brand-title { font-size: 1.4rem; font-weight: 800; color: #fffbeb; }
+    .brand-subtitle { font-size: 0.9rem; color: #fde68a; font-weight: 600; }
+
+    .translate-box { background: rgba(255,255,255,0.98); color: var(--text-main); padding: 8px 12px; border-radius: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+    .quick-lang-select { padding: 7px 13px; border-radius: 10px; border: 2px solid #d97706; background: #fffdf7; color: #3e0f06; font-size: 0.92rem; font-weight: 800; cursor: pointer; transition: all 0.15s ease; }
+    .quick-lang-select:hover { background: #fef3c7; transform: translateY(-1px); }
+
+    .portal-nav { max-width: 1160px; margin: 12px auto 0; padding-top: 10px; border-top: 1.5px solid rgba(253,230,138,0.35); display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
     .portal-nav::-webkit-scrollbar { display: none; }
-    .nav-pill { white-space: nowrap; text-decoration: none; background: rgba(255,255,255,0.14); color: #fffbeb; border: 1px solid rgba(253,230,138,0.35); padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; transition: all 0.15s ease; }
-    .nav-pill:hover { background: var(--gold); color: var(--primary-dark); }
-    .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip { max-width: 1120px; margin: 12px auto 0; padding: 14px 16px; width: calc(100% - 24px); border-radius: 16px; box-shadow: 0 6px 18px rgba(93,25,11,0.09); }
-    .sector-hub-strip { background: linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%); border: 2px solid #d97706; }
-    .repo-files-vault-strip { background: #ffffff; border: 1.5px solid #d97706; }
-    .world-clock-strip { background: linear-gradient(135deg, #291711 0%, #5d190b 100%); color: #fffbeb; border: 1.5px solid #f59e0b; }
-    .sector-option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .nav-pill { white-space: nowrap; text-decoration: none; background: rgba(255,255,255,0.16); color: #fffbeb; border: 1.5px solid rgba(253,230,138,0.55); padding: 8px 16px; border-radius: 999px; font-size: 0.96rem; font-weight: 800; transition: all 0.15s ease; }
+    .nav-pill:hover { background: var(--gold); color: var(--primary-dark); transform: translateY(-1px); }
+
+    .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip { max-width: 1160px; margin: 16px auto 0; padding: 18px 20px; width: calc(100% - 24px); border-radius: 20px; box-shadow: 0 8px 24px rgba(93,25,11,0.12); }
+    .sector-hub-strip { background: linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%); border: 2.5px solid #d97706; }
+    .repo-files-vault-strip { background: #ffffff; border: 2.5px solid #d97706; }
+    .world-clock-strip { background: linear-gradient(135deg, #291711 0%, #5d190b 100%); color: #fffbeb; border: 2.5px solid #f59e0b; }
+
+    .sector-option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     @media (min-width: 640px) { .sector-option-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 1024px) { .sector-option-grid { grid-template-columns: repeat(6, 1fr); } }
-    .sector-option-link { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; background: #fff; color: #5d190b; border: 1.5px solid #e6c89c; border-radius: 12px; padding: 10px 8px; font-size: 0.82rem; font-weight: 800; transition: all 0.16s ease; }
-    .sector-option-link:hover { background: #5d190b; color: #fffbeb; transform: translateY(-1px); }
-    .sector-option-sub { font-size: 0.7rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
-    .repo-files-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .sector-option-link { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-decoration: none; background: #fff; color: #5d190b; border: 2.5px solid #d97706; border-radius: 16px; padding: 16px 12px; font-size: 1.05rem; font-weight: 800; transition: all 0.16s ease; box-shadow: 0 4px 12px rgba(93,25,11,0.08); }
+    .sector-option-link:hover { background: #5d190b; color: #fffbeb; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(93,25,11,0.22); }
+    .sector-option-sub { font-size: 0.78rem; font-weight: 700; opacity: 0.85; margin-top: 4px; }
+
+    .repo-files-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     @media (min-width: 640px) { .repo-files-grid { grid-template-columns: repeat(4, 1fr); } }
     @media (min-width: 1024px) { .repo-files-grid { grid-template-columns: repeat(5, 1fr); } }
-    .repo-file-chip { display: flex; flex-direction: column; text-decoration: none; background: #fffaf0; color: #291711; border: 1px solid #ead7c3; border-radius: 10px; padding: 8px 10px; transition: all 0.15s ease; }
-    .repo-file-chip:hover { background: #fef3c7; border-color: #d97706; }
-    .repo-file-name { font-size: 0.78rem; font-weight: 800; color: #5d190b; word-break: break-word; }
-    .repo-file-desc { font-size: 0.69rem; color: #6b5349; margin-top: 2px; }
-    .world-clock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .repo-file-chip { display: flex; flex-direction: column; text-decoration: none; background: #fffaf0; color: #291711; border: 2px solid #d97706; border-radius: 14px; padding: 12px 14px; transition: all 0.15s ease; }
+    .repo-file-chip:hover { background: #fef3c7; border-color: #5d190b; transform: translateY(-2px); }
+    .repo-file-name { font-size: 0.94rem; font-weight: 800; color: #5d190b; word-break: break-word; }
+    .repo-file-desc { font-size: 0.82rem; font-weight: 600; color: #6b5349; margin-top: 3px; }
+
+    .world-clock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
     @media (min-width: 768px) { .world-clock-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 1024px) { .world-clock-grid { grid-template-columns: repeat(6, 1fr); } }
-    .world-clock-card { background: rgba(255,251,235,0.1); border: 1px solid rgba(253,230,138,0.35); border-radius: 12px; padding: 8px; text-align: center; }
-    .world-clock-city { font-size: 0.75rem; font-weight: 700; color: #fde68a; }
-    .world-clock-time { font-size: 1rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
-    .world-clock-date { font-size: 0.7rem; color: #fed7aa; }
-    .main-stack { max-width: 1120px; margin: 20px auto 40px; padding: 0 12px; display: flex; flex-direction: column; gap: 22px; }
-    .card { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
-    .puja-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .world-clock-card { background: rgba(255,251,235,0.12); border: 1.5px solid rgba(253,230,138,0.5); border-radius: 14px; padding: 12px; text-align: center; }
+    .world-clock-city { font-size: 0.9rem; font-weight: 800; color: #fde68a; }
+    .world-clock-time { font-size: 1.15rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    .world-clock-date { font-size: 0.8rem; color: #fed7aa; }
+
+    .main-stack { max-width: 1160px; margin: 22px auto 46px; padding: 0 12px; display: flex; flex-direction: column; gap: 26px; }
+    .card { background: var(--card-bg); border: 2px solid var(--border-soft); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+
+    .puja-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
     @media (min-width: 640px) { .puja-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .puja-grid { grid-template-columns: repeat(3, 1fr); } }
-    .puja-slot { background: #fffaf0; border: 1.5px solid #e6c89c; border-radius: 14px; padding: 14px; }
-    .payment-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .puja-slot { background: #fffaf0; border: 2px solid #d97706; border-radius: 16px; padding: 18px; }
+
+    .payment-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
     @media (min-width: 768px) { .payment-grid { grid-template-columns: repeat(2, 1fr); } }
-    .payment-box { background: #fffdf7; border: 1.5px solid #e6c89c; border-radius: 14px; padding: 14px; }
-    .endorsement-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+    .payment-box { background: #fffdf7; border: 2px solid #047857; border-radius: 16px; padding: 18px; }
+
+    .endorsement-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 14px; }
     @media (min-width: 768px) { .endorsement-grid { grid-template-columns: repeat(2, 1fr); } }
-    .endorsement-card { background: #fffdf7; border: 1.5px solid #e6c89c; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
-    .qr-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 14px; }
+    .endorsement-card { background: #fffdf7; border: 2px solid #d97706; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .qr-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 16px; }
     @media (min-width: 640px) { .qr-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .qr-grid { grid-template-columns: repeat(3, 1fr); } }
-    .qr-card { background: #fffdf7; border: 2px solid #e6c89c; border-radius: 16px; padding: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-    .qr-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(93,25,11,0.12); border-color: #d97706; }
-    .qr-frame { background: #fff; padding: 8px; border: 2px solid #d97706; border-radius: 12px; margin: 10px auto; display: inline-flex; align-items: center; justify-content: center; width: 164px; height: 164px; }
-    .qr-image-img { width: 152px; height: 184px; object-fit: contain; border-radius: 8px; border: 2px solid #d97706; background: #fff; display: block; margin: 8px auto; }
-    .name-with-photo-row { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .name-side-photo { width: 52px; height: 64px; object-fit: cover; border-radius: 8px; border: 2px solid #d97706; background: #fffdf7; flex-shrink: 0; }
-    .donor-card-photo { width: 96px; height: 116px; object-fit: cover; border-radius: 12px; margin: 0 auto 10px; display: block; border: 2px solid #d97706; background: #fffdf7; }
-    .badge-tag { display: inline-block; background: #fef3c7; color: #3e0f06; border: 1px solid #f59e0b; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .btn-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fffbeb; font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer; }
+    .qr-card { background: #fffdf7; border: 2.5px solid #d97706; border-radius: 18px; padding: 18px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .qr-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(93,25,11,0.16); border-color: #5d190b; }
+    .qr-frame { background: #fff; padding: 8px; border: 2.5px solid #d97706; border-radius: 14px; margin: 12px auto; display: inline-flex; align-items: center; justify-content: center; width: 172px; height: 172px; }
+    .qr-image-img { width: 164px; height: 196px; object-fit: contain; border-radius: 10px; border: 2.5px solid #d97706; background: #fff; display: block; margin: 10px auto; }
+
+    .donor-card-photo { width: 150px; height: 190px; object-fit: cover; border-radius: 14px; margin: 0 auto 12px; display: block; border: 3px solid #047857; background: #fffdf7; }
+    .badge-tag { display: inline-block; background: #fef3c7; color: #3e0f06; border: 2px solid #d97706; padding: 5px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 800; }
+    .btn-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fffbeb; font-size: 0.95rem; font-weight: 800; padding: 9px 18px; border-radius: 999px; text-decoration: none; border: 2px solid #f59e0b; cursor: pointer; }
     .btn-action:hover { background: var(--primary-dark); }
-    .btn-copy { background: #fef3c7; color: #5d190b; border: 1px solid #d97706; font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer; }
+    .btn-copy { background: #fef3c7; color: #5d190b; border: 2px solid #d97706; font-size: 0.9rem; font-weight: 800; padding: 7px 14px; border-radius: 10px; cursor: pointer; }
     .btn-copy:hover { background: #fde68a; }
-    .audio-wave-box { background: linear-gradient(135deg, #3e0f06 0%, #5d190b 65%, #7c2310 100%); color: #fffbeb; border: 2px solid #f59e0b; border-radius: 18px; padding: 20px; }
-    footer.site-footer { max-width: 1120px; margin: 0 auto 30px; padding: 16px; text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border-soft); }
+    .audio-wave-box { background: linear-gradient(135deg, #3e0f06 0%, #5d190b 65%, #7c2310 100%); color: #fffbeb; border: 3px solid #f59e0b; border-radius: 20px; padding: 24px; }
+    footer.site-footer { max-width: 1160px; margin: 0 auto 36px; padding: 18px; text-align: center; color: var(--text-muted); font-size: 0.95rem; border-top: 2px solid var(--border-soft); }
     @media print { header.top-header, .portal-nav, .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip, .btn-copy, .btn-action { display: none !important; } body { background: #fff !important; } }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HinduTemple","name":"শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ","alternateName":"Sree Sree Jagannath Sebangan","url":"https://jagannathsebangan.vercel.app","telephone":"+8801711369035","foundingDate":"1973","address":{"@type":"PostalAddress","streetAddress":"Uttar Sahapur, Senbag","addressLocality":"Noakhali","addressCountry":"BD"}}</script>
@@ -145,15 +158,15 @@
     </nav>
   </header>
 
-  <div id="offlineNoticeBanner" style="display:none; max-width:1120px; margin:10px auto 0; padding:10px 14px; background:#fef2f2; color:#991b1b; border:1.5px solid #f87171; border-radius:12px; font-size:0.84rem; font-weight:700; text-align:center;">
+  <div id="offlineNoticeBanner" style="display:none; max-width:1160px; margin:12px auto 0; padding:12px 16px; background:#fef2f2; color:#991b1b; border:2px solid #f87171; border-radius:14px; font-size:0.95rem; font-weight:800; text-align:center;">
     ⚠️ আপনি বর্তমানে অফলাইনে আছেন। হরিনাম সুর, শাখা নিশ্চিতকরণ বার্তা, ওয়ার্ল্ড ঘড়ি, অডিও বার্তা, স্বচ্ছতা সনদ এবং সকল QR কোড অফলাইনেও শতভাগ সচল রয়েছে।
   </div>
 
   <section id="sector-option-hub" class="sector-hub-strip">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
-        <div style="font-size:0.96rem; font-weight:800; color:#5d190b;">🧭 মূল সেক্টরসমূহ (হালকা ও দ্রুত নেভিগেশন)</div>
-        <div style="font-size:0.78rem; color:#6b5349;">অনলাইন ও অফলাইন — উভয় পরিবেশেই দ্রুত লোড হওয়ার উপযোগী আন্তর্জাতিক পোর্টাল।</div>
+        <div style="font-size:1.2rem; font-weight:800; color:#5d190b;">🧭 মূল সেক্টরসমূহ (বড় ও হাইলাইটেড নেভিগেশন)</div>
+        <div style="font-size:0.9rem; color:#6b5349; font-weight:600;">অনলাইন ও অফলাইন — উভয় পরিবেশেই দ্রুত লোড হওয়ার উপযোগী আন্তর্জাতিক পোর্টাল।</div>
       </div>
       <span class="badge-tag">✓ ৬টি মূল সেক্টর</span>
     </div>
@@ -170,8 +183,8 @@
   <section id="repo-files-directory" class="repo-files-vault-strip">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
-        <div style="font-size:0.95rem; font-weight:800; color:#5d190b;">📁 সকল একক (ডুপ্লিকেটমুক্ত) HTML ফাইল ও সেবা হাব</div>
-        <div style="font-size:0.75rem; color:#6b5349;">ব্লগ আইডি: <code>5442092149499047086</code> • প্রতিটি ফাইল এখানে একবার করে যুক্ত আছে</div>
+        <div style="font-size:1.15rem; font-weight:800; color:#5d190b;">📁 সকল একক (ডুপ্লিকেটমুক্ত) HTML ফাইল ও সেবা হাব</div>
+        <div style="font-size:0.88rem; color:#6b5349; font-weight:600;">ব্লগ আইডি: <code>5442092149499047086</code> • প্রতিটি ফাইল এখানে একবার করে যুক্ত আছে</div>
       </div>
       <a href="https://www.blogger.com/blog/posts/5442092149499047086" target="_blank" rel="noopener" class="badge-tag" style="text-decoration:none;">✍️ ব্লগার ড্যাশবোর্ড</a>
     </div>
@@ -201,136 +214,134 @@
 
   <section class="world-clock-strip" aria-label="ওয়ার্ল্ড ঘড়ি">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div style="font-size:0.95rem; font-weight:800; color:#fde68a;">🌍 ওয়ার্ল্ড ঘড়ি (Live Global Time Zones • Offline-Ready)</div>
-      <span style="background:#f59e0b; color:#291711; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px;">🕒 প্রতি সেকেন্ডে লাইভ</span>
+      <div style="font-size:1.1rem; font-weight:800; color:#fde68a;">🌍 ওয়ার্ল্ড ঘড়ি (Live Global Time Zones • Offline-Ready)</div>
+      <span style="background:#f59e0b; color:#291711; font-size:0.85rem; font-weight:800; padding:4px 12px; border-radius:999px;">🕒 প্রতি সেকেন্ডে লাইভ</span>
     </div>
     <div id="worldClockGrid" class="world-clock-grid"></div>
   </section>
 
   <main class="main-stack">
     <section class="card text-center">
-      <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-4 rounded-full bg-amber-900 flex items-center justify-center shadow-lg border-4 border-amber-300 overflow-hidden">
-        <img src="images/uploads/1000079822.jpg" onerror="this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Temple_logo_192.png';" alt="মনোগ্রাম" class="w-full h-full object-cover" />
+      <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-4 rounded-full bg-amber-900 flex items-center justify-center shadow-lg border-4 border-amber-400 overflow-hidden">
+        <img src="Tample_logo_512.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/1000079822.jpg';}else{this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Temple_logo_192.png';}" alt="মনোগ্রাম" class="w-full h-full object-cover" />
       </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold text-amber-950 mb-2">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</h1>
-      <p class="text-sm sm:text-lg text-amber-900 font-bold mb-3">স্থাপিত: ১৩৮০ বঙ্গাব্দ | উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
-      <p class="text-sm text-gray-700 max-w-3xl mx-auto">শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর শাখা মন্দির এবং <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong> কর্তৃক পরিচালিত।</p>
+      <p class="text-base sm:text-xl text-amber-900 font-bold mb-3">স্থাপিত: ১৩৮০ বঙ্গাব্দ | উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
+      <p class="text-base text-gray-700 max-w-3xl mx-auto">শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর শাখা মন্দির এবং <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong> কর্তৃক পরিচালিত।</p>
     </section>
 
-    <!-- সার্বক্ষণিক শ্রী শ্রী হরিনাম সংকীর্ত্তন (অনলাইন চ্যানেল + অফলাইন সুর) -->
+    <!-- সার্বক্ষণিক শ্রী শ্রী হরিনাম সংকীর্ত্তন -->
     <section id="harinam-kirtan-section" class="audio-wave-box">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
-          <span style="background:#f59e0b; color:#291711; font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:999px;">🎶 সার্বক্ষণিক শ্রী শ্রী হরিনাম সংকীর্ত্তন</span>
-          <h2 class="text-lg sm:text-2xl font-extrabold text-amber-50 mt-2">সনাতনী কীর্তন চ্যানেল ও অফলাইন কন্টিনিউ সুর</h2>
+          <span style="background:#f59e0b; color:#291711; font-size:0.88rem; font-weight:800; padding:4px 12px; border-radius:999px;">🎶 সার্বক্ষণিক শ্রী শ্রী হরিনাম সংকীর্ত্তন</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-amber-50 mt-2">সনাতনী কীর্তন চ্যানেল ও অফলাইন কন্টিনিউ সুর</h2>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="harinamPlayBtn" class="btn-action" style="background:#f59e0b; color:#291711;">▶️ অফলাইন সুর চালু</button>
-          <button type="button" id="harinamStopBtn" class="btn-action" style="background:#450a0a; border:1px solid #f87171;">⏹️ বন্ধ</button>
+          <button type="button" id="harinamStopBtn" class="btn-action" style="background:#450a0a; border:2px solid #f87171;">⏹️ বন্ধ</button>
           <a href="https://www.youtube.com/@ISKCONVrindavan" target="_blank" rel="noopener" class="btn-action" style="background:#b91c1c;">📺 সনাতনী কীর্তন চ্যানেল</a>
         </div>
       </div>
-      <p id="harinamStatusText" style="font-size:0.82rem; color:#fde68a; margin-bottom:10px;">
+      <p id="harinamStatusText" style="font-size:0.95rem; color:#fde68a; margin-bottom:12px; font-weight:700;">
         ✓ অফলাইনে Web Audio কন্টিনিউ সুর এবং অনলাইনে সনাতনী কীর্তন চ্যানেল প্রস্তুত।
       </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
-        <div class="bg-black/25 border border-amber-300/30 rounded-xl p-3 text-xs sm:text-sm space-y-1">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <div class="bg-black/25 border border-amber-300/35 rounded-xl p-4 text-sm sm:text-base space-y-2">
           <div class="font-bold text-amber-200">মহা-মন্ত্র পাঠ ও ভলিউম:</div>
           <p>হরে কৃষ্ণ হরে কৃষ্ণ, কৃষ্ণ কৃষ্ণ হরে হরে। হরে রাম হরে রাম, রাম রাম হরে হরে।</p>
           <label class="flex items-center gap-2 pt-2">
             <span>ভলিউম:</span>
-            <input id="harinamVolume" type="range" min="0" max="1" step="0.05" value="0.25" class="w-36 accent-amber-400" />
+            <input id="harinamVolume" type="range" min="0" max="1" step="0.05" value="0.25" class="w-40 accent-amber-400" />
           </label>
         </div>
-        <div class="rounded-xl overflow-hidden border border-amber-300/40 bg-black/30 aspect-video">
-          <iframe
-            class="w-full h-full"
-            src="https://www.youtube.com/embed?listType=playlist&list=UUHzXDMo8dgIyJxTDExMwn5A&rel=0"
-            title="শ্রী শ্রী হরিনাম সংকীর্ত্তন চ্যানেল"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
+        <div class="rounded-xl overflow-hidden border-2 border-amber-300/50 bg-black/30 aspect-video">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed?listType=playlist&list=UUHzXDMo8dgIyJxTDExMwn5A&rel=0" title="শ্রী শ্রী হরিনাম সংকীর্ত্তন চ্যানেল" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </section>
 
-    <section id="gurudev-section" class="card text-center" style="border:2px solid #d97706; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
+    <!-- শ্রী শ্রী গুরুদেব -->
+    <section id="gurudev-section" class="card text-center" style="border:3px solid #d97706; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
       <span class="badge-tag mb-2">🌸 শ্রী শ্রী গুরুদেব — মহিমা প্রকাশ</span>
-      <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950 mb-3">শ্রী শ্রী গুরুদেবের চরণকমলে ভক্তিপূর্ণ প্রণাম ও মহিমা</h2>
-      <div class="my-3 max-w-xs mx-auto overflow-hidden rounded-2xl border-4 border-amber-400 shadow-lg bg-white p-2">
-        <img src="images/uploads/gurudev.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রী শ্রী গুরুদেব" class="w-full h-auto rounded-xl object-cover" />
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950 mb-3">শ্রী শ্রী গুরুদেবের চরণকমলে ভক্তিপূর্ণ প্রণাম ও মহিমা</h2>
+      <div class="my-4 max-w-sm mx-auto overflow-hidden rounded-2xl border-4 border-amber-500 shadow-xl bg-white p-2">
+        <img src="images/uploads/1790439362853.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/gurudev.jpg';}else{this.onerror=null;this.src='Tample_logo_512.png';}" alt="শ্রী শ্রী গুরুদেব" class="w-full h-auto rounded-xl object-cover" />
       </div>
-      <div class="bg-white/95 border border-amber-300 rounded-xl p-4 text-sm sm:text-base text-gray-800 space-y-2 max-w-3xl mx-auto leading-relaxed">
+      <div class="bg-white/95 border-2 border-amber-300 rounded-xl p-5 text-base text-gray-800 space-y-2 max-w-3xl mx-auto leading-relaxed">
         <p><strong>অজ্ঞান-তিমিরান্ধস্য জ্ঞানাঞ্জন-শলাকয়া। চক্ষুরুন্মীলিতং যেন তস্মৈ শ্রীগুরবে নমঃ।।</strong></p>
         <p>শ্রী শ্রী গুরুদেব হলেন সাধকের জীবনে ভক্তি, জ্ঞান, বৈরাগ্য ও নিত্য পরমার্থিক আলোকের উৎস। তাঁর অহৈতুকী কৃপা, শাস্ত্রীয় দিকনির্দেশনা এবং নাম-সংকীর্তনের আশ্রয়ে জীব সংসার-বন্ধন অতিক্রম করে শ্রীরাধা-গোবিন্দের চরণে আত্মসমর্পণের প্রেরণা লাভ করে।</p>
       </div>
     </section>
 
+    <!-- প্রধান উপদেষ্টা -->
     <section id="chief-advisor-section" class="card text-center" style="border:3px solid #b45309; background:linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);">
       <span class="badge-tag mb-2">👑 প্রধান উপদেষ্টা ও ধাম-পরম্পরা</span>
-      <div class="my-3 max-w-xs mx-auto overflow-hidden rounded-2xl border-4 border-amber-500 shadow-xl bg-white p-2">
-        <img src="images/uploads/mahanta_shyamasundar_das.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ" class="w-full h-auto rounded-xl object-cover" />
+      <div class="my-4 max-w-sm mx-auto overflow-hidden rounded-2xl border-4 border-amber-500 shadow-xl bg-white p-2">
+        <img src="images/uploads/1797483118122.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/mahanta_shyamasundar_das.jpg';}else{this.onerror=null;this.src='Tample_logo_512.png';}" alt="জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ" class="w-full h-auto rounded-xl object-cover" />
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950 mb-1">জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ</h2>
-      <p class="text-sm sm:text-base font-bold text-rose-800 mb-2">প্রধান উপদেষ্টা • কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ, শ্রীধাম বৃন্দাবন</p>
-      <div class="bg-white/95 border border-amber-300 rounded-xl p-4 text-sm sm:text-base text-gray-800 space-y-2 max-w-3xl mx-auto leading-relaxed">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950 mb-1">জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ</h2>
+      <p class="text-base sm:text-lg font-bold text-rose-800 mb-3">প্রধান উপদেষ্টা • কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ, শ্রীধাম বৃন্দাবন</p>
+      <div class="bg-white/95 border-2 border-amber-300 rounded-xl p-5 text-base text-gray-800 space-y-2 max-w-3xl mx-auto leading-relaxed">
         <p>শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর মহান্ত ও <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong>-এর প্রধান উপদেষ্টা হিসেবে মহারাজজীর দিব্য সান্নিধ্য, তপস্যা ও আশীর্বাদ আমাদের এই শাখা মন্দিরের প্রাণশক্তি।</p>
         <p>তাঁর করুণায় নিত্য ভোগ-আরতি, হরিনাম সংকীর্তন, শাস্ত্রচর্চা ও আর্তমানবতার সেবা—সবকিছুই শুদ্ধ বৈষ্ণবীয় পরম্পরায় পরিচালিত হওয়ার দিকনির্দেশনা লাভ করে।</p>
       </div>
     </section>
 
-    <section id="land-donors-section" class="card" style="border:2px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #ecfdf5 100%);">
-      <div class="text-center mb-4">
+    <!-- ভূমি দাতা (০৪ জন) -->
+    <section id="land-donors-section" class="card" style="border:3px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #ecfdf5 100%);">
+      <div class="text-center mb-5">
         <span class="badge-tag mb-2">🌾 ভূমি দাতা (০৪ জন) — চিরকৃতজ্ঞতা</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পবিত্র ভূমি দাতাবৃন্দের প্রতি কৃতজ্ঞতা প্রকাশ</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950">শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পবিত্র ভূমি দাতাবৃন্দের প্রতি কৃতজ্ঞতা প্রকাশ</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="endorsement-card text-center" style="border-color:#047857;">
           <div>
-            <img src="images/uploads/donor_nani_gopal_saha.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রীযুক্ত ননী গোপাল সাহা" class="donor-card-photo" />
+            <img src="images/uploads/IMG_20261202_224850.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত ননী গোপাল সাহা" class="donor-card-photo" />
             <span class="badge-tag mb-1">ভূমি দাতা ০১</span>
-            <h3 class="text-base font-extrabold text-amber-950">শ্রীযুক্ত ননী গোপাল সাহা</h3>
+            <h3 class="text-lg font-extrabold text-amber-950">শ্রীযুক্ত ননী গোপাল সাহা</h3>
           </div>
-          <p class="text-xs text-gray-700 mt-2">ধাম-প্রতিষ্ঠার মহৎ সংকল্পে ভূমি দান করে অক্ষয় পুণ্যের অধিকারী; তাঁর স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি।</p>
+          <p class="text-sm text-gray-700 mt-2">ধাম-প্রতিষ্ঠার মহৎ সংকল্পে ভূমি দান করে অক্ষয় পুণ্যের অধিকারী; তাঁর স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি।</p>
         </div>
         <div class="endorsement-card text-center" style="border-color:#047857;">
           <div>
-            <img src="images/uploads/donor_anil_chandra_saha.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা" class="donor-card-photo" />
+            <img src="images/uploads/1793811028536.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা" class="donor-card-photo" />
             <span class="badge-tag mb-1">ভূমি দাতা ০২</span>
-            <h3 class="text-base font-extrabold text-amber-950">শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
+            <h3 class="text-lg font-extrabold text-amber-950">শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
           </div>
-          <p class="text-xs text-gray-700 mt-2">সেবাঙ্গনের ভিত্তি নির্মাণে পবিত্র ভূমি দানের মাধ্যমে ভক্তসমাজের চিরকৃতজ্ঞতা অর্জন করেছেন।</p>
+          <p class="text-sm text-gray-700 mt-2">সেবাঙ্গনের ভিত্তি নির্মাণে পবিত্র ভূমি দানের মাধ্যমে ভক্তসমাজের চিরকৃতজ্ঞতা অর্জন করেছেন।</p>
         </div>
         <div class="endorsement-card text-center" style="border-color:#047857;">
           <div>
-            <img src="images/uploads/donor_parimal_chandra_saha.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা" class="donor-card-photo" />
+            <img src="images/uploads/donor_parimal_chandra_saha.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা" class="donor-card-photo" />
             <span class="badge-tag mb-1">ভূমি দাতা ০৩</span>
-            <h3 class="text-base font-extrabold text-amber-950">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
+            <h3 class="text-lg font-extrabold text-amber-950">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
           </div>
-          <p class="text-xs text-gray-700 mt-2">সাহা পরিবারের ঐতিহ্য ও ভক্তি-দাক্ষিণ্যে মন্দির প্রাঙ্গণ সমৃদ্ধ করায় আন্তরিক কৃতজ্ঞতা প্রকাশ।</p>
+          <p class="text-sm text-gray-700 mt-2">সাহা পরিবারের ঐতিহ্য ও ভক্তি-দাক্ষিণ্যে মন্দির প্রাঙ্গণ সমৃদ্ধ করায় আন্তরিক কৃতজ্ঞতা প্রকাশ।</p>
         </div>
         <div class="endorsement-card text-center" style="border-color:#047857;">
           <div>
-            <img src="images/uploads/donor_joydev_chandra_saha.jpg" onerror="this.onerror=null;this.src='images/uploads/1000079822.jpg';" alt="শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা" class="donor-card-photo" />
+            <img src="images/uploads/donor_joydev_chandra_saha.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা" class="donor-card-photo" />
             <span class="badge-tag mb-1">ভূমি দাতা ০৪</span>
-            <h3 class="text-base font-extrabold text-amber-950">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
+            <h3 class="text-lg font-extrabold text-amber-950">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
           </div>
-          <p class="text-xs text-gray-700 mt-2">আধ্যাত্মিক ও মানবসেবামূলক কেন্দ্রের জন্য ভূমি প্রদানের এই মহৎ অবদান চিরকাল স্মরণীয় থাকবে।</p>
+          <p class="text-sm text-gray-700 mt-2">আধ্যাত্মিক ও মানবসেবামূলক কেন্দ্রের জন্য ভূমি প্রদানের এই মহৎ অবদান চিরকাল স্মরণীয় থাকবে।</p>
         </div>
       </div>
     </section>
 
-    <section id="registration-certificate-section" class="card" style="border:2px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #ecfdf5 100%);">
+    <!-- রেজিস্ট্রেশন সনদ -->
+    <section id="registration-certificate-section" class="card" style="border:3px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #ecfdf5 100%);">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span class="badge-tag">📜 সরকারি তালিকাভুক্তির সনদ (Registration Certificate)</span>
         <button type="button" class="btn-copy" onclick="copyText(document.getElementById('certSummaryText').innerText.trim(), this)">📋 সনদ বিবরণ কপি</button>
       </div>
-      <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950 mb-3">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার — হিন্দুধর্মীয় কল্যাণ ট্রাস্ট (ধর্ম বিষয়ক মন্ত্রণালয়)</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+      <h2 class="text-2xl font-extrabold text-amber-950 mb-4">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার — হিন্দুধর্মীয় কল্যাণ ট্রাস্ট (ধর্ম বিষয়ক মন্ত্রণালয়)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
         <div class="overflow-hidden rounded-2xl border-2 border-amber-500 shadow bg-white p-2">
-          <img src="images/uploads/IMG_20260929_022604.jpg" onerror="this.onerror=null;this.src='https://jagannathsebangan.vercel.app/images/uploads/IMG_20260929_022604.jpg';" alt="তালিকাভুক্তির সনদ" class="w-full h-auto rounded-xl object-contain" />
+          <img src="images/uploads/IMG_20260929_022604.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="তালিকাভুক্তির সনদ" class="w-full h-auto rounded-xl object-contain" />
         </div>
-        <div id="certSummaryText" class="bg-white/95 border border-emerald-200 rounded-xl p-4 text-sm text-gray-800 space-y-1.5">
+        <div id="certSummaryText" class="bg-white/95 border-2 border-emerald-200 rounded-xl p-5 text-base text-gray-800 space-y-2">
           <p><strong>সনদের ধরন:</strong> তালিকাভুক্তির সনদ (হিন্দুধর্মীয় প্রতিষ্ঠান)</p>
           <p><strong>প্রতিষ্ঠানের নাম:</strong> শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</p>
           <p><strong>ঠিকানা:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</p>
@@ -341,32 +352,32 @@
       </div>
     </section>
 
-    <section id="infrastructure-plans-section" class="card" style="border:2px solid #b45309; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
+    <section id="infrastructure-plans-section" class="card" style="border:3px solid #b45309; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">🏗️ ধাম-নির্মাণ সংকল্প</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">ভক্তদের দান-অনুদানে মন্দিরের ধারাবাহিক অবকাঠামোগত উন্নয়নের পরিকল্পনা</h2>
+        <h2 class="text-2xl font-extrabold text-amber-950">ভক্তদের দান-অনুদানে মন্দিরের ধারাবাহিক অবকাঠামোগত উন্নয়নের পরিকল্পনা</h2>
       </div>
-      <div class="bg-white/90 border border-amber-300 rounded-xl p-4 text-sm sm:text-base text-gray-800 space-y-2 leading-relaxed">
+      <div class="bg-white/95 border-2 border-amber-300 rounded-xl p-5 text-base sm:text-lg text-gray-800 space-y-2 leading-relaxed">
         <p><strong>০১. শ্রীশিব ও দেবী পার্বতী মন্দির</strong> • <strong>০২. নাটমন্দির</strong> • <strong>০৩. যাত্রীনিবাস</strong> • <strong>০৪. সাধু-সন্ত নিবাস</strong> • <strong>০৫. অনাথ আশ্রম</strong> • <strong>০৬. বৃদ্ধাশ্রম</strong> • <strong>০৭. দাতব্য চিকিৎসালয়</strong> • <strong>০৮. গোশালা</strong> — ভক্ত-হৃদয়ের মিলিত সেবায় গড়ে উঠুক <strong>শ্রীনববৃন্দাবন ধাম</strong>।</p>
       </div>
     </section>
 
-    <section id="future-seva-section" class="card" style="border:2px solid #d97706;">
+    <section id="future-seva-section" class="card" style="border:3px solid #d97706;">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">🌱 সেবা-ব্রত ও কর্মপন্থা</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">আমাদের ভবিষ্যৎ সেবা ও কর্মপন্থা সমূহ</h2>
+        <h2 class="text-2xl font-extrabold text-amber-950">আমাদের ভবিষ্যৎ সেবা ও কর্মপন্থা সমূহ</h2>
       </div>
-      <div class="bg-[#fffaf0] border border-amber-300 rounded-xl p-4 text-sm sm:text-base text-gray-800 space-y-1.5">
+      <div class="bg-[#fffaf0] border-2 border-amber-300 rounded-xl p-5 text-base sm:text-lg text-gray-800">
         <p><strong>০১. গোমাতা সেবা</strong> • <strong>০২. পারমার্থিক শিক্ষা</strong> • <strong>০৩. শিক্ষার্থী বৃত্তি</strong> • <strong>০৪. আর্ত চিকিৎসা</strong> • <strong>০৫. অন্নদান</strong> • <strong>০৬. বস্ত্রদান</strong> • <strong>০৭. কর্মমুখী প্রশিক্ষণ</strong> • <strong>০৮. সামাজিক উন্নয়ন</strong> • <strong>০৯. গুরুকূল</strong> • <strong>১০. অহিংসা নীতি</strong>।</p>
       </div>
     </section>
 
-    <section id="branch-verification-section" class="card" style="border:2px solid #b45309; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
+    <section id="branch-verification-section" class="card" style="border:3px solid #b45309; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span class="badge-tag">🏛️ শাখা প্রতিষ্ঠা ও পরিচালনা নিশ্চিতকরণ বার্তা</span>
         <button type="button" class="btn-copy" onclick="copyText(document.getElementById('branchVerifyText').innerText.trim(), this)">📋 নিশ্চিতকরণ বার্তা কপি</button>
       </div>
-      <div id="branchVerifyText" class="bg-white/90 border border-amber-300 rounded-xl p-4 text-sm sm:text-base text-gray-800">
+      <div id="branchVerifyText" class="bg-white/95 border-2 border-amber-300 rounded-xl p-5 text-base sm:text-lg text-gray-800">
         <strong>এতদ্বারা নিশ্চিত করা যাইতেছে যে,</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালীস্থিত <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong> শ্রীধাম বৃন্দাবনস্থিত <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর অনুমোদিত শাখা মন্দির এবং <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong>-এর নীতিমালা অনুসরণে পরিচালিত হয়।
       </div>
     </section>
@@ -374,121 +385,137 @@
     <section id="audio-welcome-section" class="audio-wave-box">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
-          <span style="background:#f59e0b; color:#291711; font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:999px;">🎧 ডিজিটাল ভয়েস গাইড ও স্বাগত অডিও বার্তা</span>
-          <h2 class="text-lg sm:text-2xl font-extrabold text-amber-50 mt-2">মন্দির পরিচিতি ও দর্শনের আন্তরিক আমন্ত্রণ</h2>
+          <span style="background:#f59e0b; color:#291711; font-size:0.88rem; font-weight:800; padding:4px 12px; border-radius:999px;">🎧 ডিজিটাল ভয়েস গাইড ও স্বাগত অডিও বার্তা</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-amber-50 mt-2">মন্দির পরিচিতি ও দর্শনের আন্তরিক আমন্ত্রণ</h2>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="playAudioMsgBtn" class="btn-action" style="background:#f59e0b; color:#291711;">▶️ অডিও বার্তা শুনুন</button>
-          <button type="button" id="pauseAudioMsgBtn" class="btn-action" style="background:#7c2310; border:1px solid #fde68a;">⏸️ বিরতি</button>
-          <button type="button" id="stopAudioMsgBtn" class="btn-action" style="background:#450a0a; border:1px solid #f87171;">⏹️ বন্ধ</button>
+          <button type="button" id="pauseAudioMsgBtn" class="btn-action" style="background:#7c2310; border:2px solid #fde68a;">⏸️ বিরতি</button>
+          <button type="button" id="stopAudioMsgBtn" class="btn-action" style="background:#450a0a; border:2px solid #f87171;">⏹️ বন্ধ</button>
         </div>
       </div>
-      <p id="audioStatusText" style="font-size:0.78rem; color:#fde68a; margin-bottom:8px;">✓ প্রস্তুত</p>
-      <div style="background:rgba(255,251,235,0.08); border:1px solid rgba(253,230,138,0.3); border-radius:12px; padding:12px; font-size:0.86rem; line-height:1.8; color:#fff7ed;" id="audioScriptText">
+      <p id="audioStatusText" style="font-size:0.92rem; color:#fde68a; margin-bottom:8px; font-weight:700;">✓ প্রস্তুত</p>
+      <div style="background:rgba(255,251,235,0.1); border:1.5px solid rgba(253,230,138,0.45); border-radius:14px; padding:14px; font-size:1rem; line-height:1.85; color:#fff7ed;" id="audioScriptText">
         হরে কৃষ্ণ! রাধে রাধে! উত্তর সাহাপুর, সেনবাগ, নোয়াখালীস্থিত ঐতিহ্যবাহী শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জের গ্লোবাল পোর্টালে আপনাকে আন্তরিক স্বাগতম। জয় জগন্নাথ! জয় রাধে শ্যাম!
       </div>
     </section>
 
-    <section id="daily-puja-section" class="card" style="border:2px solid #f59e0b;">
+    <section id="daily-puja-section" class="card" style="border:3px solid #f59e0b;">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">🪔 নিত্য সেবা ও আধ্যাত্মিক সূচি</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">মন্দিরের নিত্য ছয় বেলা পূজা, আরতি, ভোগরাগ ও কীর্তন</h2>
+        <h2 class="text-2xl font-extrabold text-amber-950">মন্দিরের নিত্য ছয় বেলা পূজা, আরতি, ভোগরাগ ও কীর্তন</h2>
       </div>
       <div class="puja-grid">
-        <div class="puja-slot"><div class="font-bold text-amber-950">১. মঙ্গল আরতি ও বাল্যভোগ</div><p class="text-xs text-gray-700">শঙ্খ-ঘণ্টা ধ্বনি, মঙ্গল আরতি ও বাল্যভোগ।</p></div>
-        <div class="puja-slot"><div class="font-bold text-amber-950">২. শৃঙ্গার দর্শন ও ধূপ আরতি</div><p class="text-xs text-gray-700">বিগ্রহের বেশভুষা, পুষ্পাঞ্জলি ও ধূপ আরতি।</p></div>
-        <div class="puja-slot"><div class="font-bold text-amber-950">৩. রাজভোগ অর্চন ও আরতি</div><p class="text-xs text-gray-700">রাজভোগ নিবেদন ও প্রসাদ বিতরণ।</p></div>
-        <div class="puja-slot"><div class="font-bold text-amber-950">৪. বৈকালিক সেবা ও উত্তাপন</div><p class="text-xs text-gray-700">বৈকালিক ভোগ ও শাস্ত্রীয় পাঠ।</p></div>
-        <div class="puja-slot"><div class="font-bold text-amber-950">৫. সন্ধ্যা আরতি ও নাম-সংকীর্তন</div><p class="text-xs text-gray-700">গৌর আরতি ও সমবেত হরিনাম সংকীর্তন।</p></div>
-        <div class="puja-slot"><div class="font-bold text-amber-950">৬. শয়নভোগ ও শয়ন আরতি</div><p class="text-xs text-gray-700">নৈশ ভোগ, শয়ন আরতি ও শান্তি মন্ত্র।</p></div>
+        <div class="puja-slot"><div class="font-extrabold text-amber-950 text-lg">১. মঙ্গল আরতি ও বাল্যভোগ</div><p class="text-sm text-gray-700 mt-1">শঙ্খ-ঘণ্টা ধ্বনি, মঙ্গল আরতি ও বাল্যভোগ।</p></div>
+        <div class="puja-slot"><div class="font-extrabold text-amber-950 text-lg">২. শৃঙ্গার দর্শন ও ধূপ আরতি</div><p class="text-sm text-gray-700 mt-1">বিগ্রহের বেশভুষা, পুষ্পাঞ্জলি ও ধূপ আরতি।</p></div>
+        <div class="puja-slot"><div class="font-extrabold text-amber-950 text-lg">৩. রাজভোগ অর্চন ও আরতি</div><p class="text-sm text-gray-700 mt-1">রাজভোগ নিবেদন ও প্রসাদ বিতরণ।</p></div>
+        <div class="puja-slot"><div class="font-extrabold text-amber-950 text-lg">৪. বৈকালিক সেবা ও উত্তাপন</div><p class="text-sm text-gray-700 mt-1">বৈকালিক ভোগ ও শাস্ত্রীয় পাঠ।</p></div>
+        <div class="puja-slot"><div class="font-extrabold text-amber-950 text-lg">৫. সন্ধ্যা আরতি ও নাম-সংকীর্তন</div><p class="text-sm text-gray-700 mt-1">গৌর আরতি ও সমবেত হরিনাম সংকীর্তন।</p></div>
+        <div class="puja-slot"><div class="font-extrabold text-amber-950 text-lg">৬. শয়নভোগ ও শয়ন আরতি</div><p class="text-sm text-gray-700 mt-1">নৈশ ভোগ, শয়ন আরতি ও শান্তি মন্ত্র।</p></div>
       </div>
     </section>
 
-    <section id="payment-channels-section" class="card" style="border:2px solid #047857;">
+    <section id="payment-channels-section" class="card" style="border:3px solid #047857;">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">💳 অনুমোদিত অনুদান মাধ্যম</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">অনুমোদিত পেমেন্ট মাধ্যম ও ব্যাংক হিসাব বিবরণী</h2>
+        <h2 class="text-2xl font-extrabold text-amber-950">অনুমোদিত পেমেন্ট মাধ্যম ও ব্যাংক হিসাব বিবরণী</h2>
       </div>
       <div class="payment-grid">
-        <div class="payment-box"><div class="font-bold text-amber-950 text-sm">🏦 Bangla QR (IFIC Bank / NPSB)</div><div class="text-xs text-gray-700 mb-2">Merchant: SREE JAGANNATH SEBANGON • <strong>01711369035</strong></div><button type="button" class="btn-copy" onclick="copyText('01711369035', this)">নম্বর কপি</button></div>
-        <div class="payment-box"><div class="font-bold text-amber-950 text-sm">🏛️ অগ্রণী ব্যাংক পিএলসি (Agrani Bank PLC)</div><div class="text-xs text-gray-700 mb-2">সেনবাগ বিআর ৭১৭৯ • Routing: 200755182 • A/C: <strong>0200016213678</strong></div><button type="button" class="btn-copy" onclick="copyText('0200016213678', this)">অ্যাকাউন্ট কপি</button></div>
-        <div class="payment-box"><div class="font-bold text-amber-950 text-sm">📲 রকেট মার্চেন্ট অ্যাকাউন্ট</div><div class="text-xs text-gray-700 mb-2">নম্বর: <strong>01311600911</strong></div><button type="button" class="btn-copy" onclick="copyText('01311600911', this)">রকেট কপি</button></div>
-        <div class="payment-box"><div class="font-bold text-amber-950 text-sm">📱 বিকাশ ও নগদ পার্সোনাল</div><div class="text-xs text-gray-700 mb-2">নম্বর: <strong>+8801711369035</strong></div><button type="button" class="btn-copy" onclick="copyText('01711369035', this)">নম্বর কপি</button></div>
+        <div class="payment-box"><div class="font-extrabold text-amber-950 text-base">🏦 Bangla QR (IFIC Bank / NPSB)</div><div class="text-sm text-gray-700 my-2">Merchant: SREE JAGANNATH SEBANGON • <strong>01711369035</strong></div><button type="button" class="btn-copy" onclick="copyText('01711369035', this)">নম্বর কপি</button></div>
+        <div class="payment-box"><div class="font-extrabold text-amber-950 text-base">🏛️ অগ্রণী ব্যাংক পিএলসি (Agrani Bank PLC)</div><div class="text-sm text-gray-700 my-2">সেনবাগ বিআর ৭১৭৯ • Routing: 200755182 • A/C: <strong>0200016213678</strong></div><button type="button" class="btn-copy" onclick="copyText('0200016213678', this)">অ্যাকাউন্ট কপি</button></div>
+        <div class="payment-box"><div class="font-extrabold text-amber-950 text-base">📲 রকেট মার্চেন্ট অ্যাকাউন্ট</div><div class="text-sm text-gray-700 my-2">নম্বর: <strong>01311600911</strong></div><button type="button" class="btn-copy" onclick="copyText('01311600911', this)">রকেট কপি</button></div>
+        <div class="payment-box"><div class="font-extrabold text-amber-950 text-base">📱 বিকাশ ও নগদ পার্সোনাল</div><div class="text-sm text-gray-700 my-2">নম্বর: <strong>+8801711369035</strong></div><button type="button" class="btn-copy" onclick="copyText('01711369035', this)">নম্বর কপি</button></div>
       </div>
     </section>
 
-    <section id="qr-hub-section" class="card" style="border:2px solid #d97706;">
+    <section id="qr-hub-section" class="card" style="border:3px solid #d97706;">
       <div class="text-center mb-4">
         <span class="badge-tag mb-2">📱 ডিজিটাল পেমেন্ট, ফেসবুক পেইজ, মিডিয়া ও লোকেশন স্ক্যান</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">সকল অফিশিয়াল ও সোশ্যাল QR কোড হাব</h2>
-        <p class="text-xs sm:text-sm text-gray-600 mt-1">অনলাইন ও অফলাইন উভয় অবস্থাতেই QR কোড জেনারেটর সক্রিয় রয়েছে।</p>
+        <h2 class="text-2xl font-extrabold text-amber-950">সকল অফিশিয়াল ও সোশ্যাল QR কোড হাব</h2>
+        <p class="text-sm text-gray-600 mt-1">অনলাইন ও অফলাইন উভয় অবস্থাতেই QR কোড জেনারেটর সক্রিয় রয়েছে।</p>
       </div>
       <div class="qr-grid" id="allQrGrid">
         <div class="qr-card" style="border-color:#047857;">
-          <div class="font-bold text-amber-950 text-sm">🏦 Bangla QR (IFIC Bank Official)</div>
+          <div class="font-extrabold text-amber-950 text-base">🏦 Bangla QR (IFIC Bank Official)</div>
           <img src="images/uploads/1000082760.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/1000082759.png';}else{const d=document.createElement('div');d.className='qr-frame';d.setAttribute('data-qr','Bangla QR | IFIC Bank | SREE JAGANNATH SEBANGON | 01711369035');this.replaceWith(d);window.renderAllQRCodes&&window.renderAllQRCodes();}" alt="IFIC Bank Bangla QR" class="qr-image-img" />
-          <div class="text-xs text-gray-700 font-semibold mb-1">SREE JAGANNATH SEBANGON</div>
+          <div class="text-sm text-gray-700 font-bold mb-2">SREE JAGANNATH SEBANGON</div>
           <button type="button" class="btn-copy" onclick="copyText('01711369035', this)">নম্বর কপি</button>
         </div>
-        <div class="qr-card" style="border-color:#1d4ed8;"><div class="font-bold text-amber-950 text-sm">📘 ফেসবুক পেইজ</div><div class="qr-frame" data-qr="https://www.facebook.com/share/1AVcUHjvCn/"></div><a href="https://www.facebook.com/share/1AVcUHjvCn/" target="_blank" rel="noopener" class="btn-action" style="background:#1d4ed8;">পেইজ খুলুন</a></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">🌐 অফিশিয়াল হাব</div><div class="qr-frame" data-qr="https://jagannathsebangan.vercel.app"></div><button type="button" class="btn-copy" onclick="copyText('https://jagannathsebangan.vercel.app', this)">লিংক কপি</button></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">📺 ইউটিউব: পারমার্থিক পাঠশালা</div><div class="qr-frame" data-qr="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared"></div><a href="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared" target="_blank" rel="noopener" class="btn-action" style="background:#b91c1c;">চ্যানেল খুলুন</a></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">📘 ফেসবুক আইডি (অধ্যক্ষ)</div><div class="qr-frame" data-qr="https://www.facebook.com/share/1JChutsXk3/"></div><a href="https://www.facebook.com/share/1JChutsXk3/" target="_blank" rel="noopener" class="btn-action" style="background:#1d4ed8;">প্রোফাইল</a></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">📘 ফেসবুক আইডি (মন্দির)</div><div class="qr-frame" data-qr="https://www.facebook.com/share/1Cfw91QRhq/"></div><a href="https://www.facebook.com/share/1Cfw91QRhq/" target="_blank" rel="noopener" class="btn-action" style="background:#1d4ed8;">ফেসবুক খুলুন</a></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">✍️ ব্লগ পেইজ</div><div class="qr-frame" data-qr="https://www.blogger.com/blog/posts/5442092149499047086"></div><a href="https://www.blogger.com/blog/posts/5442092149499047086" target="_blank" rel="noopener" class="btn-action" style="background:#c2410c;">ব্লগ খুলুন</a></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">💬 হোয়াটসঅ্যাপ গ্রুপ</div><div class="qr-frame" data-qr="https://chat.whatsapp.com/Cbj8MOY11GHBbx6p5utzTt"></div><a href="https://chat.whatsapp.com/Cbj8MOY11GHBbx6p5utzTt" target="_blank" rel="noopener" class="btn-action" style="background:#047857;">গ্রুপে যুক্ত হন</a></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">📍 গুগল ম্যাপ</div><div class="qr-frame" data-qr="https://maps.app.goo.gl/dn6D9JM7gPj36D7C7"></div><a href="https://maps.app.goo.gl/dn6D9JM7gPj36D7C7" target="_blank" rel="noopener" class="btn-action" style="background:#b45309;">ম্যাপ দেখুন</a></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">🏛️ অগ্রণী ব্যাংক</div><div class="qr-frame" data-qr="Agrani Bank PLC, Senbag Branch | A/C: 0200016213678 | Routing: 200755182"></div><button type="button" class="btn-copy" onclick="copyText('0200016213678', this)">হিসাব নং কপি</button></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">💳 রকেট মার্চেন্ট</div><div class="qr-frame" data-qr="Rocket Merchant | Sree Sree Jagannath Sebangan | A/C: 01311600911"></div><button type="button" class="btn-copy" onclick="copyText('01311600911', this)">নম্বর কপি</button></div>
-        <div class="qr-card"><div class="font-bold text-amber-950 text-sm">💝 অনলাইন ডোনেশন</div><div class="qr-frame" data-qr="https://form.jotform.com/262480864636062"></div><a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="btn-action">ফর্ম খুলুন</a></div>
+        <div class="qr-card" style="border-color:#1d4ed8;"><div class="font-extrabold text-amber-950 text-base">📘 ফেসবুক পেইজ</div><div class="qr-frame" data-qr="https://www.facebook.com/share/1AVcUHjvCn/"></div><a href="https://www.facebook.com/share/1AVcUHjvCn/" target="_blank" rel="noopener" class="btn-action" style="background:#1d4ed8;">পেইজ খুলুন</a></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">🌐 অফিশিয়াল হাব</div><div class="qr-frame" data-qr="https://jagannathsebangan.vercel.app"></div><button type="button" class="btn-copy" onclick="copyText('https://jagannathsebangan.vercel.app', this)">লিংক কপি</button></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">📺 ইউটিউব: পারমার্থিক পাঠশালা</div><div class="qr-frame" data-qr="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared"></div><a href="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared" target="_blank" rel="noopener" class="btn-action" style="background:#b91c1c;">চ্যানেল খুলুন</a></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">📘 ফেসবুক আইডি (অধ্যক্ষ)</div><div class="qr-frame" data-qr="https://www.facebook.com/share/1JChutsXk3/"></div><a href="https://www.facebook.com/share/1JChutsXk3/" target="_blank" rel="noopener" class="btn-action" style="background:#1d4ed8;">প্রোফাইল</a></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">📘 ফেসবুক আইডি (মন্দির)</div><div class="qr-frame" data-qr="https://www.facebook.com/share/1Cfw91QRhq/"></div><a href="https://www.facebook.com/share/1Cfw91QRhq/" target="_blank" rel="noopener" class="btn-action" style="background:#1d4ed8;">ফেসবুক খুলুন</a></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">✍️ ব্লগ পেইজ</div><div class="qr-frame" data-qr="https://www.blogger.com/blog/posts/5442092149499047086"></div><a href="https://www.blogger.com/blog/posts/5442092149499047086" target="_blank" rel="noopener" class="btn-action" style="background:#c2410c;">ব্লগ খুলুন</a></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">💬 হোয়াটসঅ্যাপ গ্রুপ</div><div class="qr-frame" data-qr="https://chat.whatsapp.com/Cbj8MOY11GHBbx6p5utzTt"></div><a href="https://chat.whatsapp.com/Cbj8MOY11GHBbx6p5utzTt" target="_blank" rel="noopener" class="btn-action" style="background:#047857;">গ্রুপে যুক্ত হন</a></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">📍 গুগল ম্যাপ</div><div class="qr-frame" data-qr="https://maps.app.goo.gl/dn6D9JM7gPj36D7C7"></div><a href="https://maps.app.goo.gl/dn6D9JM7gPj36D7C7" target="_blank" rel="noopener" class="btn-action" style="background:#b45309;">ম্যাপ দেখুন</a></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">🏛️ অগ্রণী ব্যাংক</div><div class="qr-frame" data-qr="Agrani Bank PLC, Senbag Branch | A/C: 0200016213678 | Routing: 200755182"></div><button type="button" class="btn-copy" onclick="copyText('0200016213678', this)">হিসাব নং কপি</button></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">💳 রকেট মার্চেন্ট</div><div class="qr-frame" data-qr="Rocket Merchant | Sree Sree Jagannath Sebangan | A/C: 01311600911"></div><button type="button" class="btn-copy" onclick="copyText('01311600911', this)">নম্বর কপি</button></div>
+        <div class="qr-card"><div class="font-extrabold text-amber-950 text-base">💝 অনলাইন ডোনেশন</div><div class="qr-frame" data-qr="https://form.jotform.com/262480864636062"></div><a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="btn-action">ফর্ম খুলুন</a></div>
       </div>
     </section>
 
-    <!-- আন্তর্জাতিক আস্থা ও গ্রহণযোগ্যতার অঙ্গীকার -->
-    <section id="governance-section" class="card" style="border:2px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #f0fdf4 100%);">
+    <section id="governance-section" class="card" style="border:3px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #f0fdf4 100%);">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span class="badge-tag">🛡️ স্বচ্ছতা, নিরীক্ষা ও জবাবদিহিতা সনদ (Global Governance)</span>
         <a href="accounts.html" class="btn-action" style="background:#065f46;">📊 লাইভ আয়-ব্যয় খাতা দেখুন</a>
       </div>
-      <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950 mb-3">আন্তর্জাতিক আস্থা ও গ্রহণযোগ্যতার অঙ্গীকার</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-800">
-        <div class="bg-white/95 border border-emerald-200 rounded-xl p-3"><strong>১. খাতভিত্তিক রসিদ ও TrxID যাচাই:</strong> প্রতিটি অনুদানের বিপরীতে ডিজিটাল রসিদ (<code>receipt.html</code> / <code>category-receipt.html</code>) ও অফিশিয়াল ভাউচার (<code>pad-voucher.html</code>) সংরক্ষণ বাধ্যতামূলক।</div>
-        <div class="bg-white/95 border border-emerald-200 rounded-xl p-3"><strong>২. উন্মুক্ত আয়-ব্যয় ও বার্ষিক অডিট:</strong> পরিচালনা পর্ষদ (<code>committee-portal.html</code>) ও নিরীক্ষা কমিটির তত্ত্বাবধানে ত্রৈমাসিক ও বার্ষিক হিসাব বিবরণী প্রকাশ।</div>
-        <div class="bg-white/95 border border-emerald-200 rounded-xl p-3"><strong>৩. অনুমোদিত চ্যানেল নীতি:</strong> শুধুমাত্র তালিকাভুক্ত ব্যাংক হিসাব, Bangla QR ও মার্চেন্ট নম্বরে লেনদেন; কোনো ব্যক্তিগত বা অযাচিত নম্বরে অর্থ লেনদেন নিরুৎসাহিত।</div>
-        <div class="bg-white/95 border border-emerald-200 rounded-xl p-3"><strong>৪. প্রকল্পভিত্তিক অর্থ ব্যবহার:</strong> নিত্য পূজা, অন্নদান, গো-সেবা ও অবকাঠামো নির্মাণের অর্থ স্বতন্ত্র খাতে বণ্টন ও প্রবাসী দাতাদের জন্য রিপোর্ট শেয়ার।</div>
+      <h2 class="text-2xl font-extrabold text-amber-950 mb-3">আন্তর্জাতিক আস্থা ও গ্রহণযোগ্যতার অঙ্গীকার</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base text-gray-800">
+        <div class="bg-white/95 border-2 border-emerald-200 rounded-xl p-4"><strong>১. খাতভিত্তিক রসিদ ও TrxID যাচাই:</strong> প্রতিটি অনুদানের বিপরীতে ডিজিটাল রসিদ (<code>receipt.html</code> / <code>category-receipt.html</code>) ও অফিশিয়াল ভাউচার (<code>pad-voucher.html</code>) সংরক্ষণ বাধ্যতামূলক।</div>
+        <div class="bg-white/95 border-2 border-emerald-200 rounded-xl p-4"><strong>২. উন্মুক্ত আয়-ব্যয় ও বার্ষিক অডিট:</strong> পরিচালনা পর্ষদ (<code>committee-portal.html</code>) ও নিরীক্ষা কমিটির তত্ত্বাবধানে ত্রৈমাসিক ও বার্ষিক হিসাব বিবরণী প্রকাশ।</div>
+        <div class="bg-white/95 border-2 border-emerald-200 rounded-xl p-4"><strong>৩. অনুমোদিত চ্যানেল নীতি:</strong> শুধুমাত্র তালিকাভুক্ত ব্যাংক হিসাব, Bangla QR ও মার্চেন্ট নম্বরে লেনদেন; কোনো ব্যক্তিগত বা অযাচিত নম্বরে অর্থ লেনদেন নিরুৎসাহিত।</div>
+        <div class="bg-white/95 border-2 border-emerald-200 rounded-xl p-4"><strong>৪. প্রকল্পভিত্তিক অর্থ ব্যবহার:</strong> নিত্য পূজা, অন্নদান, গো-সেবা ও অবকাঠামো নির্মাণের অর্থ স্বতন্ত্র খাতে বণ্টন ও প্রবাসী দাতাদের জন্য রিপোর্ট শেয়ার।</div>
       </div>
     </section>
 
-    <section id="tributes-endorsements-section" class="card" style="border:2px solid #d97706;">
+    <section id="tributes-endorsements-section" class="card" style="border:3px solid #d97706;">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">📜 প্রশংসা পত্র ও আন্তর্জাতিক স্বীকৃতি</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">মনীষীদের প্রশংসা পত্র ও আন্তর্জাতিক দাতা সংস্থার স্বীকৃতি পত্র</h2>
+        <h2 class="text-2xl font-extrabold text-amber-950">মনীষীদের প্রশংসা পত্র ও আন্তর্জাতিক দাতা সংস্থার স্বীকৃতি পত্র</h2>
       </div>
       <div class="endorsement-grid">
-        <div class="endorsement-card"><span class="badge-tag mb-2">👑 আধ্যাত্মিক প্রশংসা পত্র</span><h3 class="text-base font-extrabold text-amber-950">কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ, বৃন্দাবন</h3><p class="text-xs text-gray-700 mt-1">গৌড়ীয় বৈষ্ণব সাধনা, নিত্য ভোগ-আরতি ও হরিনাম সংকীর্তনের ধারাবাহিকতা রক্ষায় প্রশংসনীয় ভূমিকা।</p></div>
-        <div class="endorsement-card"><span class="badge-tag mb-2">🌍 Letter of Recognition</span><h3 class="text-base font-extrabold text-amber-950">Global Sanatan Humanitarian & Transparency Framework</h3><p class="text-xs text-gray-700 mt-1">Recognized for structured ledger reporting, verified Bangla QR & banking channels, and offline-ready continuity.</p></div>
+        <div class="endorsement-card"><span class="badge-tag mb-2">👑 আধ্যাত্মিক প্রশংসা পত্র</span><h3 class="text-lg font-extrabold text-amber-950">কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ, বৃন্দাবন</h3><p class="text-sm text-gray-700 mt-1">গৌড়ীয় বৈষ্ণব সাধনা, নিত্য ভোগ-আরতি ও হরিনাম সংকীর্তনের ধারাবাহিকতা রক্ষায় প্রশংসনীয় ভূমিকা।</p></div>
+        <div class="endorsement-card"><span class="badge-tag mb-2">🌍 Letter of Recognition</span><h3 class="text-lg font-extrabold text-amber-950">Global Sanatan Humanitarian & Transparency Framework</h3><p class="text-sm text-gray-700 mt-1">Recognized for structured ledger reporting, verified Bangla QR & banking channels, and offline-ready continuity.</p></div>
       </div>
     </section>
 
-    <section id="contact-section" class="card">
+    <!-- লোকেশন, যোগাযোগ ও ব্যবস্থাপনায় অধ্যক্ষ -->
+    <section id="contact-section" class="card" style="border:3px solid #5d190b;">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
         <div>
-          <h3 class="text-xl font-bold text-amber-950 mb-2">📍 মন্দিরের লোকেশন ও যোগাযোগ</h3>
-          <p class="text-sm mb-1"><strong>ঠিকানা:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
-          <p class="text-sm mb-1">📞 <strong>হেল্পলাইন:</strong> <a href="tel:+8801711369035" class="text-rose-700 font-bold">+880 1711-369035</a></p>
-          <p class="text-sm mb-1">🙏 <strong>অধ্যক্ষ:</strong> দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস</p>
+          <h3 class="text-2xl font-extrabold text-amber-950 mb-2">📍 মন্দিরের লোকেশন ও যোগাযোগ</h3>
+          <p class="text-sm sm:text-base text-gray-700 mb-3">সেনবাগ বাজার থেকে ২.৫ কিলোমিটার দক্ষিণে, সেনবাগ রাস্তার মাথা থেকে ১.৫ কিলোমিটার উত্তরে স্টিল ব্রীজের পূর্ব পাশে সাহা বাড়ি সংলগ্ন শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ মন্দির অবস্থিত।</p>
+          <p class="text-base mb-1"><strong>ঠিকানা:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
+          <p class="text-base mb-1">📞 <strong>হেল্পলাইন:</strong> <a href="tel:+8801711369035" class="text-rose-700 font-extrabold">+880 1711-369035</a></p>
+          <p class="text-base mb-3">🙏 <strong>অধ্যক্ষ:</strong> দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://maps.app.goo.gl/dn6D9JM7gPj36D7C7" target="_blank" rel="noopener" class="btn-action">📍 লোকেশন খুলুন</a>
+            <a href="https://chat.whatsapp.com/Cbj8MOY11GHBbx6p5utzTt" target="_blank" rel="noopener" class="btn-action" style="background:#047857;">💬 হোয়াটসঅ্যাপ গ্রুপ</a>
+          </div>
         </div>
         <div class="text-center">
           <div class="qr-frame" data-qr="https://www.facebook.com/share/1AVcUHjvCn/" style="margin:0 auto;"></div>
-          <div class="text-xs text-gray-700 mt-2"><strong>স্ক্যান করে মন্দিরের ফেসবুক পেইজ দেখুন</strong></div>
+          <div class="text-sm text-gray-700 mt-2"><strong>স্ক্যান করে মন্দিরের ফেসবুক পেইজ দেখুন</strong></div>
         </div>
+      </div>
+
+      <div class="mt-6 pt-6 border-t-2 border-amber-300 text-center">
+        <span class="badge-tag mb-3">🙏 ব্যবস্থাপনায়</span>
+        <div class="max-w-sm mx-auto overflow-hidden rounded-2xl border-4 border-amber-500 shadow-lg bg-white p-2 mb-3">
+          <img src="images/uploads/1000079822.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস — অধ্যক্ষ" class="w-full h-auto rounded-xl object-cover" />
+        </div>
+        <h3 class="text-2xl font-extrabold text-amber-950">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস</h3>
+        <p class="text-lg font-bold text-rose-800">অধ্যক্ষ</p>
+        <p class="text-sm text-gray-700 mt-1">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
+        <a href="https://wa.me/8801711369035" target="_blank" rel="noopener" class="btn-action mt-3" style="background:#065f46;">💬 আপনার যেকোনো সনাতনী জিজ্ঞাসায় হোয়াটসঅ্যাপ করুন: +8801711369035</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong> • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ<br />
-    <span style="font-size:0.78rem;">হরে কৃষ্ণ! রাধে রাধে। • আন্তর্জাতিক সনাতন আধ্যাত্মিক ও মানবসেবা পোর্টাল</span>
+    <span style="font-size:0.88rem;">হরে কৃষ্ণ! রাধে রাধে। • আন্তর্জাতিক সনাতন আধ্যাত্মিক ও মানবসেবা পোর্টাল</span>
   </footer>
 
   <script>
@@ -539,7 +566,6 @@
       window.addEventListener("offline", updateNetworkStatus);
       updateNetworkStatus();
 
-      // ভয়েস গাইড
       const playBtn = document.getElementById("playAudioMsgBtn");
       const pauseBtn = document.getElementById("pauseAudioMsgBtn");
       const stopBtn = document.getElementById("stopAudioMsgBtn");
@@ -560,7 +586,6 @@
         if (stopBtn) stopBtn.addEventListener("click", () => { window.speechSynthesis.cancel(); if (statusEl) statusEl.textContent = "⏹️ বন্ধ।"; });
       }
 
-      // কন্টিনিউ হরিনাম সুর (অফলাইন Web Audio)
       let audioCtx = null, masterGain = null, intervalId = null, isHarinamPlaying = false;
       const headerHarinamBtn = document.getElementById("toggleHarinamAudioBtn");
       const playHarinamBtn = document.getElementById("harinamPlayBtn");
@@ -612,7 +637,6 @@
       if (stopHarinamBtn) stopHarinamBtn.addEventListener("click", stopHarinam);
       if (volInput) volInput.addEventListener("input", () => { if (masterGain) masterGain.gain.value = parseFloat(volInput.value); });
 
-      // ওয়ার্ল্ড ঘড়ি
       const zones = [
         { city: "🇧🇩 ঢাকা", tz: "Asia/Dhaka" },
         { city: "🇮🇳 বৃন্দাবন", tz: "Asia/Kolkata" },
@@ -634,7 +658,6 @@
       renderClocks();
       setInterval(renderClocks, 1000);
 
-      // QR কোড রেন্ডারার + অফলাইন SVG ফলব্যাক
       function buildFallbackQrSvg(data) {
         const size = 21;
         let hash = 2166136261;
@@ -652,7 +675,7 @@
             if (on) rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#291711"/>`;
           }
         }
-        return `<svg viewBox="0 0 ${size} ${size}" width="144" height="144" shape-rendering="crispEdges" style="display:block;background:#fff;border-radius:6px;" aria-label="QR Code">${rects}</svg>`;
+        return `<svg viewBox="0 0 ${size} ${size}" width="150" height="150" shape-rendering="crispEdges" style="display:block;background:#fff;border-radius:6px;" aria-label="QR Code">${rects}</svg>`;
       }
 
       function renderAllQRCodes() {
@@ -664,7 +687,7 @@
               const qr = window.qrcode(0, "M");
               qr.addData(data);
               qr.make();
-              box.innerHTML = `<img src="${qr.createDataURL(4, 2)}" alt="QR Code" width="144" height="144" style="display:block;border-radius:6px;" />`;
+              box.innerHTML = `<img src="${qr.createDataURL(4, 2)}" alt="QR Code" width="150" height="150" style="display:block;border-radius:6px;" />`;
               return;
             } catch (_) {}
           }
@@ -673,9 +696,9 @@
       }
       window.renderAllQRCodes = renderAllQRCodes;
       renderAllQRCodes();
+      document.addEventListener("DOMContentLoaded", renderAllQRCodes);
       window.addEventListener("load", () => { renderAllQRCodes(); setTimeout(renderAllQRCodes, 400); });
 
-      // PWA ইনস্টল ও Service Worker
       let deferredPrompt = null;
       const installBtn = document.getElementById("installPwaBtn");
       window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; if (installBtn) installBtn.style.display = "inline-block"; });
