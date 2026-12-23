@@ -3,12 +3,14 @@ const CORE_ASSETS = [
   "./",
   "./index.html",
   "./panjika.html",
+  "./booking.html",
+  "./donation-system.html",
+  "./pad-voucher.html",
+  "./committee-portal.html",
+  "./accounts.html",
   "./manifest.json",
   "./Temple_logo_192.png",
   "./Temple_logo_512.png",
-  "./festivals-ekadashi.json",
-  "./panjika-data.json",
-  "./timezone-location.js",
   "./images/uploads/1000079822.jpg",
   "./images/uploads/1000082760.jpg",
   "./images/uploads/1000082759.png",
@@ -35,7 +37,6 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
@@ -50,7 +51,7 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response && response.status === 200) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
           }
           return response;
         })
@@ -64,13 +65,15 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response && response.status === 200) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      });
+      return fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => cached);
     })
   );
 });
