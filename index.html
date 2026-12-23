@@ -35,12 +35,12 @@
     .network-online .status-dot { background: #34d399; box-shadow: 0 0 8px #34d399; }
     .network-offline .status-dot { background: #f87171; }
 
-    header.top-header { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%); color: #fff; padding: 16px 20px 12px; box-shadow: 0 6px 22px rgba(0,0,0,0.22); position: sticky; top: 0; z-index: 100; }
-    .header-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .brand-box { display: flex; align-items: center; gap: 14px; }
-    .brand-logo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #fff; }
-    .brand-title { font-size: 1.4rem; font-weight: 800; color: #fffbeb; }
-    .brand-subtitle { font-size: 0.9rem; color: #fde68a; font-weight: 600; }
+    header.top-header { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7c2310 100%); color: #fff; padding: 18px 20px 14px; box-shadow: 0 6px 22px rgba(0,0,0,0.22); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand-box { display: flex; align-items: center; gap: 16px; }
+    .brand-logo { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 4px solid var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(245,158,11,0.35); }
+    .brand-title { font-size: 1.6rem; font-weight: 800; color: #fffbeb; letter-spacing: 0.2px; }
+    .brand-subtitle { font-size: 0.96rem; color: #fde68a; font-weight: 700; }
 
     .translate-box { background: rgba(255,255,255,0.98); color: var(--text-main); padding: 8px 12px; border-radius: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
     .quick-lang-select { padding: 7px 13px; border-radius: 10px; border: 2px solid #d97706; background: #fffdf7; color: #3e0f06; font-size: 0.92rem; font-weight: 800; cursor: pointer; transition: all 0.15s ease; }
@@ -103,7 +103,18 @@
     .qr-frame { background: #fff; padding: 8px; border: 2.5px solid #d97706; border-radius: 14px; margin: 12px auto; display: inline-flex; align-items: center; justify-content: center; width: 172px; height: 172px; }
     .qr-image-img { width: 164px; height: 196px; object-fit: contain; border-radius: 10px; border: 2.5px solid #d97706; background: #fff; display: block; margin: 10px auto; }
 
-    .donor-card-photo { width: 150px; height: 190px; object-fit: cover; border-radius: 14px; margin: 0 auto 12px; display: block; border: 3px solid #047857; background: #fffdf7; }
+    /* একক কলামে বড় হাইলাইট ভূমি দাতা কার্ড */
+    .donor-single-col { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 14px; }
+    .donor-highlight-card { background: #ffffff; border: 3px solid #047857; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 10px 24px rgba(4,120,87,0.12); }
+    .donor-card-photo { width: 220px; height: 270px; object-fit: cover; border-radius: 16px; margin: 0 auto 14px; display: block; border: 4px solid #d97706; background: #fffdf7; box-shadow: 0 8px 18px rgba(93,25,11,0.16); }
+
+    /* উন্নয়ন প্রকল্প ও সেবামূলক কার্যক্রমের আলাদা রঙিন অপশন */
+    .option-color-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 12px; margin-top: 14px; }
+    @media (min-width: 640px) { .option-color-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .option-color-grid { grid-template-columns: repeat(4, 1fr); } }
+    .color-option-card { border-radius: 16px; padding: 16px; font-weight: 800; border: 2.5px solid currentColor; box-shadow: 0 6px 16px rgba(0,0,0,0.08); text-align: center; transition: transform 0.15s ease; }
+    .color-option-card:hover { transform: translateY(-2px); }
+
     .badge-tag { display: inline-block; background: #fef3c7; color: #3e0f06; border: 2px solid #d97706; padding: 5px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 800; }
     .btn-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fffbeb; font-size: 0.95rem; font-weight: 800; padding: 9px 18px; border-radius: 999px; text-decoration: none; border: 2px solid #f59e0b; cursor: pointer; }
     .btn-action:hover { background: var(--primary-dark); }
@@ -143,6 +154,7 @@
       <a href="#harinam-kirtan-section" class="nav-pill">🎶 হরিনাম কীর্তন</a>
       <a href="#gurudev-section" class="nav-pill">🌸 শ্রী শ্রী গুরুদেব</a>
       <a href="#chief-advisor-section" class="nav-pill">👑 প্রধান উপদেষ্টা</a>
+      <a href="#founder-father-section" class="nav-pill">🕯️ প্রতিষ্ঠাতা ও সেবায়েত</a>
       <a href="#land-donors-section" class="nav-pill">🌾 ভূমি দাতা (০৪ জন)</a>
       <a href="#registration-certificate-section" class="nav-pill">📜 রেজিস্ট্রেশন সনদ</a>
       <a href="#infrastructure-plans-section" class="nav-pill">🏗️ অবকাঠামো পরিকল্পনা</a>
@@ -221,13 +233,15 @@
   </section>
 
   <main class="main-stack">
-    <section class="card text-center">
-      <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-4 rounded-full bg-amber-900 flex items-center justify-center shadow-lg border-4 border-amber-400 overflow-hidden">
+    <!-- বড় ও হাইলাইটেড লোগো ও মন্দিরের নাম -->
+    <section class="card text-center" style="border:4px solid #d97706; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
+      <div class="w-36 h-36 sm:w-44 sm:h-44 mx-auto mb-5 rounded-full bg-amber-900 flex items-center justify-center shadow-2xl border-4 border-amber-500 ring-4 ring-amber-200 overflow-hidden">
         <img src="Tample_logo_512.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/1000079822.jpg';}else{this.onerror=null;this.src='https://jagannathsebangan.vercel.app/Temple_logo_192.png';}" alt="মনোগ্রাম" class="w-full h-full object-cover" />
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold text-amber-950 mb-2">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</h1>
-      <p class="text-base sm:text-xl text-amber-900 font-bold mb-3">স্থাপিত: ১৩৮০ বঙ্গাব্দ | উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
-      <p class="text-base text-gray-700 max-w-3xl mx-auto">শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর শাখা মন্দির এবং <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong> কর্তৃক পরিচালিত।</p>
+      <span class="badge-tag mb-2">🚩 সনাতন ধাম ও সেবাঙ্গন</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-amber-950 mb-3 leading-tight">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</h1>
+      <p class="text-lg sm:text-2xl text-rose-900 font-extrabold mb-3">স্থাপিত: ১৩৮০ বঙ্গাব্দ | উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ</p>
+      <p class="text-base sm:text-lg text-gray-800 max-w-3xl mx-auto font-semibold">শ্রীধাম বৃন্দাবনস্থিত পবিত্র <strong>কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</strong>-এর শাখা মন্দির এবং <strong>আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</strong> কর্তৃক পরিচালিত।</p>
     </section>
 
     <!-- সার্বক্ষণিক শ্রী শ্রী হরিনাম সংকীর্ত্তন -->
@@ -288,44 +302,56 @@
       </div>
     </section>
 
-    <!-- ভূমি দাতা (০৪ জন) -->
+    <!-- মন্দিরের প্রতিষ্ঠাতা ও সেবায়েত (পিতার প্রতি কৃতজ্ঞতা) -->
+    <section id="founder-father-section" class="card text-center" style="border:4px solid #92400e; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 55%, #fde68a 100%);">
+      <span class="badge-tag mb-2">🕯️ স্মৃতি তর্পণ ও বিনম্র শ্রদ্ধাঞ্জলি — প্রতিষ্ঠাতা ও সেবায়েত</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950 mb-3">মন্দিরের প্রতিষ্ঠাতা ও সেবায়েত (পিতৃদেবের চরণে কৃতজ্ঞতা)</h2>
+      <div class="my-4 max-w-md mx-auto overflow-hidden rounded-2xl border-4 border-amber-600 shadow-2xl bg-white p-2">
+        <img src="images/uploads/IMG-20261219-WA0006.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/uploads/IMG_20261219_WA0006.jpg';}else{this.onerror=null;this.src='Tample_logo_512.png';}" alt="শ্রী শ্রী গোপী দাস বৈষ্ণব — প্রতিষ্ঠাতা ও সেবায়েত" class="w-full h-auto rounded-xl object-contain" />
+      </div>
+      <div class="bg-white/95 border-2 border-amber-400 rounded-xl p-5 text-base text-gray-800 space-y-2 max-w-3xl mx-auto leading-relaxed">
+        <p class="text-lg font-extrabold text-rose-900">“শ্রী শ্রী গোপী দাস বৈষ্ণব” — প্রতিষ্ঠাতা ও সেবায়েত</p>
+        <p>আজন্ম ভক্তি, সাধনা ও সদাচারের মূর্তপ্রতীক আমাদের পিতৃদেবের ত্যাগ, অক্লান্ত পরিশ্রম ও আশীর্বাদের ভিত্তির ওপরই এই সেবাঙ্গন প্রতিষ্ঠিত। তাঁর নিত্যধাম গমনের পবিত্র স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি ও বৈষ্ণবীয় কৃতজ্ঞতা জানাই।</p>
+      </div>
+    </section>
+
+    <!-- ভূমি দাতা (০৪ জন — একক কলামে বড় হাইলাইট ও বৈষ্ণবীয় কৃতজ্ঞতা বার্তা) -->
     <section id="land-donors-section" class="card" style="border:3px solid #047857; background:linear-gradient(135deg, #fffdf7 0%, #ecfdf5 100%);">
       <div class="text-center mb-5">
-        <span class="badge-tag mb-2">🌾 ভূমি দাতা (০৪ জন) — চিরকৃতজ্ঞতা</span>
+        <span class="badge-tag mb-2">🌾 ভূমি দাতা (০৪ জন) — বৈষ্ণবীয় কৃতজ্ঞতা</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950">শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পবিত্র ভূমি দাতাবৃন্দের প্রতি কৃতজ্ঞতা প্রকাশ</h2>
+        <div class="mt-3 bg-white/95 border-2 border-emerald-500 rounded-2xl p-4 max-w-4xl mx-auto text-base sm:text-lg text-emerald-950 font-semibold leading-relaxed">
+          🙏 <strong>বৈষ্ণবীয় কৃতজ্ঞতা বার্তা:</strong> “ধর্মক্ষেত্রে পবিত্র ভূমিদান মহাতীর্থের সমতুল্য। শ্রী শ্রী জগন্নাথ সেবাঙ্গনের প্রাঙ্গণে যাঁরা পবিত্র ভূমি অর্পণ করে নিত্য পূজা, ভোগ-আরতি, হরিনাম সংকীর্তন ও আর্তসেবার অক্ষয় ভিত্তি রচনা করেছেন—শ্রীরাধা-গোবিন্দের চরণে তাঁদের আত্মার চিরশান্তি, সুখ-সমৃদ্ধি ও ভক্তিকৃপা কামনা করি।”
+        </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="endorsement-card text-center" style="border-color:#047857;">
-          <div>
-            <img src="images/uploads/IMG_20261202_224850.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত ননী গোপাল সাহা" class="donor-card-photo" />
-            <span class="badge-tag mb-1">ভূমি দাতা ০১</span>
-            <h3 class="text-lg font-extrabold text-amber-950">শ্রীযুক্ত ননী গোপাল সাহা</h3>
-          </div>
-          <p class="text-sm text-gray-700 mt-2">ধাম-প্রতিষ্ঠার মহৎ সংকল্পে ভূমি দান করে অক্ষয় পুণ্যের অধিকারী; তাঁর স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি।</p>
+
+      <div class="donor-single-col">
+        <div class="donor-highlight-card">
+          <img src="images/uploads/IMG_20261202_224850.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত ননী গোপাল সাহা" class="donor-card-photo" />
+          <span class="badge-tag mb-2">ভূমি দাতা ০১ • একক কলাম</span>
+          <h3 class="text-2xl font-extrabold text-amber-950">শ্রীযুক্ত ননী গোপাল সাহা</h3>
+          <p class="text-base text-gray-700 mt-2 max-w-2xl">ধাম-প্রতিষ্ঠার মহৎ সংকল্পে পবিত্র ভূমি দান করে অক্ষয় পুণ্যের অধিকারী; তাঁর স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি।</p>
         </div>
-        <div class="endorsement-card text-center" style="border-color:#047857;">
-          <div>
-            <img src="images/uploads/1793811028536.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা" class="donor-card-photo" />
-            <span class="badge-tag mb-1">ভূমি দাতা ০২</span>
-            <h3 class="text-lg font-extrabold text-amber-950">শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
-          </div>
-          <p class="text-sm text-gray-700 mt-2">সেবাঙ্গনের ভিত্তি নির্মাণে পবিত্র ভূমি দানের মাধ্যমে ভক্তসমাজের চিরকৃতজ্ঞতা অর্জন করেছেন।</p>
+
+        <div class="donor-highlight-card">
+          <img src="images/uploads/1793811028536.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা" class="donor-card-photo" />
+          <span class="badge-tag mb-2">ভূমি দাতা ০২ • একক কলাম</span>
+          <h3 class="text-2xl font-extrabold text-amber-950">শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
+          <p class="text-base text-gray-700 mt-2 max-w-2xl">সেবাঙ্গনের ভিত্তি নির্মাণে পবিত্র ভূমি দানের মাধ্যমে ভক্তসমাজের চিরকৃতজ্ঞতা অর্জন করেছেন।</p>
         </div>
-        <div class="endorsement-card text-center" style="border-color:#047857;">
-          <div>
-            <img src="images/uploads/donor_parimal_chandra_saha.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা" class="donor-card-photo" />
-            <span class="badge-tag mb-1">ভূমি দাতা ০৩</span>
-            <h3 class="text-lg font-extrabold text-amber-950">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
-          </div>
-          <p class="text-sm text-gray-700 mt-2">সাহা পরিবারের ঐতিহ্য ও ভক্তি-দাক্ষিণ্যে মন্দির প্রাঙ্গণ সমৃদ্ধ করায় আন্তরিক কৃতজ্ঞতা প্রকাশ।</p>
+
+        <div class="donor-highlight-card">
+          <img src="images/uploads/donor_parimal_chandra_saha.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা" class="donor-card-photo" />
+          <span class="badge-tag mb-2">ভূমি দাতা ০৩ • একক কলাম</span>
+          <h3 class="text-2xl font-extrabold text-amber-950">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
+          <p class="text-base text-gray-700 mt-2 max-w-2xl">সাহা পরিবারের ঐতিহ্য ও ভক্তি-দাক্ষিণ্যে মন্দির প্রাঙ্গণ সমৃদ্ধ করায় আন্তরিক কৃতজ্ঞতা প্রকাশ।</p>
         </div>
-        <div class="endorsement-card text-center" style="border-color:#047857;">
-          <div>
-            <img src="images/uploads/donor_joydev_chandra_saha.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা" class="donor-card-photo" />
-            <span class="badge-tag mb-1">ভূমি দাতা ০৪</span>
-            <h3 class="text-lg font-extrabold text-amber-950">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
-          </div>
-          <p class="text-sm text-gray-700 mt-2">আধ্যাত্মিক ও মানবসেবামূলক কেন্দ্রের জন্য ভূমি প্রদানের এই মহৎ অবদান চিরকাল স্মরণীয় থাকবে।</p>
+
+        <div class="donor-highlight-card">
+          <img src="images/uploads/donor_joydev_chandra_saha.jpg" onerror="this.onerror=null;this.src='Tample_logo_512.png';" alt="শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা" class="donor-card-photo" />
+          <span class="badge-tag mb-2">ভূমি দাতা ০৪ • একক কলাম</span>
+          <h3 class="text-2xl font-extrabold text-amber-950">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
+          <p class="text-base text-gray-700 mt-2 max-w-2xl">আধ্যাত্মিক ও মানবসেবামূলক কেন্দ্রের জন্য ভূমি প্রদানের এই মহৎ অবদান চিরকাল স্মরণীয় থাকবে।</p>
         </div>
       </div>
     </section>
@@ -352,23 +378,41 @@
       </div>
     </section>
 
+    <!-- অবকাঠামো উন্নয়ন প্রকল্প (আলাদা রঙিন অপশন) -->
     <section id="infrastructure-plans-section" class="card" style="border:3px solid #b45309; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">🏗️ ধাম-নির্মাণ সংকল্প</span>
         <h2 class="text-2xl font-extrabold text-amber-950">ভক্তদের দান-অনুদানে মন্দিরের ধারাবাহিক অবকাঠামোগত উন্নয়নের পরিকল্পনা</h2>
       </div>
-      <div class="bg-white/95 border-2 border-amber-300 rounded-xl p-5 text-base sm:text-lg text-gray-800 space-y-2 leading-relaxed">
-        <p><strong>০১. শ্রীশিব ও দেবী পার্বতী মন্দির</strong> • <strong>০২. নাটমন্দির</strong> • <strong>০৩. যাত্রীনিবাস</strong> • <strong>০৪. সাধু-সন্ত নিবাস</strong> • <strong>০৫. অনাথ আশ্রম</strong> • <strong>০৬. বৃদ্ধাশ্রম</strong> • <strong>০৭. দাতব্য চিকিৎসালয়</strong> • <strong>০৮. গোশালা</strong> — ভক্ত-হৃদয়ের মিলিত সেবায় গড়ে উঠুক <strong>শ্রীনববৃন্দাবন ধাম</strong>।</p>
+      <div class="option-color-grid">
+        <div class="color-option-card" style="background:#fef3c7; color:#78350f;">০১. শ্রীশিব ও দেবী পার্বতী মন্দির</div>
+        <div class="color-option-card" style="background:#fee2e2; color:#7f1d1d;">০২. নাটমন্দির</div>
+        <div class="color-option-card" style="background:#e0e7ff; color:#1e3a8a;">০৩. যাত্রীনিবাস</div>
+        <div class="color-option-card" style="background:#fce7f3; color:#831843;">০৪. সাধু-সন্ত নিবাস</div>
+        <div class="color-option-card" style="background:#d1fae5; color:#064e3b;">০৫. অনাথ আশ্রম</div>
+        <div class="color-option-card" style="background:#ffedd5; color:#7c2d12;">০৬. বৃদ্ধাশ্রম</div>
+        <div class="color-option-card" style="background:#cffafe; color:#164e63;">০৭. দাতব্য চিকিৎসালয়</div>
+        <div class="color-option-card" style="background:#fef9c3; color:#713f12;">০৮. গোশালা (শ্রীনববৃন্দাবন ধাম)</div>
       </div>
     </section>
 
-    <section id="future-seva-section" class="card" style="border:3px solid #d97706;">
+    <!-- ভবিষ্যৎ সেবা ও কর্মপন্থা (আলাদা রঙিন অপশন) -->
+    <section id="future-seva-section" class="card" style="border:3px solid #047857;">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">🌱 সেবা-ব্রত ও কর্মপন্থা</span>
         <h2 class="text-2xl font-extrabold text-amber-950">আমাদের ভবিষ্যৎ সেবা ও কর্মপন্থা সমূহ</h2>
       </div>
-      <div class="bg-[#fffaf0] border-2 border-amber-300 rounded-xl p-5 text-base sm:text-lg text-gray-800">
-        <p><strong>০১. গোমাতা সেবা</strong> • <strong>০২. পারমার্থিক শিক্ষা</strong> • <strong>০৩. শিক্ষার্থী বৃত্তি</strong> • <strong>০৪. আর্ত চিকিৎসা</strong> • <strong>০৫. অন্নদান</strong> • <strong>০৬. বস্ত্রদান</strong> • <strong>০৭. কর্মমুখী প্রশিক্ষণ</strong> • <strong>০৮. সামাজিক উন্নয়ন</strong> • <strong>০৯. গুরুকূল</strong> • <strong>১০. অহিংসা নীতি</strong>।</p>
+      <div class="option-color-grid">
+        <div class="color-option-card" style="background:#ecfdf5; color:#065f46;">০১. গোমাতা সেবা</div>
+        <div class="color-option-card" style="background:#eff6ff; color:#1d4ed8;">০২. পারমার্থিক শিক্ষা</div>
+        <div class="color-option-card" style="background:#fdf4ff; color:#86198f;">০৩. শিক্ষার্থী বৃত্তি</div>
+        <div class="color-option-card" style="background:#fff1f2; color:#9f1239;">০৪. আর্ত চিকিৎসা</div>
+        <div class="color-option-card" style="background:#fffbeb; color:#b45309;">০৫. অন্নদান</div>
+        <div class="color-option-card" style="background:#f0f9ff; color:#0369a1;">০৬. বস্ত্রদান</div>
+        <div class="color-option-card" style="background:#f7fee7; color:#3f6212;">০৭. কর্মমুখী প্রশিক্ষণ</div>
+        <div class="color-option-card" style="background:#faf5ff; color:#5b21b6;">০৮. সামাজিক উন্নয়ন</div>
+        <div class="color-option-card" style="background:#fef2f2; color:#991b1b;">০৯. গুরুকূল</div>
+        <div class="color-option-card" style="background:#f0fdf4; color:#166534;">১০. অহিংসা নীতি</div>
       </div>
     </section>
 
@@ -687,10 +731,19 @@
               const qr = window.qrcode(0, "M");
               qr.addData(data);
               qr.make();
-              box.innerHTML = `<img src="${qr.createDataURL(4, 2)}" alt="QR Code" width="150" height="150" style="display:block;border-radius:6px;" />`;
+              const dataUrl = qr.createDataURL(4, 2);
+              try { localStorage.setItem("qr_" + data, dataUrl); } catch (_) {}
+              box.innerHTML = `<img src="${dataUrl}" alt="QR Code" width="150" height="150" style="display:block;border-radius:6px;" />`;
               return;
             } catch (_) {}
           }
+          try {
+            const cached = localStorage.getItem("qr_" + data);
+            if (cached) {
+              box.innerHTML = `<img src="${cached}" alt="QR Code" width="150" height="150" style="display:block;border-radius:6px;" />`;
+              return;
+            }
+          } catch (_) {}
           box.innerHTML = buildFallbackQrSvg(data);
         });
       }
