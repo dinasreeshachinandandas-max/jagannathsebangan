@@ -427,6 +427,28 @@ body.is-admin div.admin-only-block { display: block !important; }
   background: #fff;
   margin-bottom: 10px;
 }
+
+/* সংযোজিত মনোগ্রাম প্রিভিউ ও UI সুরক্ষা */
+.vaishnava-preview-head img,
+header img[alt*="লোগো"] {
+  object-fit: contain !important;
+  padding: 3px;
+  background: #fffdf7 !important;
+  box-shadow: 0 3px 10px rgba(59, 14, 5, 0.22);
+}
+.vaishnava-preview-card {
+  background: linear-gradient(145deg, #fffdf7, #fef3c7 65%, #fde68a 100%);
+  border: 1.5px solid #d97706;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 8px 20px rgba(93, 25, 11, 0.08);
+}
+.vaishnava-preview-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.65;
+}
+.toast-banner.show {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
 </style>
 </head>
 <body>
@@ -1713,7 +1735,17 @@ function openNextWaInQueue() {
   window.open(item.url, "_blank", "noopener");
 }
 
-/* ===== Telegram sendPhoto (Apps Script প্রক্সি + সরাসরি ফলব্যাক) ===== */
+/* ===== Telegram sendPhoto (Apps Script প্রক্সি + টাইমআউট + সরাসরি ফলব্যাক) ===== */
+async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    return await fetch(url, { ...options, signal: controller ? controller.signal : undefined });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 async function postTelegramMessage(token, chatId, text) {
   const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
     method: "POST",
@@ -1727,13 +1759,18 @@ async function postTelegramMessage(token, chatId, text) {
 async function sendToTelegramViaProxy(scriptUrl, payload) {
   if (!scriptUrl) return { ok: false, error: "No scriptUrl" };
   try {
-    const res = await fetch(scriptUrl, {
+    const res = await fetchWithTimeout(scriptUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "send_telegram", ...payload })
-    });
+      body: JSON.stringify({ action: "send_telegram", pin: ADMIN_PIN, ...payload })
+    }, 15000);
     const txt = await res.text();
-    const json = JSON.parse(txt || "{}");
+    let json = {};
+    try {
+      json = JSON.parse(txt || "{}");
+    } catch (_) {
+      return { ok: false, error: "Apps Script JSON নয় (Access/Deploy চেক করুন)" };
+    }
     return {
       ok: Boolean(json.ok),
       method: json.method || "proxy",
