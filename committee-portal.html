@@ -1713,7 +1713,7 @@ function openNextWaInQueue() {
   window.open(item.url, "_blank", "noopener");
 }
 
-/* ===== Telegram sendPhoto (মনোগ্রাম ছবিসহ ক্যাপশন + আসল এরর রিপোর্ট + ফলব্যাক) ===== */
+/* ===== Telegram sendPhoto (Apps Script প্রক্সি + সরাসরি ফলব্যাক) ===== */
 async function postTelegramMessage(token, chatId, text) {
   const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
     method: "POST",
@@ -1724,8 +1724,29 @@ async function postTelegramMessage(token, chatId, text) {
   return { ok: Boolean(res.ok && data && data.ok), error: data.description || `HTTP ${res.status}` };
 }
 
+async function sendToTelegramViaProxy(scriptUrl, payload) {
+  if (!scriptUrl) return { ok: false, error: "No scriptUrl" };
+  try {
+    const res = await fetch(scriptUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "send_telegram", ...payload })
+    });
+    const txt = await res.text();
+    const json = JSON.parse(txt || "{}");
+    return {
+      ok: Boolean(json.ok),
+      method: json.method || "proxy",
+      error: json.error || json.description || ""
+    };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : "Proxy fetch failed" };
+  }
+}
+
 async function sendToTelegramBot(silent = false, customRawMessage = null, customGroup = null) {
   const cfg = getSettings();
+  const scriptUrl = (document.getElementById("sheetScriptUrl")?.value || cfg.scriptUrl || DEFAULT_SCRIPT_URL).trim();
   const token = (document.getElementById("tgBotToken")?.value || cfg.tgToken || DEFAULT_TG_TOKEN).trim();
   const chatId = (document.getElementById("tgChatId")?.value || cfg.tgChatId || DEFAULT_TG_CHAT_ID).trim();
   const grp = customGroup || document.getElementById("targetGroupSelect")?.value || "ALL";
@@ -1747,8 +1768,29 @@ async function sendToTelegramBot(silent = false, customRawMessage = null, custom
     return false;
   }
 
+  const caption = textToSend.slice(0, TG_CAPTION_LIMIT);
+
+  // ১. প্রথমে Google Apps Script প্রক্সির মাধ্যমে পাঠানো (CORS/ISP ব্লক এড়াতে)
+  const proxyRes = await sendToTelegramViaProxy(scriptUrl, {
+    token,
+    chatId,
+    photo: TEMPLE_MONOGRAM_URL,
+    caption,
+    text: textToSend
+  });
+
+  if (proxyRes.ok) {
+    addReminderLog({
+      title: `🖼️✈️ টেলিগ্রামে মনোগ্রামসহ বার্তা পাঠানো হয়েছে (${grp})`,
+      message: textToSend,
+      status: proxyRes.method === "sendMessage_fallback" ? "প্রক্সি ফলব্যাক সফল" : "প্রক্সি sendPhoto সফল"
+    });
+    if (!silent) showBanner("ok", "✅ টেলিগ্রামে মনোগ্রাম ছবিসহ বার্তা পাঠানো হয়েছে!");
+    return true;
+  }
+
+  // ২. প্রক্সি ব্যর্থ হলে সরাসরি Telegram API ফলব্যাক
   try {
-    const caption = textToSend.slice(0, TG_CAPTION_LIMIT);
     const overflow = textToSend.slice(TG_CAPTION_LIMIT).trim();
 
     const photoRes = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, {
@@ -1789,7 +1831,7 @@ async function sendToTelegramBot(silent = false, customRawMessage = null, custom
 
     addReminderLog({
       title: `❌ টেলিগ্রাম ব্যর্থ (${grp})`,
-      message: `sendPhoto: ${photoErr} | sendMessage: ${fallback.error}`,
+      message: `Proxy: ${proxyRes.error} | sendPhoto: ${photoErr} | sendMessage: ${fallback.error}`,
       status: "ব্যর্থ"
     });
     if (!silent) showBanner("err", `❌ টেলিগ্রামে পাঠানো যায়নি: ${fallback.error}`);
