@@ -492,7 +492,6 @@ body.is-admin div.admin-only-block { display: block !important; }
     </div>
   </div>
 
-  <!-- এক ক্লিকে ম্যাসেজ ও রিমাইন্ডার সেন্টার -->
   <div class="card">
     <div class="card-title">⚡ এক ক্লিকে সকলকে ম্যাসেজ ও রিমাইন্ডার পাঠান (Online + Offline Ready)</div>
     <div class="card-desc">
@@ -567,7 +566,6 @@ body.is-admin div.admin-only-block { display: block !important; }
     </div>
   </div>
 
-  <!-- গুগল শিট ও টেলিগ্রাম বট সেটিংস (শুধু অ্যাডমিন) -->
   <div class="card admin-only-block" id="adminSettingsCard">
     <div class="card-title">⚙️ গুগল শিট ও টেলিগ্রাম বট কনফিগারেশন (শুধু অ্যাডমিন)</div>
     <div class="card-desc">
@@ -603,7 +601,6 @@ body.is-admin div.admin-only-block { display: block !important; }
     <div id="settingsActionFeedback" style="margin-top:8px; font-size:0.84rem; font-weight:700; color:#15803d;"></div>
   </div>
 
-  <!-- সদস্য তালিকা ডিরেক্টরি -->
   <div class="card">
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
       <div class="card-title" id="listHeading" style="margin-bottom:0;">📋 পরিচালনা পর্ষদ (৭১) — সদস্য তালিকা</div>
@@ -658,7 +655,6 @@ body.is-admin div.admin-only-block { display: block !important; }
     </div>
   </div>
 
-  <!-- পাঠানো বার্তা ও অফলাইন কিউ লগ -->
   <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
       <div class="card-title" style="margin-bottom:0;">📜 রিমাইন্ডার ও বার্তা প্রেরণের ইতিহাস (লগ)</div>
@@ -668,7 +664,6 @@ body.is-admin div.admin-only-block { display: block !important; }
   </div>
 </main>
 
-<!-- বড় ছবি দেখার মোডাল -->
 <div id="photoPreviewModal" class="photo-modal-backdrop" onclick="if(event.target===this) window.closePhotoModal()">
   <div class="photo-modal-card">
     <img id="photoModalImg" src="" alt="সদস্যের ছবি" />
@@ -678,7 +673,6 @@ body.is-admin div.admin-only-block { display: block !important; }
   </div>
 </div>
 
-<!-- ছবি লিংক সংযুক্ত করার মোডাল (Drive / HTTPS) -->
 <div id="photoUrlModal" class="photo-modal-backdrop" onclick="if(event.target===this) window.closePhotoUrlModal()">
   <div class="photo-modal-card" style="text-align:left;">
     <div style="font-weight:800; color:#3b0e05; font-size:1.06rem; margin-bottom:4px; text-align:center;">🔗 ছবির লিংক সংযুক্ত করুন</div>
@@ -692,7 +686,6 @@ body.is-admin div.admin-only-block { display: block !important; }
   </div>
 </div>
 
-<!-- অ্যাডমিন লগইন মোডাল -->
 <div id="adminLoginModal" class="photo-modal-backdrop" onclick="if(event.target===this) window.closeAdminModal()">
   <div class="photo-modal-card" style="text-align:left;">
     <div style="font-weight:800; color:#3b0e05; font-size:1.1rem; margin-bottom:6px; text-align:center;">🔐 অ্যাডমিন লগইন</div>
@@ -709,7 +702,6 @@ body.is-admin div.admin-only-block { display: block !important; }
   </div>
 </div>
 
-<!-- মোবাইল নম্বর এডিট মোডাল -->
 <div id="phoneEditModal" class="photo-modal-backdrop" onclick="if(event.target===this) window.closePhoneEditModal()">
   <div class="photo-modal-card" style="text-align:left;">
     <div style="font-weight:800; color:#3b0e05; font-size:1.06rem; margin-bottom:4px; text-align:center;">✏️ মোবাইল নম্বর পরিবর্তন</div>
@@ -888,13 +880,16 @@ function updatePendingSyncCounter() {
 function registerOfflineSW() {
   if (!("serviceWorker" in navigator)) return;
   const swCode = `
-    const CACHE = 'sebangan-portal-v2';
+    const CACHE = 'sebangan-portal-v3';
     self.addEventListener('install', e => {
       e.waitUntil(caches.open(CACHE).then(c => c.addAll([self.registration.scope])));
       self.skipWaiting();
     });
     self.addEventListener('activate', e => {
-      e.waitUntil(clients.claim());
+      e.waitUntil(
+        caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+          .then(() => clients.claim())
+      );
     });
     self.addEventListener('fetch', e => {
       if (e.request.method !== 'GET') return;
@@ -1714,15 +1709,15 @@ function openNextWaInQueue() {
   window.open(item.url, "_blank", "noopener");
 }
 
-/* ===== Telegram sendPhoto (মনোগ্রাম ছবিসহ ক্যাপশন + ফলব্যাক) ===== */
+/* ===== Telegram sendPhoto (মনোগ্রাম ছবিসহ ক্যাপশন + আসল এরর রিপোর্ট + ফলব্যাক) ===== */
 async function postTelegramMessage(token, chatId, text) {
   const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: chatId, text })
   });
-  const data = await res.json();
-  return Boolean(data && data.ok);
+  const data = await res.json().catch(() => ({}));
+  return { ok: Boolean(res.ok && data && data.ok), error: data.description || `HTTP ${res.status}` };
 }
 
 async function sendToTelegramBot(silent = false, customRawMessage = null, customGroup = null) {
@@ -1743,52 +1738,63 @@ async function sendToTelegramBot(silent = false, customRawMessage = null, custom
     return false;
   }
 
-  if (token && chatId) {
-    try {
-      const caption = textToSend.slice(0, TG_CAPTION_LIMIT);
-      const overflow = textToSend.slice(TG_CAPTION_LIMIT).trim();
-
-      const photoRes = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          photo: TEMPLE_MONOGRAM_URL,
-          caption
-        })
-      });
-      const photoData = await photoRes.json();
-
-      if (photoData && photoData.ok) {
-        if (overflow) {
-          await postTelegramMessage(token, chatId, `📜 অবশিষ্ট বার্তা:\n${overflow}`).catch(() => {});
-        }
-        addReminderLog({
-          title: `🖼️✈️ টেলিগ্রামে মনোগ্রামসহ বার্তা পাঠানো হয়েছে (${grp})`,
-          message: textToSend,
-          status: "sendPhoto সফল"
-        });
-        if (!silent) showBanner("ok", "✅ টেলিগ্রামে মনোগ্রাম ছবিসহ বার্তা পাঠানো হয়েছে!");
-        return true;
-      }
-
-      // sendPhoto ব্যর্থ হলে sendMessage-এ ফলব্যাক
-      const fallbackOk = await postTelegramMessage(token, chatId, textToSend);
-      if (fallbackOk) {
-        addReminderLog({
-          title: `✈️ টেলিগ্রামে টেক্সট বার্তা পাঠানো হয়েছে (${grp})`,
-          message: textToSend,
-          status: "sendMessage ফলব্যাক"
-        });
-        if (!silent) showBanner("ok", "✅ ছবি ছাড়া টেলিগ্রামে বার্তা পাঠানো হয়েছে (ফলব্যাক)।");
-        return true;
-      }
-    } catch (_) {}
+  if (!token || !chatId) {
+    showBanner("err", "❌ Telegram Bot Token বা Chat ID সেট করা নেই।");
+    return false;
   }
 
-  enqueueOfflineReminder(grp, msg, "telegram");
-  if (!silent) showBanner("warn", "⚠️ টেলিগ্রাম পাঠানো যায়নি; আউটবক্সে রাখা হয়েছে।");
-  return false;
+  try {
+    const caption = textToSend.slice(0, TG_CAPTION_LIMIT);
+    const overflow = textToSend.slice(TG_CAPTION_LIMIT).trim();
+
+    const photoRes = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        photo: TEMPLE_MONOGRAM_URL,
+        caption
+      })
+    });
+    const photoData = await photoRes.json().catch(() => ({}));
+
+    if (photoRes.ok && photoData && photoData.ok) {
+      if (overflow) {
+        await postTelegramMessage(token, chatId, `📜 অবশিষ্ট বার্তা:\n${overflow}`).catch(() => {});
+      }
+      addReminderLog({
+        title: `🖼️✈️ টেলিগ্রামে মনোগ্রামসহ বার্তা পাঠানো হয়েছে (${grp})`,
+        message: textToSend,
+        status: "sendPhoto সফল"
+      });
+      if (!silent) showBanner("ok", "✅ টেলিগ্রামে মনোগ্রাম ছবিসহ বার্তা পাঠানো হয়েছে!");
+      return true;
+    }
+
+    const photoErr = photoData.description || `HTTP ${photoRes.status}`;
+    const fallback = await postTelegramMessage(token, chatId, textToSend);
+    if (fallback.ok) {
+      addReminderLog({
+        title: `✈️ টেলিগ্রামে টেক্সট বার্তা পাঠানো হয়েছে (${grp})`,
+        message: `${textToSend}\n\n[sendPhoto কারণ: ${photoErr}]`,
+        status: "sendMessage ফলব্যাক"
+      });
+      if (!silent) showBanner("warn", `⚠️ মনোগ্রাম ছবি যুক্ত হয়নি (${photoErr}); তবে টেক্সট বার্তা টেলিগ্রামে গেছে।`);
+      return true;
+    }
+
+    addReminderLog({
+      title: `❌ টেলিগ্রাম ব্যর্থ (${grp})`,
+      message: `sendPhoto: ${photoErr} | sendMessage: ${fallback.error}`,
+      status: "ব্যর্থ"
+    });
+    if (!silent) showBanner("err", `❌ টেলিগ্রামে পাঠানো যায়নি: ${fallback.error}`);
+    return false;
+  } catch (err) {
+    enqueueOfflineReminder(grp, msg, "telegram");
+    if (!silent) showBanner("err", `❌ নেটওয়ার্ক/CORS ত্রুটি: ${err && err.message ? err.message : "Failed to fetch"}; আউটবক্সে রাখা হয়েছে।`);
+    return false;
+  }
 }
 
 async function oneClickSendAll() {
@@ -1796,9 +1802,9 @@ async function oneClickSendAll() {
   if (!msg) return showBanner("warn", "⚠️ আগে ম্যাসেজ বা রিমাইন্ডার বার্তা লিখুন!");
   const waCount = buildWaQueue(true);
   const tgOk = await sendToTelegramBot(true);
-  if (tgOk && waCount > 0) showBanner("ok", `⚡ টেলিগ্রামে মনোগ্রামসহ পাঠানো হয়েছে এবং ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
-  else if (tgOk) showBanner("ok", "⚡ টেলিগ্রামে মনোগ্রামসহ বার্তা পাঠানো হয়েছে!");
-  else if (waCount > 0) showBanner("ok", `⚡ ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
+  if (tgOk && waCount > 0) showBanner("ok", `⚡ টেলিগ্রামে পাঠানো হয়েছে এবং ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
+  else if (tgOk) showBanner("ok", "⚡ টেলিগ্রামে বার্তা পাঠানো হয়েছে!");
+  else if (waCount > 0) showBanner("warn", `⚠️ টেলিগ্রাম ব্যর্থ (লগ দেখুন), তবে ${waCount} জনের WhatsApp কিউ প্রস্তুত!`);
 }
 
 async function flushOfflineOutbox() {
