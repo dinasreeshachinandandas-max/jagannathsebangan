@@ -1286,13 +1286,31 @@
   }
 
   function loadHistory() {
+    const keys = ["jsb_intl_suite_v4", "jsb_intl_suite_v3", "jsb_intl_pad_voucher_v2"];
     let list = [];
-    try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
+    keys.forEach((k) => {
+      try {
+        const data = JSON.parse(localStorage.getItem(k) || "[]");
+        if (Array.isArray(data)) list = list.concat(data);
+      } catch (_) {}
+    });
+    // ডুপ্লিকেট বাদ দিয়ে সাজানো
+    const seen = new Set();
+    list = list.filter((item) => {
+      const id = `${item.docNo}|${item.docDate}|${item.mode}`;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+
     const box = $("historyBox");
-    if (!list.length) { box.innerHTML = `<div style="font-size:0.76rem; color:var(--muted);">সংরক্ষিত কোনো নথি নেই।</div>`; return; }
+    if (!list.length) {
+      box.innerHTML = `<div style="font-size:0.76rem; color:var(--muted);">সংরক্ষিত কোনো নথি নেই।</div>`;
+      return;
+    }
     box.innerHTML = list.map((item, i) => `
       <div class="history-item">
-        <span><strong>${item.docNo}</strong> • ${item.donorName || item.mode}</span>
+        <span><strong>${item.docNo}</strong> • ${item.donorName || (item.mode === "pad" ? "প্যাড" : (item.mode === "voucher" ? "ভাউচার" : "রসিদ"))}</span>
         <button type="button" data-idx="${i}">খুলুন</button>
       </div>
     `).join("");
