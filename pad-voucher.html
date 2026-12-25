@@ -13,7 +13,6 @@
     --crimson-soft: #721c27;
     --gold: #c99a2e;
     --gold-bright: #e6c25b;
-    --gold-pale: #fdf6e3;
     --ivory: #fbf8f1;
     --bg: #ede6d8;
     --panel: #ffffff;
@@ -57,14 +56,23 @@
   .top-brand {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     font-weight: 700;
     font-size: 0.94rem;
   }
-  .offline-badge {
-    font-size: 0.7rem;
-    padding: 2px 8px;
+  .status-pill {
+    font-size: 0.72rem;
+    padding: 2px 9px;
     border-radius: 999px;
+    font-weight: 700;
+  }
+  .status-pill.locked {
+    background: rgba(220, 38, 38, 0.25);
+    border: 1px solid #fca5a5;
+    color: #fee2e2;
+  }
+  .status-pill.unlocked {
     background: rgba(22, 163, 74, 0.25);
     border: 1px solid #4ade80;
     color: #dcfce7;
@@ -91,12 +99,21 @@
     max-width: 1240px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 375px 1fr;
+    grid-template-columns: 380px 1fr;
     gap: 18px;
     align-items: start;
   }
   @media (max-width: 980px) {
     .app-shell { grid-template-columns: 1fr; }
+  }
+  body.is-locked .toolbar fieldset,
+  body.is-locked .toolbar .btn-grid button,
+  body.is-locked .toolbar .history-box button {
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  body.is-locked #sheetBody {
+    pointer-events: none;
   }
   .toolbar {
     background: var(--panel);
@@ -108,6 +125,36 @@
     top: 12px;
   }
   @media (max-width: 980px) { .toolbar { position: static; } }
+  .auth-banner {
+    background: linear-gradient(135deg, #fdf6e3, #f6e7be);
+    border: 1.5px solid var(--gold);
+    color: var(--deep-maroon);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  body.dark-mode .auth-banner {
+    background: #35191e;
+    color: #fff3d6;
+  }
+  .auth-btn {
+    border: none;
+    background: var(--royal-maroon);
+    color: #fff8e7;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
   .mode-tabs {
     display: grid;
     grid-template-columns: 1.25fr 1fr 1fr;
@@ -124,14 +171,13 @@
     cursor: pointer;
     font-family: inherit;
     font-size: 0.78rem;
-    transition: 0.2s;
   }
   .mode-btn.active {
     background: linear-gradient(135deg, var(--royal-maroon), var(--crimson-soft));
     color: #fff8e7;
     border-color: var(--gold);
-    box-shadow: 0 3px 10px rgba(78, 15, 23, 0.22);
   }
+  fieldset { border: none; min-width: 0; }
   .field { margin-bottom: 9px; }
   .field label {
     display: flex;
@@ -163,7 +209,7 @@
     background: #fff;
     color: #1f1411;
   }
-  .field textarea { min-height: 92px; resize: vertical; }
+  .field textarea { min-height: 86px; resize: vertical; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .btn-grid {
     display: grid;
@@ -176,7 +222,7 @@
     border-radius: 10px;
     padding: 9px 10px;
     font-family: inherit;
-    font-size: 0.83rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     color: #fff;
@@ -185,12 +231,13 @@
   .action-btn.green { background: var(--success); }
   .action-btn.wa { background: var(--wa); }
   .action-btn.gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #2d070c; }
+  .action-btn.navy { background: #1e3a5f; }
   .action-btn.full { grid-column: 1 / -1; }
   .history-box {
     margin-top: 12px;
     border-top: 1px dashed var(--border);
     padding-top: 10px;
-    max-height: 170px;
+    max-height: 165px;
     overflow-y: auto;
   }
   .history-item {
@@ -245,7 +292,6 @@
   .c-tr { top: 13px; right: 13px; border-left: none; border-bottom: none; }
   .c-bl { bottom: 13px; left: 13px; border-right: none; border-top: none; }
   .c-br { bottom: 13px; right: 13px; border-left: none; border-top: none; }
-
   .watermark {
     position: absolute;
     top: 50%;
@@ -278,24 +324,12 @@
     border: 2.5px solid var(--gold);
     padding: 2px;
     background: #fff;
-    box-shadow: 0 4px 12px rgba(78, 15, 23, 0.18);
     overflow: hidden;
   }
   .logo-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
   .org-center { text-align: center; }
-  .invocation {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--royal-maroon);
-    letter-spacing: 0.8px;
-  }
-  .org-name {
-    font-family: "Noto Serif Bengali", "Cinzel", Georgia, serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--royal-maroon);
-    line-height: 1.24;
-  }
+  .invocation { font-size: 0.8rem; font-weight: 700; color: var(--royal-maroon); letter-spacing: 0.8px; }
+  .org-name { font-family: "Noto Serif Bengali", "Cinzel", Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--royal-maroon); line-height: 1.24; }
   .org-sub { font-size: 0.92rem; font-weight: 600; color: #5c2a18; }
   .org-addr { font-size: 0.8rem; color: #5d4a41; margin-top: 2px; }
   .reg-badge {
@@ -338,7 +372,6 @@
   }
   .qr-box img { width: 100%; height: 100%; display: block; }
   .qr-caption { font-size: 0.64rem; font-weight: 700; color: var(--royal-maroon); margin-top: 2px; }
-
   .doc-meta-bar {
     display: flex;
     flex-wrap: wrap;
@@ -362,8 +395,6 @@
     font-weight: 700;
     border: 1px solid var(--gold);
   }
-
-  /* Donation Receipt Design */
   .receipt-banner {
     text-align: center;
     margin: 6px 0 16px;
@@ -372,43 +403,13 @@
     border: 1.5px solid var(--gold);
     border-radius: 10px;
   }
-  .receipt-banner h2 {
-    font-family: "Noto Serif Bengali", Georgia, serif;
-    font-size: 1.38rem;
-    color: var(--royal-maroon);
-    margin-bottom: 2px;
-  }
-  .receipt-banner p {
-    font-size: 0.82rem;
-    color: #6b4e20;
-    font-weight: 600;
-  }
-  .donor-card {
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 15px;
-    background: #fffdf9;
-  }
-  .donor-row {
-    display: grid;
-    grid-template-columns: 165px 1fr;
-    border-bottom: 1px dashed #e2d2b5;
-    font-size: 0.92rem;
-  }
+  .receipt-banner h2 { font-family: "Noto Serif Bengali", Georgia, serif; font-size: 1.38rem; color: var(--royal-maroon); margin-bottom: 2px; }
+  .receipt-banner p { font-size: 0.82rem; color: #6b4e20; font-weight: 600; }
+  .donor-card { border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 15px; background: #fffdf9; }
+  .donor-row { display: grid; grid-template-columns: 165px 1fr; border-bottom: 1px dashed #e2d2b5; font-size: 0.92rem; }
   .donor-row:last-child { border-bottom: none; }
-  .donor-row .k {
-    background: #faf3e3;
-    color: var(--deep-maroon);
-    font-weight: 700;
-    padding: 8px 12px;
-    border-right: 1px solid #e2d2b5;
-  }
-  .donor-row .v {
-    padding: 8px 12px;
-    font-weight: 600;
-    color: #1f1411;
-  }
+  .donor-row .k { background: #faf3e3; color: var(--deep-maroon); font-weight: 700; padding: 8px 12px; border-right: 1px solid #e2d2b5; }
+  .donor-row .v { padding: 8px 12px; font-weight: 600; color: #1f1411; }
   @media (max-width: 520px) {
     .donor-row { grid-template-columns: 1fr; }
     .donor-row .k { border-right: none; border-bottom: 1px solid #eadec6; padding: 5px 10px; }
@@ -427,17 +428,8 @@
     padding: 13px 18px;
     margin-bottom: 14px;
   }
-  .amount-highlight .amt-big {
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: var(--gold-bright);
-    letter-spacing: 0.5px;
-  }
-  .amount-highlight .amt-words {
-    font-size: 0.9rem;
-    color: #fef3c7;
-    font-weight: 600;
-  }
+  .amount-highlight .amt-big { font-size: 1.55rem; font-weight: 700; color: var(--gold-bright); }
+  .amount-highlight .amt-words { font-size: 0.9rem; color: #fef3c7; font-weight: 600; }
   .blessing-box {
     background: var(--ivory);
     border-left: 4px solid var(--gold);
@@ -450,7 +442,6 @@
     color: #3a1f16;
     margin-bottom: 14px;
   }
-  .blessing-box strong { color: var(--royal-maroon); }
   .official-seal {
     display: inline-block;
     border: 2px dashed var(--royal-maroon);
@@ -462,55 +453,15 @@
     transform: rotate(-3deg);
     background: rgba(253, 246, 227, 0.75);
   }
-
-  .pad-subject {
-    font-weight: 700;
-    color: var(--deep-maroon);
-    margin: 8px 0 12px;
-    border-bottom: 1px dashed var(--gold);
-    padding-bottom: 6px;
-  }
-  .pad-body {
-    white-space: pre-wrap;
-    font-size: 1rem;
-    line-height: 1.88;
-    min-height: 320px;
-    outline: none;
-  }
-  .voucher-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 10px 0 14px;
-    font-size: 0.93rem;
-  }
-  .voucher-table th, .voucher-table td {
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    text-align: left;
-  }
+  .pad-subject { font-weight: 700; color: var(--deep-maroon); margin: 8px 0 12px; border-bottom: 1px dashed var(--gold); padding-bottom: 6px; }
+  .pad-body { white-space: pre-wrap; font-size: 1rem; line-height: 1.88; min-height: 320px; outline: none; }
+  .voucher-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.93rem; }
+  .voucher-table th, .voucher-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
   .voucher-table th { background: #fdf6e3; color: var(--deep-maroon); font-weight: 700; }
   .voucher-table td.num, .voucher-table th.num { text-align: right; width: 165px; }
-  .words-line {
-    background: var(--ivory);
-    border-left: 4px solid var(--gold);
-    padding: 9px 12px;
-    font-size: 0.92rem;
-    margin-bottom: 18px;
-  }
-  .sig-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 34px;
-    text-align: center;
-    font-size: 0.82rem;
-  }
-  .sig-line {
-    border-top: 1.5px solid var(--royal-maroon);
-    padding-top: 6px;
-    font-weight: 700;
-    color: var(--deep-maroon);
-  }
+  .words-line { background: var(--ivory); border-left: 4px solid var(--gold); padding: 9px 12px; font-size: 0.92rem; margin-bottom: 18px; }
+  .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; text-align: center; font-size: 0.82rem; }
+  .sig-line { border-top: 1.5px solid var(--royal-maroon); padding-top: 6px; font-weight: 700; color: var(--deep-maroon); }
   .sheet-footer {
     margin-top: 16px;
     border-top: 2px solid var(--royal-maroon);
@@ -523,6 +474,47 @@
     color: #5d4a41;
     font-weight: 600;
   }
+
+  /* PIN Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 8, 10, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 2000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 370px;
+    background: var(--panel);
+    color: var(--ink);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .modal-card h3 { color: var(--royal-maroon); margin-bottom: 6px; font-size: 1.12rem; }
+  body.dark-mode .modal-card h3 { color: var(--gold-bright); }
+  .modal-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+  .modal-card input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 10px;
+    background: #fff;
+    color: #1f1411;
+  }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .modal-err { color: #b91c1c; font-size: 0.8rem; font-weight: 700; min-height: 18px; margin-bottom: 6px; }
+
   .toast {
     position: fixed;
     bottom: 18px;
@@ -538,28 +530,24 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s;
-    z-index: 999;
+    z-index: 3000;
   }
   .toast.show { opacity: 1; }
   @media print {
+    body.is-locked .sheet { display: none !important; }
     body { background: #fff; padding: 0; }
-    .top-utility, .toolbar, .toast { display: none !important; }
+    .top-utility, .toolbar, .toast, .modal-backdrop { display: none !important; }
     .app-shell { display: block; max-width: none; }
-    .sheet {
-      box-shadow: none;
-      border-radius: 0;
-      min-height: 277mm;
-      page-break-inside: avoid;
-    }
+    .sheet { box-shadow: none; border-radius: 0; min-height: 277mm; page-break-inside: avoid; }
   }
 </style>
 </head>
-<body>
+<body class="is-locked">
 
 <div class="top-utility">
   <div class="top-brand">
-    <span>🕉️ শ্রী শ্রী জগন্নাথ সেবাঙ্গন • ডিজিটাল রসিদ, প্যাড ও ভাউচার</span>
-    <span class="offline-badge">● অফলাইন প্রস্তুত</span>
+    <span>🕉️ শ্রী শ্রী জগন্নাথ সেবাঙ্গন • সুরক্ষিত রসিদ, প্যাড ও ভাউচার</span>
+    <span class="status-pill locked" id="authPill">🔒 লকড</span>
   </div>
   <div class="utility-controls">
     <select id="langSelect" class="lang-select" aria-label="ভাষা বেছে নিন">
@@ -568,166 +556,173 @@
       <option value="hi">🌐 हिन्दी (HI)</option>
       <option value="sa">🌐 संस्कृतम् (SA)</option>
     </select>
+    <button type="button" class="pill-btn" id="lockToggleBtn">🔓 আনলক</button>
+    <button type="button" class="pill-btn" id="changePinBtn">🔑 পিন বদলান</button>
     <button type="button" class="pill-btn" id="darkModeBtn">🌙 নাইট মোড</button>
-    <button type="button" class="pill-btn" onclick="window.print()">🖨️ PDF / প্রিন্ট</button>
   </div>
 </div>
 
 <div class="app-shell">
   <aside class="toolbar" aria-label="কন্ট্রোল প্যানেল">
+    <div class="auth-banner">
+      <span id="authStatusText">শুধু অনুমোদিত অ্যাডমিন রসিদ তৈরি, প্রিন্ট ও শেয়ার করতে পারবেন।</span>
+      <button type="button" class="auth-btn" id="bannerAuthBtn">আনলক</button>
+    </div>
+
     <div class="mode-tabs">
       <button type="button" class="mode-btn active" id="tabReceipt">🙏 প্রাপ্তি স্বীকার</button>
       <button type="button" class="mode-btn" id="tabPad">📄 প্যাড</button>
       <button type="button" class="mode-btn" id="tabVoucher">🧾 ভাউচার</button>
     </div>
 
-    <div class="row-2">
-      <div class="field">
-        <label for="docNo">রসিদ / স্মারক নং <button type="button" class="mini-link" id="newNoBtn">+ নতুন নং</button></label>
-        <input type="text" id="docNo" value="JSB-REC-2026-001" />
-      </div>
-      <div class="field">
-        <label for="docDate">তারিখ</label>
-        <input type="date" id="docDate" />
-      </div>
-    </div>
-
-    <div class="row-2">
-      <div class="field">
-        <label for="regNo">হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট নং</label>
-        <input type="text" id="regNo" value="১২৫২১ /নোয়া/সেন/০৪" />
-      </div>
-      <div class="field">
-        <label for="regDate">নিবন্ধন তারিখ</label>
-        <input type="text" id="regDate" value="২৬/১০/২০২২ খ্রীষ্টাব্দ" />
-      </div>
-    </div>
-
-    <!-- Receipt Controls (Default) -->
-    <div id="receiptControls">
-      <div class="field">
-        <label for="donorName">দাতা / ভক্তের নাম *</label>
-        <input type="text" id="donorName" placeholder="যেমন: শ্রী অনুপ কুমার দাস" />
-      </div>
+    <fieldset id="controlsFieldset" disabled>
       <div class="row-2">
         <div class="field">
-          <label for="donorPhone">মোবাইল (WhatsApp-এর জন্য)</label>
-          <input type="tel" id="donorPhone" placeholder="01XXXXXXXXX" />
+          <label for="docNo">রসিদ / স্মারক নং <button type="button" class="mini-link" id="newNoBtn">+ নতুন নং</button></label>
+          <input type="text" id="docNo" value="JSB-REC-2026-001" />
         </div>
         <div class="field">
-          <label for="donorRelation">পিতা / স্বামী / মাতা</label>
-          <input type="text" id="donorRelation" placeholder="ঐচ্ছিক" />
+          <label for="docDate">তারিখ</label>
+          <input type="date" id="docDate" />
         </div>
       </div>
-      <div class="field">
-        <label for="donorAddr">ঠিকানা</label>
-        <input type="text" id="donorAddr" placeholder="গ্রাম, উপজেলা, জেলা" />
-      </div>
-      <div class="field">
-        <label for="donationPurpose">অনুদানের খাত / উদ্দেশ্য</label>
-        <select id="donationPurpose">
-          <option value="নিত্য ভোগ, মহাপ্রসাদ ও পূজা সেবা">নিত্য ভোগ, মহাপ্রসাদ ও পূজা সেবা</option>
-          <option value="মন্দির নির্মাণ ও সংস্কার তহবিল">মন্দির নির্মাণ ও সংস্কার তহবিল</option>
-          <option value="বার্ষিক মহোৎসব ও হরিনাম সংকীর্তন">বার্ষিক মহোৎসব ও হরিনাম সংকীর্তন</option>
-          <option value="গীতা শিক্ষা ও দরিদ্র নারায়ণ সেবা">গীতা শিক্ষা ও দরিদ্র নারায়ণ সেবা</option>
-          <option value="সাধারণ অনুদান ও সেবাঙ্গন উন্নয়ন">সাধারণ অনুদান ও সেবাঙ্গন উন্নয়ন</option>
-        </select>
-      </div>
+
       <div class="row-2">
         <div class="field">
-          <label for="recAmount">অনুদানের পরিমাণ (৳)</label>
-          <input type="number" id="recAmount" min="0" step="1" value="1001" />
+          <label for="regNo">হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট নং</label>
+          <input type="text" id="regNo" value="১২৫২১ /নোয়া/সেন/০৪" />
         </div>
         <div class="field">
-          <label for="recMethod">পেমেন্ট মাধ্যম</label>
-          <select id="recMethod">
-            <option value="নগদ (Cash)">নগদ (Cash)</option>
-            <option value="Bangla QR / IFIC">Bangla QR / IFIC</option>
-            <option value="bKash Merchant">bKash Merchant</option>
-            <option value="Rocket Merchant">Rocket Merchant</option>
-            <option value="Nagad">Nagad</option>
-            <option value="অগ্রণী ব্যাংক">অগ্রণী ব্যাংক</option>
+          <label for="regDate">নিবন্ধন তারিখ</label>
+          <input type="text" id="regDate" value="২৬/১০/২০২২ খ্রীষ্টাব্দ" />
+        </div>
+      </div>
+
+      <div id="receiptControls">
+        <div class="field">
+          <label for="donorName">দাতা / ভক্তের নাম *</label>
+          <input type="text" id="donorName" placeholder="যেমন: শ্রী অনুপ কুমার দাস" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="donorPhone">মোবাইল (WhatsApp)</label>
+            <input type="tel" id="donorPhone" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="donorRelation">পিতা / স্বামী / মাতা</label>
+            <input type="text" id="donorRelation" placeholder="ঐচ্ছিক" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="donorAddr">ঠিকানা</label>
+          <input type="text" id="donorAddr" placeholder="গ্রাম, উপজেলা, জেলা" />
+        </div>
+        <div class="field">
+          <label for="donationPurpose">অনুদানের খাত / উদ্দেশ্য</label>
+          <select id="donationPurpose">
+            <option value="নিত্য ভোগ, মহাপ্রসাদ ও পূজা সেবা">নিত্য ভোগ, মহাপ্রসাদ ও পূজা সেবা</option>
+            <option value="মন্দির নির্মাণ ও সংস্কার তহবিল">মন্দির নির্মাণ ও সংস্কার তহবিল</option>
+            <option value="বার্ষিক মহোৎসব ও হরিনাম সংকীর্তন">বার্ষিক মহোৎসব ও হরিনাম সংকীর্তন</option>
+            <option value="গীতা শিক্ষা ও দরিদ্র নারায়ণ সেবা">গীতা শিক্ষা ও দরিদ্র নারায়ণ সেবা</option>
+            <option value="সাধারণ অনুদান ও সেবাঙ্গন উন্নয়ন">সাধারণ অনুদান ও সেবাঙ্গন উন্নয়ন</option>
           </select>
         </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="recAmount">অনুদানের পরিমাণ (৳)</label>
+            <input type="number" id="recAmount" min="0" step="1" value="1001" />
+          </div>
+          <div class="field">
+            <label for="recMethod">পেমেন্ট মাধ্যম</label>
+            <select id="recMethod">
+              <option value="নগদ (Cash)">নগদ (Cash)</option>
+              <option value="Bangla QR / IFIC">Bangla QR / IFIC</option>
+              <option value="bKash Merchant">bKash Merchant</option>
+              <option value="Rocket Merchant">Rocket Merchant</option>
+              <option value="Nagad">Nagad</option>
+              <option value="অগ্রণী ব্যাংক">অগ্রণী ব্যাংক</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="recTrx">TrxID / রেফারেন্স নম্বর</label>
+          <input type="text" id="recTrx" placeholder="ঐচ্ছিক" />
+        </div>
+        <div class="field">
+          <label for="recBlessing">শুভেচ্ছা ও আশীর্বাদ বাণী</label>
+          <textarea id="recBlessing">আপনার এই পুণ্য অনুদান সাদরে গৃহীত হলো। পরম করুণাময় শ্রী শ্রী জগন্নাথদেব, শ্রী রাধাকৃষ্ণ ও গৌর নিত্যানন্দের অশেষ কৃপায় আপনার ও আপনার পরিবারের সুখ, শান্তি, সুস্বাস্থ্য ও সার্বিক মঙ্গল কামনা করছি।</textarea>
+        </div>
       </div>
-      <div class="field">
-        <label for="recTrx">TrxID / রেফারেন্স নম্বর</label>
-        <input type="text" id="recTrx" placeholder="ঐচ্ছিক (ডিজিটাল পেমেন্টের ক্ষেত্রে)" />
-      </div>
-      <div class="field">
-        <label for="recBlessing">শুভেচ্ছা ও আশীর্বাদ বাণী</label>
-        <textarea id="recBlessing">আপনার এই পুণ্য অনুদান সাদরে গৃহীত হলো। পরম করুণাময় শ্রী শ্রী জগন্নাথদেব, শ্রী রাধাকৃষ্ণ ও গৌর নিত্যানন্দের অশেষ কৃপায় আপনার ও আপনার পরিবারের সুখ, শান্তি, সুস্বাস্থ্য ও সার্বিক মঙ্গল কামনা করছি।</textarea>
-      </div>
-    </div>
 
-    <!-- Official Pad Controls -->
-    <div id="padControls" style="display:none;">
-      <div class="field">
-        <label for="padRecipient">প্রাপক / বরাবর</label>
-        <input type="text" id="padRecipient" placeholder="যেমন: সম্মানিত ভক্তবৃন্দ / সংশ্লিষ্ট কর্তৃপক্ষ" />
+      <div id="padControls" style="display:none;">
+        <div class="field">
+          <label for="padRecipient">প্রাপক / বরাবর</label>
+          <input type="text" id="padRecipient" placeholder="যেমন: সম্মানিত ভক্তবৃন্দ / সংশ্লিষ্ট কর্তৃপক্ষ" />
+        </div>
+        <div class="field">
+          <label for="padSubject">বিষয়</label>
+          <input type="text" id="padSubject" value="আন্তর্জাতিক মহোৎসব ও নিত্য সেবার আমন্ত্রণ / প্রত্যয়ন পত্র" />
+        </div>
+        <div class="field">
+          <label for="padBody">মূল বক্তব্য</label>
+          <textarea id="padBody">সবিনয় নিবেদন এই যে, গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ধর্ম বিষয়ক মন্ত্রণালয়ের অধীনস্থ হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট কর্তৃক তালিকাভুক্ত শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী-এর সার্বিক সেবা কার্যক্রম ও আসন্ন ধর্মীয় মহোৎসব সুষ্ঠুভাবে সম্পন্ন করার লক্ষ্যে আপনাদের আন্তরিক উপস্থিতি ও সহযোগিতা কামনা করছি।</textarea>
+        </div>
       </div>
-      <div class="field">
-        <label for="padSubject">বিষয়</label>
-        <input type="text" id="padSubject" value="আন্তর্জাতিক মহোৎসব ও নিত্য সেবার আমন্ত্রণ / প্রত্যয়ন পত্র" />
-      </div>
-      <div class="field">
-        <label for="padBody">মূল বক্তব্য</label>
-        <textarea id="padBody">সবিনয় নিবেদন এই যে, গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ধর্ম বিষয়ক মন্ত্রণালয়ের অধীনস্থ হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট কর্তৃক তালিকাভুক্ত শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী-এর সার্বিক সেবা কার্যক্রম ও আসন্ন ধর্মীয় মহোৎসব সুষ্ঠুভাবে সম্পন্ন করার লক্ষ্যে আপনাদের আন্তরিক উপস্থিতি ও সহযোগিতা কামনা করছি।</textarea>
-      </div>
-    </div>
 
-    <!-- Voucher Controls -->
-    <div id="voucherControls" style="display:none;">
-      <div class="row-2">
-        <div class="field">
-          <label for="voucherType">ভাউচারের ধরন</label>
-          <select id="voucherType">
-            <option value="দান / অনুদান রসিদ ভাউচার">দান / অনুদান রসিদ</option>
-            <option value="খরচ / পেমেন্ট ভাউচার">খরচ / পেমেন্ট</option>
-            <option value="প্রসাদ / ভোগ সেবা ভাউচার">প্রসাদ / ভোগ সেবা</option>
-          </select>
+      <div id="voucherControls" style="display:none;">
+        <div class="row-2">
+          <div class="field">
+            <label for="voucherType">ভাউচারের ধরন</label>
+            <select id="voucherType">
+              <option value="দান / অনুদান রসিদ ভাউচার">দান / অনুদান রসিদ</option>
+              <option value="খরচ / পেমেন্ট ভাউচার">খরচ / পেমেন্ট</option>
+              <option value="প্রসাদ / ভোগ সেবা ভাউচার">প্রসাদ / ভোগ সেবা</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="payMethod">মাধ্যম</label>
+            <select id="payMethod">
+              <option value="নগদ (Cash)">নগদ (Cash)</option>
+              <option value="Bangla QR / IFIC">Bangla QR / IFIC</option>
+              <option value="অগ্রণী ব্যাংক">অগ্রণী ব্যাংক</option>
+              <option value="bKash / Rocket / Nagad">bKash / Rocket / Nagad</option>
+            </select>
+          </div>
         </div>
         <div class="field">
-          <label for="payMethod">মাধ্যম</label>
-          <select id="payMethod">
-            <option value="নগদ (Cash)">নগদ (Cash)</option>
-            <option value="Bangla QR / IFIC">Bangla QR / IFIC</option>
-            <option value="অগ্রণী ব্যাংক">অগ্রণী ব্যাংক</option>
-            <option value="bKash / Rocket / Nagad">bKash / Rocket / Nagad</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="partyName">যাঁর নিকট হতে প্রাপ্ত / যাঁকে প্রদেয়</label>
-        <input type="text" id="partyName" placeholder="নাম ও ঠিকানা" />
-      </div>
-      <div class="field">
-        <label for="itemDesc">খাত / বিবরণ</label>
-        <input type="text" id="itemDesc" value="নিত্য ভোগ, মহাপ্রসাদ ও মন্দির রক্ষণাবেক্ষণ" />
-      </div>
-      <div class="row-2">
-        <div class="field">
-          <label for="amountBdt">পরিমাণ (৳)</label>
-          <input type="number" id="amountBdt" min="0" step="1" value="5000" />
+          <label for="partyName">যাঁর নিকট হতে প্রাপ্ত / যাঁকে প্রদেয়</label>
+          <input type="text" id="partyName" placeholder="নাম ও ঠিকানা" />
         </div>
         <div class="field">
-          <label for="trxRef">TrxID / রেফারেন্স</label>
-          <input type="text" id="trxRef" placeholder="ঐচ্ছিক" />
+          <label for="itemDesc">খাত / বিবরণ</label>
+          <input type="text" id="itemDesc" value="নিত্য ভোগ, মহাপ্রসাদ ও মন্দির রক্ষণাবেক্ষণ" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="amountBdt">পরিমাণ (৳)</label>
+            <input type="number" id="amountBdt" min="0" step="1" value="5000" />
+          </div>
+          <div class="field">
+            <label for="trxRef">TrxID / রেফারেন্স</label>
+            <input type="text" id="trxRef" placeholder="ঐচ্ছিক" />
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="field">
-      <label for="logoFile">মন্দিরের লোগো পরিবর্তন (অফলাইন সেভ সহ)</label>
-      <input type="file" id="logoFile" accept="image/*" />
-    </div>
+      <div class="field">
+        <label for="logoFile">মন্দিরের লোগো পরিবর্তন (অফলাইন সেভ সহ)</label>
+        <input type="file" id="logoFile" accept="image/*" />
+      </div>
+    </fieldset>
 
     <div class="btn-grid">
+      <button type="button" class="action-btn navy" id="pngBtn">🖼️ PNG ছবি</button>
+      <button type="button" class="action-btn navy" id="jpgBtn">📷 JPG ছবি</button>
+      <button type="button" class="action-btn wa full" id="waImgShareBtn">💬 WhatsApp-এ ছবি/রসিদ পাঠান</button>
       <button type="button" class="action-btn green" id="printBtn">🖨️ প্রিন্ট / PDF</button>
       <button type="button" class="action-btn gold" id="copyTextBtn">📋 কপি করুন</button>
-      <button type="button" class="action-btn wa" id="waShareBtn">💬 WhatsApp পাঠান</button>
       <button type="button" class="action-btn" id="saveHistoryBtn">💾 সংরক্ষণ</button>
-      <button type="button" class="action-btn full" id="exportTxtBtn" style="background:#374151;">⬇️ TXT ব্যাকআপ ডাউনলোড</button>
+      <button type="button" class="action-btn" id="exportTxtBtn" style="background:#374151;">⬇️ TXT ব্যাকআপ</button>
     </div>
 
     <div class="history-box" id="historyBox"></div>
@@ -769,36 +764,18 @@
         <span><span id="lblDate">তারিখ</span>: <strong id="sheetDate">—</strong></span>
       </div>
 
-      <!-- Donation Receipt View -->
       <div id="receiptView">
         <div class="receipt-banner">
           <h2 id="rHeading">অনুদান প্রাপ্তি স্বীকার পত্র ও ধন্যবাদ জ্ঞাপন</h2>
           <p id="rSubHeading">DONATION ACKNOWLEDGEMENT RECEIPT • OFFICIAL COPY</p>
         </div>
-
         <div class="donor-card">
-          <div class="donor-row">
-            <div class="k" id="rkDonor">দাতা / ভক্তের নাম</div>
-            <div class="v" id="rvDonor">—</div>
-          </div>
-          <div class="donor-row" id="rRelRow">
-            <div class="k" id="rkRel">পিতা / স্বামী / মাতা</div>
-            <div class="v" id="rvRel">—</div>
-          </div>
-          <div class="donor-row">
-            <div class="k" id="rkAddr">ঠিকানা ও মোবাইল</div>
-            <div class="v" id="rvAddr">—</div>
-          </div>
-          <div class="donor-row">
-            <div class="k" id="rkPurpose">অনুদানের খাত / উদ্দেশ্য</div>
-            <div class="v" id="rvPurpose">—</div>
-          </div>
-          <div class="donor-row">
-            <div class="k" id="rkMethod">পেমেন্ট মাধ্যম ও সূত্র</div>
-            <div class="v" id="rvMethod">—</div>
-          </div>
+          <div class="donor-row"><div class="k" id="rkDonor">দাতা / ভক্তের নাম</div><div class="v" id="rvDonor">—</div></div>
+          <div class="donor-row" id="rRelRow"><div class="k" id="rkRel">পিতা / স্বামী / মাতা</div><div class="v" id="rvRel">—</div></div>
+          <div class="donor-row"><div class="k" id="rkAddr">ঠিকানা ও মোবাইল</div><div class="v" id="rvAddr">—</div></div>
+          <div class="donor-row"><div class="k" id="rkPurpose">অনুদানের খাত / উদ্দেশ্য</div><div class="v" id="rvPurpose">—</div></div>
+          <div class="donor-row"><div class="k" id="rkMethod">পেমেন্ট মাধ্যম ও সূত্র</div><div class="v" id="rvMethod">—</div></div>
         </div>
-
         <div class="amount-highlight">
           <div>
             <div style="font-size:0.78rem; color:#fde68a; font-weight:700;" id="rkAmtLabel">প্রাপ্ত অনুদানের পরিমাণ</div>
@@ -809,25 +786,21 @@
             <div class="amt-words" id="rvWords">এক হাজার এক টাকা মাত্র</div>
           </div>
         </div>
-
         <div class="blessing-box" id="rvBlessing">
           আপনার এই পুণ্য অনুদান সাদরে গৃহীত হলো। পরম করুণাময় শ্রী শ্রী জগন্নাথদেব, শ্রী রাধাকৃষ্ণ ও গৌর নিত্যানন্দের অশেষ কৃপায় আপনার ও আপনার পরিবারের সুখ, শান্তি, সুস্বাস্থ্য ও সার্বিক মঙ্গল কামনা করছি।
         </div>
-
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:6px;">
           <span style="font-size:0.78rem; color:#5d4a41; font-weight:600;">* এটি কম্পিউটার/মোবাইল জেনারেটেড ডিজিটাল প্রাপ্তি স্বীকার পত্র।</span>
           <span class="official-seal">✓ অনুদান গৃহীত ও নথিভুক্ত</span>
         </div>
       </div>
 
-      <!-- Official Pad View -->
       <div id="padView" style="display:none;">
         <div><strong id="lblTo">বরাবর:</strong> <span id="sheetRecipient">সম্মানিত ভক্তবৃন্দ / সংশ্লিষ্ট কর্তৃপক্ষ</span></div>
         <div class="pad-subject"><span id="lblSubject">বিষয়:</span> <span id="sheetSubject">—</span></div>
         <div class="pad-body" id="sheetBody" contenteditable="true"></div>
       </div>
 
-      <!-- Voucher View -->
       <div id="voucherView" style="display:none;">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <div><strong id="lblParty">নাম / ঠিকানা:</strong> <span id="vParty">—</span></div>
@@ -842,15 +815,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>০১</td>
-              <td id="vDesc">—</td>
-              <td class="num" id="vAmtCell">৳৫,০০০</td>
-            </tr>
-            <tr>
-              <td colspan="2" style="text-align:right; font-weight:700;" id="lblTotal">সর্বমোট</td>
-              <td class="num" style="font-weight:700;" id="vTotalCell">৳৫,০০০</td>
-            </tr>
+            <tr><td>০১</td><td id="vDesc">—</td><td class="num" id="vAmtCell">৳৫,০০০</td></tr>
+            <tr><td colspan="2" style="text-align:right; font-weight:700;" id="lblTotal">সর্বমোট</td><td class="num" style="font-weight:700;" id="vTotalCell">৳৫,০০০</td></tr>
           </tbody>
         </table>
         <div class="words-line"><strong id="lblWords">কথায়:</strong> <span id="vWords">—</span></div>
@@ -871,24 +837,35 @@
   </main>
 </div>
 
+<!-- PIN Modal -->
+<div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="modal-card">
+    <h3 id="pinTitle">অ্যাডমিন পিন যাচাই</h3>
+    <p id="pinDesc">রসিদ তৈরি, প্রিন্ট বা শেয়ার করতে আপনার গোপন পিন দিন।</p>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" />
+    <input type="password" id="pinConfirmInput" inputmode="numeric" maxlength="12" placeholder="পিন পুনরায় লিখুন" style="display:none;" autocomplete="off" />
+    <div class="modal-err" id="pinErr"></div>
+    <div class="modal-actions">
+      <button type="button" class="action-btn" style="background:#6b7280;" id="pinCancelBtn">বাতিল</button>
+      <button type="button" class="action-btn green" id="pinSubmitBtn">নিশ্চিত করুন</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 (() => {
   const PORTAL_URL = "https://jagannathsebangan.vercel.app";
-  const STORAGE_KEY = "jsb_intl_suite_v3";
+  const STORAGE_KEY = "jsb_intl_suite_v4";
   const LOGO_KEY = "jsb_custom_logo_dataurl";
+  const PIN_HASH_KEY = "jsb_admin_pin_hash_v1";
+  const FAIL_KEY = "jsb_pin_lock_until_v1";
   const REMOTE_LOGO = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
 
-  // 100% Offline Fallback Inline SVG Logo
   const OFFLINE_SVG_LOGO = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-      <defs>
-        <radialGradient id="g" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fdf6e3"/>
-          <stop offset="100%" stop-color="#e6c25b"/>
-        </radialGradient>
-      </defs>
+      <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fdf6e3"/><stop offset="100%" stop-color="#e6c25b"/></radialGradient></defs>
       <circle cx="100" cy="100" r="96" fill="#4e0f17" stroke="#c99a2e" stroke-width="6"/>
       <circle cx="100" cy="100" r="82" fill="url(#g)" stroke="#4e0f17" stroke-width="2"/>
       <text x="100" y="106" text-anchor="middle" font-size="68" fill="#4e0f17" font-family="serif">ॐ</text>
@@ -898,117 +875,10 @@
 
   let mode = "receipt";
   let lang = "bn";
-
-  const I18N = {
-    bn: {
-      invocation: "॥ হরে কৃষ্ণ ॥ রাধে রাধে ॥",
-      orgName: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন",
-      orgSub: "ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
-      orgAddr: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
-      regPrefix: "হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট তালিকা ভুক্তি নং",
-      dateLabel: "তারিখ:",
-      verify: "ডিজিটাল যাচাই",
-      receiptBadge: "প্রাপ্তি স্বীকার পত্র",
-      padBadge: "অফিশিয়াল প্যাড",
-      ref: "রসিদ/নং",
-      date: "তারিখ",
-      rHeading: "অনুদান প্রাপ্তি স্বীকার পত্র ও ধন্যবাদ জ্ঞাপন",
-      rSubHeading: "DONATION ACKNOWLEDGEMENT RECEIPT • OFFICIAL COPY",
-      rkDonor: "দাতা / ভক্তের নাম",
-      rkRel: "পিতা / স্বামী / মাতা",
-      rkAddr: "ঠিকানা ও মোবাইল",
-      rkPurpose: "অনুদানের খাত / উদ্দেশ্য",
-      rkMethod: "পেমেন্ট মাধ্যম ও সূত্র",
-      rkAmtLabel: "প্রাপ্ত অনুদানের পরিমাণ",
-      rkWordsLabel: "কথায়",
-      to: "বরাবর:", subject: "বিষয়:", party: "নাম / ঠিকানা:", method: "মাধ্যম:",
-      sl: "ক্র.", desc: "খাত / বিবরণের বিস্তারিত", amt: "পরিমাণ (৳)", total: "সর্বমোট", words: "কথায়:",
-      sig1: "আদায়কারী / কোষাধ্যক্ষ", sig2: "সম্পাদক (01836188118)", sig3: "সভাপতি (01717300520)",
-      footerTrust: "ধর্ম বিষয়ক মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট তালিকাভুক্ত",
-      contacts: ["মন্দির: 01711369035", "সভাপতি: 01717300520", "সম্পাদক: 01836188118"]
-    },
-    en: {
-      invocation: "|| Hare Krishna || Radhe Radhe ||",
-      orgName: "Sri Sri Jagannath Sebangan",
-      orgSub: "& Radhakrishna Gour Nityananda Prem Sebakunja",
-      orgAddr: "Uttar Sahapur, Senbag, Noakhali, Bangladesh • Est.: 1380 BS",
-      regPrefix: "Hindu Religious Welfare Trust Reg. No.",
-      dateLabel: "Date:",
-      verify: "Verify QR",
-      receiptBadge: "DONATION RECEIPT",
-      padBadge: "OFFICIAL LETTERHEAD",
-      ref: "Receipt/Ref",
-      date: "Date",
-      rHeading: "Donation Acknowledgement Receipt",
-      rSubHeading: "OFFICIAL CERTIFICATE OF GRATITUDE & CONTRIBUTION",
-      rkDonor: "Donor / Devotee Name",
-      rkRel: "Father / Spouse / Mother",
-      rkAddr: "Address & Mobile",
-      rkPurpose: "Donation Purpose",
-      rkMethod: "Payment Method & Ref",
-      rkAmtLabel: "Amount Received",
-      rkWordsLabel: "In Words",
-      to: "To:", subject: "Subject:", party: "Name / Address:", method: "Method:",
-      sl: "SL", desc: "Description / Purpose", amt: "Amount (BDT)", total: "Total", words: "In Words:",
-      sig1: "Receiver / Treasurer", sig2: "General Secretary (01836188118)", sig3: "President (01717300520)",
-      footerTrust: "Listed under Hindu Religious Welfare Trust, Ministry of Religious Affairs, Bangladesh",
-      contacts: ["Temple: +8801711369035", "President: +8801717300520", "Secretary: +8801836188118"]
-    },
-    hi: {
-      invocation: "॥ हरे कृष्ण ॥ राधे राधे ॥",
-      orgName: "श्री श्री जगन्नाथ सेवांगन",
-      orgSub: "एवं राधाकृष्ण गौर नित्यानंद प्रेम सेवाकुंज",
-      orgAddr: "उत्तर सहापुर, सेनबाग, नोआखाली, बांग्लादेश • स्थापित: १३८० बंगाब्द",
-      regPrefix: "हिंदू धार्मिक कल्याण ट्रस्ट पंजीकरण सं.",
-      dateLabel: "दिनांक:",
-      verify: "डिजिटल सत्यापन",
-      receiptBadge: "दान प्राप्ति रसीद",
-      padBadge: "आधिकारिक लेटरहेड",
-      ref: "रसीद/सं.",
-      date: "दिनांक",
-      rHeading: "दान प्राप्ति स्वीकृति पत्र एवं धन्यवाद",
-      rSubHeading: "OFFICIAL DONATION ACKNOWLEDGEMENT RECEIPT",
-      rkDonor: "दाता / भक्त का नाम",
-      rkRel: "पिता / पति / माता",
-      rkAddr: "पता एवं मोबाइल",
-      rkPurpose: "दान का उद्देश्य",
-      rkMethod: "भुगतान माध्यम",
-      rkAmtLabel: "प्राप्त राशि",
-      rkWordsLabel: "शब्दों में",
-      to: "प्रति:", subject: "विषय:", party: "नाम / पता:", method: "माध्यम:",
-      sl: "क्र.", desc: "विवरण / मद", amt: "राशि (৳)", total: "कुल योग", words: "शब्दों में:",
-      sig1: "प्राप्तकर्ता / कोषाध्यक्ष", sig2: "सचिव (01836188118)", sig3: "अध्यक्ष (01717300520)",
-      footerTrust: "धार्मिक कार्य मंत्रालय, बांग्लादेश सरकार • हिंदू धार्मिक कल्याण ट्रस्ट सूचीबद्ध",
-      contacts: ["मंदिर: 01711369035", "अध्यक्ष: 01717300520", "सचिव: 01836188118"]
-    },
-    sa: {
-      invocation: "॥ हरे कृष्ण ॥ राधे राधे ॥",
-      orgName: "श्रीश्रीजगन्नाथसेवाङ्गनम्",
-      orgSub: "राधाकृष्णगौरनित्यानन्दप्रेमसेवाकुञ्जश्च",
-      orgAddr: "उत्तरसहापुरम्, सेनबागः, नोयाखाली, बाङ्ग्लादेशः • स्थापितम्: १३८० बङ्गाब्दः",
-      regPrefix: "हिन्दुधार्मिककल्याणन्यासपञ्जीकरणसंख्या",
-      dateLabel: "दिनाङ्कः:",
-      verify: "डिजिटलप्रमाणनम्",
-      receiptBadge: "दानप्राप्तिपत्रम्",
-      padBadge: "अधिकारिकपत्रम्",
-      ref: "सन्दर्भः",
-      date: "दिनाङ्कः",
-      rHeading: "दानप्राप्तिस्वीकारपत्रम्",
-      rSubHeading: "OFFICIAL DONATION ACKNOWLEDGEMENT",
-      rkDonor: "दातृनाम",
-      rkRel: "पितृ/मातृनाम",
-      rkAddr: "स्थानं दूरवाणी च",
-      rkPurpose: "दानोद्देश्यम्",
-      rkMethod: "प्रदानमाध्यमः",
-      rkAmtLabel: "प्राप्तधनराशिः",
-      rkWordsLabel: "शब्देषु",
-      to: "प्रति:", subject: "विषयः:", party: "नाम / स्थानम्:", method: "माध्यमः:",
-      sl: "क्र.", desc: "विवरणम्", amt: "राशिः (৳)", total: "समुच्चयः", words: "शब्देषु:",
-      sig1: "ग्रहीता / कोषाध्यक्षः", sig2: "सचिवः (01836188118)", sig3: "अध्यक्षः (01717300520)",
-      footerTrust: "धार्मिककार्यमन्त्रालयः, बाङ्ग्लादेशसर्वकारः • हिन्दुधार्मिककल्याणन्यासान्तरगतम्",
-      contacts: ["मन्दिरम्: 01711369035", "अध्यक्षः: 01717300520", "सचिवः: 01836188118"]
-    }
-  };
+  let unlocked = false;
+  let pinModalMode = "unlock"; // unlock | setup | change
+  let pendingAction = null;
+  let failCount = 0;
 
   const $ = (id) => document.getElementById(id);
   const showToast = (msg) => {
@@ -1016,24 +886,199 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(showToast._tm);
-    showToast._tm = setTimeout(() => t.classList.remove("show"), 2300);
+    showToast._tm = setTimeout(() => t.classList.remove("show"), 2400);
   };
 
-  // Set default today's date
+  async function hashPin(pin) {
+    const salt = "JSB_SEBANGAN_SALT_V1:";
+    const data = new TextEncoder().encode(salt + pin);
+    if (crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    let h = 2166136261;
+    for (let i = 0; i < data.length; i++) { h ^= data[i]; h = Math.imul(h, 16777619); }
+    return String(h >>> 0);
+  }
+
+  function updateLockUI() {
+    document.body.classList.toggle("is-locked", !unlocked);
+    $("controlsFieldset").disabled = !unlocked;
+    const hasPin = Boolean(localStorage.getItem(PIN_HASH_KEY));
+    if (unlocked) {
+      $("authPill").textContent = "🔓 আনলকড";
+      $("authPill").className = "status-pill unlocked";
+      $("lockToggleBtn").textContent = "🔒 লক করুন";
+      $("bannerAuthBtn").textContent = "লক করুন";
+      $("authStatusText").textContent = "অ্যাডমিন মোড সক্রিয়: রসিদ তৈরি, ছবি ও প্রিন্ট করতে পারবেন।";
+    } else {
+      $("authPill").textContent = "🔒 লকড";
+      $("authPill").className = "status-pill locked";
+      $("lockToggleBtn").textContent = hasPin ? "🔓 আনলক" : "🔑 পিন সেট করুন";
+      $("bannerAuthBtn").textContent = hasPin ? "আনলক" : "পিন সেট";
+      $("authStatusText").textContent = hasPin
+        ? "সুরক্ষিত: কাজ করতে আপনার অ্যাডমিন পিন দিন।"
+        : "প্রথমবার ব্যবহারের জন্য আপনার গোপন পিন সেট করুন।";
+    }
+  }
+
+  function openPinModal(nextMode, cb = null) {
+    pinModalMode = nextMode;
+    pendingAction = cb;
+    $("pinInput").value = "";
+    $("pinConfirmInput").value = "";
+    $("pinErr").textContent = "";
+    if (nextMode === "setup") {
+      $("pinTitle").textContent = "নতুন অ্যাডমিন পিন সেট করুন";
+      $("pinDesc").textContent = "কমপক্ষে ৪ সংখ্যার একটি গোপন পিন দিন (শুধু আপনার ব্রাউজারে সংরক্ষিত থাকবে)।";
+      $("pinConfirmInput").style.display = "block";
+    } else if (nextMode === "change") {
+      $("pinTitle").textContent = "নতুন পিন নির্ধারণ করুন";
+      $("pinDesc").textContent = "নতুন পিন ও নিশ্চিতকরণ পিন লিখুন।";
+      $("pinConfirmInput").style.display = "block";
+    } else {
+      $("pinTitle").textContent = "অ্যাডমিন পিন যাচাই";
+      $("pinDesc").textContent = "রসিদ তৈরি, প্রিন্ট, ছবি ডাউনলোড বা শেয়ার করতে পিন দিন।";
+      $("pinConfirmInput").style.display = "none";
+    }
+    $("pinModal").classList.add("open");
+    setTimeout(() => $("pinInput").focus(), 50);
+  }
+
+  function requireAuth(cb) {
+    if (unlocked) { cb(); return; }
+    const hasPin = Boolean(localStorage.getItem(PIN_HASH_KEY));
+    openPinModal(hasPin ? "unlock" : "setup", cb);
+  }
+
+  $("pinCancelBtn").addEventListener("click", () => {
+    pendingAction = null;
+    $("pinModal").classList.remove("open");
+  });
+
+  $("pinSubmitBtn").addEventListener("click", async () => {
+    const lockUntil = Number(localStorage.getItem(FAIL_KEY) || 0);
+    if (Date.now() < lockUntil) {
+      const sec = Math.ceil((lockUntil - Date.now()) / 1000);
+      $("pinErr").textContent = `অনেকবার ভুল পিন। ${sec} সেকেন্ড পর চেষ্টা করুন।`;
+      return;
+    }
+    const p1 = $("pinInput").value.trim();
+    if (p1.length < 4) {
+      $("pinErr").textContent = "কমপক্ষে ৪ অক্ষরের পিন দিন।";
+      return;
+    }
+    if (pinModalMode === "setup" || pinModalMode === "change") {
+      const p2 = $("pinConfirmInput").value.trim();
+      if (p1 !== p2) {
+        $("pinErr").textContent = "উভয় পিন মেলেনি।";
+        return;
+      }
+      localStorage.setItem(PIN_HASH_KEY, await hashPin(p1));
+      unlocked = true;
+      failCount = 0;
+      updateLockUI();
+      $("pinModal").classList.remove("open");
+      showToast("অ্যাডমিন পিন সংরক্ষিত ও আনলক হয়েছে");
+      if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(); }
+      return;
+    }
+    const savedHash = localStorage.getItem(PIN_HASH_KEY);
+    if ((await hashPin(p1)) === savedHash) {
+      unlocked = true;
+      failCount = 0;
+      updateLockUI();
+      $("pinModal").classList.remove("open");
+      showToast("আনলক সম্পন্ন হয়েছে");
+      if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(); }
+    } else {
+      failCount += 1;
+      if (failCount >= 4) {
+        localStorage.setItem(FAIL_KEY, String(Date.now() + 30000));
+        failCount = 0;
+        $("pinErr").textContent = "ভুল পিন! ৩০ সেকেন্ডের জন্য লক করা হলো।";
+      } else {
+        $("pinErr").textContent = "ভুল পিন! আবার চেষ্টা করুন।";
+      }
+    }
+  });
+
+  $("lockToggleBtn").addEventListener("click", () => {
+    if (unlocked) {
+      unlocked = false;
+      updateLockUI();
+      showToast("সিস্টেম লক করা হয়েছে");
+    } else {
+      requireAuth(() => {});
+    }
+  });
+  $("bannerAuthBtn").addEventListener("click", () => $("lockToggleBtn").click());
+  $("changePinBtn").addEventListener("click", () => {
+    requireAuth(() => openPinModal("change"));
+  });
+
+  // Dates & I18N
   const todayStr = new Date().toISOString().split("T")[0];
   $("docDate").value = todayStr;
 
-  // Init logo with offline fallback
+  const I18N = {
+    bn: {
+      invocation: "॥ হরে কৃষ্ণ ॥ রাধে রাধে ॥", orgName: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন", orgSub: "ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+      orgAddr: "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী, বাংলাদেশ • স্থাপিত: ১৩৮০ বঙ্গাব্দ", regPrefix: "হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট তালিকা ভুক্তি নং",
+      dateLabel: "তারিখ:", verify: "ডিজিটাল যাচাই", receiptBadge: "প্রাপ্তি স্বীকার পত্র", padBadge: "অফিশিয়াল প্যাড",
+      ref: "রসিদ/নং", date: "তারিখ", rHeading: "অনুদান প্রাপ্তি স্বীকার পত্র ও ধন্যবাদ জ্ঞাপন",
+      rSubHeading: "DONATION ACKNOWLEDGEMENT RECEIPT • OFFICIAL COPY", rkDonor: "দাতা / ভক্তের নাম", rkRel: "পিতা / স্বামী / মাতা",
+      rkAddr: "ঠিকানা ও মোবাইল", rkPurpose: "অনুদানের খাত / উদ্দেশ্য", rkMethod: "পেমেন্ট মাধ্যম ও সূত্র",
+      rkAmtLabel: "প্রাপ্ত অনুদানের পরিমাণ", rkWordsLabel: "কথায়", to: "বরাবর:", subject: "বিষয়:", party: "নাম / ঠিকানা:",
+      method: "মাধ্যম:", sl: "ক্র.", desc: "খাত / বিবরণের বিস্তারিত", amt: "পরিমাণ (৳)", total: "সর্বমোট", words: "কথায়:",
+      sig1: "আদায়কারী / কোষাধ্যক্ষ", sig2: "সম্পাদক (01836188118)", sig3: "সভাপতি (01717300520)",
+      footerTrust: "ধর্ম বিষয়ক মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • হিন্দু ধর্মীয় কল্যাণ ট্রাস্ট তালিকাভুক্ত",
+      contacts: ["মন্দির: 01711369035", "সভাপতি: 01717300520", "সম্পাদক: 01836188118"]
+    },
+    en: {
+      invocation: "|| Hare Krishna || Radhe Radhe ||", orgName: "Sri Sri Jagannath Sebangan", orgSub: "& Radhakrishna Gour Nityananda Prem Sebakunja",
+      orgAddr: "Uttar Sahapur, Senbag, Noakhali, Bangladesh • Est.: 1380 BS", regPrefix: "Hindu Religious Welfare Trust Reg. No.",
+      dateLabel: "Date:", verify: "Verify QR", receiptBadge: "DONATION RECEIPT", padBadge: "OFFICIAL LETTERHEAD",
+      ref: "Receipt/Ref", date: "Date", rHeading: "Donation Acknowledgement Receipt", rSubHeading: "OFFICIAL COPY",
+      rkDonor: "Donor / Devotee Name", rkRel: "Father / Spouse / Mother", rkAddr: "Address & Mobile", rkPurpose: "Donation Purpose",
+      rkMethod: "Payment Method & Ref", rkAmtLabel: "Amount Received", rkWordsLabel: "In Words", to: "To:", subject: "Subject:",
+      party: "Name / Address:", method: "Method:", sl: "SL", desc: "Description", amt: "Amount (BDT)", total: "Total", words: "In Words:",
+      sig1: "Receiver / Treasurer", sig2: "Secretary (01836188118)", sig3: "President (01717300520)",
+      footerTrust: "Listed under Hindu Religious Welfare Trust, Ministry of Religious Affairs, Bangladesh",
+      contacts: ["Temple: +8801711369035", "President: +8801717300520", "Secretary: +8801836188118"]
+    },
+    hi: {
+      invocation: "॥ हरे कृष्ण ॥ राधे राधे ॥", orgName: "श्री श्री जगन्नाथ सेवांगन", orgSub: "एवं राधाकृष्ण गौर नित्यानंद प्रेम सेवाकुंज",
+      orgAddr: "उत्तर सहापुर, सेनबाग, नोआखाली, बांग्लादेश • स्थापित: १३८० बंगाब्द", regPrefix: "हिंदू धार्मिक कल्याण ट्रस्ट पंजीकरण सं.",
+      dateLabel: "दिनांक:", verify: "डिजिटल सत्यापन", receiptBadge: "दान प्राप्ति रसीद", padBadge: "आधिकारिक लेटरहेड",
+      ref: "रसीद/सं.", date: "दिनांक", rHeading: "दान प्राप्ति स्वीकृति पत्र", rSubHeading: "OFFICIAL COPY",
+      rkDonor: "दाता / भक्त का नाम", rkRel: "पिता / पति / माता", rkAddr: "पता एवं मोबाइल", rkPurpose: "दान का उद्देश्य",
+      rkMethod: "भुगतान माध्यम", rkAmtLabel: "प्राप्त राशि", rkWordsLabel: "शब्दों में", to: "प्रति:", subject: "विषय:",
+      party: "नाम / पता:", method: "माध्यम:", sl: "क्र.", desc: "विवरण", amt: "राशि (৳)", total: "कुल योग", words: "शब्दों में:",
+      sig1: "प्राप्तकर्ता / कोषाध्यक्ष", sig2: "सचिव (01836188118)", sig3: "अध्यक्ष (01717300520)",
+      footerTrust: "धार्मिक कार्य मंत्रालय, बांग्लादेश सरकार • हिंदू धार्मिक कल्याण ट्रस्ट सूचीबद्ध",
+      contacts: ["मंदिर: 01711369035", "अध्यक्ष: 01717300520", "सचिव: 01836188118"]
+    },
+    sa: {
+      invocation: "॥ हरे कृष्ण ॥ राधे राधे ॥", orgName: "श्रीश्रीजगन्नाथसेवाङ्गनम्", orgSub: "राधाकृष्णगौरनित्यानन्दप्रेमसेवाकुञ्जश्च",
+      orgAddr: "उत्तरसहापुरम्, सेनबागः, नोयाखाली, बाङ्ग्लादेशः • स्थापितम्: १३८० बङ्गाब्दः", regPrefix: "हिन्दुधार्मिककल्याणन्यासपञ्जीकरणसंख्या",
+      dateLabel: "दिनाङ्कः:", verify: "डिजिटलप्रमाणनम्", receiptBadge: "दानप्राप्तिपत्रम्", padBadge: "अधिकारिकपत्रम्",
+      ref: "सन्दर्भः", date: "दिनाङ्कः", rHeading: "दानप्राप्तिस्वीकारपत्रम्", rSubHeading: "OFFICIAL COPY",
+      rkDonor: "दातृनाम", rkRel: "पितृ/मातृनाम", rkAddr: "स्थानं दूरवाणी च", rkPurpose: "दानोद्देश्यम्",
+      rkMethod: "प्रदानमाध्यमः", rkAmtLabel: "प्राप्तधनराशिः", rkWordsLabel: "शब्देषु", to: "प्रति:", subject: "विषयः:",
+      party: "नाम / स्थानम्:", method: "माध्यमः:", sl: "क्र.", desc: "विवरणम्", amt: "राशिः (৳)", total: "समुच्चयः", words: "शब्देषु:",
+      sig1: "ग्रहीता / कोषाध्यक्षः", sig2: "सचिवः (01836188118)", sig3: "अध्यक्षः (01717300520)",
+      footerTrust: "धार्मिककार्यमन्त्रालयः, बाङ्ग्लादेशसर्वकारः • हिन्दुधार्मिककल्याणन्यासान्तरगतम्",
+      contacts: ["मन्दिरम्: 01711369035", "अध्यक्षः: 01717300520", "सचिवः: 01836188118"]
+    }
+  };
+
   function initLogo() {
     const savedLogo = localStorage.getItem(LOGO_KEY);
-    const logoImg = $("sheetLogo");
-    const wmImg = $("sheetWatermark");
-    if (savedLogo) {
-      logoImg.src = savedLogo;
-      wmImg.src = savedLogo;
-    } else {
-      logoImg.src = REMOTE_LOGO;
-      wmImg.src = REMOTE_LOGO;
+    const logoImg = $("sheetLogo"), wmImg = $("sheetWatermark");
+    if (savedLogo) { logoImg.src = savedLogo; wmImg.src = savedLogo; }
+    else {
+      logoImg.src = REMOTE_LOGO; wmImg.src = REMOTE_LOGO;
       logoImg.onerror = () => { logoImg.src = OFFLINE_SVG_LOGO; };
       wmImg.onerror = () => { wmImg.src = OFFLINE_SVG_LOGO; };
     }
@@ -1058,51 +1103,17 @@
   function renderQr() {
     const payload = `${PORTAL_URL}|NO:${$("docNo").value}|AMT:${mode === "receipt" ? $("recAmount").value : $("amountBdt").value}|DATE:${$("docDate").value}`;
     if (typeof qrcode === "function") {
-      try {
-        const qr = qrcode(0, "M");
-        qr.addData(payload);
-        qr.make();
-        $("sheetQr").innerHTML = qr.createImgTag(3, 1);
-        return;
-      } catch (_) {}
+      try { const qr = qrcode(0, "M"); qr.addData(payload); qr.make(); $("sheetQr").innerHTML = qr.createImgTag(3, 1); return; } catch (_) {}
     }
-    // 100% Offline Verification Fallback Badge
     $("sheetQr").innerHTML = `✓ যাচাইকৃত<br>${($("docNo").value || "JSB").slice(-6)}`;
   }
 
   function applyLang() {
     const t = I18N[lang] || I18N.bn;
-    $("lblInvocation").textContent = t.invocation;
-    $("lblOrgName").textContent = t.orgName;
-    $("lblOrgSub").textContent = t.orgSub;
-    $("lblOrgAddr").textContent = t.orgAddr;
+    ["invocation","orgName","orgSub","orgAddr","verify","ref","date","rHeading","rSubHeading","rkDonor","rkRel","rkAddr","rkPurpose","rkMethod","rkAmtLabel","rkWordsLabel","to","subject","party","method","sl","desc","amt","total","words","sig1","sig2","sig3","footerTrust"]
+      .forEach((k) => { const el = $("lbl" + k[0].toUpperCase() + k.slice(1)) || $(k); if (el) el.textContent = t[k]; });
     $("lblRegBadge").textContent = `${t.regPrefix} ${$("regNo").value} (${t.dateLabel} ${$("regDate").value})`;
     $("lblContacts").innerHTML = t.contacts.map((c) => `<span>${c}</span>`).join("");
-    $("lblVerify").textContent = t.verify;
-    $("lblRef").textContent = t.ref;
-    $("lblDate").textContent = t.date;
-    $("rHeading").textContent = t.rHeading;
-    $("rSubHeading").textContent = t.rSubHeading;
-    $("rkDonor").textContent = t.rkDonor;
-    $("rkRel").textContent = t.rkRel;
-    $("rkAddr").textContent = t.rkAddr;
-    $("rkPurpose").textContent = t.rkPurpose;
-    $("rkMethod").textContent = t.rkMethod;
-    $("rkAmtLabel").textContent = t.rkAmtLabel;
-    $("rkWordsLabel").textContent = t.rkWordsLabel;
-    $("lblTo").textContent = t.to;
-    $("lblSubject").textContent = t.subject;
-    $("lblParty").textContent = t.party;
-    $("lblMethod").textContent = t.method;
-    $("lblSl").textContent = t.sl;
-    $("lblDesc").textContent = t.desc;
-    $("lblAmt").textContent = t.amt;
-    $("lblTotal").textContent = t.total;
-    $("lblWords").textContent = t.words;
-    $("lblSig1").textContent = t.sig1;
-    $("lblSig2").textContent = t.sig2;
-    $("lblSig3").textContent = t.sig3;
-    $("lblFooterTrust").textContent = t.footerTrust;
     $("sheetBadge").textContent = mode === "receipt" ? t.receiptBadge : (mode === "pad" ? t.padBadge : $("voucherType").value);
   }
 
@@ -1110,18 +1121,15 @@
     $("sheetNo").textContent = $("docNo").value || "—";
     $("sheetDate").textContent = $("docDate").value || "—";
     applyLang();
-
     $("receiptView").style.display = mode === "receipt" ? "block" : "none";
     $("padView").style.display = mode === "pad" ? "block" : "none";
     $("voucherView").style.display = mode === "voucher" ? "block" : "none";
-
     if (mode === "receipt") {
       $("rvDonor").textContent = $("donorName").value.trim() || "সম্মানিত দাতা / ভক্ত";
       const rel = $("donorRelation").value.trim();
       $("rRelRow").style.display = rel ? "grid" : "none";
       $("rvRel").textContent = rel;
-      const addr = $("donorAddr").value.trim();
-      const ph = $("donorPhone").value.trim();
+      const addr = $("donorAddr").value.trim(), ph = $("donorPhone").value.trim();
       $("rvAddr").textContent = [addr, ph ? `মোবাইল: ${ph}` : ""].filter(Boolean).join(" | ") || "—";
       $("rvPurpose").textContent = $("donationPurpose").value;
       const trx = $("recTrx").value.trim();
@@ -1142,8 +1150,7 @@
       $("vDesc").textContent = $("itemDesc").value.trim() || "—";
       const amt = Number($("amountBdt").value || 0);
       const formatted = "৳" + amt.toLocaleString(lang === "en" ? "en-US" : "bn-BD");
-      $("vAmtCell").textContent = formatted;
-      $("vTotalCell").textContent = formatted;
+      $("vAmtCell").textContent = formatted; $("vTotalCell").textContent = formatted;
       $("vWords").textContent = toWords(amt);
     }
     renderQr();
@@ -1151,38 +1158,120 @@
 
   function buildPlainText() {
     const t = I18N[lang] || I18N.bn;
-    const head = [
-      `${t.invocation}`,
-      `${t.orgName} ${t.orgSub}`,
-      t.orgAddr,
-      `${t.regPrefix} ${$("regNo").value} (${$("regDate").value})`,
-      `----------------------------------------`,
-      `${$("sheetBadge").textContent} | ${t.ref}: ${$("docNo").value} | ${t.date}: ${$("docDate").value}`
-    ].join("\n");
-
+    const head = `${t.invocation}\n${t.orgName} ${t.orgSub}\n${t.orgAddr}\n${$("sheetBadge").textContent} | ${t.ref}: ${$("docNo").value} | ${t.date}: ${$("docDate").value}`;
     if (mode === "receipt") {
-      return [
-        head,
-        ``,
-        `🙏 ${t.rHeading}`,
-        `• ${t.rkDonor}: ${$("rvDonor").textContent}`,
-        $("donorRelation").value.trim() ? `• ${t.rkRel}: ${$("donorRelation").value.trim()}` : null,
-        `• ${t.rkAddr}: ${$("rvAddr").textContent}`,
-        `• ${t.rkPurpose}: ${$("rvPurpose").textContent}`,
-        `• ${t.rkMethod}: ${$("rvMethod").textContent}`,
-        `• ${t.rkAmtLabel}: ${$("rvAmt").textContent} (${$("rvWords").textContent})`,
-        ``,
-        `${$("rvBlessing").textContent}`,
-        ``,
-        `বিনীত,`,
-        `পরিচালনা পর্ষদ — ${t.orgName}`,
-        `🌐 ${PORTAL_URL}`
-      ].filter(Boolean).join("\n");
+      return `${head}\n• ${t.rkDonor}: ${$("rvDonor").textContent}\n• ${t.rkPurpose}: ${$("rvPurpose").textContent}\n• ${t.rkAmtLabel}: ${$("rvAmt").textContent} (${$("rvWords").textContent})\n\n${$("rvBlessing").textContent}\n🌐 ${PORTAL_URL}`;
     }
-    if (mode === "pad") {
-      return `${head}\n${t.to} ${$("sheetRecipient").textContent}\n${t.subject} ${$("sheetSubject").textContent}\n\n${$("sheetBody").innerText}\n\n${PORTAL_URL}`;
+    if (mode === "pad") return `${head}\n${t.to} ${$("sheetRecipient").textContent}\n\n${$("sheetBody").innerText}\n\n${PORTAL_URL}`;
+    return `${head}\n${t.party} ${$("vParty").textContent}\n${t.amt}: ৳${$("amountBdt").value} (${toWords($("amountBdt").value)})\n🌐 ${PORTAL_URL}`;
+  }
+
+  // Canvas-based Offline Image Export (PNG / JPG)
+  async function renderSheetToCanvas() {
+    const w = 1240, h = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+
+    // Borders
+    ctx.strokeStyle = "#4e0f17"; ctx.lineWidth = 10; ctx.strokeRect(24, 24, w - 48, h - 48);
+    ctx.strokeStyle = "#c99a2e"; ctx.lineWidth = 4; ctx.strokeRect(42, 42, w - 84, h - 84);
+
+    // Header band
+    ctx.fillStyle = "#fdf6e3";
+    ctx.fillRect(64, 64, w - 128, 220);
+    ctx.strokeStyle = "#c99a2e"; ctx.lineWidth = 2; ctx.strokeRect(64, 64, w - 128, 220);
+
+    const t = I18N[lang] || I18N.bn;
+    ctx.fillStyle = "#4e0f17";
+    ctx.textAlign = "center";
+    ctx.font = "bold 26px sans-serif";
+    ctx.fillText(t.invocation, w / 2, 108);
+    ctx.font = "bold 54px sans-serif";
+    ctx.fillText(t.orgName, w / 2, 168);
+    ctx.fillStyle = "#5c2a18";
+    ctx.font = "bold 30px sans-serif";
+    ctx.fillText(t.orgSub, w / 2, 214);
+    ctx.fillStyle = "#5d4a41";
+    ctx.font = "24px sans-serif";
+    ctx.fillText(t.orgAddr, w / 2, 256);
+
+    // Meta bar
+    ctx.fillStyle = "#fbf8f1";
+    ctx.fillRect(64, 312, w - 128, 66);
+    ctx.fillStyle = "#2d070c";
+    ctx.font = "bold 26px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`${$("sheetBadge").textContent}  |  ${t.ref}: ${$("docNo").value}`, 92, 354);
+    ctx.textAlign = "right";
+    ctx.fillText(`${t.date}: ${$("docDate").value}`, w - 92, 354);
+
+    let y = 440;
+    ctx.textAlign = "left";
+    if (mode === "receipt") {
+      ctx.fillStyle = "#4e0f17"; ctx.font = "bold 42px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(t.rHeading, w / 2, y); y += 64;
+      const rows = [
+        [t.rkDonor, $("rvDonor").textContent],
+        [t.rkAddr, $("rvAddr").textContent],
+        [t.rkPurpose, $("rvPurpose").textContent],
+        [t.rkMethod, $("rvMethod").textContent]
+      ];
+      ctx.textAlign = "left";
+      rows.forEach(([k, v]) => {
+        ctx.fillStyle = "#faf3e3"; ctx.fillRect(84, y - 42, 360, 68);
+        ctx.strokeStyle = "#d9c5a0"; ctx.lineWidth = 2; ctx.strokeRect(84, y - 42, w - 168, 68);
+        ctx.fillStyle = "#2d070c"; ctx.font = "bold 26px sans-serif"; ctx.fillText(k, 104, y + 2);
+        ctx.fillStyle = "#1f1411"; ctx.font = "600 26px sans-serif"; ctx.fillText(v, 466, y + 2);
+        y += 74;
+      });
+      y += 20;
+      ctx.fillStyle = "#4e0f17"; ctx.fillRect(84, y, w - 168, 130);
+      ctx.strokeStyle = "#c99a2e"; ctx.lineWidth = 4; ctx.strokeRect(84, y, w - 168, 130);
+      ctx.fillStyle = "#e6c25b"; ctx.font = "bold 56px sans-serif"; ctx.fillText($("rvAmt").textContent, 118, y + 84);
+      ctx.fillStyle = "#fef3c7"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "right"; ctx.fillText($("rvWords").textContent, w - 118, y + 76);
+      y += 190;
+      ctx.fillStyle = "#3a1f16"; ctx.font = "27px sans-serif"; ctx.textAlign = "center";
+      const words = ($("rvBlessing").textContent || "").split(" ");
+      let line = "";
+      for (const word of words) {
+        const test = line + word + " ";
+        if (ctx.measureText(test).width > w - 180) { ctx.fillText(line, w / 2, y); line = word + " "; y += 42; }
+        else line = test;
+      }
+      ctx.fillText(line, w / 2, y);
+    } else {
+      ctx.fillStyle = "#1f1411"; ctx.font = "28px sans-serif";
+      const body = mode === "pad" ? $("sheetBody").innerText : `${t.party} ${$("vParty").textContent}\n${t.desc}: ${$("vDesc").textContent}\n${t.amt}: ${$("vTotalCell").textContent}`;
+      for (const line of body.split("\n")) { ctx.fillText(line, 92, y); y += 44; }
     }
-    return `${head}\n${t.party} ${$("vParty").textContent}\n${t.method} ${$("payMethod").value}\n${t.desc}: ${$("vDesc").textContent}\n${t.amt}: ৳${$("amountBdt").value} (${toWords($("amountBdt").value)})\n\n${PORTAL_URL}`;
+
+    // Signatures & Footer
+    const sigY = h - 220;
+    ctx.strokeStyle = "#4e0f17"; ctx.lineWidth = 3; ctx.textAlign = "center"; ctx.fillStyle = "#2d070c"; ctx.font = "bold 24px sans-serif";
+    [t.sig1, t.sig2, t.sig3].forEach((s, i) => {
+      const cx = 240 + i * 380;
+      ctx.beginPath(); ctx.moveTo(cx - 140, sigY); ctx.lineTo(cx + 140, sigY); ctx.stroke();
+      ctx.fillText(s, cx, sigY + 36);
+    });
+    ctx.fillStyle = "#5d4a41"; ctx.font = "22px sans-serif";
+    ctx.fillText(`${PORTAL_URL}  •  ${t.footerTrust}`, w / 2, h - 72);
+    return canvas;
+  }
+
+  async function downloadImage(type) {
+    const canvas = await renderSheetToCanvas();
+    const mime = type === "jpg" ? "image/jpeg" : "image/png";
+    const dataUrl = canvas.toDataURL(mime, 0.94);
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = `${$("docNo").value || "jsb-receipt"}.${type}`;
+    a.click();
+    showToast(`${type.toUpperCase()} ছবি ডাউনলোড হয়েছে`);
+    return { canvas, mime, dataUrl };
   }
 
   function setMode(nextMode) {
@@ -1200,50 +1289,36 @@
     let list = [];
     try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
     const box = $("historyBox");
-    if (!list.length) {
-      box.innerHTML = `<div style="font-size:0.76rem; color:var(--muted);">সংরক্ষিত কোনো নথি নেই।</div>`;
-      return;
-    }
+    if (!list.length) { box.innerHTML = `<div style="font-size:0.76rem; color:var(--muted);">সংরক্ষিত কোনো নথি নেই।</div>`; return; }
     box.innerHTML = list.map((item, i) => `
       <div class="history-item">
-        <span><strong>${item.docNo}</strong> • ${item.mode === "receipt" ? (item.donorName || "রসিদ") : (item.mode === "pad" ? "প্যাড" : "ভাউচার")}</span>
+        <span><strong>${item.docNo}</strong> • ${item.donorName || item.mode}</span>
         <button type="button" data-idx="${i}">খুলুন</button>
       </div>
     `).join("");
     box.querySelectorAll("button[data-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", () => requireAuth(() => {
         const d = list[Number(btn.dataset.idx)];
         if (!d) return;
-        $("docNo").value = d.docNo || "";
-        $("docDate").value = d.docDate || todayStr;
-        $("donorName").value = d.donorName || "";
-        $("donorPhone").value = d.donorPhone || "";
-        $("donorRelation").value = d.donorRelation || "";
-        $("donorAddr").value = d.donorAddr || "";
-        $("recAmount").value = d.recAmount || 0;
-        $("recTrx").value = d.recTrx || "";
-        $("padRecipient").value = d.padRecipient || "";
-        $("padSubject").value = d.padSubject || "";
-        $("padBody").value = d.padBody || "";
-        $("partyName").value = d.partyName || "";
-        $("itemDesc").value = d.itemDesc || "";
-        $("amountBdt").value = d.amountBdt || 0;
+        $("docNo").value = d.docNo || ""; $("docDate").value = d.docDate || todayStr;
+        $("donorName").value = d.donorName || ""; $("donorPhone").value = d.donorPhone || "";
+        $("donorRelation").value = d.donorRelation || ""; $("donorAddr").value = d.donorAddr || "";
+        $("recAmount").value = d.recAmount || 0; $("recTrx").value = d.recTrx || "";
+        $("padRecipient").value = d.padRecipient || ""; $("padSubject").value = d.padSubject || "";
+        $("padBody").value = d.padBody || ""; $("partyName").value = d.partyName || "";
+        $("itemDesc").value = d.itemDesc || ""; $("amountBdt").value = d.amountBdt || 0;
         setMode(d.mode || "receipt");
-        showToast("সংরক্ষিত নথি লোড হয়েছে");
-      });
+        showToast("নথি লোড হয়েছে");
+      }));
     });
   }
 
-  $("newNoBtn").addEventListener("click", () => {
-    const prefix = mode === "receipt" ? "REC" : (mode === "pad" ? "PAD" : "VCH");
-    const year = new Date().getFullYear();
-    const rand = String(Math.floor(100 + Math.random() * 900));
-    $("docNo").value = `JSB-${prefix}-${year}-${rand}`;
+  $("newNoBtn").addEventListener("click", () => requireAuth(() => {
+    const p = mode === "receipt" ? "REC" : (mode === "pad" ? "PAD" : "VCH");
+    $("docNo").value = `JSB-${p}-${new Date().getFullYear()}-${String(Math.floor(100 + Math.random() * 900))}`;
     syncSheet();
-    showToast("নতুন নম্বর তৈরি হয়েছে");
-  });
-
-  $("langSelect").addEventListener("change", (e) => { lang = e.target.value; syncSheet(); showToast("ভাষা পরিবর্তন হয়েছে"); });
+  }));
+  $("langSelect").addEventListener("change", (e) => { lang = e.target.value; syncSheet(); });
   $("darkModeBtn").addEventListener("click", () => document.body.classList.toggle("dark-mode"));
   $("tabReceipt").addEventListener("click", () => setMode("receipt"));
   $("tabPad").addEventListener("click", () => setMode("pad"));
@@ -1252,71 +1327,71 @@
     if (el.id !== "logoFile") el.addEventListener("input", syncSheet);
   });
   $("sheetBody").addEventListener("input", () => { $("padBody").value = $("sheetBody").innerText; });
-
-  $("logoFile").addEventListener("change", (e) => {
+  $("logoFile").addEventListener("change", (e) => requireAuth(() => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try { localStorage.setItem(LOGO_KEY, reader.result); } catch (_) {}
-      $("sheetLogo").src = reader.result;
-      $("sheetWatermark").src = reader.result;
-      showToast("লোগো অফলাইনেও সেভ হয়েছে");
+      $("sheetLogo").src = reader.result; $("sheetWatermark").src = reader.result;
+      showToast("লোগো সংরক্ষিত হয়েছে");
     };
     reader.readAsDataURL(file);
-  });
+  }));
 
-  $("printBtn").addEventListener("click", () => window.print());
-  $("copyTextBtn").addEventListener("click", async () => {
+  $("pngBtn").addEventListener("click", () => requireAuth(() => downloadImage("png")));
+  $("jpgBtn").addEventListener("click", () => requireAuth(() => downloadImage("jpg")));
+  $("printBtn").addEventListener("click", () => requireAuth(() => window.print()));
+  $("copyTextBtn").addEventListener("click", () => requireAuth(async () => {
     try { await navigator.clipboard.writeText(buildPlainText()); } catch (_) {}
     showToast("কপি সম্পন্ন হয়েছে");
-  });
+  }));
 
-  $("waShareBtn").addEventListener("click", () => {
+  $("waImgShareBtn").addEventListener("click", () => requireAuth(async () => {
+    const { canvas } = await downloadImage("png");
+    const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+    const file = new File([blob], `${$("docNo").value || "jsb-receipt"}.png`, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: $("rHeading").textContent, text: buildPlainText(), files: [file] });
+        return;
+      } catch (_) {}
+    }
     const rawPhone = ($("donorPhone").value || "").replace(/\D/g, "");
     let waUrl = "https://wa.me/";
     if (mode === "receipt" && rawPhone.length >= 10) {
-      const bdPhone = rawPhone.startsWith("880") ? rawPhone : (rawPhone.startsWith("0") ? "88" + rawPhone : "880" + rawPhone);
-      waUrl += bdPhone;
+      waUrl += rawPhone.startsWith("880") ? rawPhone : (rawPhone.startsWith("0") ? "88" + rawPhone : "880" + rawPhone);
     }
     window.open(waUrl + "?text=" + encodeURIComponent(buildPlainText()), "_blank", "noopener");
-  });
+    showToast("PNG ছবি ডাউনলোড হয়েছে — WhatsApp-এ যুক্ত করুন");
+  }));
 
-  $("saveHistoryBtn").addEventListener("click", () => {
+  $("saveHistoryBtn").addEventListener("click", () => requireAuth(() => {
     let list = [];
     try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
     list.unshift({
-      mode,
-      docNo: $("docNo").value,
-      docDate: $("docDate").value,
-      donorName: $("donorName").value,
-      donorPhone: $("donorPhone").value,
-      donorRelation: $("donorRelation").value,
-      donorAddr: $("donorAddr").value,
-      recAmount: $("recAmount").value,
-      recTrx: $("recTrx").value,
-      padRecipient: $("padRecipient").value,
-      padSubject: $("padSubject").value,
-      padBody: $("padBody").value,
-      partyName: $("partyName").value,
-      itemDesc: $("itemDesc").value,
-      amountBdt: $("amountBdt").value
+      mode, docNo: $("docNo").value, docDate: $("docDate").value, donorName: $("donorName").value,
+      donorPhone: $("donorPhone").value, donorRelation: $("donorRelation").value, donorAddr: $("donorAddr").value,
+      recAmount: $("recAmount").value, recTrx: $("recTrx").value, padRecipient: $("padRecipient").value,
+      padSubject: $("padSubject").value, padBody: $("padBody").value, partyName: $("partyName").value,
+      itemDesc: $("itemDesc").value, amountBdt: $("amountBdt").value
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
     loadHistory();
-    showToast("ব্রাউজারে অফলাইনে সংরক্ষিত হয়েছে");
-  });
+    showToast("অফলাইনে সংরক্ষিত হয়েছে");
+  }));
 
-  $("exportTxtBtn").addEventListener("click", () => {
+  $("exportTxtBtn").addEventListener("click", () => requireAuth(() => {
     const blob = new Blob([buildPlainText()], { type: "text/plain;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `${$("docNo").value || "jsb-receipt"}.txt`;
     a.click();
     URL.revokeObjectURL(a.href);
-  });
+  }));
 
   initLogo();
+  updateLockUI();
   loadHistory();
   syncSheet();
 })();
