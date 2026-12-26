@@ -620,12 +620,22 @@
         <div class="field">
           <label for="donationPurpose">অনুদানের খাত / উদ্দেশ্য</label>
           <select id="donationPurpose">
-            <option value="নিত্য ভোগ, মহাপ্রসাদ ও পূজা সেবা">নিত্য ভোগ, মহাপ্রসাদ ও পূজা সেবা</option>
-            <option value="মন্দির নির্মাণ ও সংস্কার তহবিল">মন্দির নির্মাণ ও সংস্কার তহবিল</option>
-            <option value="বার্ষিক মহোৎসব ও হরিনাম সংকীর্তন">বার্ষিক মহোৎসব ও হরিনাম সংকীর্তন</option>
-            <option value="গীতা শিক্ষা ও দরিদ্র নারায়ণ সেবা">গীতা শিক্ষা ও দরিদ্র নারায়ণ সেবা</option>
-            <option value="সাধারণ অনুদান ও সেবাঙ্গন উন্নয়ন">সাধারণ অনুদান ও সেবাঙ্গন উন্নয়ন</option>
+            <option value="নিত্য সেবা">নিত্য সেবা</option>
+            <option value="মন্দিরের অবকাঠামোগত উন্নয়ন">মন্দিরের অবকাঠামোগত উন্নয়ন</option>
+            <option value="স্নানযাত্রা">স্নানযাত্রা</option>
+            <option value="রথযাত্রা">রথযাত্রা</option>
+            <option value="দোলযাত্রা">দোলযাত্রা</option>
+            <option value="ঝুলন যাত্রা">ঝুলন যাত্রা</option>
+            <option value="জন্মাষ্টমী">জন্মাষ্টমী</option>
+            <option value="হরিদাস নির্যাণ">হরিদাস নির্যাণ</option>
+            <option value="অন্নকূট মহোৎসব">অন্নকূট মহোৎসব</option>
+            <option value="প্রতিষ্ঠা বার্ষিকী উৎসব">প্রতিষ্ঠা বার্ষিকী উৎসব</option>
+            <option value="অন্যান্য">অন্যান্য</option>
           </select>
+        </div>
+        <div class="field" id="customPurposeWrap" style="display:none;">
+          <label for="customPurpose">অন্যান্য খাতের বিবরণ লিখুন</label>
+          <input type="text" id="customPurpose" placeholder="যেমন: বিশেষ পূজা / গীতা শিক্ষা / দরিদ্র সেবা" />
         </div>
         <div class="row-2">
           <div class="field">
@@ -1073,6 +1083,15 @@
     }
   };
 
+  function getSelectedPurpose() {
+    const val = $("donationPurpose").value;
+    if (val === "অন্যান্য") {
+      const custom = $("customPurpose").value.trim();
+      return custom ? `অন্যান্য (${custom})` : "অন্যান্য";
+    }
+    return val;
+  }
+
   function initLogo() {
     const savedLogo = localStorage.getItem(LOGO_KEY);
     const logoImg = $("sheetLogo"), wmImg = $("sheetWatermark");
@@ -1124,6 +1143,10 @@
     $("receiptView").style.display = mode === "receipt" ? "block" : "none";
     $("padView").style.display = mode === "pad" ? "block" : "none";
     $("voucherView").style.display = mode === "voucher" ? "block" : "none";
+
+    // অন্যান্য সিলেক্ট করলে কাস্টম ইনপুট বক্স দেখানো/লুকানো
+    $("customPurposeWrap").style.display = $("donationPurpose").value === "অন্যান্য" ? "block" : "none";
+
     if (mode === "receipt") {
       $("rvDonor").textContent = $("donorName").value.trim() || "সম্মানিত দাতা / ভক্ত";
       const rel = $("donorRelation").value.trim();
@@ -1131,7 +1154,7 @@
       $("rvRel").textContent = rel;
       const addr = $("donorAddr").value.trim(), ph = $("donorPhone").value.trim();
       $("rvAddr").textContent = [addr, ph ? `মোবাইল: ${ph}` : ""].filter(Boolean).join(" | ") || "—";
-      $("rvPurpose").textContent = $("donationPurpose").value;
+      $("rvPurpose").textContent = getSelectedPurpose();
       const trx = $("recTrx").value.trim();
       $("rvMethod").textContent = $("recMethod").value + (trx ? ` (TrxID: ${trx})` : "");
       const amt = Number($("recAmount").value || 0);
@@ -1321,6 +1344,10 @@
         $("docNo").value = d.docNo || ""; $("docDate").value = d.docDate || todayStr;
         $("donorName").value = d.donorName || ""; $("donorPhone").value = d.donorPhone || "";
         $("donorRelation").value = d.donorRelation || ""; $("donorAddr").value = d.donorAddr || "";
+        if (d.donationPurpose) {
+          $("donationPurpose").value = d.donationPurpose;
+        }
+        $("customPurpose").value = d.customPurpose || "";
         $("recAmount").value = d.recAmount || 0; $("recTrx").value = d.recTrx || "";
         $("padRecipient").value = d.padRecipient || ""; $("padSubject").value = d.padSubject || "";
         $("padBody").value = d.padBody || ""; $("partyName").value = d.partyName || "";
@@ -1390,6 +1417,7 @@
     list.unshift({
       mode, docNo: $("docNo").value, docDate: $("docDate").value, donorName: $("donorName").value,
       donorPhone: $("donorPhone").value, donorRelation: $("donorRelation").value, donorAddr: $("donorAddr").value,
+      donationPurpose: $("donationPurpose").value, customPurpose: $("customPurpose").value,
       recAmount: $("recAmount").value, recTrx: $("recTrx").value, padRecipient: $("padRecipient").value,
       padSubject: $("padSubject").value, padBody: $("padBody").value, partyName: $("partyName").value,
       itemDesc: $("itemDesc").value, amountBdt: $("amountBdt").value
