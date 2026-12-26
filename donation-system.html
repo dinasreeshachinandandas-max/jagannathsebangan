@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://jagannathsebangan.vercel.app/" />
 
   <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="196x196" href="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
@@ -133,7 +133,7 @@
     .toast.success { border-left-color: #22c55e; }
     .toast.error { border-left-color: #ef4444; }
 
-    /* নিত্য সেবা বকেয়া মোডাল */
+    /* নিত্য সেবা বকেয়া মোডাল */
     .nitya-modal-overlay {
       position: fixed; inset: 0; background: rgba(41, 23, 17, 0.65); z-index: 10000;
       display: none; align-items: center; justify-content: center; padding: 14px;
@@ -235,7 +235,7 @@
                 <option value="প্রতিষ্ঠা বার্ষিকী উৎসব">প্রতিষ্ঠা বার্ষিকী উৎসব</option>
                 <option value="অন্নদান সেবা">অন্নদান সেবা</option>
                 <option value="বস্ত্র দান সেবা">বস্ত্র দান সেবা</option>
-                <option value="দূ্স্ত দরিদ্রদের চিকিৎসা সেবা">দূ্স্ত দরিদ্রদের চিকিৎসা সেবা</option>
+                <option value="দুস্থ দরিদ্রদের চিকিৎসা সেবা">দুস্থ দরিদ্রদের চিকিৎসা সেবা</option>
                 <option value="বৃত্তি প্রদান">বৃত্তি প্রদান</option>
               </select>
             </div>
@@ -261,6 +261,19 @@
           <button type="button" id="stopAudioBtn" class="btn btn-red">⏹️ অডিও বন্ধ</button>
           <button type="button" id="copyInspirationBtn" class="btn btn-outline">📋 বার্তা কপি</button>
         </div>
+
+        <!-- সংযোজিত: সেবা অডিও প্লেয়ার (audio/seva-audio.mp3 + TTS ফলব্যাক) -->
+        <div id="donationSevaAudioBox" class="channel-box" style="margin-top:10px; background:#fffaf0; border-color:#d97706;">
+          <div class="channel-title" style="font-size:0.9rem;">🎵 সেবা-রিমাইন্ডার অডিও ফাইল (<code>audio/seva-audio.mp3</code>)</div>
+          <audio id="donationSevaAudio" controls preload="metadata" style="width:100%; margin-top:6px; border-radius:10px;">
+            <source src="https://jagannathsebangan.vercel.app/audio/seva-audio.mp3" type="audio/mpeg" />
+            <source src="audio/seva-audio.mp3" type="audio/mpeg" />
+            আপনার ব্রাউজার অডিও প্লেয়ার সাপোর্ট করে না।
+          </audio>
+          <div id="donationSevaAudioStatus" style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
+            অডিও ফাইল প্রস্তুত (প্রয়োজনে প্লে করুন; ফাইল না থাকলে TTS বার্তা চলবে)।
+          </div>
+        </div>
       </div>
 
       <div class="channel-box" style="margin-bottom:0;">
@@ -275,6 +288,7 @@
           <button type="button" id="stopPromoVideoBtn" class="btn btn-red">⏹️ থামান</button>
           <button type="button" id="nextPromoSlideBtn" class="btn btn-outline">পরের স্লাইড ▶</button>
         </div>
+        <!-- সংযোজিত: কাস্টম ভিডিও আপলোড/লিংক অংশ -->
         <div style="margin-top:10px;">
           <label for="customPromoVideoUrl">অথবা নিজস্ব ভিডিও লিংক (https://...) বা ফাইল যুক্ত করুন</label>
           <div class="form-row cols-2" style="margin-bottom:6px;">
@@ -288,7 +302,7 @@
     </div>
   </section>
 
-  <!-- আন্তর্জাতিক মুদ্রা বিনিময় হার -->
+  <!-- সংযোজিত: আন্তর্জাতিক মুদ্রা বিনিময় হার -->
   <section class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
       <div class="title-with-logo" style="margin-bottom:0;">
@@ -301,7 +315,7 @@
     <div id="fxRatesGrid" class="fx-grid"></div>
   </section>
 
-  <!-- পেমেন্ট মাধ্যম ও ফর্ম -->
+  <!-- সংযোজিত: পেমেন্ট মাধ্যম ও ফর্ম -->
   <section class="grid-2">
     <div class="card">
       <div class="title-with-logo">
@@ -371,7 +385,6 @@
       </div>
       <div class="card-sub">প্রথমবার নিবন্ধন করে স্থায়ী সদস্য আইডি (JS-YYYY-MM-NNN) পাবেন; সদস্য আইডিতে ক্লিক করেই নিত্য সেবার মাসিক বকেয়া দেখা যাবে</div>
 
-      <!-- সদস্য নিবন্ধন ও পুনরুদ্ধার -->
       <div class="channel-box" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border:2px solid #d97706;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div class="channel-title" style="margin:0;">🆔 সদস্য আইডি অটো-ফিল ও পুনরুদ্ধার</div>
@@ -405,7 +418,7 @@
                 <option value="প্রতিষ্ঠা বার্ষিকী উৎসব">প্রতিষ্ঠা বার্ষিকী উৎসব</option>
                 <option value="অন্নদান সেবা">অন্নদান সেবা</option>
                 <option value="বস্ত্র দান সেবা">বস্ত্র দান সেবা</option>
-                <option value="দূ্স্ত দরিদ্রদের চিকিৎসা সেবা">দূ্স্ত দরিদ্রদের চিকিৎসা সেবা</option>
+                <option value="দুস্থ দরিদ্রদের চিকিৎসা সেবা">দুস্থ দরিদ্রদের চিকিৎসা সেবা</option>
                 <option value="বৃত্তি প্রদান">বৃত্তি প্রদান</option>
               </select>
             </div>
@@ -423,14 +436,10 @@
         </div>
       </div>
 
-      <!-- ওয়ান-ক্লিক দ্রুত অনুদান (শুধু সদস্য নম্বর দিয়ে) -->
       <div id="quickMemberTransferBox" class="quick-pay-box" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div class="channel-title" style="margin:0; color:#166534;">⚡ ওয়ান-ক্লিক দ্রুত অনুদান (শুধু সদস্য নম্বর দিয়ে — ফর্ম পূরণের ঝামেলা নেই)</div>
+          <div class="channel-title" style="margin:0; color:#166534;">⚡ ওয়ান-ক্লিক দ্রুত অনুদান (শুধু সদস্য নম্বর দিয়ে)</div>
           <button type="button" id="quickMemberSummaryTag" class="member-id-link" title="ক্লিক করে নিত্য সেবার বকেয়া দেখুন"></button>
-        </div>
-        <div style="font-size:0.82rem; color:#14532d; margin-top:4px;">
-          সদস্য আইডিতে ক্লিক করলে কয় মাসের বকেয়া আছে তা দেখতে পাবেন। নিচে চ্যানেল, মাস (নিত্য সেবার জন্য), পরিমাণ ও TrxID দিয়ে জমা দিন:
         </div>
         <div class="quick-pay-chips" id="quickChannelChips">
           <button type="button" class="quick-chip active" data-method="Bangla QR (IFIC - SREE JAGANNATH SEBANGON)">📲 Bangla QR</button>
@@ -450,11 +459,11 @@
       <form id="onlineDonationForm">
         <div class="channel-box" style="padding:10px 12px; margin-bottom:12px; background:#f0fdf4; border-color:#86efac;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-            <label for="donorMemberId" style="margin:0; color:#166534;">🔒 ফর্মে সংরক্ষিত সদস্য নিবন্ধন নম্বর (ক্লিক করে বকেয়া দেখুন)</label>
+            <label for="donorMemberId" style="margin:0; color:#166534;">🔒 ফর্মে সংরক্ষিত সদস্য নিবন্ধন নম্বর</label>
             <button type="button" id="memberLockBadge" class="member-id-link">নতুন নিবন্ধন / স্বয়ংক্রিয় আইডি</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="donorMemberId" name="সদস্য নিবন্ধন নম্বর" readonly placeholder="নিবন্ধন করলে স্বয়ংক্রিয়ভাবে বসবে (যেমন: JS-2026-12-001)" style="flex:1; background:#fff; font-weight:800; color:#166534; cursor:pointer;" title="ক্লিক করে নিত্য সেবার মাসিক বকেয়া দেখুন" />
+            <input type="text" id="donorMemberId" name="সদস্য নিবন্ধন নম্বর" readonly placeholder="JS-2026-12-001" style="flex:1; background:#fff; font-weight:800; color:#166534; cursor:pointer;" />
             <button type="button" id="checkNityaDueBtn" class="btn btn-amber" style="padding:7px 11px; font-size:0.8rem;">📅 বকেয়া দেখুন</button>
             <button type="button" id="copyMemberLinkBtn" class="btn btn-outline" style="padding:7px 11px; font-size:0.8rem;">🔗 লিংক কপি</button>
             <button type="button" id="exportMembersJsonBtn" class="btn btn-outline" style="padding:7px 11px; font-size:0.8rem;">💾 ব্যাকআপ</button>
@@ -480,24 +489,17 @@
               <option value="প্রতিষ্ঠা বার্ষিকী উৎসব">প্রতিষ্ঠা বার্ষিকী উৎসব</option>
               <option value="অন্নদান সেবা">অন্নদান সেবা</option>
               <option value="বস্ত্র দান সেবা">বস্ত্র দান সেবা</option>
-              <option value="দূ্স্ত দরিদ্রদের চিকিৎসা সেবা">দূ্স্ত দরিদ্রদের চিকিৎসা সেবা</option>
+              <option value="দুস্থ দরিদ্রদের চিকিৎসা সেবা">দুস্থ দরিদ্রদের চিকিৎসা সেবা</option>
               <option value="বৃত্তি প্রদান">বৃত্তি প্রদান</option>
             </select>
           </div>
         </div>
 
-        <!-- সংযোজিত: নিত্য সেবা আলাদা ফরমেট (কোন মাসের অনুদান) -->
         <div id="nityaSevaMonthBox" class="nitya-highlight-box">
-          <div class="channel-title" style="color:#92400e;">🪔 নিত্য সেবা — মাসিক অনুদান ট্র্যাকার (অটোমেটিক আপডেট)</div>
+          <div class="channel-title" style="color:#92400e;">🪔 নিত্য সেবা — মাসিক অনুদান ট্র্যাকার</div>
           <div class="form-row cols-2" style="margin-bottom:6px;">
-            <div>
-              <label for="donorForMonth">কোন মাসের অনুদান প্রদান করছেন *</label>
-              <input type="month" id="donorForMonth" name="অনুদানের মাস" />
-            </div>
-            <div>
-              <label>নির্বাচিত মাস (বাংলায়)</label>
-              <input type="text" id="donorForMonthDisplay" readonly style="background:#fff; font-weight:800; color:#15803d;" />
-            </div>
+            <div><label for="donorForMonth">কোন মাসের অনুদান প্রদান করছেন *</label><input type="month" id="donorForMonth" name="অনুদানের মাস" /></div>
+            <div><label>নির্বাচিত মাস (বাংলায়)</label><input type="text" id="donorForMonthDisplay" readonly style="background:#fff; font-weight:800; color:#15803d;" /></div>
           </div>
           <div id="nityaFormDueHint" style="font-size:0.82rem; font-weight:700; color:#78350f;"></div>
         </div>
@@ -616,7 +618,7 @@
     </div>
   </section>
 
-  <!-- হিসাব সামারী -->
+  <!-- সংযোজিত: হিসাব সামারী -->
   <section class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
@@ -687,13 +689,13 @@
     </div>
   </section>
 
-  <!-- সংযোজিত: অ্যাডমিন অটো-ভেরিফিকেশন ও SMS ফরওয়ার্ডার হেল্পার -->
+  <!-- সংযোজিত: অটো-ভেরিফিকেশন হেল্পার -->
   <section class="card">
     <div class="title-with-logo">
       <img class="section-logo" data-temple-logo src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" />
       <div class="card-title">⚡ অটো-ভেরিফিকেশন (TrxID / SMS) ও Webhook কনফিগ হেল্পার</div>
     </div>
-    <div class="card-sub">Apps Script-এর auto_verify_trx ও auto_verify_sms_raw রুটে Secret দিয়ে ভেরিফিকেশন পাঠানোর টুল (Android SMS Forwarder / Tasker-এর জন্য রেডি)</div>
+    <div class="card-sub">শুধু অ্যাডমিন ডিভাইসে ব্যবহারের জন্য (সাধারণ দর্শকের সামনে Secret সংরক্ষণ না করাই নিরাপদ)</div>
     <div class="form-row cols-3">
       <div><label for="autoVerifySecretInput">AUTO_VERIFY_SECRET</label><input type="password" id="autoVerifySecretInput" placeholder="Script Properties-এর সিক্রেট লিখুন" /></div>
       <div><label for="autoVerifyTrxInput">TrxID (সরাসরি ভেরিফাই)</label><input type="text" id="autoVerifyTrxInput" placeholder="যেমন: TXN987654" /></div>
@@ -713,7 +715,7 @@
 
 </div>
 
-<!-- নিত্য সেবা মাসিক বকেয়া ও ইতিহাস মোডাল -->
+<!-- নিত্য সেবা বকেয়া মোডাল -->
 <div id="nityaDueModalOverlay" class="nitya-modal-overlay" role="dialog" aria-modal="true">
   <div class="nitya-modal">
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:2px solid var(--border); padding-bottom:10px; margin-bottom:12px;">
@@ -724,9 +726,6 @@
       <button type="button" id="closeNityaDueModalBtn" class="btn btn-red" style="padding:5px 10px; font-size:0.8rem;">বন্ধ ✕</button>
     </div>
     <div id="nityaModalSummaryKpis" class="grid-4" style="margin-bottom:12px;"></div>
-    <div style="font-size:0.84rem; color:#4b5563; margin-bottom:6px;">
-      নিচের যেকোনো <strong>বকেয়া (লাল)</strong> মাসে ক্লিক করলে সেটি সরাসরি ডোনেশন ফর্ম ও ওয়ান-ক্লিক অনুদানে বসে যাবে:
-    </div>
     <div id="nityaModalMonthGrid" class="nitya-month-grid"></div>
     <div class="btn-group" style="margin-top:14px; justify-content:flex-end;">
       <button type="button" id="nityaModalFillNextDueBtn" class="btn btn-green">⬇️ পরবর্তী বকেয়া মাস ফর্মে বসান</button>
@@ -743,64 +742,18 @@ const DONATION_MONOGRAM_URL = "https://jagannathsebangan.vercel.app/Tample_logo_
 const FALLBACK_MONOGRAM_DATA_URL = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
   '<circle cx="64" cy="64" r="60" fill="#fffbeb" stroke="#5d190b" stroke-width="6"/>' +
-  '<circle cx="64" cy="64" r="50" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/>' +
   '<text x="64" y="76" text-anchor="middle" font-size="44" fill="#5d190b" font-family="serif">ॐ</text>' +
   '</svg>'
 );
 const SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwnoGGU3WPe2O_LKA7m_y90NNhrUjMuCn9Jb0_5QoOzn6C_Ee3wm7kMxQxqgMmULmVm/exec";
-
 const BN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-
-function toBnDigits(n) {
-  return String(n ?? "").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
-}
-
-function getCurrentYM(dateObj = new Date()) {
-  const y = dateObj.getFullYear();
-  const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-  return `${y}-${m}`;
-}
-
-function formatYMToBn(ym) {
+const toBnDigits = (n) => String(n ?? "").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+const getCurrentYM = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+const formatYMToBn = (ym) => {
   if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return "";
   const [y, m] = ym.split("-").map(Number);
-  if (m < 1 || m > 12) return ym;
-  return `${BN_MONTHS[m - 1]} ${toBnDigits(y)}`;
-}
-
-function extractYMFromNoteOrField(raw) {
-  const direct = String(raw.forMonth || raw["অনুদানের মাস"] || raw["For Month"] || "").trim();
-  if (/^\d{4}-\d{2}$/.test(direct)) return direct;
-  const note = String(raw.note || raw["মন্তব্য"] || raw.Note || "");
-  const mTag = note.match(/\[মাস:\s*(\d{4}-\d{2})\]/);
-  if (mTag) return mTag[1];
-  for (let i = 0; i < BN_MONTHS.length; i++) {
-    const rx = new RegExp(BN_MONTHS[i] + "\\s*([0-9০-৯]{4})");
-    const hit = note.match(rx);
-    if (hit) {
-      const enYear = hit[1].replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
-      return `${enYear}-${String(i + 1).padStart(2, "0")}`;
-    }
-  }
-  return "";
-}
-
-function enumerateMonths(startYM, endYM) {
-  if (!/^\d{4}-\d{2}$/.test(startYM) || !/^\d{4}-\d{2}$/.test(endYM)) return [];
-  const [sy, sm] = startYM.split("-").map(Number);
-  const [ey, em] = endYM.split("-").map(Number);
-  const out = [];
-  let y = sy, m = sm;
-  let guard = 0;
-  while ((y < ey || (y === ey && m <= em)) && guard < 120) {
-    out.push(`${y}-${String(m).padStart(2, "0")}`);
-    m++;
-    if (m > 12) { m = 1; y++; }
-    guard++;
-  }
-  return out;
-}
-
+  return (m >= 1 && m <= 12) ? `${BN_MONTHS[m - 1]} ${toBnDigits(y)}` : ym;
+};
 function bindTempleLogos() {
   document.querySelectorAll("img[data-temple-logo]").forEach((img) => {
     img.src = DONATION_MONOGRAM_URL;
@@ -811,19 +764,14 @@ function bindTempleLogos() {
     }, { once: true });
   });
 }
-
 const APPROVED_PAYMENT_CHANNELS = {
-  "Bangla QR (IFIC - SREE JAGANNATH SEBANGON)": ["01711369035", "SREE JAGANNATH SEBANGON"],
-  "Rocket Merchant (01311600911)": ["01311600911", "8801311600911"],
-  "bKash Personal (+8801711369035)": ["8801711369035", "01711369035"],
-  "Nagad Personal (+8801711369035)": ["8801711369035", "01711369035"],
+  "Bangla QR (IFIC - SREE JAGANNATH SEBANGON)": ["01711369035"],
+  "Rocket Merchant (01311600911)": ["01311600911"],
+  "bKash Personal (+8801711369035)": ["8801711369035"],
+  "Nagad Personal (+8801711369035)": ["8801711369035"],
   "Agrani Bank (0200016213678)": ["0200016213678"]
 };
-
-function isApprovedMethod(method) {
-  return Object.prototype.hasOwnProperty.call(APPROVED_PAYMENT_CHANNELS, method);
-}
-
+const isApprovedMethod = (m) => Object.prototype.hasOwnProperty.call(APPROVED_PAYMENT_CHANNELS, m);
 function showToast(msg, type = "info") {
   const wrap = document.getElementById("toastWrap");
   if (!wrap) return;
@@ -831,47 +779,11 @@ function showToast(msg, type = "info") {
   el.className = `toast ${type}`;
   el.textContent = msg;
   wrap.appendChild(el);
-  setTimeout(() => { el.remove(); }, 3600);
-}
-
-function buildDonationWhatsappMessage(donationData) {
-  const donorName = donationData.donorName || "শ্রদ্ধেয় ভক্ত";
-  const memberId = donationData.memberId || "";
-  const amount = donationData.amount || "";
-  const trxId = donationData.trxId || "";
-  const purpose = donationData.purpose || "মন্দির ও প্রসাদ সেবা তহবিল";
-  const forMonthBn = donationData.forMonth ? formatYMToBn(donationData.forMonth) : "";
-  const dateTime = donationData.dateTime || new Date().toLocaleString("bn-BD");
-  const phone = donationData.phone || "";
-  const personalLink = memberId ? `${DONATION_PORTAL_URL}?member=${encodeURIComponent(memberId)}` : DONATION_PORTAL_URL;
-
-  return [
-    "🌸 ► ॐ ◄ 🌸",
-    "🛕✨ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ✨🛕",
-    "🪷 রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ 🪷",
-    "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
-    `🖼️ মন্দির মনোগ্রাম: ${DONATION_MONOGRAM_URL}`,
-    "════════════════════════",
-    "ॐ 🙏 জয় শ্রী রাধে রাধে • হরে কৃষ্ণ 🙏 ॐ",
-    `🌸 পরম শ্রদ্ধেয় ভক্ত *${donorName}*,`,
-    memberId ? `🆔 স্থায়ী সদস্য নিবন্ধন নম্বর: *${memberId}*` : "",
-    phone ? `📞 মোবাইল / হোয়াটসঅ্যাপ: ${phone}` : "",
-    `🎁 সেবার খাত / উপলক্ষ: ${purpose}`,
-    forMonthBn ? `📅 অনুদানের মাস: *${forMonthBn}*` : "",
-    amount ? `🪔 অনুদান / সেবা তহবিল: ${amount}` : "",
-    trxId ? `🔢 TrxID: ${trxId}` : "",
-    `🕒 তারিখ ও সময়: ${dateTime}`,
-    "════════════════════════",
-    "🦚✨ *বৈষ্ণবীয় আশীর্বাদ ও সর্বাঙ্গীন মঙ্গল কামনা:* ✨🦚",
-    "শ্রী শ্রী জগন্নাথদেব, বলদেব, সুভদ্রা মহারানী, শ্রী শ্রী রাধাকৃষ্ণ, গৌর-নিত্যানন্দ মহাপ্রভু এবং শ্রীল হরিদাস ঠাকুরের অশেষ কৃপায় *আপনার এবং আপনার পরিবার-পরিজনের* সুখ, শান্তি, সুস্থাস্থ্য, দীর্ঘায়ু, সমৃদ্ধি ও শুদ্ধ ভক্তিমার্গে নিরন্তর অগ্রগতি ও সর্বাঙ্গীন মঙ্গল কামনা করি। 🌺 🙏",
-    `🔗 পরবর্তী মাসের অটো-ফিল অনুদান লিংক: ${personalLink}`,
-    "🚩 নিতাই গৌর প্রেমানন্দে হরি হরিবোল! 🚩"
-  ].filter(Boolean).join("\n");
+  setTimeout(() => el.remove(), 3600);
 }
 
 (function () {
   "use strict";
-
   const BANGLA_QR_MATRIX_33 = [
     "111111101100001010111010101111111","100000101010101011011101001000001","101110101100010110110110001011101",
     "101110100110100100011011001011101","101110100111111100000101001011101","100000100111110001011001001000001",
@@ -885,19 +797,16 @@ function buildDonationWhatsappMessage(donationData) {
     "100000101001101100001011100010110","101110101010110010011101111110101","101110100110010010110111111000110",
     "101110101101101010101011110100100","100000101010010011100101010010110","111111101100001111000111101000001"
   ];
-
   function buildBanglaQrSvgMarkup() {
     const n = BANGLA_QR_MATRIX_33.length, quiet = 1, total = n + quiet * 2;
     let rects = `<rect width="${total}" height="${total}" fill="#ffffff"/>`;
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (BANGLA_QR_MATRIX_33[r][c] === "1") rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="#111111"/>`;
     return `<svg viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">${rects}</svg>`;
   }
-
   function renderAllBanglaQrSlots() {
     const svgHtml = buildBanglaQrSvgMarkup();
     document.querySelectorAll("[data-bangla-qr-slot]").forEach((el) => { el.innerHTML = svgHtml; });
   }
-
   function syncFormBanglaQrVisibility() {
     const methodVal = document.getElementById("donorMethod")?.value || "";
     const box = document.getElementById("formBanglaQrBox");
@@ -911,27 +820,32 @@ function buildDonationWhatsappMessage(donationData) {
   const STORAGE_FX_RATES_KEY = "sebangan_fx_bdt_rates_v1";
   const STORAGE_MEMBERS_KEY = "sebangan_members_registry_v1";
   const STORAGE_LAST_MEMBER_KEY = "sebangan_last_member_id_v1";
-  const STORAGE_VERIFY_SECRET_KEY = "sebangan_auto_verify_secret_v1";
 
-  const CURRENCY_CATALOG = [
-    { code: "USD", country: "🇺🇸 আমেরিকা (USA)", fallbackBdt: 121.5 },
-    { code: "GBP", country: "🇬🇧 লন্ডন / যুক্তরাজ্য (UK)", fallbackBdt: 154.0 },
-    { code: "EUR", country: "🇪🇺 ইউরোপীয় ইউনিয়ন (Euro)", fallbackBdt: 131.0 },
-    { code: "INR", country: "🇮🇳 ইন্ডিয়া (India)", fallbackBdt: 1.43 },
-    { code: "AED", country: "🇦🇪 দুবাই / UAE", fallbackBdt: 33.08 },
-    { code: "SAR", country: "🇸🇦 সৌদি আরব (KSA)", fallbackBdt: 32.39 },
-    { code: "OMR", country: "🇴🇲 ওমান (Oman)", fallbackBdt: 315.58 },
-    { code: "KWD", country: "🇰🇼 কুয়েত (Kuwait)", fallbackBdt: 394.8 },
-    { code: "QAR", country: "🇶🇦 কাতার (Qatar)", fallbackBdt: 33.37 },
-    { code: "CAD", country: "🇨🇦 কানাডা (Canada)", fallbackBdt: 86.5 },
-    { code: "JPY", country: "🇯🇵 জাপান (Japan)", fallbackBdt: 0.79 },
-    { code: "AUD", country: "🇦🇺 অস্ট্রেলিয়া (Australia)", fallbackBdt: 78.2 },
-    { code: "MYR", country: "🇲🇾 মালয়েশিয়া (Malaysia)", fallbackBdt: 27.3 },
-    { code: "SGD", country: "🇸🇬 সিঙ্গাপুর (Singapore)", fallbackBdt: 90.1 }
+  const FALLBACK_FX_RATES = {
+    BDT: 1, USD: 121.5, GBP: 154.0, EUR: 132.0, INR: 1.44,
+    AED: 33.1, SAR: 32.4, OMR: 315.5, KWD: 395.0, QAR: 33.3,
+    CAD: 87.0, JPY: 0.79, AUD: 79.5, MYR: 27.2, SGD: 90.2
+  };
+  const FX_META = [
+    ["USD", "আমেরিকা", "$"], ["GBP", "যুক্তরাজ্য", "£"], ["EUR", "ইউরোপ", "€"],
+    ["INR", "ভারত", "₹"], ["AED", "সংযুক্ত আরব আমিরাত", "AED"], ["SAR", "সৌদি আরব", "SAR"],
+    ["OMR", "ওমান", "OMR"], ["KWD", "কুয়েত", "KWD"], ["QAR", "কাতার", "QAR"],
+    ["CAD", "কানাডা", "C$"], ["JPY", "জাপান", "¥"], ["AUD", "অস্ট্রেলিয়া", "A$"],
+    ["MYR", "মালয়েশিয়া", "RM"], ["SGD", "সিঙ্গাপুর", "S$"]
   ];
 
-  let fxRatesState = { updatedAt: null, source: "আন্তর্জাতিক মানদণ্ড ক্যাশ", bdtPerUnit: Object.fromEntries([["BDT", 1], ...CURRENCY_CATALOG.map((c) => [c.code, c.fallbackBdt])]) };
-  const PURPOSES_LIST = ["নিত্য সেবা","মন্দির উন্নয়ন","রথযাত্রা","হরিদাস নির্যাণ","অন্নকূট মহোৎসব","প্রতিষ্ঠা বার্ষিকী উৎসব","অন্নদান সেবা","বস্ত্র দান সেবা","দূ্স্ত দরিদ্রদের চিকিৎসা সেবা","বৃত্তি প্রদান"];
+  let fxRates = { ...FALLBACK_FX_RATES };
+  let donationsData = [];
+  let membersData = [];
+  let usedTrxSet = new Set();
+  let activePeriod = "daily";
+  let promoSlideIdx = 0;
+  let promoAutoTimer = null;
+  let activeQuickMethod = "Bangla QR (IFIC - SREE JAGANNATH SEBANGON)";
+  let activeBoundMember = null;
+  let lastResultPayload = null;
+  let lastModalNextDueYM = "";
+
   const INSPIRATION_SLIDES = [
     { title: "🛕 নিত্য সেবা ও মন্দির উন্নয়ন", body: "প্রতিদিনের ভোগ, আরতি, কীর্তন ও মন্দিরের উন্নয়নে আপনার নিয়মিত সেবা ভগবানের সন্তুষ্টি বিধান করে।" },
     { title: "🛞 রথযাত্রা, হরিদাস নির্যাণ, অন্নকূট ও প্রতিষ্ঠা বার্ষিকী", body: "মহোৎসব ও তিথি পার্বণে প্রসাদ বিতরণ ও সংকীর্তন সেবায় অংশ নিয়ে মহাপুণ্যের ভাগীদার হোন।" },
@@ -939,1106 +853,778 @@ function buildDonationWhatsappMessage(donationData) {
     { title: "⏰ প্রতি মাসে নির্ধারিত তারিখে নির্ধারিত হারে সেবা", body: "প্রতি মাসের নির্ধারিত তারিখে ভক্তি ও সামর্থ্য অনুযায়ী নির্ধারিত হারে অনুদান প্রদান করলে নিত্য সেবার ধারাবাহিকতা অটুট থাকে।" }
   ];
 
-  let donationsData = [];
-  let membersData = [];
-  let usedTrxSet = new Set();
-  let activePeriod = "daily";
-  let promoSlideIdx = 0;
-  let promoAutoTimer = null;
-  let lastTrackedSubmissionId = "";
-  let lastTrackedTrxId = "";
-  let currentReceiptRecord = null;
-  let autoUnlockedForId = "";
-  let activeQuickMethod = "Bangla QR (IFIC - SREE JAGANNATH SEBANGON)";
-  let activeBoundMember = null;
-  let modalNextDueMonth = "";
-
-  const toBn = (n) => toBnDigits(n);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   const cleanText = (v, max = 300) => String(v ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, max);
-  const normalizePhone = (p) => String(p || "").replace(/[^0-9]/g, "");
-  const toWaDigits = (phone) => { const d = normalizePhone(phone); if (!d) return "8801711369035"; if (d.startsWith("880")) return d; if (d.startsWith("01")) return "880" + d; return d; };
+  const normPhone = (p) => String(p ?? "").replace(/\D/g, "");
+  const normTrx = (t) => String(t ?? "").trim().toUpperCase();
 
-  function openDB() {
-    return new Promise((resolve, reject) => {
-      if (!("indexedDB" in window)) return reject(new Error("no idb"));
-      const req = indexedDB.open("SebanganAutoOfflineDB", 1);
-      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains("kv")) req.result.createObjectStore("kv", { keyPath: "k" }); };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
+  function loadLocal(k, fallback) {
+    try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; }
   }
-
-  async function saveKV(k, v) {
+  function saveLocal(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
-    try { const db = await openDB(); const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put({ k, v }); } catch (_) {}
   }
 
-  async function loadKV(k) {
-    try {
-      const db = await openDB();
-      const rec = await new Promise((resolve) => {
-        const tx = db.transaction("kv", "readonly");
-        const r = tx.objectStore("kv").get(k);
-        r.onsuccess = () => resolve(r.result || null);
-        r.onerror = () => resolve(null);
-      });
-      if (rec && rec.v !== undefined) return rec.v;
-    } catch (_) {}
-    try { const raw = localStorage.getItem(k); if (raw) return JSON.parse(raw); } catch (_) {}
-    return null;
+  function updateQueuePill() {
+    const q = loadLocal(STORAGE_QUEUE_KEY, []);
+    const el = document.getElementById("queueCountPill");
+    if (el) el.textContent = `কিউ: ${toBnDigits(q.length)}`;
   }
 
-  async function refreshQueueCountPill() {
-    const q = (await loadKV(STORAGE_QUEUE_KEY)) || [];
-    const pill = document.getElementById("queueCountPill");
-    if (pill) pill.textContent = `কিউ: ${toBn(q.length)}`;
-  }
-
-  function generateNextMemberId(list, dateRef = new Date()) {
-    const d = dateRef instanceof Date && !Number.isNaN(dateRef.getTime()) ? dateRef : new Date();
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, "0");
-    const combined = [...(list || []), ...(Array.isArray(donationsData) ? donationsData : [])];
-    const maxSeq = combined.reduce((m, x) => {
-      const idStr = String(x.memberId || "");
-      const mYMSeq = idStr.match(/^JS-\d{4}-\d{2}-(\d+)$/i);
-      if (mYMSeq) return Math.max(m, Number(mYMSeq[1]));
-      const mLegacy = idStr.match(/^JS-\d{4}-(\d+)$/i);
-      if (mLegacy) {
-        const val = Number(mLegacy[1]);
-        return val >= 1000 ? m : Math.max(m, val);
-      }
-      return m;
-    }, 0);
-    const nextSeq = String(maxSeq + 1).padStart(3, "0");
-    return `JS-${year}-${month}-${nextSeq}`;
-  }
-
-  /* ========= নিত্য সেবা মাসিক বকেয়া ও হিসাব ইঞ্জিন ========= */
-  function getMemberStartMonth(memberObj, nityaRecords) {
-    if (memberObj && /^\d{4}-\d{2}$/.test(memberObj.startMonth || "")) return memberObj.startMonth;
-    const mid = memberObj?.memberId || "";
-    const mFromId = String(mid).match(/^JS-(\d{4})-(\d{2})-\d+$/i);
-    if (mFromId) return `${mFromId[1]}-${mFromId[2]}`;
-    if (nityaRecords && nityaRecords.length) {
-      const months = nityaRecords.map((r) => r.forMonth || r.dayKey?.slice(0, 7)).filter((x) => /^\d{4}-\d{2}$/.test(x)).sort();
-      if (months.length) return months[0];
-    }
-    return getCurrentYM();
-  }
-
-  function calculateNityaDueReport(memberIdOrPhone) {
-    const q = String(memberIdOrPhone || "").trim().toUpperCase();
-    const qPhone = normalizePhone(q);
-    if (!q) return null;
-
-    const memberObj = membersData.find((m) => (m.memberId || "").toUpperCase() === q || (qPhone && normalizePhone(m.phone) === qPhone)) || null;
-    const nityaRecords = donationsData.filter((d) => {
-      if (d.purpose !== "নিত্য সেবা") return false;
-      const matchId = (d.memberId || "").toUpperCase() === (memberObj?.memberId || q).toUpperCase();
-      const matchPhone = qPhone && normalizePhone(d.phone) === qPhone;
-      return matchId || matchPhone;
-    });
-
-    const paidMonths = new Set();
-    const pendingMonths = new Set();
-    nityaRecords.forEach((r) => {
-      const ym = r.forMonth || (r.dayKey ? r.dayKey.slice(0, 7) : "");
-      if (!/^\d{4}-\d{2}$/.test(ym)) return;
-      if (r.status === "Verified") paidMonths.add(ym);
-      else pendingMonths.add(ym);
-    });
-
-    const startYM = getMemberStartMonth(memberObj, nityaRecords);
-    const currentYM = getCurrentYM();
-    const allMonths = enumerateMonths(startYM, currentYM);
-
-    const dueMonths = [];
-    allMonths.forEach((ym) => {
-      if (!paidMonths.has(ym) && !pendingMonths.has(ym)) dueMonths.push(ym);
-    });
-
-    const monthlyRate = Number(memberObj?.amount || nityaRecords[0]?.amount || 501);
-    const nextDue = dueMonths[0] || currentYM;
-
-    return {
-      memberId: memberObj?.memberId || q,
-      name: memberObj?.name || nityaRecords[0]?.name || "ভক্তবৃন্দ",
-      phone: memberObj?.phone || nityaRecords[0]?.phone || "",
-      monthlyRate,
-      startYM,
-      currentYM,
-      allMonths,
-      paidMonths: Array.from(paidMonths).sort(),
-      pendingMonths: Array.from(pendingMonths).sort(),
-      dueMonths,
-      dueCount: dueMonths.length,
-      dueAmountTotal: dueMonths.length * monthlyRate,
-      nextDueYM: nextDue
-    };
-  }
-
-  function syncNityaMonthUI() {
-    const purpose = document.getElementById("donorPurpose")?.value || "";
-    const box = document.getElementById("nityaSevaMonthBox");
-    const monthInput = document.getElementById("donorForMonth");
-    const displayEl = document.getElementById("donorForMonthDisplay");
-    const hintEl = document.getElementById("nityaFormDueHint");
-
-    if (box) box.style.display = purpose === "নিত্য সেবা" ? "block" : "none";
-    if (monthInput && !monthInput.value) monthInput.value = getCurrentYM();
-    if (displayEl && monthInput) displayEl.value = formatYMToBn(monthInput.value);
-
-    const mid = (document.getElementById("donorMemberId")?.value || "").trim();
-    if (hintEl && purpose === "নিত্য সেবা" && mid) {
-      const rep = calculateNityaDueReport(mid);
-      if (rep) {
-        if (rep.dueCount > 0) {
-          hintEl.style.color = "#991b1b";
-          hintEl.innerHTML = `⚠️ আপনার <strong>${toBn(rep.dueCount)} মাসের বকেয়া</strong> বাকি আছে (মোট ৳${toBn(rep.dueAmountTotal.toLocaleString("en-IN"))}). পরবর্তী বকেয়া: <strong>${formatYMToBn(rep.nextDueYM)}</strong> — <button type="button" class="member-id-link" onclick="openNityaDueModal('${esc(rep.memberId)}')">বিস্তারিত দেখুন</button>`;
-        } else {
-          hintEl.style.color = "#15803d";
-          hintEl.textContent = `✅ চমৎকার! ${formatYMToBn(rep.currentYM)} পর্যন্ত আপনার কোনো নিত্য সেবা বকেয়া নেই।`;
-        }
-      }
-    } else if (hintEl) {
-      hintEl.textContent = "নিত্য সেবায় মাস নির্বাচন করলে আপনার রসিদ, WhatsApp ও লেজারে মাসের নাম অটোমেটিক যুক্ত হবে।";
-    }
-  }
-
-  window.openNityaDueModal = function (memberIdOrPhone) {
-    const target = memberIdOrPhone || (document.getElementById("donorMemberId")?.value || "").trim();
-    if (!target) return showToast("সদস্য আইডি পাওয়া যায়নি।", "error");
-    const rep = calculateNityaDueReport(target);
-    if (!rep) return showToast("তথ্য পাওয়া যায়নি।", "error");
-
-    modalNextDueMonth = rep.nextDueYM;
-    document.getElementById("nityaModalSubTitle").textContent =
-      `সদস্য আইডি: ${rep.memberId} • নাম: ${rep.name} • মাসিক হার: ৳${toBn(rep.monthlyRate)} • শুরুর মাস: ${formatYMToBn(rep.startYM)}`;
-
-    document.getElementById("nityaModalSummaryKpis").innerHTML = `
-      <div class="kpi"><div class="kpi-label">⚠️ বকেয়া মাস</div><div class="kpi-val" style="color:#b91c1c;">${toBn(rep.dueCount)} মাস</div></div>
-      <div class="kpi"><div class="kpi-label">💰 মোট বকেয়া টাকা</div><div class="kpi-val" style="color:#b91c1c;">৳${toBn(rep.dueAmountTotal.toLocaleString("en-IN"))}</div></div>
-      <div class="kpi"><div class="kpi-label">✅ পরিশোধিত (Verified)</div><div class="kpi-val" style="color:#15803d;">${toBn(rep.paidMonths.length)} মাস</div></div>
-      <div class="kpi"><div class="kpi-label">⏳ যাচাইাধীন (Pending)</div><div class="kpi-val" style="color:#92400e;">${toBn(rep.pendingMonths.length)} মাস</div></div>
-    `;
-
-    const grid = document.getElementById("nityaModalMonthGrid");
-    const paidSet = new Set(rep.paidMonths);
-    const pendingSet = new Set(rep.pendingMonths);
-    grid.innerHTML = rep.allMonths.map((ym) => {
-      const label = formatYMToBn(ym);
-      if (paidSet.has(ym)) {
-        return `<div class="month-chip paid"><span>${esc(label)}</span><span style="font-size:0.74rem;">✓ পরিশোধিত</span></div>`;
-      }
-      if (pendingSet.has(ym)) {
-        return `<div class="month-chip pending"><span>${esc(label)}</span><span style="font-size:0.74rem;">⏳ যাচাইাধীন</span></div>`;
-      }
-      return `<div class="month-chip due" onclick="selectDueMonthFromModal('${esc(ym)}', '${esc(rep.memberId)}')" title="ক্লিক করে এই মাস ফর্মে বসান"><span>${esc(label)}</span><span style="font-size:0.74rem;">⚠️ বকেয়া — ক্লিক করুন</span></div>`;
-    }).join("") || `<div style="grid-column:1/-1; text-align:center; padding:12px;">কোনো মাসিক রেকর্ড পাওয়া যায়নি।</div>`;
-
-    document.getElementById("nityaDueModalOverlay").classList.add("open");
-  };
-
-  window.selectDueMonthFromModal = function (ym, memberId) {
-    const purposeEl = document.getElementById("donorPurpose");
-    if (purposeEl) purposeEl.value = "নিত্য সেবা";
-    const mEl = document.getElementById("donorForMonth");
-    if (mEl) mEl.value = ym;
-    const qmEl = document.getElementById("quickPayMonth");
-    if (qmEl) qmEl.value = ym;
-
-    const foundMember = membersData.find((m) => m.memberId === memberId);
-    if (foundMember) applyMemberToForm(foundMember);
-
-    syncNityaMonthUI();
-    document.getElementById("nityaDueModalOverlay").classList.remove("open");
-    showToast(`${formatYMToBn(ym)} অনুদান ফর্মে সিলেক্ট করা হয়েছে!`, "success");
-    document.getElementById("donorForMonth")?.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
-
-  function buildMemberPersonalLink(memberId) {
-    const base = window.location.origin && window.location.origin.startsWith("http") ? `${window.location.origin}${window.location.pathname}` : DONATION_PORTAL_URL;
-    return `${base}?member=${encodeURIComponent(memberId)}`;
-  }
-
-  function syncQuickTransferPanel(memberObj) {
-    const box = document.getElementById("quickMemberTransferBox");
-    const tag = document.getElementById("quickMemberSummaryTag");
-    const amtInput = document.getElementById("quickPayAmount");
-    const qmInput = document.getElementById("quickPayMonth");
-    if (!box) return;
-    if (memberObj && memberObj.memberId && memberObj.name && memberObj.phone) {
-      activeBoundMember = memberObj;
-      box.style.display = "block";
-      const rep = calculateNityaDueReport(memberObj.memberId);
-      const dueBadge = rep && rep.dueCount > 0 ? ` • বকেয়া: ${toBn(rep.dueCount)} মাস` : "";
-      if (tag) tag.textContent = `🆔 ${memberObj.memberId} • ${memberObj.name}${dueBadge}`;
-      if (amtInput && !amtInput.value && memberObj.amount) amtInput.value = memberObj.amount;
-      if (qmInput && !qmInput.value) qmInput.value = rep?.nextDueYM || getCurrentYM();
-    } else {
-      activeBoundMember = null;
-      box.style.display = "none";
-    }
-  }
-
-  async function persistMemberBinding(memberObj) {
-    const idx = membersData.findIndex((m) => m.memberId === memberObj.memberId);
-    if (idx >= 0) membersData[idx] = { ...membersData[idx], ...memberObj }; else membersData.unshift(memberObj);
-    await saveKV(STORAGE_MEMBERS_KEY, membersData);
-    await saveKV(STORAGE_LAST_MEMBER_KEY, memberObj.memberId);
-    syncQuickTransferPanel(memberObj);
-    try { const u = new URL(window.location.href); u.searchParams.set("member", memberObj.memberId); window.history.replaceState({}, "", u.toString()); } catch (_) {}
-  }
-
-  function applyMemberToForm(m, statusMsg) {
-    if (!m) return;
-    const set = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; };
-    set("donorMemberId", m.memberId); set("memberLookupInput", m.memberId); set("donorFullName", m.name);
-    set("donorWhatsappPhone", m.phone); set("donorEmail", m.email || ""); set("donorPurpose", m.purpose || "নিত্য সেবা");
-    if (m.amount) set("donorAmount", m.amount); set("donorNote", m.note || "");
-    const rep = calculateNityaDueReport(m.memberId);
-    const badge = document.getElementById("memberLockBadge");
-    if (badge) badge.textContent = rep && rep.dueCount > 0 ? `✓ ${m.memberId} (${toBn(rep.dueCount)} মাস বকেয়া)` : `✓ স্থায়ী আইডি: ${m.memberId}`;
-    const st = document.getElementById("memberLookupStatus");
-    if (st) { st.style.color = "#15803d"; st.textContent = statusMsg || `✅ সদস্য ${m.memberId} (${m.name}) — ফর্মে সংরক্ষিত; আইডিতে ক্লিক করেই বকেয়া দেখুন!`; }
-    syncQuickTransferPanel(m);
-    syncNityaMonthUI();
-  }
-
-  function resetDonationFormAfterSubmit() {
-    const formEl = document.getElementById("onlineDonationForm");
-    if (formEl) formEl.reset();
-
-    const clearIds = [
-      "donorMemberId", "memberLookupInput", "donorFullName",
-      "donorWhatsappPhone", "donorEmail", "donorAmount",
-      "donorTrxId", "donorNote", "foreignAmountInput", "quickPayTrxId"
-    ];
-    clearIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.value = "";
-    });
-
-    const fxSel = document.getElementById("foreignCurrencySelect");
-    if (fxSel) fxSel.value = "BDT";
-    const fxPrev = document.getElementById("convertedBdtPreview");
-    if (fxPrev) fxPrev.value = "৳১ BDT = ৳১ BDT";
-    const tierSel = document.getElementById("donorTierQuickSelect");
-    if (tierSel) tierSel.value = "";
-
-    const nextAutoId = generateNextMemberId(membersData);
-    const memberIdEl = document.getElementById("donorMemberId");
-    if (memberIdEl) memberIdEl.value = nextAutoId;
-
-    const mEl = document.getElementById("donorForMonth");
-    if (mEl) mEl.value = getCurrentYM();
-
-    const badge = document.getElementById("memberLockBadge");
-    if (badge) badge.textContent = `✓ অটো-আইডি প্রস্তুত: ${nextAutoId}`;
-    const st = document.getElementById("memberLookupStatus");
-    if (st) {
-      st.style.color = "#15803d";
-      st.textContent = `✅ ফর্ম খালি হয়েছে। পরবর্তী নতুন সদস্যের জন্য স্বয়ংক্রিয় আইডি ${nextAutoId} প্রস্তুত আছে।`;
-    }
-
-    syncQuickTransferPanel(null);
-    syncNityaMonthUI();
-
-    try { localStorage.removeItem(STORAGE_LAST_MEMBER_KEY); } catch (_) {}
-    try {
-      const u = new URL(window.location.href);
-      u.searchParams.delete("member");
-      window.history.replaceState({}, "", u.toString());
-    } catch (_) {}
-    syncFormBanglaQrVisibility();
-  }
-
-  const formatBdtRate = (num) => { const n = Number(num) || 0; return n < 5 ? n.toFixed(3) : n.toFixed(2); };
-
-  function renderFxRatesGrid() {
-    const grid = document.getElementById("fxRatesGrid"), statusEl = document.getElementById("fxRateStatusLine");
+  function renderFxGrid(updatedLabel = "ডিফল্ট রেট") {
+    const grid = document.getElementById("fxRatesGrid");
+    const statusLine = document.getElementById("fxRateStatusLine");
+    if (statusLine) statusLine.textContent = `সর্বশেষ আপডেট: ${updatedLabel} — যেকোনো কার্ডে ক্লিক করলে ফর্মে রূপান্তর টুল সিলেক্ট হবে।`;
     if (!grid) return;
-    grid.innerHTML = CURRENCY_CATALOG.map((item) => {
-      const bdtVal = fxRatesState.bdtPerUnit[item.code] || item.fallbackBdt;
-      return `<div class="fx-tile" onclick="selectForeignCurrencyTile('${esc(item.code)}')">
-        <div class="fx-country">${esc(item.country)}</div>
-        <div class="fx-rate">১ ${esc(item.code)} = ৳${toBn(formatBdtRate(bdtVal))}</div>
-        <div class="fx-code">১০০ ${esc(item.code)} = ৳${toBn((bdtVal * 100).toFixed(0))}</div>
+    grid.innerHTML = FX_META.map(([code, country, sym]) => {
+      const rate = Number(fxRates[code] || FALLBACK_FX_RATES[code] || 1);
+      return `<div class="fx-tile" data-fx-code="${code}">
+        <div class="fx-country">${esc(country)} (${code})</div>
+        <div class="fx-rate">১ ${esc(sym)} = ৳${toBnDigits(rate.toFixed(2))}</div>
+        <div class="fx-code">BDT রেফারেন্স</div>
       </div>`;
     }).join("");
-    if (statusEl) {
-      const timeStr = fxRatesState.updatedAt ? new Date(fxRatesState.updatedAt).toLocaleString("bn-BD") : "সংরক্ষিত মানদণ্ড";
-      statusEl.textContent = `আমেরিকা, লন্ডন, ইন্ডিয়া, দুবাই, সৌদি আরব, ওমান, কুয়েত, কাতার, কানাডা ও জাপানের মুদ্রার বিপরীতে ১ ইউনিট = কত বাংলাদেশি টাকা • সর্বশেষ আপডেট: ${timeStr} (${fxRatesState.source})`;
-    }
-    updateForeignCurrencyConversion(false);
+    grid.querySelectorAll(".fx-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const sel = document.getElementById("foreignCurrencySelect");
+        if (sel) {
+          sel.value = tile.dataset.fxCode;
+          updateForeignConversion();
+          showToast(`${tile.dataset.fxCode} নির্বাচিত হয়েছে`, "success");
+        }
+      });
+    });
   }
 
-  window.selectForeignCurrencyTile = function (code) {
-    const sel = document.getElementById("foreignCurrencySelect"), inp = document.getElementById("foreignAmountInput");
-    if (sel) { sel.value = code; updateForeignCurrencyConversion(true); if (inp) inp.focus(); }
-  };
-
-  function updateForeignCurrencyConversion(syncToDonorAmount = true) {
+  function updateForeignConversion() {
     const code = document.getElementById("foreignCurrencySelect")?.value || "BDT";
-    const fAmt = Number(document.getElementById("foreignAmountInput")?.value || 0);
-    const previewEl = document.getElementById("convertedBdtPreview"), donorAmtEl = document.getElementById("donorAmount");
-    const rate = Number(fxRatesState.bdtPerUnit[code] || 1);
-    if (code === "BDT") { if (previewEl) previewEl.value = "৳১ BDT = ৳১ BDT"; if (syncToDonorAmount && donorAmtEl && fAmt > 0) donorAmtEl.value = Math.round(fAmt); return; }
-    const converted = fAmt > 0 ? Math.round(fAmt * rate) : 0;
-    if (previewEl) previewEl.value = `৳${toBn(converted.toLocaleString("en-IN"))} (১ ${code} = ৳${toBn(formatBdtRate(rate))})`;
-    if (syncToDonorAmount && donorAmtEl && converted > 0) donorAmtEl.value = converted;
+    const amt = Number(document.getElementById("foreignAmountInput")?.value || 0);
+    const rate = Number(fxRates[code] || FALLBACK_FX_RATES[code] || 1);
+    const preview = document.getElementById("convertedBdtPreview");
+    if (!preview) return;
+    if (code === "BDT") {
+      preview.value = amt > 0 ? `৳${toBnDigits(amt)} BDT` : "৳১ BDT = ৳১ BDT";
+      return;
+    }
+    const bdt = amt * rate;
+    preview.value = amt > 0 ? `≈ ৳${toBnDigits(Math.round(bdt))} BDT` : `১ ${code} ≈ ৳${toBnDigits(rate.toFixed(2))}`;
+    if (amt > 0) {
+      const amtInput = document.getElementById("donorAmount");
+      if (amtInput) amtInput.value = Math.round(bdt);
+    }
   }
 
-  async function refreshInternationalFxRates(forceOnline = false) {
-    const cached = await loadKV(STORAGE_FX_RATES_KEY);
-    if (cached && cached.bdtPerUnit) { fxRatesState = cached; renderFxRatesGrid(); } else renderFxRatesGrid();
-    const isStale = !fxRatesState.updatedAt || (Date.now() - Number(fxRatesState.updatedAt) >= 24 * 60 * 60 * 1000);
-    if (!navigator.onLine || (!forceOnline && !isStale)) return;
-    for (const url of ["https://open.er-api.com/v6/latest/BDT", "https://api.exchangerate-api.com/v4/latest/BDT"]) {
+  async function refreshFxRates(forceToast = false) {
+    const cached = loadLocal(STORAGE_FX_RATES_KEY, null);
+    if (cached && cached.rates && Date.now() - cached.ts < 6 * 3600 * 1000) {
+      fxRates = { ...FALLBACK_FX_RATES, ...cached.rates };
+      renderFxGrid(cached.label || "ক্যাশড রেট");
+      return;
+    }
+    try {
+      const res = await fetch("https://open.er-api.com/v6/latest/BDT");
+      const data = await res.json();
+      if (data && data.result === "success" && data.rates) {
+        const nextRates = { BDT: 1 };
+        FX_META.forEach(([code]) => {
+          const perBdt = Number(data.rates[code]);
+          if (perBdt > 0) nextRates[code] = 1 / perBdt;
+        });
+        fxRates = { ...FALLBACK_FX_RATES, ...nextRates };
+        const label = data.time_last_update_utc ? data.time_last_update_utc.slice(0, 16) : "লাইভ";
+        saveLocal(STORAGE_FX_RATES_KEY, { ts: Date.now(), label, rates: nextRates });
+        renderFxGrid(label);
+        if (forceToast) showToast("আন্তর্জাতিক মুদ্রা রেট আপডেট হয়েছে!", "success");
+        return;
+      }
+    } catch (_) {}
+    renderFxGrid("অফলাইন রেফারেন্স");
+    if (forceToast) showToast("লাইভ রেট পাওয়া যায়নি; রেফারেন্স রেট দেখানো হচ্ছে।", "error");
+  }
+
+  function renderInspirationAndReminderText() {
+    const cfg = {
+      day: Number(document.getElementById("remDayInput")?.value || 5),
+      amount: Number(document.getElementById("remAmountInput")?.value || 501),
+      project: document.getElementById("remProjectSelect")?.value || "নিত্য সেবা",
+      donorName: document.getElementById("remDonorNameInput")?.value || "ভক্তবৃন্দ"
+    };
+    const msg = `🛕🙏 জয় শ্রী রাধে রাধে 🙏🛕 ${cfg.donorName}, "${cfg.project}" প্রকল্পে প্রতি মাসের ${toBnDigits(cfg.day)} তারিখের মধ্যে ভক্তি ও সামর্থ্য অনুযায়ী নির্ধারিত ৳${toBnDigits(cfg.amount)} হারে অনুদান প্রদানের জন্য বিনীত সেবা-রিমাইন্ডার। হরে কৃষ্ণ! 🪷`;
+    const box = document.getElementById("inspirationTextBox");
+    if (box) box.textContent = msg;
+    return { cfg, msg };
+  }
+
+  function triggerReminderAlarm(customText) {
+    const { msg } = renderInspirationAndReminderText();
+    const finalText = customText || msg;
+    document.getElementById("reminderAlarmText").textContent = finalText;
+    document.getElementById("reminderAlarmBanner").style.display = "block";
+    if ("speechSynthesis" in window) {
       try {
-        const res = await fetch(url, { cache: "no-store" }); if (!res.ok) continue;
-        const data = await res.json(); if (!data?.rates) continue;
-        const nextMap = { BDT: 1 };
-        CURRENCY_CATALOG.forEach((c) => { const perBdt = Number(data.rates[c.code]); nextMap[c.code] = perBdt > 0 ? 1 / perBdt : (fxRatesState.bdtPerUnit[c.code] || c.fallbackBdt); });
-        fxRatesState = { updatedAt: Date.now(), source: "আন্তর্জাতিক মানদণ্ড লাইভ রেট", bdtPerUnit: nextMap };
-        await saveKV(STORAGE_FX_RATES_KEY, fxRatesState); renderFxRatesGrid(); break;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(finalText);
+        u.lang = "bn-BD";
+        window.speechSynthesis.speak(u);
       } catch (_) {}
     }
   }
 
-  function normalizeRow(raw) {
-    if (!raw || typeof raw !== "object") return null;
-    const submissionId = cleanText(raw.submissionId || raw["Submission ID"] || raw.id || "", 50);
-    const memberId = cleanText(raw.memberId || raw["Member ID"] || raw["সদস্য নিবন্ধন নম্বর"] || "", 40);
-    const name = cleanText(raw.name || raw["Donor Name"] || raw["দাতার নাম"] || raw.donorName || "ভক্তবৃন্দ", 120);
-    const phone = cleanText(raw.phone || raw["Phone"] || raw["ফোন নম্বর"] || raw.donorPhone || "", 35);
-    const email = cleanText(raw.email || raw["Email"] || raw["ইমেইল"] || raw.donorEmail || "", 120);
-    const purpose = cleanText(raw.purpose || raw["Purpose"] || raw["অনুদানের খাত"] || raw.donorPurpose || "নিত্য সেবা", 120);
-    const amount = Math.max(0, Number(String(raw.amount ?? raw["Amount"] ?? raw["দানের পরিমাণ"] ?? raw.donorAmount ?? 0).replace(/[^0-9.]/g, "")) || 0);
-    const method = cleanText(raw.method || raw["Method"] || raw["টাকা পাঠানোর মাধ্যম"] || raw.donorMethod || "", 120);
-    const trxId = cleanText(raw.trxId || raw["TrxID"] || raw["ট্রানজেকশন আইডি"] || raw.transactionId || "", 80).toUpperCase();
-    const dateTime = cleanText(raw.dateTime || raw["DateTime"] || raw["তারিখ ও সময়"] || raw.timestamp || new Date().toLocaleString("en-GB"), 60);
-    const note = cleanText(raw.note || raw["Note"] || raw["মন্তব্য"] || raw.donorNote || "", 300);
-    const status = String(raw.status || raw.Status || "Pending_Verification") === "Verified" ? "Verified" : "Pending_Verification";
-    const forMonth = extractYMFromNoteOrField(raw);
-
-    if (!isApprovedMethod(method)) return null;
-
-    const isoMatch = dateTime.match(/(\d{4})-(\d{2})-(\d{2})/);
-    const dmyMatch = dateTime.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-    let dateObj = new Date();
-    if (isoMatch) dateObj = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
-    else if (dmyMatch) dateObj = new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
-
-    return {
-      submissionId: submissionId || ("SUB-" + Date.now() + "-" + Math.floor(Math.random() * 1000)),
-      memberId, name, phone, email, purpose, forMonth, amount, method, trxId, dateTime, note, status,
-      year: dateObj.getFullYear(), month: dateObj.getMonth(), day: dateObj.getDate(),
-      dayKey: `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`
-    };
+  function renderPromoSlide(idx) {
+    promoSlideIdx = ((idx % INSPIRATION_SLIDES.length) + INSPIRATION_SLIDES.length) % INSPIRATION_SLIDES.length;
+    const s = INSPIRATION_SLIDES[promoSlideIdx];
+    document.getElementById("promoSlideBadge").textContent = `স্লাইড ${toBnDigits(promoSlideIdx + 1)} / ${toBnDigits(INSPIRATION_SLIDES.length)}`;
+    document.getElementById("promoSlideTitle").textContent = s.title;
+    document.getElementById("promoSlideBody").textContent = s.body;
   }
-
-  function filterByPeriod(list, period) {
-    const now = new Date(), todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    return (list || []).filter((item) => {
-      if (period === "daily") return item.dayKey === todayKey;
-      if (period === "monthly") return item.year === now.getFullYear() && item.month === now.getMonth();
-      if (period === "yearly") return item.year === now.getFullYear();
-      return true;
-    });
-  }
-
-  function renderAccounts() {
-    const periodTitles = { daily: "📅 দৈনিক Verified অনুদান", monthly: "📅 মাসিক Verified অনুদান", yearly: "📅 বাৎসরিক Verified অনুদান", all: "📅 সর্বমোট Verified অনুদান" };
-    document.getElementById("periodIncomeLabel").textContent = periodTitles[activePeriod] || periodTitles.daily;
-
-    const scoped = filterByPeriod(donationsData, activePeriod);
-    const verifiedScoped = scoped.filter((x) => x.status === "Verified");
-    const pendingScoped = scoped.filter((x) => x.status !== "Verified");
-    const totalVerifiedAmt = verifiedScoped.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-    const donorSet = new Set(verifiedScoped.map((x) => x.memberId || `${x.name}|${x.phone}`));
-
-    document.getElementById("periodIncomeValue").textContent = `৳${toBn(totalVerifiedAmt.toLocaleString("en-IN"))}`;
-    document.getElementById("pendingEntriesValue").textContent = toBn(pendingScoped.length);
-    document.getElementById("uniqueDonorsValue").textContent = toBn(donorSet.size);
-    document.getElementById("totalMembersValue").textContent = toBn(membersData.length);
-
-    const purposeMap = {};
-    PURPOSES_LIST.forEach((p) => { purposeMap[p] = { sum: 0, count: 0 }; });
-    verifiedScoped.forEach((item) => {
-      const p = item.purpose || "নিত্য সেবা";
-      if (!purposeMap[p]) purposeMap[p] = { sum: 0, count: 0 };
-      purposeMap[p].sum += Number(item.amount) || 0; purposeMap[p].count += 1;
-    });
-    document.getElementById("purposeSummaryBody").innerHTML = Object.entries(purposeMap)
-      .map(([p, info]) => `<tr><td><strong>${esc(p)}</strong></td><td style="text-align:right; font-weight:800; color:#15803d;">৳${toBn(info.sum.toLocaleString("en-IN"))}</td><td style="text-align:right;">${toBn(info.count)}</td></tr>`).join("");
-
-    const donorMap = {};
-    verifiedScoped.forEach((item) => {
-      const key = item.memberId || `${item.name}|${item.phone}`;
-      if (!donorMap[key]) donorMap[key] = { memberId: item.memberId, name: item.name, phone: item.phone, total: 0, items: [] };
-      donorMap[key].total += Number(item.amount) || 0; donorMap[key].items.push(item);
-    });
-    const donorEntries = Object.values(donorMap);
-    window.__sebanganDonorMap = donorEntries;
-
-    document.getElementById("donorSummaryBody").innerHTML = donorEntries.length
-      ? donorEntries.map((d, idx) => {
-          const idHtml = d.memberId ? `<button type="button" class="member-id-link" onclick="openNityaDueModal('${esc(d.memberId)}')" title="নিত্য সেবার মাসিক বকেয়া দেখুন">📅 ${esc(d.memberId)}</button> ` : "";
-          return `<tr>
-            <td>${idHtml}<strong>${esc(d.name)}</strong><br/><span style="font-size:0.78rem; color:#6b5349;">${esc(d.phone || "")}</span></td>
-            <td style="text-align:right; font-weight:800; color:#5d190b;">৳${toBn(d.total.toLocaleString("en-IN"))}</td>
-            <td><button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:0.76rem;" onclick="showDonorLedger(${idx})">হিসাব দেখুন</button></td>
-          </tr>`;
-        }).join("")
-      : `<tr><td colspan="3" style="text-align:center; padding:12px;">এই সময়সীমায় কোনো Verified অনুদান নেই</td></tr>`;
-
-    const q = (document.getElementById("ledgerSearchInput")?.value || "").trim().toLowerCase();
-    const stFilter = document.getElementById("ledgerStatusFilter")?.value || "all";
-    const filteredLedger = scoped.filter((item) => {
-      if (stFilter !== "all" && item.status !== stFilter) return false;
-      if (!q) return true;
-      return `${item.submissionId} ${item.memberId} ${item.name} ${item.phone} ${item.purpose} ${item.forMonth} ${formatYMToBn(item.forMonth)} ${item.trxId} ${item.method}`.toLowerCase().includes(q);
-    });
-
-    document.getElementById("donationLedgerBody").innerHTML = filteredLedger.length
-      ? filteredLedger.map((item) => `<tr>
-          <td>${esc(item.dateTime)}</td>
-          <td><code>${esc(item.submissionId)}</code></td>
-          <td>${item.memberId ? `<button type="button" class="member-id-link" onclick="openNityaDueModal('${esc(item.memberId)}')">${esc(item.memberId)}</button>` : "-"}</td>
-          <td><strong>${esc(item.name)}</strong></td>
-          <td>${esc(item.phone)}</td>
-          <td>${esc(item.purpose)}</td>
-          <td>${item.forMonth ? `<span class="badge-v">${esc(formatYMToBn(item.forMonth))}</span>` : "-"}</td>
-          <td>${esc(item.method)}</td>
-          <td><code>${esc(item.trxId)}</code></td>
-          <td><span class="${item.status === "Verified" ? "badge-v" : "badge-p"}">${item.status === "Verified" ? "Verified" : "Pending"}</span></td>
-          <td style="text-align:right; font-weight:800; color:${item.status === "Verified" ? "#15803d" : "#92400e"};">৳${toBn(Number(item.amount || 0).toLocaleString("en-IN"))}</td>
-        </tr>`).join("")
-      : `<tr><td colspan="11" style="text-align:center; padding:14px;">কোনো লেজার এন্ট্রি পাওয়া যায়নি</td></tr>`;
-  }
-
-  window.showDonorLedger = function (idx) {
-    const box = document.getElementById("selectedDonorLedgerBox"), d = (window.__sebanganDonorMap || [])[idx];
-    if (!box || !d) return;
-    const rowsHtml = d.items.map((it) => `<li>${esc(it.dateTime)} — <strong>${esc(it.purpose)}</strong>${it.forMonth ? ` (${esc(formatYMToBn(it.forMonth))})` : ""} — ৳${toBn(it.amount)} (${esc(it.method)}, TrxID: <code>${esc(it.trxId)}</code>)</li>`).join("");
-    box.style.display = "block";
-    box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-      <div class="channel-title">🙏 ${d.memberId ? `[${esc(d.memberId)}] ` : ""}${esc(d.name)} — আলাদা Verified অনুদান ফাইল (মোট: ৳${toBn(d.total.toLocaleString("en-IN"))})</div>
-      <div style="display:flex; gap:6px;">
-        ${d.memberId ? `<button type="button" class="btn btn-amber" style="padding:4px 8px; font-size:0.75rem;" onclick="openNityaDueModal('${esc(d.memberId)}')">📅 বকেয়া দেখুন</button>` : ""}
-        <button type="button" class="btn btn-red" style="padding:4px 8px; font-size:0.75rem;" onclick="document.getElementById('selectedDonorLedgerBox').style.display='none'">বন্ধ ✕</button>
-      </div>
-    </div><ul style="margin-top:8px; padding-left:18px; font-size:0.86rem;">${rowsHtml}</ul>`;
-  };
 
   window.pickPaymentMethod = function (val) {
     const sel = document.getElementById("donorMethod");
     if (sel && isApprovedMethod(val)) {
       sel.value = val;
       activeQuickMethod = val;
-      document.querySelectorAll("#quickChannelChips .quick-chip").forEach((c) => c.classList.toggle("active", c.dataset.method === val));
       syncFormBanglaQrVisibility();
-      sel.focus();
       showToast(`পেমেন্ট মাধ্যম নির্বাচিত: ${val}`, "success");
     }
   };
 
-  function buildDonorBlessingMessage(rec) {
-    return buildDonationWhatsappMessage({
-      donorName: rec.name, memberId: rec.memberId, amount: `৳${toBn(rec.amount)}/- (${rec.method})`,
-      trxId: `${rec.trxId} (রসিদ নং: ${rec.submissionId})`, purpose: rec.purpose, forMonth: rec.forMonth, dateTime: rec.dateTime, phone: rec.phone
+  function bindDonationSevaAudio() {
+    const audioEl = document.getElementById("donationSevaAudio");
+    const statusEl = document.getElementById("donationSevaAudioStatus");
+    const playBtn = document.getElementById("playAudioBtn");
+    const stopBtn = document.getElementById("stopAudioBtn");
+    if (!audioEl) return;
+
+    let fileAvailable = true;
+    audioEl.addEventListener("error", () => {
+      fileAvailable = false;
+      if (statusEl) statusEl.textContent = "audio/seva-audio.mp3 পাওয়া যায়নি — অডিও বাটনে চাপলে TTS বার্তা চলবে।";
+    });
+    audioEl.addEventListener("canplay", () => {
+      fileAvailable = true;
+      if (statusEl) statusEl.textContent = "✓ সেবা অডিও ফাইল লোড হয়েছে।";
+    });
+    playBtn?.addEventListener("click", (e) => {
+      if (!fileAvailable) return;
+      e.stopImmediatePropagation();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      audioEl.play().catch(() => triggerReminderAlarm());
+    }, true);
+    stopBtn?.addEventListener("click", () => {
+      audioEl.pause();
+      audioEl.currentTime = 0;
     });
   }
 
-  function buildAdminNotificationMessage(rec, donorWaPhone) {
-    return [
-      "🛕📥 নতুন অনলাইন অনুদান যাচাই অনুরোধ (Telegram + WhatsApp Alert)",
-      `📌 স্ট্যাটাস: ${rec.status}`, `🆔 Submission ID: ${rec.submissionId}`,
-      rec.memberId ? `🪪 সদস্য আইডি: ${rec.memberId}` : "", `👤 দাতার নাম: ${rec.name}`,
-      `📞 ফোন/WhatsApp: ${rec.phone}`, rec.email ? `✉️ ইমেইল: ${rec.email}` : "",
-      `🏷️ অনুদানের খাত: ${rec.purpose}`,
-      rec.forMonth ? `📅 অনুদানের মাস: ${formatYMToBn(rec.forMonth)} (${rec.forMonth})` : "",
-      `💰 দানের পরিমাণ: ৳${rec.amount}`,
-      `💳 মাধ্যম: ${rec.method}`, `🔢 TrxID: ${rec.trxId}`, `🕒 তারিখ ও সময়: ${rec.dateTime}`,
-      rec.note ? `📝 মন্তব্য: ${rec.note}` : "", `📲 ভক্তের WhatsApp লিংক: https://wa.me/${donorWaPhone}`
-    ].filter(Boolean).join("\n");
+  function generateMemberId() {
+    const ym = getCurrentYM();
+    const seq = String(membersData.length + 1).padStart(3, "0");
+    return `JS-${ym}-${seq}`;
   }
 
-  function printVerifiedReceipt(rec) {
-    if (!rec || rec.status !== "Verified") return showToast("শুধু Verified রসিদ প্রিন্ট/PDF করা যাবে।", "error");
-    const win = window.open("", "_blank", "width=760,height=620");
-    if (!win) return showToast("পপ-আপ ব্লকার বন্ধ করে আবার চেষ্টা করুন।", "error");
-    win.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ডিজিটাল রসিদ - ${esc(rec.submissionId)}</title>
-      <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700;800&display=swap" rel="stylesheet">
-      <style>body{font-family:'Hind Siliguri',sans-serif;padding:28px;color:#291711;} .r{border:3px double #5d190b;border-radius:16px;padding:24px;max-width:650px;margin:0 auto;} .hd{text-align:center;border-bottom:2px solid #d97706;padding-bottom:12px;margin-bottom:16px;} img{width:64px;height:64px;border-radius:50%;border:2px solid #5d190b;object-fit:cover;background:#fff;} table{width:100%;border-collapse:collapse;font-size:15px;} td{padding:7px 4px;border-bottom:1px dashed #e5d5c5;} .ok{display:inline-block;background:#dcfce7;color:#166534;padding:3px 12px;border-radius:999px;font-weight:800;font-size:13px;} .ft{margin-top:18px;text-align:center;font-size:13px;color:#6b5349;}</style>
-      </head><body><div class="r"><div class="hd"><img src="${DONATION_MONOGRAM_URL}" onerror="this.onerror=null;this.src='${FALLBACK_MONOGRAM_DATA_URL}'" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন মনোগ্রাম"/><h2>শ্রী শ্রী জগন্নাথ সেবাঙ্গন</h2><div>রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</div><div style="margin-top:6px;"><span class="ok">✓ VERIFIED অফিশিয়াল ডিজিটাল রসিদ</span></div></div>
-      <table><tr><td><strong>রসিদ আইডি:</strong></td><td>${esc(rec.submissionId)}</td></tr><tr><td><strong>সদস্য আইডি:</strong></td><td>${esc(rec.memberId || "-")}</td></tr><tr><td><strong>দাতার নাম:</strong></td><td>${esc(rec.name)}</td></tr><tr><td><strong>ফোন নম্বর:</strong></td><td>${esc(rec.phone)}</td></tr><tr><td><strong>অনুদানের খাত:</strong></td><td>${esc(rec.purpose)}</td></tr>${rec.forMonth ? `<tr><td><strong>অনুদানের মাস:</strong></td><td><strong>${esc(formatYMToBn(rec.forMonth))}</strong></td></tr>` : ""}<tr><td><strong>পেমেন্ট মাধ্যম:</strong></td><td>${esc(rec.method)}</td></tr><tr><td><strong>TrxID:</strong></td><td>${esc(rec.trxId)}</td></tr><tr><td><strong>তারিখ ও সময়:</strong></td><td>${esc(rec.dateTime)}</td></tr><tr><td><strong>মোট অনুদান:</strong></td><td><strong style="font-size:18px;color:#15803d;">৳${toBn(rec.amount)}/-</strong></td></tr></table>
-      <div class="ft">শ্রী শ্রী জগন্নাথদেব আপনার ও আপনার পরিবারের সর্বাঙ্গীন মঙ্গল করুন। হরে কৃষ্ণ!</div></div><script>window.onload=()=>window.print();<\/script></body></html>`);
-    win.document.close();
+  function bindMemberToForm(member) {
+    activeBoundMember = member || null;
+    const idInput = document.getElementById("donorMemberId");
+    const badge = document.getElementById("memberLockBadge");
+    const quickBox = document.getElementById("quickMemberTransferBox");
+    const quickTag = document.getElementById("quickMemberSummaryTag");
+    if (!member) {
+      if (idInput) idInput.value = "";
+      if (badge) badge.textContent = "নতুন নিবন্ধন / স্বয়ংক্রিয় আইডি";
+      if (quickBox) quickBox.style.display = "none";
+      return;
+    }
+    if (idInput) idInput.value = member.memberId;
+    if (badge) badge.textContent = `✓ ${member.memberId}`;
+    document.getElementById("donorFullName").value = member.name || "";
+    document.getElementById("donorWhatsappPhone").value = member.phone || "";
+    if (member.email) document.getElementById("donorEmail").value = member.email;
+    if (member.purpose) document.getElementById("donorPurpose").value = member.purpose;
+    if (member.monthlyAmount) document.getElementById("donorAmount").value = member.monthlyAmount;
+    if (member.note) document.getElementById("donorNote").value = member.note;
+    if (quickBox) quickBox.style.display = "block";
+    if (quickTag) quickTag.textContent = `${member.memberId} • ${member.name}`;
+    saveLocal(STORAGE_LAST_MEMBER_KEY, member.memberId);
   }
 
-  function setDonorWhatsappState(rec, donorWaPhone, allowAutoOpen = false) {
-    currentReceiptRecord = rec;
-    const waBtn = document.getElementById("sendDonorWaLink");
-    const pdfBtn = document.getElementById("printVerifiedReceiptBtn");
-    const blessingBox = document.getElementById("donorBlessingBox");
-    if (!waBtn || !blessingBox) return;
-    const msg = buildDonorBlessingMessage(rec);
-    if (rec.status === "Verified") {
-      const url = `https://wa.me/${donorWaPhone}?text=${encodeURIComponent(msg)}`;
-      blessingBox.textContent = msg;
-      waBtn.href = url; waBtn.classList.remove("btn-disabled");
-      waBtn.textContent = "💬 ভক্তের WhatsApp-এ আশীর্বাদ পাঠান";
-      if (pdfBtn) pdfBtn.classList.remove("btn-disabled");
-      if (allowAutoOpen && document.getElementById("autoOpenDonorWaChk")?.checked && autoUnlockedForId !== rec.submissionId) {
-        autoUnlockedForId = rec.submissionId;
-        try { window.open(url, "_blank", "noopener"); } catch (_) {}
+  function getMonthsBetween(startYM, endYM) {
+    if (!/^\d{4}-\d{2}$/.test(startYM) || !/^\d{4}-\d{2}$/.test(endYM)) return [endYM];
+    let [y, m] = startYM.split("-").map(Number);
+    const [ey, em] = endYM.split("-").map(Number);
+    const out = [];
+    let guard = 0;
+    while ((y < ey || (y === ey && m <= em)) && guard < 120) {
+      out.push(`${y}-${String(m).padStart(2, "0")}`);
+      m += 1;
+      if (m > 12) { m = 1; y += 1; }
+      guard += 1;
+    }
+    return out;
+  }
+
+  function openNityaDueModal(memberId) {
+    const member = membersData.find((m) => m.memberId === memberId) || activeBoundMember;
+    const overlay = document.getElementById("nityaDueModalOverlay");
+    if (!overlay) return;
+    const curYM = getCurrentYM();
+    const startYM = member?.startMonth || curYM;
+    const monthlyRate = Number(member?.monthlyAmount || document.getElementById("remAmountInput")?.value || 501);
+    const months = getMonthsBetween(startYM, curYM);
+    const memberRows = donationsData.filter((d) =>
+      (member && (d.memberId === member.memberId || normPhone(d.phone) === normPhone(member.phone))) ||
+      (!member && d.memberId === memberId)
+    );
+    let paidCount = 0, pendingCount = 0, dueCount = 0, nextDue = "";
+    const chipsHtml = months.map((ym) => {
+      const hit = memberRows.find((r) => r.forMonth === ym && r.purpose === "নিত্য সেবা");
+      if (hit && hit.status === "Verified") {
+        paidCount += 1;
+        return `<div class="month-chip paid"><span>${esc(formatYMToBn(ym))}</span><span>✓ Verified</span></div>`;
       }
-    } else {
-      blessingBox.textContent = msg + "\n\n(দ্রষ্টব্য: অনুমোদিত অ্যাকাউন্টে টাকা Verified না হওয়া পর্যন্ত এটি অফিশিয়াল রসিদ হিসেবে গণ্য নয়।)";
-      waBtn.href = "#"; waBtn.classList.add("btn-disabled");
-      waBtn.textContent = "💬 ভক্তের WhatsApp (Verified-এর পর)";
-      if (pdfBtn) pdfBtn.classList.add("btn-disabled");
-    }
+      if (hit) {
+        pendingCount += 1;
+        return `<div class="month-chip pending"><span>${esc(formatYMToBn(ym))}</span><span>⏳ Pending</span></div>`;
+      }
+      dueCount += 1;
+      if (!nextDue) nextDue = ym;
+      return `<div class="month-chip due" data-due-ym="${ym}"><span>${esc(formatYMToBn(ym))}</span><span>বকেয়া (ক্লিক করুন)</span></div>`;
+    }).join("");
+    lastModalNextDueYM = nextDue || curYM;
+    document.getElementById("nityaModalSubTitle").textContent = member
+      ? `${member.name} (${member.memberId}) • মাসিক হার: ৳${toBnDigits(monthlyRate)}`
+      : `সদস্য আইডি: ${memberId || "অনির্ধারিত"}`;
+    document.getElementById("nityaModalSummaryKpis").innerHTML = `
+      <div class="kpi"><div class="kpi-label">পরিশোধিত মাস</div><div class="kpi-val">${toBnDigits(paidCount)}</div></div>
+      <div class="kpi"><div class="kpi-label">Pending মাস</div><div class="kpi-val">${toBnDigits(pendingCount)}</div></div>
+      <div class="kpi"><div class="kpi-label">বকেয়া মাস</div><div class="kpi-val">${toBnDigits(dueCount)}</div></div>
+      <div class="kpi"><div class="kpi-label">আনুমানিক বকেয়া</div><div class="kpi-val">৳${toBnDigits(dueCount * monthlyRate)}</div></div>
+    `;
+    const grid = document.getElementById("nityaModalMonthGrid");
+    grid.innerHTML = chipsHtml;
+    grid.querySelectorAll(".month-chip.due").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.getElementById("donorForMonth").value = chip.dataset.dueYm;
+        document.getElementById("donorForMonthDisplay").value = formatYMToBn(chip.dataset.dueYm);
+        document.getElementById("donorPurpose").value = "নিত্য সেবা";
+        overlay.classList.remove("open");
+        showToast(`${formatYMToBn(chip.dataset.dueYm)} ফর্মে বসানো হয়েছে`, "success");
+      });
+    });
+    overlay.classList.add("open");
   }
 
-  async function sendToAppsScriptAndQueue(payload) {
-    const queue = (await loadKV(STORAGE_QUEUE_KEY)) || [];
-    const form = new URLSearchParams();
-    Object.entries(payload).forEach(([k, v]) => form.append(k, String(v ?? "")));
-    if (!navigator.onLine) {
-      queue.push({ ...payload, retryCount: 0 }); await saveKV(STORAGE_QUEUE_KEY, queue); await refreshQueueCountPill(); return { queued: true };
-    }
-    try {
-      await fetch(SCRIPT_WEB_APP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: form.toString() });
-      return { queued: false };
-    } catch (_) {
-      queue.push({ ...payload, retryCount: 0 }); await saveKV(STORAGE_QUEUE_KEY, queue); await refreshQueueCountPill(); return { queued: true };
-    }
+  function computeSummaryAndRender() {
+    const now = new Date();
+    const todayStr = now.toISOString().slice(0, 10);
+    const monthStr = getCurrentYM(now);
+    const yearStr = String(now.getFullYear());
+
+    const verifiedRows = donationsData.filter((d) => d.status === "Verified");
+    const pendingRows = donationsData.filter((d) => d.status !== "Verified");
+
+    const periodVerified = verifiedRows.filter((d) => {
+      const dt = String(d.createdAt || "");
+      if (activePeriod === "daily") return dt.startsWith(todayStr);
+      if (activePeriod === "monthly") return dt.startsWith(monthStr);
+      if (activePeriod === "yearly") return dt.startsWith(yearStr);
+      return true;
+    });
+    const periodTotal = periodVerified.reduce((s, d) => s + Number(d.amount || 0), 0);
+    const labels = {
+      daily: "📅 দৈনিক Verified অনুদান",
+      monthly: "📅 মাসিক Verified অনুদান",
+      yearly: "📅 বাৎসরিক Verified অনুদান",
+      all: "📅 সর্বমোট Verified অনুদান"
+    };
+    document.getElementById("periodIncomeLabel").textContent = labels[activePeriod] || labels.daily;
+    document.getElementById("periodIncomeValue").textContent = `৳${toBnDigits(periodTotal)}`;
+    document.getElementById("pendingEntriesValue").textContent = toBnDigits(pendingRows.length);
+
+    const uniqueKeys = new Set(verifiedRows.map((d) => d.memberId || normPhone(d.phone) || d.donorName));
+    document.getElementById("uniqueDonorsValue").textContent = toBnDigits(uniqueKeys.size);
+    document.getElementById("totalMembersValue").textContent = toBnDigits(membersData.length);
+
+    const purposes = ["নিত্য সেবা","মন্দির উন্নয়ন","রথযাত্রা","হরিদাস নির্যাণ","অন্নকূট মহোৎসব","প্রতিষ্ঠা বার্ষিকী উৎসব","অন্নদান সেবা","বস্ত্র দান সেবা","দুস্থ দরিদ্রদের চিকিৎসা সেবা","বৃত্তি প্রদান"];
+    document.getElementById("purposeSummaryBody").innerHTML = purposes.map((p) => {
+      const rows = verifiedRows.filter((d) => d.purpose === p);
+      const sum = rows.reduce((s, d) => s + Number(d.amount || 0), 0);
+      return `<tr><td>${esc(p)}</td><td style="text-align:right; font-weight:800;">৳${toBnDigits(sum)}</td><td style="text-align:right;">${toBnDigits(rows.length)}</td></tr>`;
+    }).join("");
+
+    const donorMap = new Map();
+    verifiedRows.forEach((d) => {
+      const key = d.memberId || normPhone(d.phone) || d.donorName;
+      const cur = donorMap.get(key) || { memberId: d.memberId || "-", name: d.donorName || "-", phone: d.phone || "-", total: 0 };
+      cur.total += Number(d.amount || 0);
+      donorMap.set(key, cur);
+    });
+    const donorList = Array.from(donorMap.values());
+    document.getElementById("donorSummaryBody").innerHTML = donorList.length
+      ? donorList.map((item) => `<tr>
+          <td><button type="button" class="member-id-link" onclick="window.__openDonorDue('${esc(item.memberId)}')">${esc(item.memberId)}</button> ${esc(item.name)}<br><span style="font-size:0.76rem; color:var(--muted);">${esc(item.phone)}</span></td>
+          <td style="text-align:right; font-weight:800;">৳${toBnDigits(item.total)}</td>
+          <td><button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:0.76rem;" onclick="window.__openDonorDue('${esc(item.memberId)}')">বকেয়া</button></td>
+        </tr>`).join("")
+      : `<tr><td colspan="3" style="text-align:center; padding:12px;">এই সময়সীমায় কোনো Verified অনুদান নেই</td></tr>`;
+
+    const q = (document.getElementById("ledgerSearchInput")?.value || "").trim().toLowerCase();
+    const st = document.getElementById("ledgerStatusFilter")?.value || "all";
+    const filtered = donationsData.filter((d) => {
+      if (st !== "all" && d.status !== st) return false;
+      if (!q) return true;
+      return [d.donorName, d.trxId, d.memberId, d.phone, d.purpose, d.receiptId].some((v) => String(v || "").toLowerCase().includes(q));
+    });
+    document.getElementById("donationLedgerBody").innerHTML = filtered.length
+      ? filtered.map((d) => `<tr>
+          <td>${esc(d.createdAt || "")}</td>
+          <td>${esc(d.receiptId || "")}</td>
+          <td>${esc(d.memberId || "-")}</td>
+          <td>${esc(d.donorName || "")}</td>
+          <td>${esc(d.phone || "")}</td>
+          <td>${esc(d.purpose || "")}</td>
+          <td>${esc(formatYMToBn(d.forMonth) || d.forMonth || "-")}</td>
+          <td>${esc(d.method || "")}</td>
+          <td><code>${esc(d.trxId || "")}</code></td>
+          <td><span class="${d.status === "Verified" ? "badge-v" : "badge-p"}">${esc(d.status || "Pending_Verification")}</span></td>
+          <td style="text-align:right; font-weight:800;">৳${toBnDigits(d.amount || 0)}</td>
+        </tr>`).join("")
+      : `<tr><td colspan="11" style="text-align:center; padding:12px;">কোনো লেজার এন্ট্রি নেই</td></tr>`;
+  }
+
+  window.__openDonorDue = (memberId) => openNityaDueModal(memberId);
+
+  async function postToScript(payload) {
+    const res = await fetch(SCRIPT_WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return res.json();
   }
 
   async function flushQueue() {
-    if (!navigator.onLine) return refreshQueueCountPill();
-    const queue = (await loadKV(STORAGE_QUEUE_KEY)) || [];
-    if (!queue.length) return refreshQueueCountPill();
+    const q = loadLocal(STORAGE_QUEUE_KEY, []);
+    if (!q.length) return;
     const remaining = [];
-    for (const item of queue) {
+    for (const item of q) {
       try {
-        const cleanItem = { ...item };
-        delete cleanItem.retryCount;
-        const form = new URLSearchParams();
-        Object.entries(cleanItem).forEach(([k, v]) => form.append(k, String(v ?? "")));
-        await fetch(SCRIPT_WEB_APP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: form.toString() });
-      } catch (_) {
-        remaining.push({ ...item, retryCount: (item.retryCount || 0) + 1 });
-      }
-    }
-    await saveKV(STORAGE_QUEUE_KEY, remaining);
-    await refreshQueueCountPill();
-  }
-
-  async function fetchRemoteDonations() {
-    if (!navigator.onLine) return;
-    try {
-      const res = await fetch(`${SCRIPT_WEB_APP_URL}?action=get_donations&_t=${Date.now()}`, { cache: "no-store" });
-      const json = JSON.parse(await res.text());
-      const rawArr = Array.isArray(json) ? json : (Array.isArray(json?.data) ? json.data : (Array.isArray(json?.rows) ? json.rows : []));
-      if (rawArr.length) {
-        const norm = rawArr.map(normalizeRow).filter(Boolean);
-        if (norm.length) {
-          donationsData = norm;
-          norm.forEach((r) => {
-            if (r.trxId) usedTrxSet.add(r.trxId);
-            if (r.memberId && !membersData.some((m) => m.memberId === r.memberId)) {
-              membersData.push({ memberId: r.memberId, name: r.name, phone: r.phone, email: r.email || "", amount: r.amount || "", purpose: r.purpose || "নিত্য সেবা", note: r.note || "" });
-            }
-          });
-          await saveKV(STORAGE_MEMBERS_KEY, membersData);
-          await saveKV(STORAGE_USED_TRX_KEY, Array.from(usedTrxSet));
-          await saveKV(STORAGE_DONATIONS_KEY, donationsData);
-          renderAccounts();
-          syncNityaMonthUI();
-
-          const tracked = donationsData.find((x) =>
-            (lastTrackedSubmissionId && x.submissionId === lastTrackedSubmissionId) ||
-            (lastTrackedTrxId && x.trxId === lastTrackedTrxId)
-          );
-          if (tracked && tracked.status === "Verified") {
-            const note = document.getElementById("submitSyncFeedback");
-            if (note) { note.className = "sync-note"; note.textContent = "✅ Verified! অনুমোদিত অ্যাকাউন্টে টাকা নিশ্চিত হয়েছে; WhatsApp ও PDF রসিদ সক্রিয় হয়েছে।"; }
-            setDonorWhatsappState(tracked, toWaDigits(tracked.phone), true);
-          }
+        const resp = await postToScript(item);
+        if (resp && resp.status === "Verified") {
+          const row = donationsData.find((d) => d.trxId === item.trxId);
+          if (row) row.status = "Verified";
         }
+      } catch (_) {
+        remaining.push(item);
       }
-    } catch (_) {}
+    }
+    saveLocal(STORAGE_QUEUE_KEY, remaining);
+    saveLocal(STORAGE_DONATIONS_KEY, donationsData);
+    updateQueuePill();
+    computeSummaryAndRender();
   }
 
-  async function verifyRemoteByQuery(q) {
-    if (!navigator.onLine || !q) return null;
-    try {
-      const res = await fetch(`${SCRIPT_WEB_APP_URL}?action=verify&q=${encodeURIComponent(q)}&_t=${Date.now()}`, { cache: "no-store" });
-      const json = await res.json();
-      if (json && json.ok && json.found && json.data) {
-        return normalizeRow(json.data);
-      }
-    } catch (_) {}
-    return null;
-  }
-
-  async function submitDonationRecord({ memberId, name, phone, email, purpose, forMonth, amount, method, trxId, note }) {
+  function handleDonationSubmission({ name, phone, email, purpose, forMonth, amount, method, trxId, note, memberId }) {
     if (!isApprovedMethod(method)) {
-      showToast("অননুমোদিত পেমেন্ট মাধ্যম গ্রহণযোগ্য নয়।", "error");
-      return false;
-    }
-    const cleanTrx = cleanText(trxId, 80).toUpperCase();
-    if (!cleanTrx || cleanTrx.length < 4 || usedTrxSet.has(cleanTrx) || donationsData.some((r) => r.trxId === cleanTrx)) {
-      showToast("সঠিক TrxID দিন অথবা ডুপ্লিকেট TrxID এড়িয়ে চলুন।", "error");
-      return false;
-    }
-
-    const effectiveMonth = (purpose === "নিত্য সেবা" && /^\d{4}-\d{2}$/.test(forMonth || "")) ? forMonth : "";
-    const monthTag = effectiveMonth ? ` [মাস: ${effectiveMonth} | ${formatYMToBn(effectiveMonth)}]` : "";
-    const combinedNote = cleanText((note || "") + monthTag, 300);
-
-    const existingMember = membersData.find((m) => m.memberId === memberId);
-    const memberRecord = {
-      memberId, name, phone, email, amount, purpose, note: note || "",
-      startMonth: existingMember?.startMonth || effectiveMonth || getCurrentYM(),
-      updatedAt: new Date().toLocaleString("en-GB")
-    };
-    await persistMemberBinding(memberRecord);
-    applyMemberToForm(memberRecord, `✅ স্থায়ী সদস্য আইডি ${memberId} ফর্মে সংরক্ষিত রয়েছে।`);
-
-    const norm = normalizeRow({
-      submissionId: "SUB-" + Date.now() + "-" + Math.floor(1000 + Math.random() * 9000),
-      memberId, name, phone, email, purpose, forMonth: effectiveMonth, amount, method, trxId: cleanTrx,
-      dateTime: new Date().toLocaleString("en-GB"), note: combinedNote, status: "Pending_Verification"
-    });
-
-    lastTrackedSubmissionId = norm.submissionId;
-    lastTrackedTrxId = norm.trxId;
-    usedTrxSet.add(cleanTrx);
-    await saveKV(STORAGE_USED_TRX_KEY, Array.from(usedTrxSet));
-
-    donationsData.unshift(norm);
-    await saveKV(STORAGE_DONATIONS_KEY, donationsData);
-    renderAccounts();
-
-    const adminWaPhone = toWaDigits(document.getElementById("adminWhatsappTarget").value || "01711369035");
-    const donorWaPhone = toWaDigits(norm.phone);
-    const donorMsg = buildDonorBlessingMessage(norm);
-    const adminMsg = buildAdminNotificationMessage(norm, donorWaPhone);
-    const donorWaUrl = `https://wa.me/${donorWaPhone}?text=${encodeURIComponent(donorMsg)}`;
-    const adminWaUrl = `https://wa.me/${adminWaPhone}?text=${encodeURIComponent(adminMsg)}`;
-
-    const sendRes = await sendToAppsScriptAndQueue({
-      action: "create_donation", status: "Pending_Verification",
-      "Submission ID": norm.submissionId, "সদস্য নিবন্ধন নম্বর": norm.memberId, memberId: norm.memberId, "দাতার নাম": norm.name,
-      "ফোন নম্বর": norm.phone, "ইমেইল": norm.email, "অনুদানের খাত": norm.purpose,
-      "অনুদানের মাস": norm.forMonth || "", forMonth: norm.forMonth || "",
-      "দানের পরিমাণ": norm.amount,
-      "টাকা পাঠানোর মাধ্যম": norm.method, "ট্রানজেকশন আইডি": norm.trxId, "তারিখ ও সময়": norm.dateTime, "মন্তব্য": norm.note,
-      monogramUrl: DONATION_MONOGRAM_URL, adminWhatsapp: adminWaPhone, donorWhatsapp: donorWaPhone,
-      donorWhatsappLink: donorWaUrl, donorBlessingMessage: donorMsg, adminAlertMessage: adminMsg
-    });
-
-    const syncNote = document.getElementById("submitSyncFeedback");
-    if (syncNote) {
-      syncNote.className = "sync-note pending";
-      syncNote.textContent = sendRes.queued
-        ? "⏳ অফলাইন কিউতে সংরক্ষিত — অনলাইন হলে সার্ভার-সাইডে TrxID ও অনুমোদিত মাধ্যম যাচাই হবে।"
-        : "⏳ যাচাইয়ের জন্য জমা হয়েছে। অনুমোদিত অ্যাকাউন্টে টাকা মিললে স্ট্যাটাস Verified হবে এবং WhatsApp ও PDF রসিদ সক্রিয় হবে।";
-      if (!sendRes.queued) setTimeout(fetchRemoteDonations, 2200);
-    }
-
-    document.getElementById("adminAlertBox").textContent = adminMsg;
-    setDonorWhatsappState(norm, donorWaPhone, false);
-    document.getElementById("sendAdminWaLink").href = adminWaUrl;
-    document.getElementById("donationResultPanel").style.display = "block";
-    document.getElementById("donationResultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    showToast("অনুদান যাচাইয়ের জন্য জমা হয়েছে!", "success");
-
-    await saveKV(STORAGE_LAST_MEMBER_KEY, "");
-    resetDonationFormAfterSubmit();
-
-    document.getElementById("copyBothMsgsBtn").onclick = async () => {
-      try { await navigator.clipboard.writeText(document.getElementById("donorBlessingBox").textContent + "\n\n---\n\n" + adminMsg); showToast("উভয় বার্তা কপি হয়েছে!", "success"); } catch (_) {}
-    };
-    return true;
-  }
-
-  async function postAutoVerify(bodyObj) {
-    const statusBox = document.getElementById("autoVerifyStatusBox");
-    if (!navigator.onLine) {
-      showToast("ইন্টারনেট সংযোগ নেই।", "error");
+      showToast("অনুমোদিত পেমেন্ট মাধ্যম নির্বাচন করুন।", "error");
       return;
     }
-    try {
-      const res = await fetch(SCRIPT_WEB_APP_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bodyObj)
-      });
-      const text = await res.text();
-      if (statusBox) { statusBox.style.display = "block"; statusBox.textContent = text; }
-      try {
-        const json = JSON.parse(text);
-        if (json && json.ok) {
-          showToast("Auto-Verify সফল! শিট ও Telegram আপডেট হয়েছে।", "success");
-          await fetchRemoteDonations();
-        } else {
-          showToast(`Auto-Verify রেসপন্স: ${json?.error || "FAILED"}`, "error");
-        }
-      } catch (_) {
-        await fetchRemoteDonations();
-      }
-    } catch (err) {
-      if (statusBox) { statusBox.style.display = "block"; statusBox.textContent = "CORS/নেটওয়ার্ক নোট: Apps Script no-cors ফর্ম মোডে পাঠানো হচ্ছে..."; }
-      const form = new URLSearchParams();
-      Object.entries(bodyObj).forEach(([k, v]) => form.append(k, String(v ?? "")));
-      await fetch(SCRIPT_WEB_APP_URL, { method: "POST", mode: "no-cors", body: form.toString() });
-      showToast("Auto-Verify রিকোয়েস্ট পাঠানো হয়েছে; সিঙ্ক হচ্ছে...", "success");
-      setTimeout(fetchRemoteDonations, 2500);
+    const cleanTrx = normTrx(trxId);
+    if (cleanTrx.length < 4 || usedTrxSet.has(cleanTrx)) {
+      showToast("এই TrxID ইতিমধ্যে ব্যবহৃত বা অকার্যকর!", "error");
+      return;
     }
-  }
+    usedTrxSet.add(cleanTrx);
+    saveLocal(STORAGE_USED_TRX_KEY, Array.from(usedTrxSet));
 
-  function updateNetBadge() {
-    const b = document.getElementById("netStatusBadge"); if (!b) return;
-    b.textContent = navigator.onLine ? "● অনলাইন মোড" : "○ অফলাইন মোড (IndexedDB সক্রিয়)";
-    b.classList.toggle("offline", !navigator.onLine);
-  }
-
-  function renderInspirationAndReminderText() {
-    const cfg = {
-      day: Number(document.getElementById("remDayInput")?.value || 5), amount: Number(document.getElementById("remAmountInput")?.value || 501),
-      project: document.getElementById("remProjectSelect")?.value || "নিত্য সেবা", donorName: document.getElementById("remDonorNameInput")?.value || "ভক্তবৃন্দ"
+    const receiptId = `JS-R-${Date.now().toString().slice(-6)}`;
+    const record = {
+      createdAt: new Date().toLocaleString("bn-BD"),
+      receiptId,
+      memberId: memberId || activeBoundMember?.memberId || "",
+      donorName: name,
+      phone,
+      email,
+      purpose,
+      forMonth,
+      method,
+      trxId: cleanTrx,
+      amount: Number(amount),
+      note,
+      status: "Pending_Verification"
     };
-    const msg = `🛕🙏 জয় শ্রী রাধে রাধে 🙏🛕 ${cfg.donorName}, "${cfg.project}" প্রকল্পে প্রতি মাসের ${toBn(cfg.day)} তারিখের মধ্যে ভক্তি ও সামর্থ্য অনুযায়ী নির্ধারিত ৳${toBn(cfg.amount)} হারে অনুদান প্রদানের জন্য বিনীত সেবা-রিমাইন্ডার। হরে কৃষ্ণ! 🪷`;
-    document.getElementById("inspirationTextBox").textContent = msg;
-    return { cfg, msg };
+    donationsData.unshift(record);
+    saveLocal(STORAGE_DONATIONS_KEY, donationsData);
+
+    const q = loadLocal(STORAGE_QUEUE_KEY, []);
+    q.push({ action: "submitDonation", ...record });
+    saveLocal(STORAGE_QUEUE_KEY, q);
+    updateQueuePill();
+
+    const donorMsg = `🛕🙏 জয় শ্রী রাধে রাধে 🙏🛕\nশ্রী শ্রী জগন্নাথ সেবাঙ্গন\nরসিদ: ${receiptId}\nদাতা: ${name}\nখাত: ${purpose} (${formatYMToBn(forMonth)})\nপরিমাণ: ৳${toBnDigits(amount)}\nমাধ্যম: ${method}\nTrxID: ${cleanTrx}\nস্ট্যাটাস: যাচাইাধীন (Verified হলে অফিশিয়াল রসিদ কার্যকর হবে)।`;
+    const adminMsg = `📩 নতুন অনুদান জমা\nরসিদ: ${receiptId}\nসদস্য আইডি: ${record.memberId || "-"}\nনাম: ${name} (${phone})\nখাত: ${purpose} | মাস: ${forMonth}\nপরিমাণ: ৳${amount}\nমাধ্যম: ${method}\nTrxID: ${cleanTrx}`;
+
+    document.getElementById("donationResultPanel").style.display = "block";
+    document.getElementById("submitSyncFeedback").className = "sync-note pending";
+    document.getElementById("submitSyncFeedback").textContent = "⏳ এন্ট্রি সংরক্ষিত হয়েছে — অ্যাডমিন/অটো-ভেরিফিকেশনের পর Verified হবে।";
+    document.getElementById("donorBlessingBox").textContent = donorMsg;
+    document.getElementById("adminAlertBox").textContent = adminMsg;
+
+    const adminWa = normPhone(document.getElementById("adminWhatsappTarget")?.value || "01711369035");
+    document.getElementById("sendAdminWaLink").href = `https://wa.me/${adminWa.startsWith("880") ? adminWa : "880" + adminWa.replace(/^0/, "")}?text=${encodeURIComponent(adminMsg)}`;
+
+    const donorWaNum = normPhone(phone);
+    const donorWaLink = document.getElementById("sendDonorWaLink");
+    donorWaLink.href = `https://wa.me/${donorWaNum.startsWith("880") ? donorWaNum : "880" + donorWaNum.replace(/^0/, "")}?text=${encodeURIComponent(donorMsg)}`;
+
+    lastResultPayload = { record, donorMsg, adminMsg };
+    computeSummaryAndRender();
+    flushQueue();
+    showToast("অনুদান যাচাইয়ের কিউতে যুক্ত হয়েছে!", "success");
   }
 
-  function triggerReminderAlarm(customText) {
-    const { msg } = renderInspirationAndReminderText(), finalText = customText || msg;
-    document.getElementById("reminderAlarmText").textContent = finalText;
-    document.getElementById("reminderAlarmBanner").style.display = "block";
-    if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(finalText); u.lang = "bn-BD"; window.speechSynthesis.speak(u); } catch (_) {} }
-  }
-
-  function renderPromoSlide(idx) {
-    promoSlideIdx = ((idx % INSPIRATION_SLIDES.length) + INSPIRATION_SLIDES.length) % INSPIRATION_SLIDES.length;
-    const s = INSPIRATION_SLIDES[promoSlideIdx];
-    document.getElementById("promoSlideBadge").textContent = `স্লাইড ${toBn(promoSlideIdx + 1)} / ${toBn(INSPIRATION_SLIDES.length)}`;
-    document.getElementById("promoSlideTitle").textContent = s.title; document.getElementById("promoSlideBody").textContent = s.body;
-  }
-
-  document.addEventListener("DOMContentLoaded", async () => {
+  document.addEventListener("DOMContentLoaded", () => {
     bindTempleLogos();
-    renderAllBanglaQrSlots(); syncFormBanglaQrVisibility();
+    renderAllBanglaQrSlots();
+    syncFormBanglaQrVisibility();
+    bindDonationSevaAudio();
 
     const curYM = getCurrentYM();
-    const regStartEl = document.getElementById("regStartMonth");
-    if (regStartEl) regStartEl.value = curYM;
-    const donorForMonthEl = document.getElementById("donorForMonth");
-    if (donorForMonthEl) donorForMonthEl.value = curYM;
-    const quickPayMonthEl = document.getElementById("quickPayMonth");
-    if (quickPayMonthEl) quickPayMonthEl.value = curYM;
+    ["donorForMonth", "quickPayMonth", "regStartMonth"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && !el.value) el.value = curYM;
+    });
+    const disp = document.getElementById("donorForMonthDisplay");
+    if (disp) disp.value = formatYMToBn(curYM);
+
+    donationsData = loadLocal(STORAGE_DONATIONS_KEY, []);
+    membersData = loadLocal(STORAGE_MEMBERS_KEY, []);
+    usedTrxSet = new Set(loadLocal(STORAGE_USED_TRX_KEY, []));
+    const savedRem = loadLocal(STORAGE_REMINDER_KEY, null);
+    if (savedRem) {
+      if (savedRem.day) document.getElementById("remDayInput").value = savedRem.day;
+      if (savedRem.amount) document.getElementById("remAmountInput").value = savedRem.amount;
+      if (savedRem.project) document.getElementById("remProjectSelect").value = savedRem.project;
+      if (savedRem.donorName) document.getElementById("remDonorNameInput").value = savedRem.donorName;
+    }
+
+    const lastMemberId = loadLocal(STORAGE_LAST_MEMBER_KEY, "");
+    if (lastMemberId) {
+      const hit = membersData.find((m) => m.memberId === lastMemberId);
+      if (hit) bindMemberToForm(hit);
+    }
+
+    updateQueuePill();
+    renderFxGrid("ডিফল্ট রেট");
+    refreshFxRates(false);
+    computeSummaryAndRender();
+    renderInspirationAndReminderText();
+    renderPromoSlide(0);
+
+    const netBadge = document.getElementById("netStatusBadge");
+    const syncNet = () => {
+      const online = navigator.onLine;
+      netBadge.textContent = online ? "● অনলাইন মোড" : "● অফলাইন মোড";
+      netBadge.classList.toggle("offline", !online);
+    };
+    window.addEventListener("online", () => { syncNet(); flushQueue(); });
+    window.addEventListener("offline", syncNet);
+    syncNet();
 
     document.getElementById("donorMethod")?.addEventListener("change", syncFormBanglaQrVisibility);
-    document.getElementById("donorPurpose")?.addEventListener("change", syncNityaMonthUI);
-    document.getElementById("donorForMonth")?.addEventListener("change", syncNityaMonthUI);
-    document.getElementById("printVerifiedReceiptBtn")?.addEventListener("click", () => printVerifiedReceipt(currentReceiptRecord));
-    document.getElementById("ledgerSearchInput")?.addEventListener("input", renderAccounts);
-    document.getElementById("ledgerStatusFilter")?.addEventListener("change", renderAccounts);
+    document.getElementById("donorForMonth")?.addEventListener("change", (e) => {
+      if (disp) disp.value = formatYMToBn(e.target.value);
+    });
+    document.getElementById("foreignCurrencySelect")?.addEventListener("change", updateForeignConversion);
+    document.getElementById("foreignAmountInput")?.addEventListener("input", updateForeignConversion);
+    document.getElementById("refreshFxRatesBtn")?.addEventListener("click", () => refreshFxRates(true));
 
-    /* বকেয়া মোডাল ইভেন্টস */
-    document.getElementById("checkNityaDueBtn")?.addEventListener("click", () => openNityaDueModal());
-    document.getElementById("memberLockBadge")?.addEventListener("click", () => openNityaDueModal());
-    document.getElementById("donorMemberId")?.addEventListener("click", () => openNityaDueModal());
-    document.getElementById("quickMemberSummaryTag")?.addEventListener("click", () => openNityaDueModal(activeBoundMember?.memberId));
-    document.getElementById("closeNityaDueModalBtn")?.addEventListener("click", () => document.getElementById("nityaDueModalOverlay").classList.remove("open"));
-    document.getElementById("closeNityaDueModalBtn2")?.addEventListener("click", () => document.getElementById("nityaDueModalOverlay").classList.remove("open"));
-    document.getElementById("nityaDueModalOverlay")?.addEventListener("click", (e) => { if (e.target.id === "nityaDueModalOverlay") e.target.classList.remove("open"); });
-    document.getElementById("nityaModalFillNextDueBtn")?.addEventListener("click", () => {
-      if (modalNextDueMonth) selectDueMonthFromModal(modalNextDueMonth, document.getElementById("donorMemberId")?.value || activeBoundMember?.memberId || "");
+    document.getElementById("remAmountTierSelect")?.addEventListener("change", (e) => {
+      if (e.target.value !== "custom") document.getElementById("remAmountInput").value = e.target.value;
+      renderInspirationAndReminderText();
+    });
+    document.getElementById("donorTierQuickSelect")?.addEventListener("change", (e) => {
+      if (e.target.value) document.getElementById("donorAmount").value = e.target.value;
+    });
+    document.getElementById("applyTierToFormBtn")?.addEventListener("click", () => {
+      document.getElementById("donorAmount").value = document.getElementById("remAmountInput").value;
+      document.getElementById("donorPurpose").value = document.getElementById("remProjectSelect").value;
+      showToast("নির্ধারিত হার ও খাত ডোনেশন ফর্মে বসানো হয়েছে!", "success");
     });
 
-    const savedSecret = await loadKV(STORAGE_VERIFY_SECRET_KEY);
-    if (savedSecret && document.getElementById("autoVerifySecretInput")) {
-      document.getElementById("autoVerifySecretInput").value = savedSecret;
-    }
-    document.getElementById("autoVerifySecretInput")?.addEventListener("change", async (e) => {
-      await saveKV(STORAGE_VERIFY_SECRET_KEY, e.target.value.trim());
+    ["remDayInput", "remAmountInput", "remProjectSelect", "remDonorNameInput"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", renderInspirationAndReminderText);
+    });
+    document.getElementById("saveReminderBtn")?.addEventListener("click", () => {
+      const { cfg } = renderInspirationAndReminderText();
+      saveLocal(STORAGE_REMINDER_KEY, cfg);
+      showToast("মাসিক রিমাইন্ডার সংরক্ষিত হয়েছে!", "success");
+    });
+    document.getElementById("testReminderNowBtn")?.addEventListener("click", () => triggerReminderAlarm());
+    document.getElementById("dismissAlarmBtn")?.addEventListener("click", () => {
+      document.getElementById("reminderAlarmBanner").style.display = "none";
+    });
+    document.getElementById("playAudioBtn")?.addEventListener("click", () => triggerReminderAlarm());
+    document.getElementById("stopAudioBtn")?.addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    document.getElementById("copyInspirationBtn")?.addEventListener("click", async () => {
+      const { msg } = renderInspirationAndReminderText();
+      try { await navigator.clipboard.writeText(msg); showToast("বার্তা কপি হয়েছে!", "success"); } catch (_) {}
+    });
+
+    document.getElementById("playPromoVideoBtn")?.addEventListener("click", () => {
+      clearInterval(promoAutoTimer);
+      renderPromoSlide(promoSlideIdx);
+      promoAutoTimer = setInterval(() => renderPromoSlide(promoSlideIdx + 1), 4000);
+    });
+    document.getElementById("stopPromoVideoBtn")?.addEventListener("click", () => {
+      clearInterval(promoAutoTimer);
+      promoAutoTimer = null;
+    });
+    document.getElementById("nextPromoSlideBtn")?.addEventListener("click", () => {
+      clearInterval(promoAutoTimer);
+      renderPromoSlide(promoSlideIdx + 1);
+    });
+    document.getElementById("loadCustomPromoVideoBtn")?.addEventListener("click", () => {
+      const holder = document.getElementById("customPromoVideoHolder");
+      const file = document.getElementById("customPromoVideoFile").files[0];
+      const urlVal = cleanText(document.getElementById("customPromoVideoUrl").value, 400);
+      if (file) {
+        holder.innerHTML = `<video src="${esc(URL.createObjectURL(file))}" controls autoplay style="width:100%; max-height:220px; border-radius:10px; background:#000;"></video>`;
+        return;
+      }
+      if (urlVal && urlVal.startsWith("https://")) {
+        holder.innerHTML = `<video src="${esc(urlVal)}" controls autoplay style="width:100%; max-height:220px; border-radius:10px; background:#000;"></video>`;
+      } else {
+        showToast("বৈধ https:// ভিডিও লিংক দিন অথবা ফাইল নির্বাচন করুন।", "error");
+      }
+    });
+
+    document.getElementById("toggleMemberRegBtn")?.addEventListener("click", () => {
+      const box = document.getElementById("memberRegBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("registerMemberSubmitBtn")?.addEventListener("click", () => {
+      const name = cleanText(document.getElementById("regName").value, 120);
+      const phone = cleanText(document.getElementById("regPhone").value, 30);
+      if (!name || !phone) {
+        showToast("নাম ও মোবাইল নম্বর আবশ্যক।", "error");
+        return;
+      }
+      const member = {
+        memberId: generateMemberId(),
+        name,
+        phone,
+        email: cleanText(document.getElementById("regEmail").value, 120),
+        monthlyAmount: Number(document.getElementById("regAmount").value || 501),
+        purpose: document.getElementById("regPurpose").value || "নিত্য সেবা",
+        startMonth: document.getElementById("regStartMonth").value || getCurrentYM(),
+        note: cleanText(document.getElementById("regNote").value, 200)
+      };
+      membersData.unshift(member);
+      saveLocal(STORAGE_MEMBERS_KEY, membersData);
+      bindMemberToForm(member);
+      computeSummaryAndRender();
+      const cardOut = document.getElementById("regCardOutput");
+      cardOut.style.display = "block";
+      cardOut.innerHTML = `<strong>✓ নিবন্ধন সম্পন্ন!</strong> স্থায়ী সদস্য আইডি: <code>${esc(member.memberId)}</code>`;
+      showToast(`সদস্য আইডি তৈরি হয়েছে: ${member.memberId}`, "success");
+    });
+
+    document.getElementById("memberLookupBtn")?.addEventListener("click", () => {
+      const q = cleanText(document.getElementById("memberLookupInput").value, 60).toLowerCase();
+      const st = document.getElementById("memberLookupStatus");
+      const hit = membersData.find((m) => m.memberId.toLowerCase() === q || normPhone(m.phone) === normPhone(q));
+      if (hit) {
+        bindMemberToForm(hit);
+        st.textContent = `✓ ${hit.name} (${hit.memberId}) লোড হয়েছে।`;
+      } else {
+        st.textContent = "কোনো নিবন্ধিত সদস্য পাওয়া যায়নি।";
+      }
     });
 
     document.querySelectorAll("#quickChannelChips .quick-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        const m = chip.dataset.method || "";
-        if (!isApprovedMethod(m)) return;
-        activeQuickMethod = m;
-        document.querySelectorAll("#quickChannelChips .quick-chip").forEach((c) => c.classList.toggle("active", c === chip));
-        const sel = document.getElementById("donorMethod");
-        if (sel) { sel.value = m; syncFormBanglaQrVisibility(); }
+        document.querySelectorAll("#quickChannelChips .quick-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeQuickMethod = chip.dataset.method;
+        document.getElementById("donorMethod").value = activeQuickMethod;
+        syncFormBanglaQrVisibility();
       });
     });
 
-    updateNetBadge();
-    window.addEventListener("online", async () => { updateNetBadge(); await flushQueue(); await fetchRemoteDonations(); await refreshInternationalFxRates(false); showToast("ইন্টারনেট সংযুক্ত — অটো সিঙ্ক সম্পন্ন হয়েছে!", "success"); });
-    window.addEventListener("offline", () => { updateNetBadge(); showToast("অফলাইন মোড চালু — ডাটা লোকাল/IndexedDB-তে সেভ হবে।", "error"); });
-
-    await refreshInternationalFxRates(false);
-    setInterval(() => refreshInternationalFxRates(false), 60 * 60 * 1000);
-
-    const savedCfg = await loadKV(STORAGE_REMINDER_KEY);
-    if (savedCfg && typeof savedCfg === "object") {
-      if (savedCfg.day) document.getElementById("remDayInput").value = savedCfg.day;
-      if (savedCfg.amount) document.getElementById("remAmountInput").value = savedCfg.amount;
-      if (savedCfg.project) document.getElementById("remProjectSelect").value = savedCfg.project;
-      if (savedCfg.donorName) document.getElementById("remDonorNameInput").value = savedCfg.donorName;
-    }
-
-    const cachedMembers = await loadKV(STORAGE_MEMBERS_KEY); if (Array.isArray(cachedMembers)) membersData = cachedMembers;
-    const cachedTrx = await loadKV(STORAGE_USED_TRX_KEY); if (Array.isArray(cachedTrx)) usedTrxSet = new Set(cachedTrx.map((x) => String(x).toUpperCase()));
-    const cachedDonations = await loadKV(STORAGE_DONATIONS_KEY);
-    if (Array.isArray(cachedDonations)) {
-      donationsData = cachedDonations.map(normalizeRow).filter(Boolean);
-      donationsData.forEach((r) => { if (r.trxId) usedTrxSet.add(r.trxId); });
-    }
-    renderAccounts();
-    syncNityaMonthUI();
-    await flushQueue();
-    await fetchRemoteDonations();
-    setInterval(() => { if (navigator.onLine) fetchRemoteDonations(); }, 30000);
-
-    const urlMember = new URLSearchParams(window.location.search).get("member");
-    const lastMemberId = await loadKV(STORAGE_LAST_MEMBER_KEY);
-    const targetId = (urlMember || lastMemberId || "").trim();
-    if (targetId) {
-      const found = membersData.find((m) => m.memberId.toUpperCase() === targetId.toUpperCase()) || donationsData.find((d) => (d.memberId || "").toUpperCase() === targetId.toUpperCase());
-      if (found) applyMemberToForm({ memberId: found.memberId, name: found.name, phone: found.phone, email: found.email || "", purpose: found.purpose || "নিত্য সেবা", amount: found.amount || "", note: found.note || "", startMonth: found.startMonth || "" });
-      else { document.getElementById("donorMemberId").value = targetId; document.getElementById("memberLookupInput").value = targetId; }
-    } else {
-      const autoMid = generateNextMemberId(membersData);
-      const midEl = document.getElementById("donorMemberId");
-      if (midEl) midEl.value = autoMid;
-      const badge = document.getElementById("memberLockBadge");
-      if (badge) badge.textContent = `✓ অটো-আইডি: ${autoMid}`;
-    }
-
-    renderInspirationAndReminderText(); renderPromoSlide(0);
-    if (new Date().getDate() === Number(document.getElementById("remDayInput").value || 5)) triggerReminderAlarm();
-
-    document.getElementById("verifyLookupBtn")?.addEventListener("click", async () => {
-      const q = cleanText(document.getElementById("verifyLookupInput").value, 80).toUpperCase();
-      const out = document.getElementById("verifyLookupResult");
-      if (!q) { out.style.color = "#b91c1c"; out.textContent = "⚠️ অনুগ্রহ করে Submission ID বা TrxID লিখুন।"; return; }
-      const remoteFound = await verifyRemoteByQuery(q);
-      await fetchRemoteDonations();
-      const found = remoteFound || donationsData.find((r) => r.submissionId.toUpperCase() === q || r.trxId.toUpperCase() === q);
-      if (!found) { out.style.color = "#b91c1c"; out.textContent = "⚠️ পাওয়া যায়নি। সঠিক Submission ID বা TrxID দিন।"; return; }
-      lastTrackedSubmissionId = found.submissionId;
-      lastTrackedTrxId = found.trxId;
-      out.style.color = found.status === "Verified" ? "#15803d" : "#92400e";
-      out.textContent = found.status === "Verified" ? `✅ Verified — ৳${toBn(found.amount)} (${found.name}) • রসিদ বৈধ।` : `⏳ Pending_Verification — অনুমোদিত অ্যাকাউন্টে টাকা যাচাইয়ের অপেক্ষায়।`;
-      document.getElementById("adminAlertBox").textContent = buildAdminNotificationMessage(found, toWaDigits(found.phone));
-      setDonorWhatsappState(found, toWaDigits(found.phone), true);
-      document.getElementById("donationResultPanel").style.display = "block";
-    });
-
-    document.getElementById("runAutoVerifyTrxBtn")?.addEventListener("click", async () => {
-      const secret = cleanText(document.getElementById("autoVerifySecretInput").value, 120);
-      const trxId = cleanText(document.getElementById("autoVerifyTrxInput").value, 80).toUpperCase();
-      const amount = Number(document.getElementById("autoVerifyAmtInput").value || 0);
-      if (!secret || !trxId || !(amount > 0)) return showToast("Secret, TrxID এবং পরিমাণ দিন।", "error");
-      await saveKV(STORAGE_VERIFY_SECRET_KEY, secret);
-      await postAutoVerify({ action: "auto_verify_trx", secret, trxId, amount });
-    });
-
-    document.getElementById("runAutoVerifySmsBtn")?.addEventListener("click", async () => {
-      const secret = cleanText(document.getElementById("autoVerifySecretInput").value, 120);
-      const rawText = cleanText(document.getElementById("autoVerifyRawSmsInput").value, 500);
-      if (!secret || !rawText) return showToast("Secret এবং SMS টেক্সট দিন।", "error");
-      await saveKV(STORAGE_VERIFY_SECRET_KEY, secret);
-      await postAutoVerify({ action: "auto_verify_sms_raw", secret, rawText });
-    });
-
-    document.getElementById("copyWebhookPayloadBtn")?.addEventListener("click", async () => {
-      const secret = cleanText(document.getElementById("autoVerifySecretInput").value, 120) || "YOUR_AUTO_VERIFY_SECRET";
-      const sample = JSON.stringify({
-        url: SCRIPT_WEB_APP_URL,
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: { action: "auto_verify_sms_raw", secret, rawText: "%SMSRB" }
-      }, null, 2);
-      try { await navigator.clipboard.writeText(sample); showToast("SMS Forwarder/Tasker JSON কপি হয়েছে!", "success"); } catch (_) {}
-    });
-
-    document.getElementById("toggleMemberRegBtn")?.addEventListener("click", () => { const box = document.getElementById("memberRegBox"); box.style.display = box.style.display === "none" ? "block" : "none"; });
-
-    document.getElementById("registerMemberSubmitBtn")?.addEventListener("click", async () => {
-      const name = cleanText(document.getElementById("regName").value, 120), phone = cleanText(document.getElementById("regPhone").value, 35);
-      const email = cleanText(document.getElementById("regEmail").value, 120), amount = Number(document.getElementById("regAmount").value || 0);
-      const purpose = document.getElementById("regPurpose").value, note = cleanText(document.getElementById("regNote").value, 250);
-      const startMonth = document.getElementById("regStartMonth")?.value || getCurrentYM();
-      if (!name || !phone || amount <= 0) return showToast("ভক্তের নাম, ফোন এবং মাসিক নির্ধারিত অনুদান লিখুন।", "error");
-      const existingByPhone = membersData.find((m) => normalizePhone(m.phone) === normalizePhone(phone));
-      const memberObj = existingByPhone ? { ...existingByPhone, name, email, amount, purpose, note, startMonth } : { memberId: generateNextMemberId(membersData), name, phone, email, amount, purpose, note, startMonth, createdAt: new Date().toLocaleString("en-GB") };
-      await persistMemberBinding(memberObj);
-      applyMemberToForm(memberObj, `🎉 স্থায়ী সদস্য আইডি ${memberObj.memberId} তৈরি ও ফর্মে সংরক্ষিত হয়েছে!`);
-      renderAccounts();
-      const out = document.getElementById("regCardOutput"); out.style.display = "block";
-      out.innerHTML = `<div style="font-weight:800; color:#15803d;">✅ সদস্য নিবন্ধন সম্পন্ন — আইডি: <button type="button" class="member-id-link" onclick="openNityaDueModal('${esc(memberObj.memberId)}')">${esc(memberObj.memberId)}</button></div>
-        <div>নাম: <strong>${esc(memberObj.name)}</strong> • মাসিক নির্ধারিত: <strong>৳${toBn(memberObj.amount)}</strong> (${esc(memberObj.purpose)}) • শুরু: <strong>${esc(formatYMToBn(startMonth))}</strong></div>
-        <div style="margin-top:6px;">ব্যক্তিগত অটো-ফিল লিংক:<br/><code style="word-break:break-all;">${esc(buildMemberPersonalLink(memberObj.memberId))}</code></div>`;
-      showToast(`সদস্য আইডি ${memberObj.memberId} সফলভাবে সংরক্ষিত!`, "success");
-    });
-
-    document.getElementById("memberLookupBtn")?.addEventListener("click", async () => {
-      const q = cleanText(document.getElementById("memberLookupInput").value, 50).toUpperCase(), qPhone = normalizePhone(q);
-      const foundMember = membersData.find((m) => m.memberId.toUpperCase() === q || (qPhone && normalizePhone(m.phone) === qPhone));
-      const foundLedger = !foundMember && donationsData.find((d) => (d.memberId || "").toUpperCase() === q || (qPhone && normalizePhone(d.phone) === qPhone));
-      const found = foundMember || foundLedger, st = document.getElementById("memberLookupStatus");
-      if (found) {
-        const mObj = { memberId: found.memberId || generateNextMemberId(membersData), name: found.name, phone: found.phone, email: found.email || "", amount: found.amount || "", purpose: found.purpose || "নিত্য সেবা", note: found.note || "", startMonth: found.startMonth || "" };
-        await persistMemberBinding(mObj); applyMemberToForm(mObj); showToast("সদস্য তথ্য অটো-ফিল ও দ্রুত অনুদান সক্রিয়!", "success");
-      } else if (st) { st.style.color = "#b91c1c"; st.textContent = "⚠️ রেকর্ড পাওয়া যায়নি। প্রথমবার হলে '+ প্রথমবার সদস্য নিবন্ধন' বাটনে ক্লিক করুন।"; }
-    });
-
-    document.getElementById("quickMemberSubmitBtn")?.addEventListener("click", async () => {
-      const btn = document.getElementById("quickMemberSubmitBtn");
-      if (btn) btn.disabled = true;
-      const memberId = cleanText(document.getElementById("donorMemberId").value || activeBoundMember?.memberId || "", 40);
-      const foundMember = membersData.find((m) => m.memberId.toUpperCase() === memberId.toUpperCase()) || activeBoundMember;
-      if (!memberId || !foundMember) {
-        showToast("আগে সদস্য নম্বর দিয়ে তথ্য আনুন বা নিবন্ধন করুন।", "error");
-        if (btn) btn.disabled = false;
+    document.getElementById("quickMemberSubmitBtn")?.addEventListener("click", () => {
+      if (!activeBoundMember) {
+        showToast("আগে সদস্য আইডি লোড বা নিবন্ধন করুন।", "error");
         return;
       }
-      const amount = Number(document.getElementById("quickPayAmount").value || 0);
-      const trxId = cleanText(document.getElementById("quickPayTrxId").value, 80).toUpperCase();
-      const forMonth = document.getElementById("quickPayMonth")?.value || getCurrentYM();
-      if (amount <= 0 || !trxId) {
-        showToast("পরিমাণ এবং TrxID দিন।", "error");
-        if (btn) btn.disabled = false;
-        return;
-      }
-      await submitDonationRecord({
-        memberId: foundMember.memberId,
-        name: foundMember.name,
-        phone: foundMember.phone,
-        email: foundMember.email || "",
-        purpose: foundMember.purpose || "নিত্য সেবা",
-        forMonth,
-        amount,
+      handleDonationSubmission({
+        name: activeBoundMember.name,
+        phone: activeBoundMember.phone,
+        email: activeBoundMember.email || "",
+        purpose: activeBoundMember.purpose || "নিত্য সেবা",
+        forMonth: document.getElementById("quickPayMonth").value || getCurrentYM(),
+        amount: document.getElementById("quickPayAmount").value || activeBoundMember.monthlyAmount || 501,
         method: activeQuickMethod,
-        trxId,
-        note: foundMember.note || ""
+        trxId: document.getElementById("quickPayTrxId").value,
+        note: activeBoundMember.note || "",
+        memberId: activeBoundMember.memberId
       });
-      if (btn) btn.disabled = false;
+    });
+
+    document.getElementById("onlineDonationForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleDonationSubmission({
+        name: cleanText(document.getElementById("donorFullName").value, 120),
+        phone: cleanText(document.getElementById("donorWhatsappPhone").value, 30),
+        email: cleanText(document.getElementById("donorEmail").value, 120),
+        purpose: document.getElementById("donorPurpose").value,
+        forMonth: document.getElementById("donorForMonth").value || getCurrentYM(),
+        amount: document.getElementById("donorAmount").value,
+        method: document.getElementById("donorMethod").value,
+        trxId: document.getElementById("donorTrxId").value,
+        note: cleanText(document.getElementById("donorNote").value, 300),
+        memberId: document.getElementById("donorMemberId").value
+      });
+    });
+
+    document.getElementById("verifyLookupBtn")?.addEventListener("click", () => {
+      const q = normTrx(document.getElementById("verifyLookupInput").value);
+      const out = document.getElementById("verifyLookupResult");
+      const hit = donationsData.find((d) => normTrx(d.trxId) === q || normTrx(d.receiptId) === q);
+      out.textContent = hit
+        ? `${hit.donorName} — ৳${toBnDigits(hit.amount)} — স্ট্যাটাস: ${hit.status}`
+        : "কোনো রেকর্ড পাওয়া যায়নি।";
+    });
+
+    document.getElementById("checkNityaDueBtn")?.addEventListener("click", () => openNityaDueModal(document.getElementById("donorMemberId").value));
+    document.getElementById("quickMemberSummaryTag")?.addEventListener("click", () => openNityaDueModal(activeBoundMember?.memberId || ""));
+    document.getElementById("memberLockBadge")?.addEventListener("click", () => openNityaDueModal(activeBoundMember?.memberId || ""));
+    document.getElementById("closeNityaDueModalBtn")?.addEventListener("click", () => document.getElementById("nityaDueModalOverlay").classList.remove("open"));
+    document.getElementById("closeNityaDueModalBtn2")?.addEventListener("click", () => document.getElementById("nityaDueModalOverlay").classList.remove("open"));
+    document.getElementById("nityaModalFillNextDueBtn")?.addEventListener("click", () => {
+      if (lastModalNextDueYM) {
+        document.getElementById("donorForMonth").value = lastModalNextDueYM;
+        document.getElementById("donorForMonthDisplay").value = formatYMToBn(lastModalNextDueYM);
+      }
+      document.getElementById("nityaDueModalOverlay").classList.remove("open");
     });
 
     document.getElementById("copyMemberLinkBtn")?.addEventListener("click", async () => {
-      const mid = (document.getElementById("donorMemberId").value || "").trim();
-      if (!mid) return showToast("আগে সদস্য নিবন্ধন করুন বা আইডি আনুন।", "error");
-      try { await navigator.clipboard.writeText(buildMemberPersonalLink(mid)); showToast("ব্যক্তিগত অটো-ফিল লিংক কপি হয়েছে!", "success"); } catch (_) {}
+      const mid = document.getElementById("donorMemberId").value || "";
+      const url = `${DONATION_PORTAL_URL}?member=${encodeURIComponent(mid)}`;
+      try { await navigator.clipboard.writeText(url); showToast("সদস্য লিংক কপি হয়েছে!", "success"); } catch (_) {}
     });
 
     document.getElementById("exportMembersJsonBtn")?.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify({ members: membersData, donations: donationsData, usedTrxIds: Array.from(usedTrxSet) }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob), a = document.createElement("a");
-      a.href = url; a.download = `sebangan-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
-      showToast("JSON ব্যাকআপ ডাউনলোড হয়েছে!", "success");
+      const blob = new Blob([JSON.stringify({ members: membersData, donations: donationsData }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sebangan-backup-${getCurrentYM()}.json`;
+      a.click();
     });
 
     document.getElementById("importBackupJsonInput")?.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0]; if (!file) return;
+      const f = e.target.files?.[0];
+      if (!f) return;
       try {
-        const parsed = JSON.parse(await file.text());
-        if (Array.isArray(parsed.members)) { membersData = parsed.members; await saveKV(STORAGE_MEMBERS_KEY, membersData); }
-        if (Array.isArray(parsed.donations)) { donationsData = parsed.donations.map(normalizeRow).filter(Boolean); await saveKV(STORAGE_DONATIONS_KEY, donationsData); }
-        if (Array.isArray(parsed.usedTrxIds)) { parsed.usedTrxIds.forEach((t) => usedTrxSet.add(String(t).toUpperCase())); await saveKV(STORAGE_USED_TRX_KEY, Array.from(usedTrxSet)); }
-        renderAccounts(); syncNityaMonthUI(); showToast("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!", "success");
-      } catch (_) { showToast("সঠিক JSON ব্যাকআপ ফাইল দিন।", "error"); }
-      e.target.value = "";
-    });
-
-    document.getElementById("exportCsvBtn")?.addEventListener("click", () => {
-      const lines = [["DateTime","SubmissionID","MemberID","Name","Phone","Purpose","ForMonth","Method","TrxID","Status","AmountBDT"].join(",")];
-      donationsData.forEach((r) => lines.push([r.dateTime,r.submissionId,r.memberId,r.name,r.phone,r.purpose,r.forMonth ? formatYMToBn(r.forMonth) : "",r.method,r.trxId,r.status,r.amount].map((v) => `"${String(v ?? "").replace(/"/g,'""')}"`).join(",")));
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob), a = document.createElement("a");
-      a.href = url; a.download = `sebangan-ledger-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(url);
-      showToast("CSV লেজার ডাউনলোড হয়েছে!", "success");
-    });
-
-    document.getElementById("refreshFxRatesBtn")?.addEventListener("click", () => refreshInternationalFxRates(true));
-    document.getElementById("foreignCurrencySelect")?.addEventListener("change", () => updateForeignCurrencyConversion(true));
-    document.getElementById("foreignAmountInput")?.addEventListener("input", () => updateForeignCurrencyConversion(true));
-    document.getElementById("remAmountTierSelect").addEventListener("change", (e) => { if (e.target.value !== "custom" && Number(e.target.value) > 0) document.getElementById("remAmountInput").value = e.target.value; renderInspirationAndReminderText(); });
-    document.getElementById("applyTierToFormBtn").addEventListener("click", () => {
-      document.getElementById("donorAmount").value = document.getElementById("remAmountInput").value;
-      document.getElementById("donorPurpose").value = document.getElementById("remProjectSelect").value;
-      const dName = document.getElementById("remDonorNameInput").value; if (dName && dName !== "ভক্তবৃন্দ") document.getElementById("donorFullName").value = dName;
-      syncNityaMonthUI();
-      document.getElementById("donorAmount").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    document.getElementById("donorTierQuickSelect").addEventListener("change", (e) => { if (e.target.value) document.getElementById("donorAmount").value = e.target.value; });
-    ["remDayInput", "remAmountInput", "remProjectSelect", "remDonorNameInput"].forEach((id) => document.getElementById(id).addEventListener("input", renderInspirationAndReminderText));
-    document.getElementById("saveReminderBtn").addEventListener("click", async () => { const { cfg } = renderInspirationAndReminderText(); await saveKV(STORAGE_REMINDER_KEY, cfg); showToast("মাসিক রিমাইন্ডার সংরক্ষিত হয়েছে!", "success"); });
-    document.getElementById("testReminderNowBtn").addEventListener("click", () => triggerReminderAlarm());
-    document.getElementById("dismissAlarmBtn").addEventListener("click", () => { document.getElementById("reminderAlarmBanner").style.display = "none"; });
-    document.getElementById("playAudioBtn").addEventListener("click", () => triggerReminderAlarm());
-    document.getElementById("stopAudioBtn").addEventListener("click", () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); });
-    document.getElementById("copyInspirationBtn").addEventListener("click", async () => { const { msg } = renderInspirationAndReminderText(); try { await navigator.clipboard.writeText(msg); showToast("বার্তা কপি হয়েছে!", "success"); } catch (_) {} });
-    document.getElementById("playPromoVideoBtn").addEventListener("click", () => { clearInterval(promoAutoTimer); renderPromoSlide(promoSlideIdx); promoAutoTimer = setInterval(() => renderPromoSlide(promoSlideIdx + 1), 4000); });
-    document.getElementById("stopPromoVideoBtn").addEventListener("click", () => { clearInterval(promoAutoTimer); promoAutoTimer = null; });
-    document.getElementById("nextPromoSlideBtn").addEventListener("click", () => { clearInterval(promoAutoTimer); renderPromoSlide(promoSlideIdx + 1); });
-    document.getElementById("loadCustomPromoVideoBtn").addEventListener("click", () => {
-      const holder = document.getElementById("customPromoVideoHolder"), file = document.getElementById("customPromoVideoFile").files[0], urlVal = cleanText(document.getElementById("customPromoVideoUrl").value, 400);
-      if (file) { holder.innerHTML = `<video src="${esc(URL.createObjectURL(file))}" controls autoplay style="width:100%; max-height:220px; border-radius:10px; background:#000;"></video>`; return; }
-      if (urlVal && urlVal.startsWith("https://")) holder.innerHTML = `<video src="${esc(urlVal)}" controls autoplay style="width:100%; max-height:220px; border-radius:10px; background:#000;"></video>`;
-      else showToast("বৈধ https:// ভিডিও লিংক দিন অথবা ফাইল নির্বাচন করুন।", "error");
+        const parsed = JSON.parse(await f.text());
+        if (Array.isArray(parsed.members)) { membersData = parsed.members; saveLocal(STORAGE_MEMBERS_KEY, membersData); }
+        if (Array.isArray(parsed.donations)) { donationsData = parsed.donations; saveLocal(STORAGE_DONATIONS_KEY, donationsData); }
+        computeSummaryAndRender();
+        showToast("ব্যাকআপ রিস্টোর সম্পন্ন!", "success");
+      } catch (_) {
+        showToast("অবৈধ JSON ফাইল।", "error");
+      }
     });
 
     document.querySelectorAll("#periodTabs .tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => { activePeriod = btn.dataset.period || "daily"; document.querySelectorAll("#periodTabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn)); renderAccounts(); });
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#periodTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePeriod = btn.dataset.period;
+        computeSummaryAndRender();
+      });
     });
 
-    document.getElementById("syncQueueBtn").addEventListener("click", async () => { await flushQueue(); await fetchRemoteDonations(); await refreshInternationalFxRates(true); renderAccounts(); showToast("লাইভ সিঙ্ক ও কিউ আপডেট সম্পন্ন!", "success"); });
+    document.getElementById("ledgerSearchInput")?.addEventListener("input", computeSummaryAndRender);
+    document.getElementById("ledgerStatusFilter")?.addEventListener("change", computeSummaryAndRender);
 
-    document.getElementById("onlineDonationForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const submitBtn = document.getElementById("submitDonationFormBtn");
-      if (submitBtn) submitBtn.disabled = true;
+    document.getElementById("exportCsvBtn")?.addEventListener("click", () => {
+      const header = ["Date","ReceiptID","MemberID","DonorName","Phone","Purpose","ForMonth","Method","TrxID","Status","Amount"];
+      const lines = [header.join(",")].concat(donationsData.map((d) =>
+        [d.createdAt,d.receiptId,d.memberId,d.donorName,d.phone,d.purpose,d.forMonth,d.method,d.trxId,d.status,d.amount]
+          .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")
+      ));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sebangan-ledger-${getCurrentYM()}.csv`;
+      a.click();
+    });
 
-      const method = cleanText(document.getElementById("donorMethod").value, 120);
-      const trxId = cleanText(document.getElementById("donorTrxId").value, 80).toUpperCase();
-      const fxCode = document.getElementById("foreignCurrencySelect")?.value || "BDT";
-      const fxAmt = Number(document.getElementById("foreignAmountInput")?.value || 0);
-      const rawNote = cleanText(document.getElementById("donorNote").value, 300);
-      const fxNoteSuffix = (fxCode !== "BDT" && fxAmt > 0) ? ` [বিদেশি মুদ্রা: ${fxAmt} ${fxCode} @ ৳${formatBdtRate(fxRatesState.bdtPerUnit[fxCode] || 1)}]` : "";
+    document.getElementById("copyBothMsgsBtn")?.addEventListener("click", async () => {
+      if (!lastResultPayload) return;
+      try {
+        await navigator.clipboard.writeText(`${lastResultPayload.donorMsg}\n\n${lastResultPayload.adminMsg}`);
+        showToast("উভয় বার্তা কপি হয়েছে!", "success");
+      } catch (_) {}
+    });
 
-      const name = cleanText(document.getElementById("donorFullName").value, 120);
-      const phone = cleanText(document.getElementById("donorWhatsappPhone").value, 35);
-      const email = cleanText(document.getElementById("donorEmail").value, 120);
-      const purpose = cleanText(document.getElementById("donorPurpose").value, 120);
-      const forMonth = document.getElementById("donorForMonth")?.value || getCurrentYM();
-      const amount = Number(document.getElementById("donorAmount").value || 0);
-      const finalNote = cleanText(rawNote + fxNoteSuffix, 300);
+    document.getElementById("printVerifiedReceiptBtn")?.addEventListener("click", () => {
+      if (!lastResultPayload || lastResultPayload.record.status !== "Verified") return;
+      window.print();
+    });
 
-      let memberId = cleanText(document.getElementById("donorMemberId").value, 40);
-      if (!memberId) { const existing = membersData.find((m) => normalizePhone(m.phone) === normalizePhone(phone)); memberId = existing ? existing.memberId : generateNextMemberId(membersData); }
+    const runAutoVerify = async (mode) => {
+      const secret = cleanText(document.getElementById("autoVerifySecretInput").value, 200);
+      const trxId = normTrx(document.getElementById("autoVerifyTrxInput").value);
+      const amount = Number(document.getElementById("autoVerifyAmtInput").value || 0);
+      const rawSms = cleanText(document.getElementById("autoVerifyRawSmsInput").value, 500);
+      const box = document.getElementById("autoVerifyStatusBox");
+      box.style.display = "block";
+      if (!secret) { box.textContent = "AUTO_VERIFY_SECRET দিন।"; return; }
+      try {
+        const resp = await postToScript({ action: "autoVerify", mode, secret, trxId, amount, rawSms });
+        box.textContent = JSON.stringify(resp, null, 2);
+        if (resp?.trxId) {
+          const hit = donationsData.find((d) => normTrx(d.trxId) === normTrx(resp.trxId));
+          if (hit) {
+            hit.status = "Verified";
+            saveLocal(STORAGE_DONATIONS_KEY, donationsData);
+            if (lastResultPayload?.record?.trxId === hit.trxId) {
+              lastResultPayload.record.status = "Verified";
+              document.getElementById("sendDonorWaLink").classList.remove("btn-disabled");
+              document.getElementById("printVerifiedReceiptBtn").classList.remove("btn-disabled");
+              document.getElementById("submitSyncFeedback").className = "sync-note";
+              document.getElementById("submitSyncFeedback").textContent = "✓ Verified! রসিদ ও WhatsApp সক্রিয় হয়েছে।";
+            }
+            computeSummaryAndRender();
+          }
+        }
+      } catch (err) {
+        box.textContent = `ত্রুটি: ${err.message}`;
+      }
+    };
 
-      await submitDonationRecord({ memberId, name, phone, email, purpose, forMonth, amount, method, trxId, note: finalNote });
+    document.getElementById("runAutoVerifyTrxBtn")?.addEventListener("click", () => runAutoVerify("trx"));
+    document.getElementById("runAutoVerifySmsBtn")?.addEventListener("click", () => runAutoVerify("sms"));
+    document.getElementById("copyWebhookPayloadBtn")?.addEventListener("click", async () => {
+      const sample = JSON.stringify({
+        action: "autoVerify",
+        mode: "sms",
+        secret: "YOUR_AUTO_VERIFY_SECRET",
+        rawSms: "Cash In Tk 501.00 to 01311600911. TrxID: TXN987654"
+      }, null, 2);
+      try { await navigator.clipboard.writeText(sample); showToast("Webhook JSON কপি হয়েছে!", "success"); } catch (_) {}
+    });
 
-      if (submitBtn) submitBtn.disabled = false;
+    document.getElementById("syncQueueBtn")?.addEventListener("click", () => {
+      flushQueue();
+      refreshFxRates(true);
     });
   });
 })();
 </script>
 </body>
 </html>
-
