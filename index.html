@@ -470,14 +470,14 @@
       </div>
       <p id="audioStatusText" style="font-size:0.92rem; color:#fde68a; margin-bottom:8px; font-weight:700;">✓ প্রস্তুত</p>
       <div class="bg-black/25 border border-amber-300/45 rounded-xl p-3 mb-3">
-        <div class="text-sm font-bold text-amber-200 mb-2">🎵 রেকর্ডিং করা অডিও বার্তা (MP3):</div>
+        <div class="text-sm font-bold text-amber-200 mb-2">🎵 রেকর্ডিং করা অডিও বার্তা (MP3 — ঐচ্ছিক):</div>
         <audio id="sevaAudioFile" controls preload="metadata" class="w-full">
           <source src="audio/seva-audio.mp3" type="audio/mpeg" />
           আপনার ব্রাউজার অডিও প্লেয়ার সাপোর্ট করে না।
         </audio>
       </div>
       <div style="background:rgba(255,251,235,0.1); border:1.5px solid rgba(253,230,138,0.45); border-radius:14px; padding:14px; font-size:1rem; line-height:1.85; color:#fff7ed;" id="audioScriptText">
-        হরে কৃষ্ণ! রাধে রাধে! উত্তর সাহাপুর, সেনবাগ, নোয়াখালীস্থিত ঐতিহ্যবাহী শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জের গ্লোবাল পোর্টালে আপনাকে আন্তরিক স্বাগতম। জয় জগন্নাথ! জয় রাধে শ্যাম!
+        হরে কৃষ্ণ! রাধে রাধে! উত্তর সাহাপুর, সেনবাগ, নোয়াখালীস্থিত ঐতিহ্যবাহী শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জের গ্লোবাল পোর্টালে আপনাকে আন্তরিক স্বাগতম। জয় নিতাই। প্রিয় ভক্তবৃন্দ, আমাদের প্রতিদিনের জীবনে কত টাকাই না কতভাবে খরচ হয়ে যায়—বন্ধু-বান্ধব বা আত্মীয়স্বজনের আপ্যায়নে, চা-বিস্কুটের আড্ডায়, কিংবা রোগ-ব্যাধি, ডাক্তার বা কবিরাজের চিকিৎসায়। কিন্তু ভেবে দেখেছেন কি, আপনার কষ্টার্জিত আয়ের সামান্য কিছু অংশ যদি নিয়মিত শ্রীভগবানের সেবায় অর্পণ করেন, তবে তা চিরকাল অক্ষয় হয়ে থাকে। এই সেবা কেবল মন্দিরের নয়, এটি আপনার ও আপনার পরিবারের সর্বাঙ্গীন মঙ্গলের পাথেয়। আজই আমাদের ওয়েবসাইটের মাধ্যমে যুক্ত হোন নিত্যসেবায়। হরিবোল! জয় জগন্নাথ! জয় রাধে শ্যাম!
       </div>
     </section>
 
@@ -669,19 +669,58 @@
       const stopBtn = document.getElementById("stopAudioMsgBtn");
       const statusEl = document.getElementById("audioStatusText");
       const scriptEl = document.getElementById("audioScriptText");
-      if (playBtn && scriptEl && "speechSynthesis" in window) {
+      const sevaAudioEl = document.getElementById("sevaAudioFile");
+      function pickBengaliVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        return voices.find(v => /^bn\b/i.test(v.lang)) || null;
+      }
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.getVoices === "function") {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.addEventListener("voiceschanged", () => pickBengaliVoice());
+      }
+      if (playBtn && scriptEl) {
         playBtn.addEventListener("click", () => {
-          const synth = window.speechSynthesis;
-          if (synth.paused) { synth.resume(); if (statusEl) statusEl.textContent = "🔊 পুনরায় চলছে..."; return; }
-          synth.cancel();
-          const utter = new SpeechSynthesisUtterance(scriptEl.innerText.trim());
-          utter.lang = "bn-BD"; utter.rate = 0.92;
-          utter.onstart = () => { if (statusEl) statusEl.textContent = "🔊 অডিও বার্তা চলছে..."; };
-          utter.onend = () => { if (statusEl) statusEl.textContent = "✓ সম্পন্ন হয়েছে।"; };
-          synth.speak(utter);
+          const text = scriptEl.innerText.trim();
+          if ("speechSynthesis" in window) {
+            const synth = window.speechSynthesis;
+            if (synth.paused) { synth.resume(); if (statusEl) statusEl.textContent = "🔊 পুনরায় চলছে..."; return; }
+            synth.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            const bnVoice = pickBengaliVoice();
+            if (bnVoice) utter.voice = bnVoice;
+            utter.lang = bnVoice ? bnVoice.lang : "bn-BD";
+            utter.rate = 0.9;
+            utter.onstart = () => { if (statusEl) statusEl.textContent = "🔊 বাংলা ভয়েস চলছে..."; };
+            utter.onend = () => { if (statusEl) statusEl.textContent = "✓ সম্পন্ন হয়েছে।"; };
+            utter.onerror = () => {
+              if (sevaAudioEl && sevaAudioEl.currentSrc) {
+                sevaAudioEl.play().catch(() => { if (statusEl) statusEl.textContent = "⚠️ এই ডিভাইসে অডিও চালু করা যায়নি।"; });
+              }
+            };
+            synth.speak(utter);
+          } else if (sevaAudioEl) {
+            sevaAudioEl.play().catch(() => {});
+          }
         });
-        if (pauseBtn) pauseBtn.addEventListener("click", () => { if (window.speechSynthesis.speaking) window.speechSynthesis.pause(); });
-        if (stopBtn) stopBtn.addEventListener("click", () => { window.speechSynthesis.cancel(); if (statusEl) statusEl.textContent = "⏹️ বন্ধ।"; });
+        if (pauseBtn) {
+          pauseBtn.addEventListener("click", () => {
+            if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+              window.speechSynthesis.pause();
+              if (statusEl) statusEl.textContent = "⏸️ বিরতিতে আছে।";
+            } else if (sevaAudioEl && !sevaAudioEl.paused) {
+              sevaAudioEl.pause();
+              if (statusEl) statusEl.textContent = "⏸️ বিরতিতে আছে।";
+            }
+          });
+        }
+        if (stopBtn) {
+          stopBtn.addEventListener("click", () => {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            if (sevaAudioEl) { sevaAudioEl.pause(); sevaAudioEl.currentTime = 0; }
+            if (statusEl) statusEl.textContent = "⏹️ বন্ধ।";
+          });
+        }
       }
 
       let audioCtx = null, masterGain = null, intervalId = null, isHarinamPlaying = false;
