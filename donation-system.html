@@ -197,6 +197,7 @@
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <a href="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared" target="_blank" rel="noopener noreferrer" data-youtube-channel-link class="btn btn-red" style="padding:6px 12px; font-size:0.82rem;">▶ ইউটিউব চ্যানেল</a>
       <span id="queueCountPill" class="queue-pill">কিউ: ০</span>
       <span id="netStatusBadge" class="status-pill">● অনলাইন মোড</span>
       <button type="button" id="syncQueueBtn" class="btn btn-amber">🔄 লাইভ সিঙ্ক</button>
@@ -310,6 +311,18 @@
           <button type="button" id="stopPromoVideoBtn" class="btn btn-red">⏹️ থামান</button>
           <button type="button" id="nextPromoSlideBtn" class="btn btn-outline">পরের স্লাইড ▶</button>
         </div>
+
+        <!-- সংযোজিত: অফিসিয়াল ইউটিউব চ্যানেল কার্ড -->
+        <div class="channel-box" style="margin-top:10px; background:#fff5f5; border-color:#fca5a5;">
+          <div class="channel-title" style="color:#991b1b;">📺 আমাদের অফিসিয়াল ইউটিউব চ্যানেল</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">
+            কীর্তন, মহোৎসব, নিত্য সেবা ও ভক্তিমূলক ভিডিও দেখতে আমাদের ইউটিউব চ্যানেল ভিজিট করুন।
+          </div>
+          <a href="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared" target="_blank" rel="noopener noreferrer" data-youtube-channel-link class="btn btn-red">
+            ▶ YouTube চ্যানেল খুলুন
+          </a>
+        </div>
+
         <!-- সংযোজিত: কাস্টম ভিডিও আপলোড/লিংক অংশ -->
         <div style="margin-top:10px;">
           <label for="customPromoVideoUrl">অথবা নিজস্ব ভিডিও লিংক (https://...) বা ফাইল যুক্ত করুন</label>
@@ -761,6 +774,7 @@
 <script>
 const DONATION_PORTAL_URL = "https://jagannathsebangan.vercel.app/";
 const DONATION_MONOGRAM_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
+const YOUTUBE_CHANNEL_URL = "https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared";
 const FALLBACK_MONOGRAM_DATA_URL = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
   '<circle cx="64" cy="64" r="60" fill="#fffbeb" stroke="#5d190b" stroke-width="6"/>' +
@@ -784,6 +798,13 @@ function bindTempleLogos() {
       img.dataset.fallbackApplied = "1";
       img.src = FALLBACK_MONOGRAM_DATA_URL;
     }, { once: true });
+  });
+}
+function bindYouTubeChannelLinks() {
+  document.querySelectorAll("a[data-youtube-channel-link]").forEach((a) => {
+    a.href = YOUTUBE_CHANNEL_URL;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
   });
 }
 const APPROVED_PAYMENT_CHANNELS = {
@@ -1306,6 +1327,7 @@ function showToast(msg, type = "info") {
 
   document.addEventListener("DOMContentLoaded", () => {
     bindTempleLogos();
+    bindYouTubeChannelLinks();
     renderAllBanglaQrSlots();
     syncFormBanglaQrVisibility();
     bindDonationSevaAudio();
