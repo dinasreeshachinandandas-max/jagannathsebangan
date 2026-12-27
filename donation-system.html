@@ -837,6 +837,11 @@ const SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwnoGGU3WPe2
 const BN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const toBnDigits = (n) => String(n ?? "").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 const getCurrentYM = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+const toLocalYMD = (d = new Date()) => {
+  const dt = d instanceof Date ? d : new Date(d);
+  if (Number.isNaN(dt.getTime())) return "";
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+};
 const formatYMToBn = (ym) => {
   if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return "";
   const [y, m] = ym.split("-").map(Number);
@@ -959,6 +964,47 @@ function showToast(msg, type = "info") {
   const cleanText = (v, max = 300) => String(v ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, max);
   const normPhone = (p) => String(p ?? "").replace(/\D/g, "");
   const normTrx = (t) => String(t ?? "").trim().toUpperCase();
+  const isMemberIdFormat = (v) => /^JS-\d{4}-\d{2}-\d{3,}$/i.test(String(v || "").trim());
+
+  function normalizeRowObject(r, fallback = {}) {
+    const rawMember = r["Member ID"] ?? r.memberId ?? "";
+    const rawDonor = r["Donor Name"] ?? r.donorName ?? "";
+    const rawStatus = r["Status"] ?? r.status ?? "";
+    let memberId = String(rawMember || "").trim();
+    let donorName = String(rawDonor || "").trim();
+    let status = String(rawStatus || "").trim();
+
+    if (!isMemberIdFormat(memberId) && isMemberIdFormat(donorName)) {
+      const tmp = memberId;
+      memberId = donorName;
+      donorName = tmp;
+    }
+    if (!status && (memberId === "Pending_Verification" || memberId === "Verified")) {
+      status = memberId;
+      memberId = "";
+    }
+    if (donorName === "Pending_Verification" || donorName === "Verified") {
+      if (!status) status = donorName;
+      donorName = "";
+    }
+
+    return {
+      createdAt: r["DateTime"] || r.createdAt || fallback.createdAt || new Date().toLocaleString("bn-BD"),
+      isoDate: r["ISO Date"] || r.isoDate || fallback.isoDate || "",
+      receiptId: r["Submission ID"] || r.receiptId || fallback.receiptId || "",
+      memberId: memberId || fallback.memberId || "",
+      donorName: donorName || fallback.donorName || "",
+      phone: r["Phone"] || r.phone || fallback.phone || "",
+      email: r["Email"] || r.email || fallback.email || "",
+      purpose: r["Purpose"] || r.purpose || fallback.purpose || "নিত্য সেবা",
+      forMonth: r["For Month"] || r.forMonth || fallback.forMonth || "",
+      method: r["Method"] || r.method || fallback.method || "",
+      trxId: normTrx(r["TrxID"] || r.trxId || fallback.trxId || ""),
+      amount: Number(r["Amount"] ?? r.amount ?? fallback.amount ?? 0),
+      note: r["Note"] || r.note || fallback.note || "",
+      status: status || fallback.status || "Pending_Verification"
+    };
+  }
 
   function loadLocal(k, fallback) {
     try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; }
@@ -1285,7 +1331,7 @@ function showToast(msg, type = "info") {
 
   function computeSummaryAndRender() {
     const now = new Date();
-    const todayStr = now.toISOString().slice(0, 10);
+    const todayStr = toLocalYMD(now);
     const monthStr = getCurrentYM(now);
     const yearStr = String(now.getFullYear());
 
@@ -1293,7 +1339,7 @@ function showToast(msg, type = "info") {
     const pendingRows = donationsData.filter((d) => d.status !== "Verified");
 
     const periodVerified = verifiedRows.filter((d) => {
-      const dt = String(d.isoDate || d.createdAt || "");
+      const dt = d.isoDate ? toLocalYMD(d.isoDate) : String(d.createdAt || "");
       if (activePeriod === "daily") return dt.startsWith(todayStr);
       if (activePeriod === "monthly") return dt.startsWith(monthStr);
       if (activePeriod === "yearly") return dt.startsWith(yearStr);
@@ -1424,7 +1470,8 @@ function showToast(msg, type = "info") {
       return;
     }
     window.__recoveredReceiptsCache = rows;
-    tbody.innerHTML = rows.map((r, idx) => {
+    tbody.innerHTML = rows.map((raw, idx) => {
+      const r = normalizeRowObject(raw);
       const digits = normPhone(r.phone || "");
       const intl = digits ? (digits.startsWith("880") ? digits : "880" + digits.replace(/^0/, "")) : "";
       const waHref = intl ? `https://wa.me/${intl}?text=${encodeURIComponent(buildVaishnavaFamilyBlessing(r))}` : "#";
@@ -1449,12 +1496,12 @@ function showToast(msg, type = "info") {
   }
 
   window.__reprintRecovered = (idx) => {
-    const r = (window.__recoveredReceiptsCache || [])[idx];
+    const r = normalizeRowObject((window.__recoveredReceiptsCache || [])[idx] || {});
     printReceiptRecord(r);
   };
   window.__copyRecoveredBlessing = async (idx) => {
-    const r = (window.__recoveredReceiptsCache || [])[idx];
-    if (!r) return;
+    const r = normalizeRowObject((window.__recoveredReceiptsCache || [])[idx] || {});
+    if (!r.trxId && !r.receiptId) return;
     try {
       await navigator.clipboard.writeText(buildVaishnavaFamilyBlessing(r));
       showToast("বৈষ্ণবীয় মঙ্গল বার্তা কপি হয়েছে!", "success");
@@ -1482,19 +1529,7 @@ function showToast(msg, type = "info") {
       const url = `${SCRIPT_WEB_APP_URL}?action=receipts&memberId=${encodeURIComponent(q)}&trxId=${encodeURIComponent(q)}&submissionId=${encodeURIComponent(q)}&phone=${encodeURIComponent(q)}`;
       const res = await fetch(url, { cache: "no-store" });
       const data = await res.json();
-      const serverRows = Array.isArray(data?.rows) ? data.rows.map((r) => ({
-        createdAt: r["DateTime"] || r.createdAt || "",
-        receiptId: r["Submission ID"] || r.receiptId || "",
-        memberId: r["Member ID"] || r.memberId || "",
-        donorName: r["Donor Name"] || r.donorName || "",
-        phone: r["Phone"] || r.phone || "",
-        purpose: r["Purpose"] || r.purpose || "নিত্য সেবা",
-        forMonth: r["For Month"] || r.forMonth || "",
-        method: r["Method"] || r.method || "",
-        trxId: r["TrxID"] || r.trxId || "",
-        amount: Number(r["Amount"] ?? r.amount ?? 0),
-        status: r["Status"] || r.status || "Pending_Verification"
-      })) : [];
+      const serverRows = Array.isArray(data?.rows) ? data.rows.map((r) => normalizeRowObject(r)) : [];
 
       const merged = new Map();
       [...localHits, ...serverRows].forEach((item) => {
@@ -1596,22 +1631,7 @@ function showToast(msg, type = "info") {
           const k = normTrx(r.trxId || r.TrxID);
           if (!k) return;
           const prev = byTrx.get(k) || {};
-          byTrx.set(k, {
-            createdAt: r.createdAt || prev.createdAt || new Date().toLocaleString("bn-BD"),
-            isoDate: r.isoDate || prev.isoDate || "",
-            receiptId: r.receiptId || prev.receiptId || "",
-            memberId: r.memberId || prev.memberId || "",
-            donorName: r.donorName || prev.donorName || "",
-            phone: r.phone || prev.phone || "",
-            email: r.email || prev.email || "",
-            purpose: r.purpose || prev.purpose || "নিত্য সেবা",
-            forMonth: r.forMonth || prev.forMonth || "",
-            method: r.method || prev.method || "",
-            trxId: k,
-            amount: Number(r.amount ?? prev.amount ?? 0),
-            note: r.note || prev.note || "",
-            status: r.status || prev.status || "Pending_Verification"
-          });
+          byTrx.set(k, normalizeRowObject({ ...r, trxId: k }, prev));
         });
         donationsData = Array.from(byTrx.values());
         saveLocal(STORAGE_DONATIONS_KEY, donationsData);
@@ -1701,7 +1721,7 @@ function showToast(msg, type = "info") {
     const disp = document.getElementById("donorForMonthDisplay");
     if (disp) disp.value = formatYMToBn(curYM);
 
-    donationsData = loadLocal(STORAGE_DONATIONS_KEY, []);
+    donationsData = loadLocal(STORAGE_DONATIONS_KEY, []).map((d) => normalizeRowObject(d));
     membersData = loadLocal(STORAGE_MEMBERS_KEY, []);
     usedTrxSet = new Set(loadLocal(STORAGE_USED_TRX_KEY, []));
     const savedRem = loadLocal(STORAGE_REMINDER_KEY, null);
@@ -1922,7 +1942,7 @@ function showToast(msg, type = "info") {
       try {
         const parsed = JSON.parse(await f.text());
         if (Array.isArray(parsed.members)) { membersData = parsed.members; saveLocal(STORAGE_MEMBERS_KEY, membersData); }
-        if (Array.isArray(parsed.donations)) { donationsData = parsed.donations; saveLocal(STORAGE_DONATIONS_KEY, donationsData); }
+        if (Array.isArray(parsed.donations)) { donationsData = parsed.donations.map((d) => normalizeRowObject(d)); saveLocal(STORAGE_DONATIONS_KEY, donationsData); }
         computeSummaryAndRender();
         showToast("ব্যাকআপ রিস্টোর সম্পন্ন!", "success");
       } catch (_) { showToast("অবৈধ JSON ফাইল।", "error"); }
