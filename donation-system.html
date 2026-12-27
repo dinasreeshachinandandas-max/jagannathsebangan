@@ -185,6 +185,10 @@
       table { font-size: 0.78rem; }
       th, td { padding: 7px 6px; white-space: nowrap; }
     }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .wrap > :not(#printReceiptArea) { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -290,13 +294,13 @@
 
         <div id="donationSevaAudioBox" class="channel-box" style="margin-top:10px; background:#fffaf0; border-color:#d97706;">
           <div class="channel-title" style="font-size:0.9rem;">🎵 সেবা-রিমাইন্ডার অডিও ফাইল (<code>audio/seva-audio.mp3</code>)</div>
-          <audio id="donationSevaAudio" controls preload="metadata" style="width:100%; margin-top:6px; border-radius:10px;">
+          <audio id="donationSevaAudio" controls preload="none" style="width:100%; margin-top:6px; border-radius:10px;">
             <source src="https://jagannathsebangan.vercel.app/audio/seva-audio.mp3" type="audio/mpeg" />
             <source src="audio/seva-audio.mp3" type="audio/mpeg" />
             আপনার ব্রাউজার অডিও প্লেয়ার সাপোর্ট করে না।
           </audio>
           <div id="donationSevaAudioStatus" style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
-            অডিও ফাইল প্রস্তুত (প্রয়োজনে প্লে করুন; ফাইল না থাকলে TTS বার্তা চলবে)।
+            MP3 না থাকলে স্বয়ংক্রিয়ভাবে বাংলা TTS অডিও বার্তা চলবে।
           </div>
         </div>
       </div>
@@ -751,6 +755,8 @@
 
 </div>
 
+<div id="printReceiptArea" class="card" style="display:none; max-width:680px; margin:20px auto;"></div>
+
 <!-- নিত্য সেবা বকেয়া মোডাল -->
 <div id="nityaDueModalOverlay" class="nitya-modal-overlay" role="dialog" aria-modal="true">
   <div class="nitya-modal">
@@ -915,13 +921,11 @@ function showToast(msg, type = "info") {
   function saveLocal(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
   }
-
   function syncSharedOfflineQueue(payload) {
     const shared = loadLocal(STORAGE_SHARED_OFFLINE_KEY, []);
     shared.push({ ...payload, queuedAt: new Date().toISOString() });
     saveLocal(STORAGE_SHARED_OFFLINE_KEY, shared);
   }
-
   function updateQueuePill() {
     const q = loadLocal(STORAGE_QUEUE_KEY, []);
     const el = document.getElementById("queueCountPill");
@@ -1012,19 +1016,23 @@ function showToast(msg, type = "info") {
     return { cfg, msg };
   }
 
+  function speakReminder(text) {
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "bn-BD";
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+  }
+
   function triggerReminderAlarm(customText) {
     const { msg } = renderInspirationAndReminderText();
     const finalText = customText || msg;
     document.getElementById("reminderAlarmText").textContent = finalText;
     document.getElementById("reminderAlarmBanner").style.display = "block";
-    if ("speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(finalText);
-        u.lang = "bn-BD";
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
-    }
+    speakReminder(finalText);
   }
 
   function renderPromoSlide(idx) {
@@ -1047,29 +1055,48 @@ function showToast(msg, type = "info") {
 
   function bindDonationSevaAudio() {
     const audioEl = document.getElementById("donationSevaAudio");
+    const boxEl = document.getElementById("donationSevaAudioBox");
     const statusEl = document.getElementById("donationSevaAudioStatus");
     const playBtn = document.getElementById("playAudioBtn");
     const stopBtn = document.getElementById("stopAudioBtn");
-    if (!audioEl) return;
+    if (!audioEl || !boxEl) return;
 
-    let fileAvailable = true;
-    audioEl.addEventListener("error", () => {
-      fileAvailable = false;
-      if (statusEl) statusEl.textContent = "audio/seva-audio.mp3 পাওয়া যায়নি — অডিও বাটনে চাপলে TTS বার্তা চলবে।";
-    });
+    let mp3Ready = false;
+    const hideAudioBox = () => {
+      mp3Ready = false;
+      boxEl.style.display = "none";
+    };
+
+    audioEl.addEventListener("error", hideAudioBox, true);
+    audioEl.querySelectorAll("source").forEach((s) => s.addEventListener("error", hideAudioBox, true));
     audioEl.addEventListener("canplay", () => {
-      fileAvailable = true;
+      mp3Ready = true;
+      boxEl.style.display = "block";
       if (statusEl) statusEl.textContent = "✓ সেবা অডিও ফাইল লোড হয়েছে।";
     });
+
+    fetch("audio/seva-audio.mp3", { method: "HEAD" })
+      .then((r) => { if (!r.ok) hideAudioBox(); })
+      .catch(hideAudioBox);
+
     playBtn?.addEventListener("click", (e) => {
-      if (!fileAvailable) return;
+      const { msg } = renderInspirationAndReminderText();
+      if (!mp3Ready) {
+        speakReminder(msg);
+        return;
+      }
       e.stopImmediatePropagation();
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      audioEl.play().catch(() => triggerReminderAlarm());
+      audioEl.play().catch(() => {
+        hideAudioBox();
+        speakReminder(msg);
+      });
     }, true);
+
     stopBtn?.addEventListener("click", () => {
       audioEl.pause();
       audioEl.currentTime = 0;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     });
   }
 
@@ -1077,31 +1104,6 @@ function showToast(msg, type = "info") {
     const ym = getCurrentYM();
     const seq = String(membersData.length + 1).padStart(3, "0");
     return `JS-${ym}-${seq}`;
-  }
-
-  function bindMemberToForm(member) {
-    activeBoundMember = member || null;
-    const idInput = document.getElementById("donorMemberId");
-    const badge = document.getElementById("memberLockBadge");
-    const quickBox = document.getElementById("quickMemberTransferBox");
-    const quickTag = document.getElementById("quickMemberSummaryTag");
-    if (!member) {
-      if (idInput) idInput.value = "";
-      if (badge) badge.textContent = "নতুন নিবন্ধন / স্বয়ংক্রিয় আইডি";
-      if (quickBox) quickBox.style.display = "none";
-      return;
-    }
-    if (idInput) idInput.value = member.memberId;
-    if (badge) badge.textContent = `✓ ${member.memberId}`;
-    document.getElementById("donorFullName").value = member.name || "";
-    document.getElementById("donorWhatsappPhone").value = member.phone || "";
-    if (member.email) document.getElementById("donorEmail").value = member.email;
-    if (member.purpose) document.getElementById("donorPurpose").value = member.purpose;
-    if (member.monthlyAmount) document.getElementById("donorAmount").value = member.monthlyAmount;
-    if (member.note) document.getElementById("donorNote").value = member.note;
-    if (quickBox) quickBox.style.display = "block";
-    if (quickTag) quickTag.textContent = `${member.memberId} • ${member.name}`;
-    saveLocal(STORAGE_LAST_MEMBER_KEY, member.memberId);
   }
 
   function getMonthsBetween(startYM, endYM) {
@@ -1117,6 +1119,71 @@ function showToast(msg, type = "info") {
       guard += 1;
     }
     return out;
+  }
+
+  function updateNityaFormDueHint() {
+    const hint = document.getElementById("nityaFormDueHint");
+    if (!hint) return;
+    const member = activeBoundMember;
+    if (!member) {
+      hint.textContent = "সদস্য আইডি লোড করলে নিত্য সেবার বকেয়া মাস স্বয়ংক্রিয়ভাবে এখানে দেখা যাবে।";
+      return;
+    }
+    const curYM = getCurrentYM();
+    const months = getMonthsBetween(member.startMonth || curYM, curYM);
+    const memberRows = donationsData.filter((d) =>
+      d.purpose === "নিত্য সেবা" && (d.memberId === member.memberId || normPhone(d.phone) === normPhone(member.phone))
+    );
+    const dueMonths = months.filter((ym) => !memberRows.some((r) => r.forMonth === ym));
+    hint.textContent = dueMonths.length
+      ? `বকেয়া মাস (${toBnDigits(dueMonths.length)}টি): ${dueMonths.slice(0, 4).map(formatYMToBn).join(", ")}`
+      : "✓ নিত্য সেবার কোনো বকেয়া মাস নেই।";
+  }
+
+  function bindMemberToForm(member) {
+    activeBoundMember = member || null;
+    const idInput = document.getElementById("donorMemberId");
+    const badge = document.getElementById("memberLockBadge");
+    const quickBox = document.getElementById("quickMemberTransferBox");
+    const quickTag = document.getElementById("quickMemberSummaryTag");
+    if (!member) {
+      if (idInput) idInput.value = "";
+      if (badge) badge.textContent = "নতুন নিবন্ধন / স্বয়ংক্রিয় আইডি";
+      if (quickBox) quickBox.style.display = "none";
+      updateNityaFormDueHint();
+      return;
+    }
+    if (idInput) idInput.value = member.memberId;
+    if (badge) badge.textContent = `✓ ${member.memberId}`;
+    document.getElementById("donorFullName").value = member.name || "";
+    document.getElementById("donorWhatsappPhone").value = member.phone || "";
+    if (member.email) document.getElementById("donorEmail").value = member.email;
+    if (member.purpose) document.getElementById("donorPurpose").value = member.purpose;
+    if (member.monthlyAmount) document.getElementById("donorAmount").value = member.monthlyAmount;
+    if (member.note) document.getElementById("donorNote").value = member.note;
+    if (quickBox) quickBox.style.display = "block";
+    if (quickTag) quickTag.textContent = `${member.memberId} • ${member.name}`;
+    saveLocal(STORAGE_LAST_MEMBER_KEY, member.memberId);
+    updateNityaFormDueHint();
+  }
+
+  function renderSelectedDonorLedgerBox(memberId) {
+    const box = document.getElementById("selectedDonorLedgerBox");
+    if (!box) return;
+    const rows = donationsData.filter((d) => d.memberId === memberId);
+    if (!rows.length) {
+      box.style.display = "none";
+      return;
+    }
+    const verifiedSum = rows.filter((r) => r.status === "Verified").reduce((s, r) => s + Number(r.amount || 0), 0);
+    box.style.display = "block";
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+        <div class="channel-title" style="margin:0;">📋 সদস্য ${esc(memberId)} — সংক্ষিপ্ত লেজার (Verified: ৳${toBnDigits(verifiedSum)})</div>
+        <button type="button" class="btn btn-outline" style="padding:3px 9px; font-size:0.76rem;" onclick="document.getElementById('selectedDonorLedgerBox').style.display='none'">বন্ধ ✕</button>
+      </div>
+      <div style="font-size:0.84rem;">${rows.slice(0, 5).map((r) => `• ${esc(formatYMToBn(r.forMonth) || r.forMonth || r.createdAt)} — ${esc(r.purpose)} — ৳${toBnDigits(r.amount)} (${esc(r.status)})`).join("<br>")}</div>
+    `;
   }
 
   function openNityaDueModal(memberId) {
@@ -1167,6 +1234,7 @@ function showToast(msg, type = "info") {
         showToast(`${formatYMToBn(chip.dataset.dueYm)} ফর্মে বসানো হয়েছে`, "success");
       });
     });
+    renderSelectedDonorLedgerBox(member?.memberId || memberId);
     overlay.classList.add("open");
   }
 
@@ -1246,6 +1314,8 @@ function showToast(msg, type = "info") {
           <td style="text-align:right; font-weight:800;">৳${toBnDigits(d.amount || 0)}</td>
         </tr>`).join("")
       : `<tr><td colspan="11" style="text-align:center; padding:12px;">কোনো লেজার এন্ট্রি নেই</td></tr>`;
+
+    updateNityaFormDueHint();
   }
 
   window.__openDonorDue = (memberId) => openNityaDueModal(memberId);
@@ -1257,14 +1327,10 @@ function showToast(msg, type = "info") {
       body: JSON.stringify(payload)
     });
     const text = await res.text();
-    try {
-      return JSON.parse(text);
-    } catch (_) {
-      return { ok: res.ok, raw: text };
-    }
+    try { return JSON.parse(text); } catch (_) { return { ok: res.ok, raw: text }; }
   }
 
-  function applyVerifiedStateToUI(record, donorMsg) {
+  function applyVerifiedStateToUI(record) {
     record.status = "Verified";
     saveLocal(STORAGE_DONATIONS_KEY, donationsData);
     const fb = document.getElementById("submitSyncFeedback");
@@ -1295,11 +1361,8 @@ function showToast(msg, type = "info") {
         if (accepted) {
           syncedCount += 1;
           const row = donationsData.find((d) => normTrx(d.trxId) === normTrx(item.trxId));
-          if (row && resp.status === "Verified") {
-            applyVerifiedStateToUI(row, lastResultPayload?.donorMsg || "");
-          } else if (row && resp.receiptId) {
-            row.receiptId = resp.receiptId;
-          }
+          if (row && resp.status === "Verified") applyVerifiedStateToUI(row);
+          else if (row && resp.receiptId) row.receiptId = resp.receiptId;
         } else {
           lastErr = resp?.error || resp?.message || "Apps Script-এ submitDonation সাড়া দেয়নি";
           remaining.push(item);
@@ -1520,10 +1583,6 @@ function showToast(msg, type = "info") {
     document.getElementById("dismissAlarmBtn")?.addEventListener("click", () => {
       document.getElementById("reminderAlarmBanner").style.display = "none";
     });
-    document.getElementById("playAudioBtn")?.addEventListener("click", () => triggerReminderAlarm());
-    document.getElementById("stopAudioBtn")?.addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    });
     document.getElementById("copyInspirationBtn")?.addEventListener("click", async () => {
       const { msg } = renderInspirationAndReminderText();
       try { await navigator.clipboard.writeText(msg); showToast("বার্তা কপি হয়েছে!", "success"); } catch (_) {}
@@ -1564,10 +1623,7 @@ function showToast(msg, type = "info") {
     document.getElementById("registerMemberSubmitBtn")?.addEventListener("click", () => {
       const name = cleanText(document.getElementById("regName").value, 120);
       const phone = cleanText(document.getElementById("regPhone").value, 30);
-      if (!name || !phone) {
-        showToast("নাম ও মোবাইল নম্বর আবশ্যক।", "error");
-        return;
-      }
+      if (!name || !phone) { showToast("নাম ও মোবাইল নম্বর আবশ্যক।", "error"); return; }
       const member = {
         memberId: generateMemberId(),
         name,
@@ -1592,12 +1648,8 @@ function showToast(msg, type = "info") {
       const q = cleanText(document.getElementById("memberLookupInput").value, 60).toLowerCase();
       const st = document.getElementById("memberLookupStatus");
       const hit = membersData.find((m) => m.memberId.toLowerCase() === q || normPhone(m.phone) === normPhone(q));
-      if (hit) {
-        bindMemberToForm(hit);
-        st.textContent = `✓ ${hit.name} (${hit.memberId}) লোড হয়েছে।`;
-      } else {
-        st.textContent = "কোনো নিবন্ধিত সদস্য পাওয়া যায়নি।";
-      }
+      if (hit) { bindMemberToForm(hit); st.textContent = `✓ ${hit.name} (${hit.memberId}) লোড হয়েছে।`; }
+      else { st.textContent = "কোনো নিবন্ধিত সদস্য পাওয়া যায়নি।"; }
     });
 
     document.querySelectorAll("#quickChannelChips .quick-chip").forEach((chip) => {
@@ -1611,10 +1663,7 @@ function showToast(msg, type = "info") {
     });
 
     document.getElementById("quickMemberSubmitBtn")?.addEventListener("click", () => {
-      if (!activeBoundMember) {
-        showToast("আগে সদস্য আইডি লোড বা নিবন্ধন করুন।", "error");
-        return;
-      }
+      if (!activeBoundMember) { showToast("আগে সদস্য আইডি লোড বা নিবন্ধন করুন।", "error"); return; }
       handleDonationSubmission({
         name: activeBoundMember.name,
         phone: activeBoundMember.phone,
@@ -1649,9 +1698,7 @@ function showToast(msg, type = "info") {
       const q = normTrx(document.getElementById("verifyLookupInput").value);
       const out = document.getElementById("verifyLookupResult");
       const hit = donationsData.find((d) => normTrx(d.trxId) === q || normTrx(d.receiptId) === q);
-      out.textContent = hit
-        ? `${hit.donorName} — ৳${toBnDigits(hit.amount)} — স্ট্যাটাস: ${hit.status}`
-        : "কোনো রেকর্ড পাওয়া যায়নি।";
+      out.textContent = hit ? `${hit.donorName} — ৳${toBnDigits(hit.amount)} — স্ট্যাটাস: ${hit.status}` : "কোনো রেকর্ড পাওয়া যায়নি।";
     });
 
     document.getElementById("checkNityaDueBtn")?.addEventListener("click", () => openNityaDueModal(document.getElementById("donorMemberId").value));
@@ -1690,9 +1737,7 @@ function showToast(msg, type = "info") {
         if (Array.isArray(parsed.donations)) { donationsData = parsed.donations; saveLocal(STORAGE_DONATIONS_KEY, donationsData); }
         computeSummaryAndRender();
         showToast("ব্যাকআপ রিস্টোর সম্পন্ন!", "success");
-      } catch (_) {
-        showToast("অবৈধ JSON ফাইল।", "error");
-      }
+      } catch (_) { showToast("অবৈধ JSON ফাইল।", "error"); }
     });
 
     document.querySelectorAll("#periodTabs .tab-btn").forEach((btn) => {
@@ -1735,7 +1780,19 @@ function showToast(msg, type = "info") {
 
     document.getElementById("printVerifiedReceiptBtn")?.addEventListener("click", () => {
       if (!lastResultPayload || lastResultPayload.record.status !== "Verified") return;
+      const r = lastResultPayload.record;
+      const area = document.getElementById("printReceiptArea");
+      area.style.display = "block";
+      area.innerHTML = `
+        <h2 style="color:#5d190b; margin-bottom:6px;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন — যাচাইকৃত অনুদান রসিদ</h2>
+        <p><strong>রসিদ আইডি:</strong> ${esc(r.receiptId)} | <strong>তারিখ:</strong> ${esc(r.createdAt)}</p>
+        <p><strong>সদস্য আইডি:</strong> ${esc(r.memberId || "-")} | <strong>দাতা:</strong> ${esc(r.donorName)} (${esc(r.phone)})</p>
+        <p><strong>খাত:</strong> ${esc(r.purpose)} | <strong>মাস:</strong> ${esc(formatYMToBn(r.forMonth) || r.forMonth || "-")}</p>
+        <p><strong>মাধ্যম:</strong> ${esc(r.method)} | <strong>TrxID:</strong> ${esc(r.trxId)}</p>
+        <p><strong>পরিমাণ:</strong> ৳${toBnDigits(r.amount)} | <strong>স্ট্যাটাস:</strong> Verified</p>
+      `;
       window.print();
+      setTimeout(() => { area.style.display = "none"; }, 500);
     });
 
     const runAutoVerify = async (mode) => {
@@ -1751,14 +1808,9 @@ function showToast(msg, type = "info") {
         box.textContent = JSON.stringify(resp, null, 2);
         if (resp?.trxId) {
           const hit = donationsData.find((d) => normTrx(d.trxId) === normTrx(resp.trxId));
-          if (hit) {
-            applyVerifiedStateToUI(hit, lastResultPayload?.donorMsg || "");
-            computeSummaryAndRender();
-          }
+          if (hit) { applyVerifiedStateToUI(hit); computeSummaryAndRender(); }
         }
-      } catch (err) {
-        box.textContent = `ত্রুটি: ${err.message}`;
-      }
+      } catch (err) { box.textContent = `ত্রুটি: ${err.message}`; }
     };
 
     document.getElementById("runAutoVerifyTrxBtn")?.addEventListener("click", () => runAutoVerify("trx"));
