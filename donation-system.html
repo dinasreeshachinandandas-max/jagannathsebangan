@@ -729,6 +729,51 @@
     </div>
   </section>
 
+  <!-- সদস্য নম্বর দিয়ে পুরনো রসিদ পুনরুদ্ধার ও পুনঃপ্রিন্ট -->
+  <section class="card" id="receiptRecoverySection">
+    <div class="title-with-logo">
+      <img class="section-logo" data-temple-logo src="https://jagannathsebangan.vercel.app/Tample_logo_192.png" alt="মনোগ্রাম" />
+      <div class="card-title">🧾 সদস্য নম্বর দিয়ে পুরনো রসিদ পুনরুদ্ধার ও পুনঃপ্রিন্ট</div>
+    </div>
+    <div class="card-sub">
+      স্থায়ী সদস্য আইডি (যেমন: <code>JS-2026-12-001</code>), ফোন নম্বর, রসিদ আইডি বা <code>TrxID</code> দিয়ে পুরনো অনুদানের রসিদ খুঁজুন ও PDF/প্রিন্ট করুন
+    </div>
+
+    <div class="form-row cols-2" style="margin-bottom:10px;">
+      <div>
+        <label for="recoveryQueryInput">সদস্য আইডি / ফোন / রসিদ আইডি / TrxID</label>
+        <input type="text" id="recoveryQueryInput" placeholder="যেমন: JS-2026-12-001 বা 017XXXXXXXX বা TXN987654" />
+      </div>
+      <div style="display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="recoverySearchBtn" class="btn btn-green">🔎 রসিদ খুঁজুন</button>
+        <button type="button" id="recoveryUseActiveMemberBtn" class="btn btn-outline">🆔 বর্তমান সদস্যের রসিদ</button>
+        <button type="button" id="recoveryClearBtn" class="btn btn-outline">↺ পরিষ্কার</button>
+      </div>
+    </div>
+
+    <div id="recoveryStatusLine" class="sync-note pending" style="display:none;"></div>
+
+    <div class="table-wrap" style="margin-top:10px; max-height:300px;">
+      <table>
+        <thead>
+          <tr>
+            <th>রসিদ আইডি</th>
+            <th>সদস্য আইডি</th>
+            <th>দাতা ও ফোন</th>
+            <th>খাত ও মাস</th>
+            <th>TrxID / মাধ্যম</th>
+            <th>স্ট্যাটাস</th>
+            <th style="text-align:right;">পরিমাণ (৳)</th>
+            <th>কার্যক্রম</th>
+          </tr>
+        </thead>
+        <tbody id="recoveryResultsBody">
+          <tr><td colspan="8" style="text-align:center; padding:12px;">সদস্য আইডি বা নম্বর লিখে “রসিদ খুঁজুন” চাপুন।</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- অটো-ভেরিফিকেশন হেল্পার -->
   <section class="card">
     <div class="title-with-logo">
@@ -1320,6 +1365,149 @@ function showToast(msg, type = "info") {
 
   window.__openDonorDue = (memberId) => openNityaDueModal(memberId);
 
+  function buildVaishnavaFamilyBlessing(r) {
+    const monthLabel = formatYMToBn(r.forMonth) || r.forMonth || "নির্ধারিত মাস";
+    return [
+      "🛕🙏 জয় শ্রী রাধে রাধে 🙏🛕",
+      "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+      "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
+      "",
+      `শ্রদ্ধেয় ${r.donorName || "ভক্ত"} (সদস্য আইডি: ${r.memberId || "-"}),`,
+      `আপনার ${r.purpose || "নিত্য সেবা"} খাতে (${monthLabel}) ৳${toBnDigits(r.amount || 0)} অনুদান যাচাইকৃত ও গৃহীত হয়েছে।`,
+      `রসিদ: ${r.receiptId || "-"} | মাধ্যম: ${r.method || "-"} | TrxID: ${r.trxId || "-"}`,
+      "",
+      "🌸 মঙ্গল প্রার্থনা: শ্রী শ্রী জগন্নাথদেব, শ্রী রাধাকৃষ্ণ ও শ্রী গৌর নিত্যানন্দ মহাপ্রভুর অশেষ কৃপায় আপনার এবং আপনার পরিবার-পরিজনের সর্বাঙ্গীন মঙ্গল, সুস্বাস্থ্য, শান্তি ও সমৃদ্ধি কামনা করি।",
+      "হরে কৃষ্ণ! 🪷"
+    ].join("\n");
+  }
+
+  function printReceiptRecord(r) {
+    if (!r) return;
+    if (r.status !== "Verified") {
+      showToast("শুধু Verified রসিদ প্রিন্ট/PDF করা যাবে।", "error");
+      return;
+    }
+    const area = document.getElementById("printReceiptArea");
+    if (!area) return;
+    const blessing = buildVaishnavaFamilyBlessing(r);
+    area.style.display = "block";
+    area.innerHTML = `
+      <div style="display:flex; align-items:center; gap:12px; border-bottom:2px solid #d97706; padding-bottom:10px; margin-bottom:12px;">
+        <img src="${esc(DONATION_MONOGRAM_URL)}" alt="মনোগ্রাম" style="width:54px; height:54px; border-radius:50%; border:2px solid #5d190b; object-fit:cover;" />
+        <div>
+          <h2 style="color:#5d190b; margin:0; font-size:1.2rem;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন — পুনঃমুদ্রিত অনুদান রসিদ</h2>
+          <div style="font-size:0.85rem; color:#6b5349;">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ</div>
+        </div>
+      </div>
+      <p><strong>রসিদ আইডি:</strong> ${esc(r.receiptId || "-")} | <strong>তারিখ:</strong> ${esc(r.createdAt || "-")}</p>
+      <p><strong>সদস্য আইডি:</strong> ${esc(r.memberId || "-")} | <strong>দাতা:</strong> ${esc(r.donorName || "-")} (${esc(r.phone || "-")})</p>
+      <p><strong>খাত:</strong> ${esc(r.purpose || "-")} | <strong>মাস:</strong> ${esc(formatYMToBn(r.forMonth) || r.forMonth || "-")}</p>
+      <p><strong>মাধ্যম:</strong> ${esc(r.method || "-")} | <strong>TrxID:</strong> ${esc(r.trxId || "-")}</p>
+      <p><strong>পরিমাণ:</strong> ৳${toBnDigits(r.amount || 0)} | <strong>স্ট্যাটাস:</strong> Verified</p>
+      <div style="margin-top:12px; padding:10px; background:#fffbeb; border:1px dashed #d97706; border-radius:10px; white-space:pre-wrap; font-size:0.88rem;">${esc(blessing)}</div>
+    `;
+    window.print();
+    setTimeout(() => { area.style.display = "none"; }, 500);
+  }
+
+  function renderRecoveryResults(rows, statusText, isError = false) {
+    const statusEl = document.getElementById("recoveryStatusLine");
+    const tbody = document.getElementById("recoveryResultsBody");
+    if (statusEl) {
+      statusEl.style.display = "block";
+      statusEl.className = isError ? "sync-note error" : "sync-note";
+      statusEl.textContent = statusText;
+    }
+    if (!tbody) return;
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:12px;">এই তথ্য দিয়ে কোনো রসিদ পাওয়া যায়নি।</td></tr>`;
+      return;
+    }
+    window.__recoveredReceiptsCache = rows;
+    tbody.innerHTML = rows.map((r, idx) => {
+      const digits = normPhone(r.phone || "");
+      const intl = digits ? (digits.startsWith("880") ? digits : "880" + digits.replace(/^0/, "")) : "";
+      const waHref = intl ? `https://wa.me/${intl}?text=${encodeURIComponent(buildVaishnavaFamilyBlessing(r))}` : "#";
+      const isVerified = r.status === "Verified";
+      return `<tr>
+        <td><strong>${esc(r.receiptId || "-")}</strong><br><span style="font-size:0.74rem; color:var(--muted);">${esc(r.createdAt || "")}</span></td>
+        <td><button type="button" class="member-id-link" onclick="window.__openDonorDue('${esc(r.memberId || "")}')">${esc(r.memberId || "-")}</button></td>
+        <td>${esc(r.donorName || "-")}<br><span style="font-size:0.76rem; color:var(--muted);">${esc(r.phone || "-")}</span></td>
+        <td>${esc(r.purpose || "-")}<br><span style="font-size:0.76rem; color:var(--muted);">${esc(formatYMToBn(r.forMonth) || r.forMonth || "-")}</span></td>
+        <td><code>${esc(r.trxId || "-")}</code><br><span style="font-size:0.74rem; color:var(--muted);">${esc(r.method || "-")}</span></td>
+        <td><span class="${isVerified ? "badge-v" : "badge-p"}">${esc(r.status || "Pending_Verification")}</span></td>
+        <td style="text-align:right; font-weight:800;">৳${toBnDigits(r.amount || 0)}</td>
+        <td>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-amber" style="padding:4px 8px; font-size:0.76rem;" ${isVerified ? "" : "disabled"} onclick="window.__reprintRecovered(${idx})">🖨️ PDF</button>
+            <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:0.76rem;" onclick="window.__copyRecoveredBlessing(${idx})">📋 মঙ্গল বার্তা</button>
+            ${intl ? `<a href="${waHref}" target="_blank" rel="noopener" class="btn btn-green" style="padding:4px 8px; font-size:0.76rem;">💬 WA</a>` : ""}
+          </div>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  window.__reprintRecovered = (idx) => {
+    const r = (window.__recoveredReceiptsCache || [])[idx];
+    printReceiptRecord(r);
+  };
+  window.__copyRecoveredBlessing = async (idx) => {
+    const r = (window.__recoveredReceiptsCache || [])[idx];
+    if (!r) return;
+    try {
+      await navigator.clipboard.writeText(buildVaishnavaFamilyBlessing(r));
+      showToast("বৈষ্ণবীয় মঙ্গল বার্তা কপি হয়েছে!", "success");
+    } catch (_) {}
+  };
+
+  async function searchRecoveredReceipts(rawQuery) {
+    const q = cleanText(rawQuery, 80);
+    if (!q) {
+      renderRecoveryResults([], "অনুগ্রহ করে সদস্য আইডি, ফোন, রসিদ আইডি বা TrxID লিখুন।", true);
+      return;
+    }
+    const qLower = q.toLowerCase();
+    const qDigits = normPhone(q);
+    const localHits = donationsData.filter((d) =>
+      String(d.memberId || "").toLowerCase() === qLower ||
+      normTrx(d.trxId) === normTrx(q) ||
+      String(d.receiptId || "").toLowerCase() === qLower ||
+      (qDigits && normPhone(d.phone) === qDigits)
+    );
+
+    renderRecoveryResults(localHits, `লোকাল লেজারে ${toBnDigits(localHits.length)}টি রসিদ পাওয়া গেছে; সার্ভার যাচাই হচ্ছে...`);
+
+    try {
+      const url = `${SCRIPT_WEB_APP_URL}?action=receipts&memberId=${encodeURIComponent(q)}&trxId=${encodeURIComponent(q)}&submissionId=${encodeURIComponent(q)}&phone=${encodeURIComponent(q)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      const data = await res.json();
+      const serverRows = Array.isArray(data?.rows) ? data.rows.map((r) => ({
+        createdAt: r["DateTime"] || r.createdAt || "",
+        receiptId: r["Submission ID"] || r.receiptId || "",
+        memberId: r["Member ID"] || r.memberId || "",
+        donorName: r["Donor Name"] || r.donorName || "",
+        phone: r["Phone"] || r.phone || "",
+        purpose: r["Purpose"] || r.purpose || "নিত্য সেবা",
+        forMonth: r["For Month"] || r.forMonth || "",
+        method: r["Method"] || r.method || "",
+        trxId: r["TrxID"] || r.trxId || "",
+        amount: Number(r["Amount"] ?? r.amount ?? 0),
+        status: r["Status"] || r.status || "Pending_Verification"
+      })) : [];
+
+      const merged = new Map();
+      [...localHits, ...serverRows].forEach((item) => {
+        const key = `${normTrx(item.trxId)}|${item.receiptId}`;
+        if (!merged.has(key)) merged.set(key, item);
+      });
+      const finalList = Array.from(merged.values());
+      renderRecoveryResults(finalList, `মোট ${toBnDigits(finalList.length)}টি রসিদ পাওয়া গেছে (লোকাল + সার্ভার সিঙ্কড)।`);
+    } catch (_) {
+      renderRecoveryResults(localHits, `অফলাইন/সার্ভার অনুপলব্ধ: লোকাল লেজারে ${toBnDigits(localHits.length)}টি রসিদ দেখানো হচ্ছে।`);
+    }
+  }
+
   async function postToScript(payload) {
     const res = await fetch(SCRIPT_WEB_APP_URL, {
       method: "POST",
@@ -1490,7 +1678,7 @@ function showToast(msg, type = "info") {
     const donorWaLink = document.getElementById("sendDonorWaLink");
     donorWaLink.classList.add("btn-disabled");
     document.getElementById("printVerifiedReceiptBtn").classList.add("btn-disabled");
-    donorWaLink.href = `https://wa.me/${donorWaNum.startsWith("880") ? donorWaNum : "880" + donorWaNum.replace(/^0/, "")}?text=${encodeURIComponent(donorMsg)}`;
+    donorWaLink.href = `https://wa.me/${donorWaNum.startsWith("880") ? donorWaNum : "880" + donorWaNum.replace(/^0/, "")}?text=${encodeURIComponent(buildVaishnavaFamilyBlessing(record))}`;
 
     lastResultPayload = { record, donorMsg, adminMsg, tgAlert };
     computeSummaryAndRender();
@@ -1752,6 +1940,24 @@ function showToast(msg, type = "info") {
     document.getElementById("ledgerSearchInput")?.addEventListener("input", computeSummaryAndRender);
     document.getElementById("ledgerStatusFilter")?.addEventListener("change", computeSummaryAndRender);
 
+    document.getElementById("recoverySearchBtn")?.addEventListener("click", () => {
+      searchRecoveredReceipts(document.getElementById("recoveryQueryInput")?.value || "");
+    });
+    document.getElementById("recoveryUseActiveMemberBtn")?.addEventListener("click", () => {
+      const mid = activeBoundMember?.memberId || document.getElementById("donorMemberId")?.value || "";
+      const input = document.getElementById("recoveryQueryInput");
+      if (input) input.value = mid;
+      searchRecoveredReceipts(mid);
+    });
+    document.getElementById("recoveryClearBtn")?.addEventListener("click", () => {
+      const input = document.getElementById("recoveryQueryInput");
+      const statusEl = document.getElementById("recoveryStatusLine");
+      const tbody = document.getElementById("recoveryResultsBody");
+      if (input) input.value = "";
+      if (statusEl) statusEl.style.display = "none";
+      if (tbody) tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:12px;">সদস্য আইডি বা নম্বর লিখে “রসিদ খুঁজুন” চাপুন।</td></tr>`;
+    });
+
     document.getElementById("exportCsvBtn")?.addEventListener("click", () => {
       const header = ["Date","ReceiptID","MemberID","DonorName","Phone","Purpose","ForMonth","Method","TrxID","Status","Amount"];
       const lines = [header.join(",")].concat(donationsData.map((d) =>
@@ -1780,19 +1986,7 @@ function showToast(msg, type = "info") {
 
     document.getElementById("printVerifiedReceiptBtn")?.addEventListener("click", () => {
       if (!lastResultPayload || lastResultPayload.record.status !== "Verified") return;
-      const r = lastResultPayload.record;
-      const area = document.getElementById("printReceiptArea");
-      area.style.display = "block";
-      area.innerHTML = `
-        <h2 style="color:#5d190b; margin-bottom:6px;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন — যাচাইকৃত অনুদান রসিদ</h2>
-        <p><strong>রসিদ আইডি:</strong> ${esc(r.receiptId)} | <strong>তারিখ:</strong> ${esc(r.createdAt)}</p>
-        <p><strong>সদস্য আইডি:</strong> ${esc(r.memberId || "-")} | <strong>দাতা:</strong> ${esc(r.donorName)} (${esc(r.phone)})</p>
-        <p><strong>খাত:</strong> ${esc(r.purpose)} | <strong>মাস:</strong> ${esc(formatYMToBn(r.forMonth) || r.forMonth || "-")}</p>
-        <p><strong>মাধ্যম:</strong> ${esc(r.method)} | <strong>TrxID:</strong> ${esc(r.trxId)}</p>
-        <p><strong>পরিমাণ:</strong> ৳${toBnDigits(r.amount)} | <strong>স্ট্যাটাস:</strong> Verified</p>
-      `;
-      window.print();
-      setTimeout(() => { area.style.display = "none"; }, 500);
+      printReceiptRecord(lastResultPayload.record);
     });
 
     const runAutoVerify = async (mode) => {
