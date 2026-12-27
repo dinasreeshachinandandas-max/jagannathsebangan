@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5d190b" />
   <title>অনলাইন ডোনেশন ও সদস্য নিবন্ধন সিস্টেম | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
   <meta name="description" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ — যাচাইকৃত অনলাইন অনুদান ও বৈষ্ণবীয় সেবা পোর্টাল।" />
 
@@ -22,6 +23,22 @@
       --primary: #5d190b; --primary-dark: #3a0d05; --accent: #d97706; --gold: #f59e0b;
       --card: #ffffff; --text: #291711; --muted: #6b5349; --border: #ead7c3;
       --success: #15803d; --danger: #b91c1c; --info: #1d4ed8;
+    }
+    body.night-darshan-theme {
+      --card: #241410; --text: #fff5e6; --muted: #e0c2a8; --border: #6b331d;
+      background: linear-gradient(180deg, #140a08 0%, #20100c 55%, #160b08 100%);
+    }
+    body.night-darshan-theme .channel-box,
+    body.night-darshan-theme .kpi,
+    body.night-darshan-theme .msg-box,
+    body.night-darshan-theme .fx-tile,
+    body.night-darshan-theme .bangla-qr-card,
+    body.night-darshan-theme .bangla-qr-merchant-box,
+    body.night-darshan-theme .nitya-modal,
+    body.night-darshan-theme input,
+    body.night-darshan-theme select,
+    body.night-darshan-theme textarea {
+      background: #1a0e0b; color: #fff5e6; border-color: #854d27;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -182,6 +199,7 @@
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem; background:#fffbeb; color:#3a0d05;">🏠 মূল পোর্টাল</a>
       <a href="https://youtube.com/channel/UCHzXDMo8dgIyJxTDExMwn5A?feature=shared" target="_blank" rel="noopener noreferrer" data-youtube-channel-link class="btn btn-red" style="padding:6px 12px; font-size:0.82rem;">▶ ইউটিউব চ্যানেল</a>
       <span id="queueCountPill" class="queue-pill">কিউ: ০</span>
       <span id="netStatusBadge" class="status-pill">● অনলাইন মোড</span>
@@ -629,6 +647,7 @@
           <a id="sendDonorWaLink" href="#" target="_blank" rel="noopener" class="btn btn-green btn-disabled">💬 ভক্তের WhatsApp (Verified-এর পর)</a>
           <button type="button" id="printVerifiedReceiptBtn" class="btn btn-amber btn-disabled">🖨️ প্রিন্ট / PDF রসিদ</button>
           <a id="sendAdminWaLink" href="#" target="_blank" rel="noopener" class="btn btn-blue">📲 আপনার WhatsApp-এ পাঠান</a>
+          <button type="button" id="copyTgAlertFromReceiptBtn" class="btn btn-outline">📨 Telegram অ্যালার্ট কপি</button>
           <button type="button" id="copyBothMsgsBtn" class="btn btn-outline">📋 উভয় বার্তা কপি</button>
         </div>
       </div>
@@ -809,6 +828,12 @@ function showToast(msg, type = "info") {
 
 (function () {
   "use strict";
+  try {
+    if (localStorage.getItem("js_theme_night") === "1") {
+      document.body.classList.add("night-darshan-theme");
+    }
+  } catch (_) {}
+
   const BANGLA_QR_MATRIX_33 = [
     "111111101100001010111010101111111","100000101010101011011101001000001","101110101100010110110110001011101",
     "101110100110100100011011001011101","101110100111111100000101001011101","100000100111110001011001001000001",
@@ -840,6 +865,7 @@ function showToast(msg, type = "info") {
 
   const STORAGE_DONATIONS_KEY = "sebangan_unified_ledger_v2";
   const STORAGE_QUEUE_KEY = "sebangan_unified_queue_v2";
+  const STORAGE_SHARED_OFFLINE_KEY = "JS_OFFLINE_DONATIONS_V1";
   const STORAGE_USED_TRX_KEY = "sebangan_used_trx_ids_v1";
   const STORAGE_REMINDER_KEY = "sebangan_monthly_reminder_cfg_v2";
   const STORAGE_FX_RATES_KEY = "sebangan_fx_bdt_rates_v1";
@@ -888,6 +914,12 @@ function showToast(msg, type = "info") {
   }
   function saveLocal(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+  }
+
+  function syncSharedOfflineQueue(payload) {
+    const shared = loadLocal(STORAGE_SHARED_OFFLINE_KEY, []);
+    shared.push({ ...payload, queuedAt: new Date().toISOString() });
+    saveLocal(STORAGE_SHARED_OFFLINE_KEY, shared);
   }
 
   function updateQueuePill() {
@@ -1297,6 +1329,10 @@ function showToast(msg, type = "info") {
     }
   }
 
+  window.submitDonationToBackend = async function (payload) {
+    return postToScript({ action: "submitDonation", source: "offline_queue_sync", ...payload });
+  };
+
   async function syncLedgerFromServer() {
     try {
       const res = await fetch(`${SCRIPT_WEB_APP_URL}?action=ledger`, { cache: "no-store" });
@@ -1368,12 +1404,15 @@ function showToast(msg, type = "info") {
     saveLocal(STORAGE_DONATIONS_KEY, donationsData);
 
     const q = loadLocal(STORAGE_QUEUE_KEY, []);
-    q.push({ action: "submitDonation", source: "web_portal", ...record });
+    const queuePayload = { action: "submitDonation", source: "web_portal", ...record };
+    q.push(queuePayload);
     saveLocal(STORAGE_QUEUE_KEY, q);
+    syncSharedOfflineQueue(queuePayload);
     updateQueuePill();
 
     const donorMsg = `🛕🙏 জয় শ্রী রাধে রাধে 🙏🛕\nশ্রী শ্রী জগন্নাথ সেবাঙ্গন\nরসিদ: ${receiptId}\nদাতা: ${name}\nখাত: ${purpose} (${formatYMToBn(forMonth)})\nপরিমাণ: ৳${toBnDigits(amount)}\nমাধ্যম: ${method}\nTrxID: ${cleanTrx}\nস্ট্যাটাস: যাচাইাধীন (Verified হলে অফিশিয়াল রসিদ কার্যকর হবে)।`;
     const adminMsg = `📩 নতুন অনুদান জমা\nরসিদ: ${receiptId}\nসদস্য আইডি: ${record.memberId || "-"}\nনাম: ${name} (${phone})\nখাত: ${purpose} | মাস: ${forMonth}\nপরিমাণ: ৳${amount}\nমাধ্যম: ${method}\nTrxID: ${cleanTrx}`;
+    const tgAlert = `✅ *নতুন অনুদান জমা*\n• রসিদ: \`${receiptId}\`\n• সদস্য আইডি: \`${record.memberId || "-"}\`\n• দাতা: ${name} (${phone})\n• খাত: ${purpose} | ৳${amount}\n• মাধ্যম: ${method}\n• TrxID: \`${cleanTrx}\``;
 
     document.getElementById("donationResultPanel").style.display = "block";
     document.getElementById("submitSyncFeedback").className = "sync-note pending";
@@ -1390,7 +1429,7 @@ function showToast(msg, type = "info") {
     document.getElementById("printVerifiedReceiptBtn").classList.add("btn-disabled");
     donorWaLink.href = `https://wa.me/${donorWaNum.startsWith("880") ? donorWaNum : "880" + donorWaNum.replace(/^0/, "")}?text=${encodeURIComponent(donorMsg)}`;
 
-    lastResultPayload = { record, donorMsg, adminMsg };
+    lastResultPayload = { record, donorMsg, adminMsg, tgAlert };
     computeSummaryAndRender();
     flushQueue();
     showToast("অনুদান যাচাইয়ের কিউতে যুক্ত হয়েছে!", "success");
@@ -1422,7 +1461,9 @@ function showToast(msg, type = "info") {
       if (savedRem.donorName) document.getElementById("remDonorNameInput").value = savedRem.donorName;
     }
 
-    const lastMemberId = loadLocal(STORAGE_LAST_MEMBER_KEY, "");
+    const params = new URLSearchParams(window.location.search);
+    const queryMemberId = cleanText(params.get("member") || "", 40);
+    const lastMemberId = queryMemberId || loadLocal(STORAGE_LAST_MEMBER_KEY, "");
     if (lastMemberId) {
       const hit = membersData.find((m) => m.memberId === lastMemberId);
       if (hit) bindMemberToForm(hit);
@@ -1677,6 +1718,11 @@ function showToast(msg, type = "info") {
       a.href = URL.createObjectURL(blob);
       a.download = `sebangan-ledger-${getCurrentYM()}.csv`;
       a.click();
+    });
+
+    document.getElementById("copyTgAlertFromReceiptBtn")?.addEventListener("click", async () => {
+      if (!lastResultPayload?.tgAlert) return;
+      try { await navigator.clipboard.writeText(lastResultPayload.tgAlert); showToast("Telegram অ্যালার্ট কপি হয়েছে!", "success"); } catch (_) {}
     });
 
     document.getElementById("copyBothMsgsBtn")?.addEventListener("click", async () => {
