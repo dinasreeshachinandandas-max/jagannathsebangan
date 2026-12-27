@@ -1203,6 +1203,19 @@
     return `${head}\n${t.party} ${$("vParty").textContent}\n${t.amt}: ৳${$("amountBdt").value} (${toWords($("amountBdt").value)})\n🌐 ${PORTAL_URL}`;
   }
 
+  // Helper: load image safely for both online (CORS) & offline (data URL / SVG)
+  function loadImageForCanvas(src, useCors) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      if (useCors && !src.startsWith("data:") && !src.startsWith("blob:")) {
+        img.crossOrigin = "anonymous";
+      }
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
   // Canvas-based Offline Image Export (PNG / JPG)
   async function renderSheetToCanvas() {
     const w = 1240, h = 1754;
@@ -1222,19 +1235,89 @@
     ctx.fillRect(64, 64, w - 128, 220);
     ctx.strokeStyle = "#c99a2e"; ctx.lineWidth = 2; ctx.strokeRect(64, 64, w - 128, 220);
 
+    // renderSheetToCanvas() এর ভেতরে হেডার বক্সের বামদিকে লোগো আঁকা
+    const savedLogo = localStorage.getItem(LOGO_KEY);
+    const logoEl = $("sheetLogo");
+    const candidates = [
+      savedLogo,
+      (logoEl && logoEl.src) ? logoEl.src : null,
+      REMOTE_LOGO,
+      OFFLINE_SVG_LOGO
+    ].filter(Boolean);
+
+    let logoImg = null;
+    for (const src of candidates) {
+      try {
+        logoImg = await loadImageForCanvas(src, true);
+        break;
+      } catch (_) {
+        try {
+          logoImg = await loadImageForCanvas(src, false);
+          break;
+        } catch (_) {}
+      }
+    }
+
+    if (logoImg) {
+      // সূক্ষ্ম ওয়াটারমার্ক লোগো
+      ctx.save();
+      ctx.globalAlpha = 0.055;
+      const wmSize = 420;
+      ctx.drawImage(logoImg, (w - wmSize) / 2, (h - wmSize) / 2, wmSize, wmSize);
+      ctx.restore();
+
+      // হেডার বক্সের বামদিকে বৃত্তাকার লোগো
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(145, 174, 68, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(77, 106, 136, 136);
+      ctx.drawImage(logoImg, 77, 106, 136, 136);
+      ctx.restore();
+
+      ctx.strokeStyle = "#c99a2e";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(145, 174, 68, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // হেডার বক্সের ডানদিকে QR কোড আঁকা
+    const qrImgEl = $("sheetQr") ? $("sheetQr").querySelector("img") : null;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(w - 208, 118, 120, 120);
+    ctx.strokeStyle = "#c99a2e";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(w - 208, 118, 120, 120);
+    if (qrImgEl && qrImgEl.src) {
+      try {
+        const qrCanvasImg = await loadImageForCanvas(qrImgEl.src, false);
+        ctx.drawImage(qrCanvasImg, w - 202, 124, 108, 108);
+      } catch (_) {}
+    } else {
+      ctx.fillStyle = "#4e0f17";
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("QR VERIFIED", w - 148, 184);
+    }
+
     const t = I18N[lang] || I18N.bn;
+    const centerX = w / 2;
+    const textMaxW = w - 460;
     ctx.fillStyle = "#4e0f17";
     ctx.textAlign = "center";
-    ctx.font = "bold 26px sans-serif";
-    ctx.fillText(t.invocation, w / 2, 108);
-    ctx.font = "bold 54px sans-serif";
-    ctx.fillText(t.orgName, w / 2, 168);
+    ctx.font = "bold 25px sans-serif";
+    ctx.fillText(t.invocation, centerX, 106, textMaxW);
+    ctx.font = "bold 50px sans-serif";
+    ctx.fillText(t.orgName, centerX, 162, textMaxW);
     ctx.fillStyle = "#5c2a18";
-    ctx.font = "bold 30px sans-serif";
-    ctx.fillText(t.orgSub, w / 2, 214);
+    ctx.font = "bold 28px sans-serif";
+    ctx.fillText(t.orgSub, centerX, 208, textMaxW);
     ctx.fillStyle = "#5d4a41";
-    ctx.font = "24px sans-serif";
-    ctx.fillText(t.orgAddr, w / 2, 256);
+    ctx.font = "22px sans-serif";
+    ctx.fillText(t.orgAddr, centerX, 252, textMaxW);
 
     // Meta bar
     ctx.fillStyle = "#fbf8f1";
@@ -1242,15 +1325,15 @@
     ctx.fillStyle = "#2d070c";
     ctx.font = "bold 26px sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText(`${$("sheetBadge").textContent}  |  ${t.ref}: ${$("docNo").value}`, 92, 354);
+    ctx.fillText(`${$("sheetBadge").textContent}  |  ${t.ref}: ${$("docNo").value}`, 92, 354, 720);
     ctx.textAlign = "right";
-    ctx.fillText(`${t.date}: ${$("docDate").value}`, w - 92, 354);
+    ctx.fillText(`${t.date}: ${$("docDate").value}`, w - 92, 354, 340);
 
     let y = 440;
     ctx.textAlign = "left";
     if (mode === "receipt") {
       ctx.fillStyle = "#4e0f17"; ctx.font = "bold 42px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(t.rHeading, w / 2, y); y += 64;
+      ctx.fillText(t.rHeading, w / 2, y, w - 180); y += 64;
       const rows = [
         [t.rkDonor, $("rvDonor").textContent],
         [t.rkAddr, $("rvAddr").textContent],
@@ -1261,15 +1344,15 @@
       rows.forEach(([k, v]) => {
         ctx.fillStyle = "#faf3e3"; ctx.fillRect(84, y - 42, 360, 68);
         ctx.strokeStyle = "#d9c5a0"; ctx.lineWidth = 2; ctx.strokeRect(84, y - 42, w - 168, 68);
-        ctx.fillStyle = "#2d070c"; ctx.font = "bold 26px sans-serif"; ctx.fillText(k, 104, y + 2);
-        ctx.fillStyle = "#1f1411"; ctx.font = "600 26px sans-serif"; ctx.fillText(v, 466, y + 2);
+        ctx.fillStyle = "#2d070c"; ctx.font = "bold 25px sans-serif"; ctx.fillText(k, 104, y + 2, 320);
+        ctx.fillStyle = "#1f1411"; ctx.font = "600 24px sans-serif"; ctx.fillText(v, 466, y + 2, w - 570);
         y += 74;
       });
       y += 20;
       ctx.fillStyle = "#4e0f17"; ctx.fillRect(84, y, w - 168, 130);
       ctx.strokeStyle = "#c99a2e"; ctx.lineWidth = 4; ctx.strokeRect(84, y, w - 168, 130);
-      ctx.fillStyle = "#e6c25b"; ctx.font = "bold 56px sans-serif"; ctx.fillText($("rvAmt").textContent, 118, y + 84);
-      ctx.fillStyle = "#fef3c7"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "right"; ctx.fillText($("rvWords").textContent, w - 118, y + 76);
+      ctx.fillStyle = "#e6c25b"; ctx.font = "bold 56px sans-serif"; ctx.fillText($("rvAmt").textContent, 118, y + 84, 420);
+      ctx.fillStyle = "#fef3c7"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "right"; ctx.fillText($("rvWords").textContent, w - 118, y + 76, 540);
       y += 190;
       ctx.fillStyle = "#3a1f16"; ctx.font = "27px sans-serif"; ctx.textAlign = "center";
       const words = ($("rvBlessing").textContent || "").split(" ");
@@ -1283,7 +1366,7 @@
     } else {
       ctx.fillStyle = "#1f1411"; ctx.font = "28px sans-serif";
       const body = mode === "pad" ? $("sheetBody").innerText : `${t.party} ${$("vParty").textContent}\n${t.desc}: ${$("vDesc").textContent}\n${t.amt}: ${$("vTotalCell").textContent}`;
-      for (const line of body.split("\n")) { ctx.fillText(line, 92, y); y += 44; }
+      for (const line of body.split("\n")) { ctx.fillText(line, 92, y, w - 184); y += 44; }
     }
 
     // Signatures & Footer
@@ -1293,11 +1376,11 @@
       const cx = 240 + i * 380;
       ctx.beginPath(); ctx.moveTo(cx - 140, sigY); ctx.lineTo(cx + 140, sigY); ctx.stroke();
       s.split("\n").forEach((ln, idx) => {
-        ctx.fillText(ln, cx, sigY + 34 + (idx * 30));
+        ctx.fillText(ln, cx, sigY + 34 + (idx * 30), 340);
       });
     });
-    ctx.fillStyle = "#5d4a41"; ctx.font = "22px sans-serif";
-    ctx.fillText(`${PORTAL_URL}  •  ${t.footerTrust}`, w / 2, h - 72);
+    ctx.fillStyle = "#5d4a41"; ctx.font = "20px sans-serif";
+    ctx.fillText(`${PORTAL_URL}  •  ${t.footerTrust}`, w / 2, h - 72, w - 140);
     return canvas;
   }
 
