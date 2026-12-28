@@ -1165,6 +1165,9 @@ footer.site-footer {
             <button type="button" class="copy-msg-btn" id="copyFullMessageBtn">
               📋 কনফার্মেশন মেসেজ কপি করুন
             </button>
+            <button type="button" class="wa-send-btn" id="shareMonogramBtn">
+              🖼️ মনোগ্রামসহ শেয়ার
+            </button>
             <a href="#" class="wa-send-btn" id="slipWhatsappBtn" target="_blank" rel="noopener">
               💬 WhatsApp কনফার্মেশন পাঠান
             </a>
@@ -2663,6 +2666,7 @@ function buildConfirmationWhatsappMessage(data) {
   const previewPortalLink = `${PORTAL_URL}/`;
   const verifyLink = `${PORTAL_URL}/booking-test.html?ticket=${encodeURIComponent(data.ticketId)}`;
   return [
+    `🖼️ মন্দিরের মনোগ্রাম: ${MONOGRAM_IMG_URL}`,
     "🌸 ► ॐ ◄ 🌸",
     "🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
     "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
@@ -2685,6 +2689,35 @@ function buildConfirmationWhatsappMessage(data) {
     .join("\n");
 }
 
+async function shareConfirmationWithMonogram(fullMsg, ticketId) {
+  const verifyUrl = `${PORTAL_URL}/booking-test.html?ticket=${encodeURIComponent(ticketId)}`;
+  if (navigator.share) {
+    try {
+      const resp = await fetch(MONOGRAM_IMG_URL, { cache: "force-cache" });
+      const blob = await resp.blob();
+      const file = new File([blob], "Tample_logo_192.png", { type: blob.type || "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — বুকিং কনফার্মেশন",
+          text: fullMsg,
+          url: verifyUrl,
+          files: [file]
+        });
+        return;
+      }
+    } catch (_) {}
+    try {
+      await navigator.share({
+        title: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন — বুকিং কনফার্মেশন",
+        text: fullMsg,
+        url: verifyUrl
+      });
+      return;
+    } catch (_) {}
+  }
+  window.open(`https://wa.me/?text=${encodeURIComponent(fullMsg)}`, "_blank", "noopener");
+}
+
 function initBookingForm() {
   const form = document.getElementById("bookingForm");
   const submitBtn = document.getElementById("submitBookingBtn");
@@ -2693,6 +2726,7 @@ function initBookingForm() {
   const slipSummary = document.getElementById("slipSummary");
   const preview = document.getElementById("fullDigitalMessagePreview");
   const copyBtn = document.getElementById("copyFullMessageBtn");
+  const shareBtn = document.getElementById("shareMonogramBtn");
   const waBtn = document.getElementById("slipWhatsappBtn");
   const smsBtn = document.getElementById("slipSmsBtn");
   const qrContainer = document.getElementById("bookingReceiptQr");
@@ -2825,6 +2859,10 @@ function initBookingForm() {
     smsBtn.href = cleanPhone
       ? `sms:${cleanPhone}?body=${encodeURIComponent(fullMsg)}`
       : `sms:?body=${encodeURIComponent(fullMsg)}`;
+
+    if (shareBtn) {
+      shareBtn.onclick = () => shareConfirmationWithMonogram(fullMsg, ticketId);
+    }
 
     copyBtn.onclick = async () => {
       try {
