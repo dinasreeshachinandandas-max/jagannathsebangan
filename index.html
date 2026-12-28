@@ -89,6 +89,139 @@
     @media (min-width: 640px) { .hero-logo-ring { width: 256px; height: 256px; } }
     .hero-title-highlight { background: linear-gradient(90deg, #2d0904 0%, #9f1239 45%, #5d190b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 10px 26px rgba(93,25,11,0.12); }
 
+    /* ======== নতুন: বৈষ্ণবীয় অ্যানিমেশন মঞ্চ (CSS + SVG) ======== */
+    .temple-anim-stage {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #5c190a 0%, #2e0a04 60%, #170401 100%);
+      border: 4px solid #f59e0b;
+      border-radius: 24px;
+      padding: 28px 18px 24px;
+      color: #fffbeb;
+      box-shadow: 0 16px 40px rgba(45, 9, 4, 0.45), inset 0 0 36px rgba(245, 158, 11, 0.25);
+      text-align: center;
+    }
+    .anim-top-bells {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: absolute;
+      top: -6px;
+      left: 16px;
+      right: 16px;
+      pointer-events: none;
+    }
+    .swing-bell {
+      font-size: 2.2rem;
+      transform-origin: top center;
+      display: inline-block;
+      animation: bellSwing 3.4s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6));
+    }
+    .swing-bell.delay { animation-delay: 1.1s; }
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+    .anim-altar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 12px;
+      margin: 18px auto 14px;
+      max-width: 720px;
+      position: relative;
+      z-index: 2;
+    }
+    .diya-box { display: flex; flex-direction: column; align-items: center; }
+    .diya-flame {
+      width: 18px;
+      height: 30px;
+      background: radial-gradient(ellipse at 50% 75%, #fff 0%, #fde047 38%, #f97316 78%, rgba(234,88,12,0) 100%);
+      border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+      margin-bottom: -4px;
+      box-shadow: 0 0 18px #f59e0b, 0 0 36px #ea580c;
+      transform-origin: bottom center;
+      animation: flicker 1.15s ease-in-out infinite alternate;
+    }
+    .diya-flame.alt { animation-duration: 0.9s; animation-delay: 0.3s; }
+    @keyframes flicker {
+      0% { transform: scaleY(0.92) skewX(-2deg); opacity: 0.9; }
+      50% { transform: scaleY(1.08) skewX(3deg); opacity: 1; }
+      100% { transform: scaleY(0.98) skewX(-1deg); opacity: 0.95; }
+    }
+    .diya-base {
+      width: 58px;
+      height: 22px;
+      background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+      border-radius: 6px 6px 32px 32px;
+      border-top: 3px solid #fde68a;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .incense-holder { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .incense-stick {
+      width: 3px;
+      height: 44px;
+      background: linear-gradient(180deg, #ef4444 0%, #78350f 14%, #451a03 100%);
+      border-radius: 2px;
+      position: relative;
+      box-shadow: 0 -2px 8px #f97316;
+    }
+    .smoke-puff {
+      position: absolute;
+      bottom: 44px;
+      width: 14px;
+      height: 14px;
+      background: rgba(255, 250, 235, 0.42);
+      border-radius: 50%;
+      filter: blur(4px);
+      animation: smokeRise 4.2s ease-out infinite;
+    }
+    .smoke-puff.s2 { animation-delay: 1.4s; left: -6px; }
+    .smoke-puff.s3 { animation-delay: 2.8s; left: 4px; }
+    @keyframes smokeRise {
+      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.65; }
+      60% { transform: translateY(-48px) translateX(12px) scale(1.8); opacity: 0.35; }
+      100% { transform: translateY(-96px) translateX(-8px) scale(2.6); opacity: 0; }
+    }
+    .anim-promo-banner {
+      background: rgba(255, 251, 235, 0.12);
+      border: 1.5px solid rgba(253, 230, 138, 0.6);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 14px auto 16px;
+      max-width: 780px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      position: relative;
+      z-index: 2;
+    }
+    .anim-promo-text {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fde68a;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .petal {
+      position: absolute;
+      top: -20px;
+      font-size: 1.15rem;
+      opacity: 0.85;
+      pointer-events: none;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(290px) translateX(28px) rotate(240deg); opacity: 0; }
+    }
+    /* ======== বৈষ্ণবীয় অ্যানিমেশন মঞ্চ শেষ ======== */
+
     .puja-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
     @media (min-width: 640px) { .puja-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .puja-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -136,7 +269,7 @@
     .btn-copy:hover { background: #fde68a; }
     .audio-wave-box { background: linear-gradient(135deg, #2d0904 0%, #5d190b 55%, #8b2611 100%); color: #fffbeb; border: 3.5px solid #f59e0b; border-radius: 22px; padding: 24px; box-shadow: 0 14px 30px rgba(93,25,11,0.22); }
     footer.site-footer { max-width: 1160px; margin: 0 auto 36px; padding: 20px; text-align: center; color: var(--text-muted); font-size: 0.96rem; border-top: 2.5px solid var(--border-soft); background: rgba(255,253,247,0.85); border-radius: 18px; }
-    @media print { header.top-header, .portal-nav, .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip, .btn-copy, .btn-action { display: none !important; } body { background: #fff !important; } }
+    @media print { header.top-header, .portal-nav, .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip, .btn-copy, .btn-action, .temple-anim-stage { display: none !important; } body { background: #fff !important; } }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HinduTemple","name":"শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ","alternateName":"Sree Sree Jagannath Sebangan","url":"https://jagannathsebangan.vercel.app","telephone":"+8801711369035","foundingDate":"1973","address":{"@type":"PostalAddress","streetAddress":"Uttar Sahapur, Senbag","addressLocality":"Noakhali","addressCountry":"BD"}}</script>
 </head>
@@ -165,6 +298,7 @@
       </div>
     </div>
     <nav class="portal-nav" aria-label="মূল নেভিগেশন">
+      <a href="#vaishnav-anim-stage" class="nav-pill">🪔 আরতি ও ধ্বনি</a>
       <a href="#harinam-kirtan-section" class="nav-pill">🎶 হরিনাম কীর্তন</a>
       <a href="#gurudev-section" class="nav-pill">🌸 শ্রী শ্রী গুরুদেব</a>
       <a href="#chief-advisor-section" class="nav-pill">👑 প্রধান উপদেষ্টা</a>
@@ -185,7 +319,7 @@
   </header>
 
   <div id="offlineNoticeBanner" style="display:none; max-width:1160px; margin:12px auto 0; padding:12px 16px; background:#fef2f2; color:#991b1b; border:2px solid #f87171; border-radius:14px; font-size:0.95rem; font-weight:800; text-align:center;">
-    ⚠️ আপনি বর্তমানে অফলাইনে আছেন। হরিনাম সুর, নিত্য ছয় বেলা পূজা-অর্চনা সূচি, শাখা নিশ্চিতকরণ বার্তা, ওয়ার্ল্ড ঘড়ি, অডিও বার্তা, স্বচ্ছতা সনদ এবং সকল QR কোড অফলাইনেও শতভাগ সচল রয়েছে।
+    ⚠️ আপনি বর্তমানে অফলাইনে আছেন। হরিনাম সুর, প্রদীপ-ধূপ ও শঙ্খ-ঘণ্টা অ্যানিমেশন, নিত্য ছয় বেলা পূজা-অর্চনা সূচি, শাখা নিশ্চিতকরণ বার্তা, ওয়ার্ল্ড ঘড়ি, অডিও বার্তা, স্বচ্ছতা সনদ এবং সকল QR কোড অফলাইনেও শতভাগ সচল রয়েছে।
   </div>
 
   <section id="sector-option-hub" class="sector-hub-strip">
@@ -260,6 +394,61 @@
         </div>
         <p class="text-base sm:text-xl text-gray-800 max-w-3xl mx-auto font-bold leading-relaxed">শ্রীধাম বৃন্দাবনস্থিত পবিত্র <span class="text-rose-900 underline decoration-amber-500 decoration-2">কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ</span>-এর শাখা মন্দির এবং <span class="text-emerald-900 underline decoration-amber-500 decoration-2">আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ</span> কর্তৃক পরিচালিত।</p>
       </div>
+    </section>
+
+    <!-- নতুন: হিরো ব্যানারের ঠিক নিচে প্রদীপের আলো, ধূপের ধোঁয়া, শঙ্খের ধ্বনি, ঘণ্টা ও পুষ্পবৃষ্টি অ্যানিমেশন মঞ্চ -->
+    <section id="vaishnav-anim-stage" class="temple-anim-stage" aria-label="মন্দিরের দিব্য আরতি অ্যানিমেশন">
+      <div class="anim-top-bells">
+        <span class="swing-bell" aria-hidden="true">🔔</span>
+        <span class="swing-bell delay" aria-hidden="true">🔔</span>
+      </div>
+      <!-- পুষ্পবৃষ্টি পাপড়ি -->
+      <span class="petal" style="left:8%; animation-duration:7.5s; animation-delay:0s;">🌼</span>
+      <span class="petal" style="left:24%; animation-duration:9s; animation-delay:1.8s;">🌸</span>
+      <span class="petal" style="left:45%; animation-duration:8s; animation-delay:3.2s;">🌺</span>
+      <span class="petal" style="left:68%; animation-duration:8.6s; animation-delay:0.9s;">🌼</span>
+      <span class="petal" style="left:86%; animation-duration:7.2s; animation-delay:2.4s;">🌸</span>
+
+      <span class="badge-tag mb-2" style="background:rgba(254,243,199,0.95); font-size:0.86rem;">🪔 দিব্য আরতি, ধূপ ও শঙ্খ-ঘণ্টা অ্যানিমেশন (অফলাইন ও অনলাইনে সচল)</span>
+
+      <div class="anim-altar-row">
+        <!-- বাম প্রদীপ -->
+        <div class="diya-box">
+          <div class="diya-flame"></div>
+          <div class="diya-base"></div>
+        </div>
+
+        <!-- ধূপের ধোঁয়া -->
+        <div class="incense-holder" title="ধূপের সুবাস ও ধোঁয়া">
+          <div class="smoke-puff"></div>
+          <div class="smoke-puff s2"></div>
+          <div class="smoke-puff s3"></div>
+          <div class="incense-stick"></div>
+          <div style="width:36px; height:10px; background:#b45309; border-radius:4px; border-top:2px solid #fde68a;"></div>
+        </div>
+
+        <!-- ডান প্রদীপ -->
+        <div class="diya-box">
+          <div class="diya-flame alt"></div>
+          <div class="diya-base"></div>
+        </div>
+      </div>
+
+      <!-- প্রচারণামূলক অ্যানিমেটেড বৈষ্ণবীয় বার্তা -->
+      <div class="anim-promo-banner">
+        <div id="animatedPromoText" class="anim-promo-text">
+          🙏 হরে কৃষ্ণ! রাধে রাধে! শ্রী শ্রী জগন্নাথ সেবাঙ্গনের দিব্য মঙ্গলারতিতে আপনাকে আন্তরিক স্বাগতম।
+        </div>
+      </div>
+
+      <!-- শঙ্খ, ঘণ্টা ও আরতি ধ্বনি বাটনসমূহ -->
+      <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
+        <button type="button" id="playConchBtn" class="btn-action" style="background:#f59e0b; color:#291711;">🐚 শঙ্খের ধ্বনি</button>
+        <button type="button" id="playBellBtn" class="btn-action" style="background:#b45309; color:#fffbeb;">🔔 ঘণ্টার ধ্বনি</button>
+        <button type="button" id="nextPromoBtn" class="btn-action" style="background:#047857; color:#fffbeb;">📜 পরবর্তী বাণী</button>
+        <a href="donation-system.html" class="btn-action" style="background:#9f1239; color:#fffbeb;">💝 নিত্য সেবায় যুক্ত হোন</a>
+      </div>
+      <div id="sacredSoundStatus" style="margin-top:8px; font-size:0.84rem; color:#fde68a; font-weight:700;">✓ অফলাইন Web Audio ইঞ্জিন প্রস্তুত — বাটনে ক্লিক করে শঙ্খ ও ঘণ্টার ধ্বনি শুনুন।</div>
     </section>
 
     <!-- সার্বক্ষণিক শ্রী শ্রী হরিনাম সংকীর্ত্তন -->
@@ -657,6 +846,92 @@
 
     (function () {
       "use strict";
+
+      // ======== নতুন: অফলাইন শঙ্খ, ঘণ্টা ও অ্যানিমেটেড প্রচারণা বার্তা ইঞ্জিন ========
+      let sacredCtx = null;
+      const sacredStatus = document.getElementById("sacredSoundStatus");
+      function ensureSacredCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!sacredCtx) sacredCtx = new AC();
+        if (sacredCtx.state === "suspended") sacredCtx.resume();
+        return sacredCtx;
+      }
+
+      // শঙ্খের ধ্বনি (Conch Shell Synthesis)
+      function playConchSound() {
+        const ctx = ensureSacredCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc1.type = "sawtooth"; osc1.frequency.setValueAtTime(246, now);
+        osc1.frequency.linearRampToValueAtTime(256, now + 0.6);
+        osc1.frequency.linearRampToValueAtTime(250, now + 2.8);
+        osc2.type = "triangle"; osc2.frequency.setValueAtTime(492, now);
+        osc2.frequency.linearRampToValueAtTime(512, now + 0.6);
+        filter.type = "bandpass"; filter.frequency.setValueAtTime(520, now); filter.Q.setValueAtTime(2.5, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.32, now + 0.35);
+        gain.gain.setValueAtTime(0.28, now + 2.2);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 3.1);
+        osc1.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        osc1.start(now); osc2.start(now);
+        osc1.stop(now + 3.2); osc2.stop(now + 3.2);
+        if (sacredStatus) sacredStatus.textContent = "🐚 পবিত্র শঙ্খের ধ্বনি বাজছে...";
+      }
+
+      // কাঁসার ঘণ্টার ধ্বনি (Temple Bell Synthesis)
+      function playBellSound() {
+        const ctx = ensureSacredCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freqs = [528, 1056, 1584, 2112];
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(f, now);
+          const vol = 0.28 / (i + 1);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + (3.2 - i * 0.45));
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 3.3);
+        });
+        if (sacredStatus) sacredStatus.textContent = "🔔 মন্দিরের পবিত্র ঘণ্টার ধ্বনি বাজছে...";
+      }
+
+      const conchBtn = document.getElementById("playConchBtn");
+      const bellBtn = document.getElementById("playBellBtn");
+      if (conchBtn) conchBtn.addEventListener("click", playConchSound);
+      if (bellBtn) bellBtn.addEventListener("click", playBellSound);
+
+      // প্রচারণামূলক বৈষ্ণবীয় বার্তা (Rotating Text)
+      const promoMessages = [
+        "🙏 হরে কৃষ্ণ! রাধে রাধে! শ্রী শ্রী জগন্নাথ সেবাঙ্গনের দিব্য মঙ্গলারতিতে আপনাকে আন্তরিক স্বাগতম।",
+        "🪔 নিত্য ছয় বেলা ভোগ-আরতি, তুলসী অর্চন ও হরিনাম সংকীর্তনে যুক্ত হয়ে অক্ষয় পুণ্যের অধিকারী হোন।",
+        "🌾 গোমাতা সেবা, অন্নদান ও নাটমন্দির নির্মাণে আপনার সামান্য অনুদানও চিরকাল অক্ষয় হয়ে থাকে।",
+        "📖 হরে কৃষ্ণ হরে কৃষ্ণ, কৃষ্ণ কৃষ্ণ হরে হরে। হরে রাম হরে রাম, রাম রাম হরে হরে। — জয় নিতাই! জয় জগন্নাথ!"
+      ];
+      let promoIdx = 0;
+      const promoEl = document.getElementById("animatedPromoText");
+      const nextPromoBtn = document.getElementById("nextPromoBtn");
+      function showNextPromo() {
+        if (!promoEl) return;
+        promoEl.style.opacity = "0";
+        promoEl.style.transform = "translateY(8px)";
+        setTimeout(() => {
+          promoIdx = (promoIdx + 1) % promoMessages.length;
+          promoEl.textContent = promoMessages[promoIdx];
+          promoEl.style.opacity = "1";
+          promoEl.style.transform = "translateY(0)";
+        }, 400);
+      }
+      if (nextPromoBtn) nextPromoBtn.addEventListener("click", showNextPromo);
+      setInterval(showNextPromo, 6500);
+      // ======== অ্যানিমেশন ইঞ্জিন শেষ ========
 
       // অফলাইন ও অনলাইন উভয়ের জন্য ষড়্‌কাল নিত্যসেবা ও ক্যাশ ম্যানিফেস্ট
       const dailyPujaSnapshot = [
