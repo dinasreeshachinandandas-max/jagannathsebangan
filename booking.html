@@ -362,20 +362,12 @@ header.top-header {
 }
 
 .month-label {
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: #fde68a;
   letter-spacing: 0.2px;
   text-align: center;
-  line-height: 1.35;
-}
-
-.month-sub-bn {
-  display: block;
-  font-size: 0.8rem;
-  color: #fffbeb;
-  font-weight: 600;
-  margin-top: 2px;
+  line-height: 1.3;
 }
 
 .nav-btn {
@@ -443,6 +435,7 @@ header.top-header {
   transition: all 0.18s ease;
   user-select: none;
   box-shadow: 0 2px 5px rgba(93, 25, 11, 0.05);
+  position: relative;
 }
 
 .day-cell.empty {
@@ -456,6 +449,11 @@ header.top-header {
   border-color: var(--accent);
   background: #fffbeb;
   transform: translateY(-1px);
+}
+
+.day-cell.has-festival:not(.booked) {
+  background: linear-gradient(180deg, #fffdf0 0%, #fef3c7 100%);
+  border-color: #d97706;
 }
 
 .day-cell.booked {
@@ -482,27 +480,43 @@ header.top-header {
 }
 
 .day-num-en {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   color: #6b5349;
   line-height: 1.05;
 }
 
 .day-bn-date {
-  font-size: 0.61rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  color: #5d190b;
-  background: #fef3c7;
+  color: #92400e;
+  background: rgba(254, 243, 199, 0.8);
+  padding: 1px 4px;
   border-radius: 5px;
-  padding: 0 4px;
-  margin-top: 1px;
-  line-height: 1.25;
+  margin-top: 2px;
+  line-height: 1.1;
 }
 
-.day-cell.booked .day-num-en,
 .day-cell.booked .day-bn-date {
+  background: rgba(254, 202, 202, 0.7);
+  color: #7f1d1d;
+}
+
+.day-cell.booked .day-num-en {
   color: #991b1b;
-  background: #fecaca;
+}
+
+.day-fest-dot {
+  font-size: 0.58rem;
+  color: #b45309;
+  font-weight: 700;
+  margin-top: 1px;
+  line-height: 1.05;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .day-tag {
@@ -964,19 +978,19 @@ footer.site-footer {
   <section id="booking-engine-section">
     <div class="section-banner">
       <h2>🗓️ ভক্তদের অনুষ্ঠান ও সেবা বুকিং সিস্টেম (PNR টিকিট ও রেড-মার্ক ক্যালেন্ডার)</h2>
-      <span>অনুমোদিত তারিখ 🔴 রেড মার্ক • খালি তারিখ "খালি / Free"</span>
+      <span>অনুমোদিত তারিখ 🔴 রেড মার্ক • তিথি/উৎসব 🟡 সোনালী মার্ক • খালি তারিখ "খালি / Free"</span>
     </div>
 
     <div class="container">
       <div class="card gorgeous-calendar-card">
-        <h3 class="card-title">📅 লাইভ বুকিং সিডিউল ক্যালেন্ডার (বাংলা + English)</h3>
+        <h3 class="card-title">📅 লাইভ বুকিং সিডিউল ক্যালেন্ডার (বাংলা ১৪৩৩–১৪৩৪ + English ২০২৭)</h3>
         <p class="card-desc">
-          অনুমোদিত বুকিংয়ের তারিখগুলো <strong>লাল (🔴 রেড মার্ক)</strong> ও খালি তারিখগুলো <strong>খালি / Free</strong> দেখাবে। প্রতিটি সেলে ইংরেজি তারিখের সাথে <strong>বাংলা তারিখ (বঙ্গাব্দ)</strong> সমন্বিত আছে। রেড মার্ক তারিখে ক্লিক করলে মন্দিরের মনোগ্রাম, সিম্বল, ইমোজি ও সম্পূর্ণ বিবরণ পর্দায় ভেসে উঠবে।
+          প্রতিটি ইংরেজি তারিখের সাথে বাংলা তারিখ সমন্বয় করা আছে। অনুমোদিত বুকিংয়ের তারিখগুলো <strong>লাল (🔴 রেড মার্ক)</strong>, বিশেষ বৈষ্ণবীয় তিথি/উৎসবের দিন <strong>সোনালী আভা</strong> এবং খালি তারিখগুলো <strong>খালি / Free</strong> দেখাবে।
         </p>
 
         <div class="calendar-header">
           <button type="button" class="nav-btn" id="prevMonthBtn">◀ পূর্ববর্তী / Prev</button>
-          <div class="month-label" id="monthLabel">ডিসেম্বর ২০২৬ • December 2026</div>
+          <div class="month-label" id="monthLabel">জানুয়ারি ২০২৭ • January 2027</div>
           <button type="button" class="nav-btn" id="nextMonthBtn">পরবর্তী / Next ▶</button>
         </div>
 
@@ -1191,12 +1205,12 @@ footer.site-footer {
       <div class="card gorgeous-calendar-card">
         <h3 class="card-title">🗓️ ব্যক্তিগত অনুষ্ঠান ক্যালেন্ডার (বাংলা + English)</h3>
         <p class="card-desc">
-          আপনার ব্যক্তিগত প্রোগ্রামের তারিখগুলোতে <strong>লাল (🔴 রেড মার্ক)</strong> থাকবে এবং খালি দিনে <strong>খালি / Free</strong> দেখাবে। প্রতিটি সেলে ইংরেজি তারিখের সাথে <strong>বাংলা তারিখ (বঙ্গাব্দ)</strong> সমন্বিত আছে। যেকোনো রেড মার্ক তারিখে ক্লিক করলে পর্দায় সম্পূর্ণ বিবরণ ভেসে উঠবে।
+          আপনার ব্যক্তিগত প্রোগ্রামের তারিখগুলোতে <strong>লাল (🔴 রেড মার্ক)</strong> থাকবে এবং খালি দিনে <strong>খালি / Free</strong> দেখাবে। যেকোনো রেড মার্ক তারিখে ক্লিক করলে পর্দায় সম্পূর্ণ বিবরণ ভেসে উঠবে।
         </p>
 
         <div class="calendar-header">
           <button type="button" class="nav-btn" id="pPrevMonthBtn">◀ পূর্ববর্তী / Prev</button>
-          <div class="month-label" id="pMonthLabel">ডিসেম্বর ২০২৬ • December 2026</div>
+          <div class="month-label" id="pMonthLabel">জানুয়ারি ২০২৭ • January 2027</div>
           <button type="button" class="nav-btn" id="pNextMonthBtn">পরবর্তী / Next ▶</button>
         </div>
 
@@ -1351,7 +1365,7 @@ footer.site-footer {
         <table class="portal-table">
           <thead>
             <tr>
-              <th>তারিখ (ইংরেজি + বাংলা)</th>
+              <th>তারিখ</th>
               <th>PNR / টিকিট</th>
               <th>ভক্ত / আবেদনকারী</th>
               <th>উপলক্ষ ও সেবা</th>
@@ -1394,7 +1408,7 @@ footer.site-footer {
 
 <footer class="site-footer">
   🌸 ► ॐ ◄ 🌸 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ
-  <div style="margin-top:4px;">© ২০২৬ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ। সর্বস্বত্ব সংরক্ষিত।</div>
+  <div style="margin-top:4px;">© ২০২৬-২০২৭ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ। সর্বস্বত্ব সংরক্ষিত।</div>
 </footer>
 
 <script>
@@ -1414,14 +1428,416 @@ const EN_MONTHS = [
   "July", "August", "September", "October", "November", "December"
 ];
 
-// বাংলা (বঙ্গাব্দ) মাস ও দিন গণনা (বাংলাদেশ সংশোধিত/প্রচলিত পঞ্জিকা সমন্বয়)
-const BANGLA_MONTHS = [
-  "বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন",
-  "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"
+/* সমন্বয়কৃত ২০২৭ সালের বাংলা তারিখ (১৪৩৩-১৪৩৪ বঙ্গাব্দ) ও উৎসব/তিথি তালিকা */
+const BANGLA_DATE_HEADER_2027 = [
+  "পৌষ - মাঘ ১৪৩৩",
+  "মাঘ - ফাল্গুন ১৪৩৩",
+  "ফাল্গুন - চৈত্র ১৪৩৩",
+  "চৈত্র ১৪৩৩ - বৈশাখ ১৪৩৪",
+  "বৈশাখ - জ্যৈষ্ঠ ১৪৩৪",
+  "জ্যৈষ্ঠ - আষাঢ় ১৪৩৪",
+  "আষাঢ় - শ্রাবণ ১৪৩৪",
+  "শ্রাবণ - ভাদ্র ১৪৩৪",
+  "ভাদ্র - আশ্বিন ১৪৩৪",
+  "আশ্বিন - কার্তিক ১৪৩৪",
+  "কার্তিক - অগ্রহায়ণ ১৪৩৪",
+  "অগ্রহায়ণ - পৌষ ১৪৩৪"
 ];
 
-// ঐচ্ছিক ম্যানুয়াল বাংলা তারিখ ওভাররাইড (প্রয়োজনে 'YYYY-MM-DD': '১৩ পৌষ ১৪৩৩')
-const CUSTOM_BN_DATE_OVERRIDES = {};
+const BANGLA_CALENDAR_2027_MAP = {
+  // জানুয়ারি ২০২৭ (পৌষ - মাঘ ১৪৩৩)
+  "2027-01-01": { bn: "১৬ পৌষ", tithi: "কৃষ্ণ পক্ষের নবমী তিথি সন্ধ্যা ০৫/৪৪/৫৭ পর্যন্ত, পরে দশমী আরম্ভ।" },
+  "2027-01-02": { bn: "১৭ পৌষ" },
+  "2027-01-03": { bn: "১৮ পৌষ", fest: "সফলা একাদশী ব্রত" },
+  "2027-01-04": { bn: "১৯ পৌষ" },
+  "2027-01-05": { bn: "২০ পৌষ" },
+  "2027-01-06": { bn: "২১ পৌষ" },
+  "2027-01-07": { bn: "২২ পৌষ", fest: "অমাবস্যা" },
+  "2027-01-08": { bn: "২৩ পৌষ" },
+  "2027-01-09": { bn: "২৪ পৌষ" },
+  "2027-01-10": { bn: "২৫ পৌষ" },
+  "2027-01-11": { bn: "২৬ পৌষ" },
+  "2027-01-12": { bn: "২৭ পৌষ" },
+  "2027-01-13": { bn: "২৮ পৌষ" },
+  "2027-01-14": { bn: "২৯ পৌষ" },
+  "2027-01-15": { bn: "৩০ পৌষ" },
+  "2027-01-16": { bn: "০১ মাঘ" },
+  "2027-01-17": { bn: "০২ মাঘ" },
+  "2027-01-18": { bn: "০৩ মাঘ" },
+  "2027-01-19": { bn: "০৪ মাঘ", fest: "শ্রী কুর্মদ্বাদশী ব্রত" },
+  "2027-01-20": { bn: "০৫ মাঘ" },
+  "2027-01-21": { bn: "০৬ মাঘ" },
+  "2027-01-22": { bn: "০৭ মাঘ", fest: "পূর্ণিমা" },
+  "2027-01-23": { bn: "০৮ মাঘ" },
+  "2027-01-24": { bn: "০৯ মাঘ" },
+  "2027-01-25": { bn: "১০ মাঘ" },
+  "2027-01-26": { bn: "১১ মাঘ" },
+  "2027-01-27": { bn: "১২ মাঘ" },
+  "2027-01-28": { bn: "১৩ মাঘ" },
+  "2027-01-29": { bn: "১৪ মাঘ" },
+  "2027-01-30": { bn: "১৫ মাঘ" },
+  "2027-01-31": { bn: "১৬ মাঘ" },
+
+  // ফেব্রুয়ারি ২০২৭ (মাঘ - ফাল্গুন ১৪৩৩)
+  "2027-02-01": { bn: "১৭ মাঘ" },
+  "2027-02-02": { bn: "১৮ মাঘ", fest: "শ্রী ষটতিলা একাদশী ব্রত" },
+  "2027-02-03": { bn: "১৯ মাঘ" },
+  "2027-02-04": { bn: "২০ মাঘ" },
+  "2027-02-05": { bn: "২১ মাঘ", fest: "রাধাগোবিন্দ নাথজির স্মরণ মঙ্গল উৎসব, চন্দ্রগঞ্জ।" },
+  "2027-02-06": { bn: "২২ মাঘ", fest: "অমাবস্যা" },
+  "2027-02-07": { bn: "২৩ মাঘ" },
+  "2027-02-08": { bn: "২৪ মাঘ" },
+  "2027-02-09": { bn: "২৫ মাঘ" },
+  "2027-02-10": { bn: "২৬ মাঘ" },
+  "2027-02-11": { bn: "২৭ মাঘ", fest: "শ্রী শ্রী সরস্বতী পূজা" },
+  "2027-02-12": { bn: "২৮ মাঘ" },
+  "2027-02-13": { bn: "২৯ মাঘ", fest: "শ্রী অদ্বৈত জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক।" },
+  "2027-02-14": { bn: "০১ ফাল্গুন", fest: "৬৪ মহান্তের ভোগ আরাধনা ও মহোৎসব, সাহাপুর, সেনবাগ।" },
+  "2027-02-15": { bn: "০২ ফাল্গুন" },
+  "2027-02-16": { bn: "০৩ ফাল্গুন" },
+  "2027-02-17": { bn: "০৪ ফাল্গুন", fest: "শ্রী ভৈমী একাদশী ব্রত" },
+  "2027-02-18": { bn: "০৫ ফাল্গুন" },
+  "2027-02-19": { bn: "০৬ ফাল্গুন", fest: "শ্রী শ্রী নিত্যানন্দ জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক।" },
+  "2027-02-20": { bn: "০৭ ফাল্গুন", fest: "পূর্ণিমা" },
+  "2027-02-21": { bn: "০৮ ফাল্গুন" },
+  "2027-02-22": { bn: "০৯ ফাল্গুন" },
+  "2027-02-23": { bn: "১০ ফাল্গুন" },
+  "2027-02-24": { bn: "১১ ফাল্গুন" },
+  "2027-02-25": { bn: "১২ ফাল্গুন" },
+  "2027-02-26": { bn: "১৩ ফাল্গুন" },
+  "2027-02-27": { bn: "১৪ ফাল্গুন" },
+  "2027-02-28": { bn: "১৫ ফাল্গুন" },
+
+  // মার্চ ২০২৭ (ফাল্গুন - চৈত্র ১৪৩৩)
+  "2027-03-01": { bn: "১৬ ফাল্গুন" },
+  "2027-03-02": { bn: "১৭ ফাল্গুন" },
+  "2027-03-03": { bn: "১৮ ফাল্গুন" },
+  "2027-03-04": { bn: "১৯ ফাল্গুন", fest: "শ্রী উন্মীলনী মহাদ্বাদশী ব্রত" },
+  "2027-03-05": { bn: "২০ ফাল্গুন" },
+  "2027-03-06": { bn: "২১ ফাল্গুন" },
+  "2027-03-07": { bn: "২২ ফাল্গুন", fest: "শ্রী শিব চতুর্দশী ব্রত ও অমাবস্যা" },
+  "2027-03-08": { bn: "২৩ ফাল্গুন", fest: "অমাবস্যা" },
+  "2027-03-09": { bn: "২৪ ফাল্গুন" },
+  "2027-03-10": { bn: "২৫ ফাল্গুন" },
+  "2027-03-11": { bn: "২৬ ফাল্গুন" },
+  "2027-03-12": { bn: "২৭ ফাল্গুন" },
+  "2027-03-13": { bn: "২৮ ফাল্গুন" },
+  "2027-03-14": { bn: "২৯ ফাল্গুন" },
+  "2027-03-15": { bn: "৩০ ফাল্গুন" },
+  "2027-03-16": { bn: "০১ চৈত্র" },
+  "2027-03-17": { bn: "০২ চৈত্র" },
+  "2027-03-18": { bn: "০৩ চৈত্র" },
+  "2027-03-19": { bn: "০৪ চৈত্র", fest: "শ্রী আমলকী একাদশী ব্রত" },
+  "2027-03-20": { bn: "০৫ চৈত্র" },
+  "2027-03-21": { bn: "০৬ চৈত্র" },
+  "2027-03-22": { bn: "০৭ চৈত্র", fest: "শ্রী শ্রী গৌর পূর্ণিমা ব্রত ও সন্ধ্যায় অভিষেক" },
+  "2027-03-23": { bn: "০৮ চৈত্র" },
+  "2027-03-24": { bn: "০৯ চৈত্র" },
+  "2027-03-25": { bn: "১০ চৈত্র" },
+  "2027-03-26": { bn: "১১ চৈত্র" },
+  "2027-03-27": { bn: "১২ চৈত্র", fest: "শ্রী শ্রী পঞ্চমদোল" },
+  "2027-03-28": { bn: "১৩ চৈত্র" },
+  "2027-03-29": { bn: "১৪ চৈত্র" },
+  "2027-03-30": { bn: "১৫ চৈত্র" },
+  "2027-03-31": { bn: "১৬ চৈত্র" },
+
+  // এপ্রিল ২০২৭ (চৈত্র ১৪৩৩ - বৈশাখ ১৪৩৪)
+  "2027-04-01": { bn: "১৭ চৈত্র" },
+  "2027-04-02": { bn: "১৮ চৈত্র", fest: "শ্রী পাপমোচনী একাদশী ব্রত" },
+  "2027-04-03": { bn: "১৯ চৈত্র" },
+  "2027-04-04": { bn: "২০ চৈত্র", fest: "শ্রী মধুকৃষ্ণা ত্রয়োদশী, বারুণী স্নান" },
+  "2027-04-05": { bn: "২১ চৈত্র" },
+  "2027-04-06": { bn: "২২ চৈত্র" },
+  "2027-04-07": { bn: "২৩ চৈত্র" },
+  "2027-04-08": { bn: "২৪ চৈত্র" },
+  "2027-04-09": { bn: "২৫ চৈত্র" },
+  "2027-04-10": { bn: "২৬ চৈত্র", fest: "ননী গোপাল সাহার ১ম তিরোধান দিবস।" },
+  "2027-04-11": { bn: "২৭ চৈত্র" },
+  "2027-04-12": { bn: "২৮ চৈত্র" },
+  "2027-04-13": { bn: "২৯ চৈত্র" },
+  "2027-04-14": { bn: "৩০ চৈত্র", fest: "বর্ষ সমাপন" },
+  "2027-04-15": { bn: "০১ বৈশাখ", fest: "শুভ নববর্ষ প্রারম্ভ" },
+  "2027-04-16": { bn: "০২ বৈশাখ" },
+  "2027-04-17": { bn: "০৩ বৈশাখ" },
+  "2027-04-18": { bn: "০৪ বৈশাখ" },
+  "2027-04-19": { bn: "০৫ বৈশাখ" },
+  "2027-04-20": { bn: "০৬ বৈশাখ" },
+  "2027-04-21": { bn: "০৭ বৈশাখ" },
+  "2027-04-22": { bn: "০৮ বৈশাখ" },
+  "2027-04-23": { bn: "০৯ বৈশাখ" },
+  "2027-04-24": { bn: "১০ বৈশাখ" },
+  "2027-04-25": { bn: "১১ বৈশাখ" },
+  "2027-04-26": { bn: "১২ বৈশাখ" },
+  "2027-04-27": { bn: "১৩ বৈশাখ" },
+  "2027-04-28": { bn: "১৪ বৈশাখ" },
+  "2027-04-29": { bn: "১৫ বৈশাখ" },
+  "2027-04-30": { bn: "১৬ বৈশাখ" },
+
+  // মে ২০২৭ (বৈশাখ - জ্যৈষ্ঠ ১৪৩৪)
+  "2027-05-01": { bn: "১৭ বৈশাখ" },
+  "2027-05-02": { bn: "১৮ বৈশাখ" },
+  "2027-05-03": { bn: "১৯ বৈশাখ" },
+  "2027-05-04": { bn: "২০ বৈশাখ" },
+  "2027-05-05": { bn: "২১ বৈশাখ" },
+  "2027-05-06": { bn: "২২ বৈশাখ" },
+  "2027-05-07": { bn: "২৩ বৈশাখ" },
+  "2027-05-08": { bn: "২৪ বৈশাখ" },
+  "2027-05-09": { bn: "২৫ বৈশাখ" },
+  "2027-05-10": { bn: "২৬ বৈশাখ" },
+  "2027-05-11": { bn: "২৭ বৈশাখ" },
+  "2027-05-12": { bn: "২৮ বৈশাখ" },
+  "2027-05-13": { bn: "২৯ বৈশাখ" },
+  "2027-05-14": { bn: "৩০ বৈশাখ" },
+  "2027-05-15": { bn: "৩১ বৈশাখ" },
+  "2027-05-16": { bn: "০২ জ্যৈষ্ঠ" },
+  "2027-05-17": { bn: "০৩ জ্যৈষ্ঠ" },
+  "2027-05-18": { bn: "০৪ জ্যৈষ্ঠ" },
+  "2027-05-19": { bn: "০৫ জ্যৈষ্ঠ" },
+  "2027-05-20": { bn: "০৬ জ্যৈষ্ঠ" },
+  "2027-05-21": { bn: "০৭ জ্যৈষ্ঠ" },
+  "2027-05-22": { bn: "০৮ জ্যৈষ্ঠ" },
+  "2027-05-23": { bn: "০৯ জ্যৈষ্ঠ" },
+  "2027-05-24": { bn: "১০ জ্যৈষ্ঠ" },
+  "2027-05-25": { bn: "১১ জ্যৈষ্ঠ" },
+  "2027-05-26": { bn: "১২ জ্যৈষ্ঠ" },
+  "2027-05-27": { bn: "১৩ জ্যৈষ্ঠ" },
+  "2027-05-28": { bn: "১৪ জ্যৈষ্ঠ" },
+  "2027-05-29": { bn: "১৫ জ্যৈষ্ঠ" },
+  "2027-05-30": { bn: "১৬ জ্যৈষ্ঠ" },
+  "2027-05-31": { bn: "১৭ জ্যৈষ্ঠ" },
+
+  // জুন ২০২৭ (জ্যৈষ্ঠ - আষাঢ় ১৪৩৪)
+  "2027-06-01": { bn: "১৮ জ্যৈষ্ঠ" },
+  "2027-06-02": { bn: "১৯ জ্যৈষ্ঠ" },
+  "2027-06-03": { bn: "২০ জ্যৈষ্ঠ" },
+  "2027-06-04": { bn: "২১ জ্যৈষ্ঠ" },
+  "2027-06-05": { bn: "২২ জ্যৈষ্ঠ" },
+  "2027-06-06": { bn: "২৩ জ্যৈষ্ঠ" },
+  "2027-06-07": { bn: "২৪ জ্যৈষ্ঠ" },
+  "2027-06-08": { bn: "২৫ জ্যৈষ্ঠ" },
+  "2027-06-09": { bn: "২৬ জ্যৈষ্ঠ" },
+  "2027-06-10": { bn: "২৭ জ্যৈষ্ঠ" },
+  "2027-06-11": { bn: "২৮ জ্যৈষ্ঠ" },
+  "2027-06-12": { bn: "২৯ জ্যৈষ্ঠ" },
+  "2027-06-13": { bn: "৩০ জ্যৈষ্ঠ" },
+  "2027-06-14": { bn: "৩১ জ্যৈষ্ঠ" },
+  "2027-06-15": { bn: "০১ আষাঢ়" },
+  "2027-06-16": { bn: "০২ আষাঢ়" },
+  "2027-06-17": { bn: "০৩ আষাঢ়" },
+  "2027-06-18": { bn: "০৪ আষাঢ়" },
+  "2027-06-19": { bn: "০৫ আষাঢ়" },
+  "2027-06-20": { bn: "০৬ আষাঢ়" },
+  "2027-06-21": { bn: "০৭ আষাঢ়" },
+  "2027-06-22": { bn: "০৮ আষাঢ়" },
+  "2027-06-23": { bn: "০৯ আষাঢ়" },
+  "2027-06-24": { bn: "১০ আষাঢ়" },
+  "2027-06-25": { bn: "১১ আষাঢ়" },
+  "2027-06-26": { bn: "১২ আষাঢ়" },
+  "2027-06-27": { bn: "১৩ আষাঢ়" },
+  "2027-06-28": { bn: "১৪ আষাঢ়" },
+  "2027-06-29": { bn: "১৫ আষাঢ়" },
+  "2027-06-30": { bn: "১৬ আষাঢ়" },
+
+  // জুলাই ২০২৭ (আষাঢ় - শ্রাবণ ১৪৩৪)
+  "2027-07-01": { bn: "১৭ আষাঢ়" },
+  "2027-07-02": { bn: "১৮ আষাঢ়" },
+  "2027-07-03": { bn: "১৯ আষাঢ়" },
+  "2027-07-04": { bn: "২০ আষাঢ়" },
+  "2027-07-05": { bn: "২১ আষাঢ়" },
+  "2027-07-06": { bn: "২২ আষাঢ়" },
+  "2027-07-07": { bn: "২৩ আষাঢ়" },
+  "2027-07-08": { bn: "২৪ আষাঢ়" },
+  "2027-07-09": { bn: "২৫ আষাঢ়" },
+  "2027-07-10": { bn: "২৬ আষাঢ়" },
+  "2027-07-11": { bn: "২৭ আষাঢ়" },
+  "2027-07-12": { bn: "২৮ আষাঢ়" },
+  "2027-07-13": { bn: "২৯ আষাঢ়" },
+  "2027-07-14": { bn: "৩০ আষাঢ়" },
+  "2027-07-15": { bn: "৩১ আষাঢ়" },
+  "2027-07-16": { bn: "০১ শ্রাবণ" },
+  "2027-07-17": { bn: "০২ শ্রাবণ" },
+  "2027-07-18": { bn: "০৩ শ্রাবণ" },
+  "2027-07-19": { bn: "০৪ শ্রাবণ" },
+  "2027-07-20": { bn: "০৫ শ্রাবণ" },
+  "2027-07-21": { bn: "০৬ শ্রাবণ" },
+  "2027-07-22": { bn: "০৭ শ্রাবণ" },
+  "2027-07-23": { bn: "০৮ শ্রাবণ" },
+  "2027-07-24": { bn: "০৯ শ্রাবণ" },
+  "2027-07-25": { bn: "১০ শ্রাবণ" },
+  "2027-07-26": { bn: "১১ শ্রাবণ" },
+  "2027-07-27": { bn: "১২ শ্রাবণ" },
+  "2027-07-28": { bn: "১৩ শ্রাবণ" },
+  "2027-07-29": { bn: "১৪ শ্রাবণ" },
+  "2027-07-30": { bn: "১৫ শ্রাবণ" },
+  "2027-07-31": { bn: "১৬ শ্রাবণ" },
+
+  // আগস্ট ২০২৭ (শ্রাবণ - ভাদ্র ১৪৩৪)
+  "2027-08-01": { bn: "১৭ শ্রাবণ" },
+  "2027-08-02": { bn: "১৮ শ্রাবণ" },
+  "2027-08-03": { bn: "১৯ শ্রাবণ" },
+  "2027-08-04": { bn: "২০ শ্রাবণ" },
+  "2027-08-05": { bn: "২১ শ্রাবণ" },
+  "2027-08-06": { bn: "২২ শ্রাবণ" },
+  "2027-08-07": { bn: "২৩ শ্রাবণ" },
+  "2027-08-08": { bn: "২৪ শ্রাবণ" },
+  "2027-08-09": { bn: "২৫ শ্রাবণ" },
+  "2027-08-10": { bn: "২৬ শ্রাবণ" },
+  "2027-08-11": { bn: "২৭ শ্রাবণ" },
+  "2027-08-12": { bn: "২৮ শ্রাবণ" },
+  "2027-08-13": { bn: "২৯ শ্রাবণ" },
+  "2027-08-14": { bn: "৩০ শ্রাবণ" },
+  "2027-08-15": { bn: "৩১ শ্রাবণ" },
+  "2027-08-16": { bn: "০১ ভাদ্র" },
+  "2027-08-17": { bn: "০২ ভাদ্র" },
+  "2027-08-18": { bn: "০৩ ভাদ্র" },
+  "2027-08-19": { bn: "০৪ ভাদ্র" },
+  "2027-08-20": { bn: "০৫ ভাদ্র" },
+  "2027-08-21": { bn: "০৬ ভাদ্র" },
+  "2027-08-22": { bn: "০৭ ভাদ্র" },
+  "2027-08-23": { bn: "০৮ ভাদ্র" },
+  "2027-08-24": { bn: "০৯ ভাদ্র" },
+  "2027-08-25": { bn: "১০ ভাদ্র" },
+  "2027-08-26": { bn: "১১ ভাদ্র" },
+  "2027-08-27": { bn: "১২ ভাদ্র" },
+  "2027-08-28": { bn: "১৩ ভাদ্র" },
+  "2027-08-29": { bn: "১৪ ভাদ্র" },
+  "2027-08-30": { bn: "১৫ ভাদ্র" },
+  "2027-08-31": { bn: "১৬ ভাদ্র" },
+
+  // সেপ্টেম্বর ২০২৭ (ভাদ্র - আশ্বিন ১৪৩৪)
+  "2027-09-01": { bn: "১৭ ভাদ্র" },
+  "2027-09-02": { bn: "১৮ ভাদ্র" },
+  "2027-09-03": { bn: "১৯ ভাদ্র" },
+  "2027-09-04": { bn: "২০ ভাদ্র" },
+  "2027-09-05": { bn: "২১ ভাদ্র" },
+  "2027-09-06": { bn: "২২ ভাদ্র" },
+  "2027-09-07": { bn: "২৩ ভাদ্র" },
+  "2027-09-08": { bn: "২৪ ভাদ্র" },
+  "2027-09-09": { bn: "২৫ ভাদ্র" },
+  "2027-09-10": { bn: "২৬ ভাদ্র" },
+  "2027-09-11": { bn: "২৭ ভাদ্র" },
+  "2027-09-12": { bn: "২৮ ভাদ্র" },
+  "2027-09-13": { bn: "২৯ ভাদ্র" },
+  "2027-09-14": { bn: "৩০ ভাদ্র" },
+  "2027-09-15": { bn: "৩১ ভাদ্র" },
+  "2027-09-16": { bn: "০১ আশ্বিন" },
+  "2027-09-17": { bn: "০২ আশ্বিন" },
+  "2027-09-18": { bn: "০৩ আশ্বিন" },
+  "2027-09-19": { bn: "০৪ আশ্বিন" },
+  "2027-09-20": { bn: "০৫ আশ্বিন" },
+  "2027-09-21": { bn: "০৬ আশ্বিন" },
+  "2027-09-22": { bn: "০৭ আশ্বিন" },
+  "2027-09-23": { bn: "০৮ আশ্বিন" },
+  "2027-09-24": { bn: "০৯ আশ্বিন" },
+  "2027-09-25": { bn: "১০ আশ্বিন" },
+  "2027-09-26": { bn: "১১ আশ্বিন" },
+  "2027-09-27": { bn: "১২ আশ্বিন" },
+  "2027-09-28": { bn: "১৩ আশ্বিন" },
+  "2027-09-29": { bn: "১৪ আশ্বিন" },
+  "2027-09-30": { bn: "১৫ আশ্বিন" },
+
+  // অক্টোবর ২০২৭ (আশ্বিন - কার্তিক ১৪৩৪)
+  "2027-10-01": { bn: "১৬ আশ্বিন" },
+  "2027-10-02": { bn: "১৭ আশ্বিন" },
+  "2027-10-03": { bn: "১৮ আশ্বিন" },
+  "2027-10-04": { bn: "১৯ আশ্বিন" },
+  "2027-10-05": { bn: "২০ আশ্বিন" },
+  "2027-10-06": { bn: "২১ আশ্বিন" },
+  "2027-10-07": { bn: "২২ আশ্বিন" },
+  "2027-10-08": { bn: "২৩ আশ্বিন" },
+  "2027-10-09": { bn: "২৪ আশ্বিন" },
+  "2027-10-10": { bn: "২৫ আশ্বিন" },
+  "2027-10-11": { bn: "২৬ আশ্বিন" },
+  "2027-10-12": { bn: "২৭ আশ্বিন" },
+  "2027-10-13": { bn: "২৮ আশ্বিন" },
+  "2027-10-14": { bn: "২৯ আশ্বিন" },
+  "2027-10-15": { bn: "৩০ আশ্বিন" },
+  "2027-10-16": { bn: "০১ কার্তিক" },
+  "2027-10-17": { bn: "০২ কার্তিক" },
+  "2027-10-18": { bn: "০৩ কার্তিক" },
+  "2027-10-19": { bn: "০৪ কার্তিক" },
+  "2027-10-20": { bn: "০৫ কার্তিক" },
+  "2027-10-21": { bn: "০৬ কার্তিক" },
+  "2027-10-22": { bn: "০৭ কার্তিক" },
+  "2027-10-23": { bn: "০৮ কার্তিক" },
+  "2027-10-24": { bn: "০৯ কার্তিক" },
+  "2027-10-25": { bn: "১০ কার্তিক" },
+  "2027-10-26": { bn: "১১ কার্তিক" },
+  "2027-10-27": { bn: "১২ কার্তিক" },
+  "2027-10-28": { bn: "১৩ কার্তিক" },
+  "2027-10-29": { bn: "১৪ কার্তিক" },
+  "2027-10-30": { bn: "১৫ কার্তিক" },
+  "2027-10-31": { bn: "১৬ কার্তিক" },
+
+  // নভেম্বর ২০২৭ (কার্তিক - অগ্রহায়ণ ১৪৩৪)
+  "2027-11-01": { bn: "১৭ কার্তিক" },
+  "2027-11-02": { bn: "১৮ কার্তিক" },
+  "2027-11-03": { bn: "১৯ কার্তিক" },
+  "2027-11-04": { bn: "২০ কার্তিক" },
+  "2027-11-05": { bn: "২১ কার্তিক" },
+  "2027-11-06": { bn: "২২ কার্তিক" },
+  "2027-11-07": { bn: "২৩ কার্তিক" },
+  "2027-11-08": { bn: "২৪ কার্তিক" },
+  "2027-11-09": { bn: "২৫ কার্তিক" },
+  "2027-11-10": { bn: "২৬ কার্তিক" },
+  "2027-11-11": { bn: "২৭ কার্তিক" },
+  "2027-11-12": { bn: "২৮ কার্তিক" },
+  "2027-11-13": { bn: "২৯ কার্তিক" },
+  "2027-11-14": { bn: "৩০ কার্তিক" },
+  "2027-11-15": { bn: "০১ অগ্রহায়ণ" },
+  "2027-11-16": { bn: "০২ অগ্রহায়ণ" },
+  "2027-11-17": { bn: "০৩ অগ্রহায়ণ" },
+  "2027-11-18": { bn: "০৪ অগ্রহায়ণ" },
+  "2027-11-19": { bn: "০৫ অগ্রহায়ণ" },
+  "2027-11-20": { bn: "০৬ অগ্রহায়ণ" },
+  "2027-11-21": { bn: "০৭ অগ্রহায়ণ" },
+  "2027-11-22": { bn: "০৮ অগ্রহায়ণ" },
+  "2027-11-23": { bn: "০৯ অগ্রহায়ণ" },
+  "2027-11-24": { bn: "১০ অগ্রহায়ণ" },
+  "2027-11-25": { bn: "১১ অগ্রহায়ণ" },
+  "2027-11-26": { bn: "১২ অগ্রহায়ণ" },
+  "2027-11-27": { bn: "১৩ অগ্রহায়ণ" },
+  "2027-11-28": { bn: "১৪ অগ্রহায়ণ" },
+  "2027-11-29": { bn: "১৫ অগ্রহায়ণ" },
+  "2027-11-30": { bn: "১৬ অগ্রহায়ণ" },
+
+  // ডিসেম্বর ২০২৭ (অগ্রহায়ণ - পৌষ ১৪৩৪)
+  "2027-12-01": { bn: "১৭ অগ্রহায়ণ" },
+  "2027-12-02": { bn: "১৮ অগ্রহায়ণ" },
+  "2027-12-03": { bn: "১৯ অগ্রহায়ণ" },
+  "2027-12-04": { bn: "২০ অগ্রহায়ণ" },
+  "2027-12-05": { bn: "২১ অগ্রহায়ণ" },
+  "2027-12-06": { bn: "২২ অগ্রহায়ণ" },
+  "2027-12-07": { bn: "২৩ অগ্রহায়ণ" },
+  "2027-12-08": { bn: "২৪ অগ্রহায়ণ" },
+  "2027-12-09": { bn: "২৫ অগ্রহায়ণ" },
+  "2027-12-10": { bn: "২৬ অগ্রহায়ণ" },
+  "2027-12-11": { bn: "২৭ অগ্রহায়ণ" },
+  "2027-12-12": { bn: "২৮ অগ্রহায়ণ" },
+  "2027-12-13": { bn: "২৯ অগ্রহায়ণ" },
+  "2027-12-14": { bn: "৩০ অগ্রহায়ণ" },
+  "2027-12-15": { bn: "০১ পৌষ" },
+  "2027-12-16": { bn: "০২ পৌষ" },
+  "2027-12-17": { bn: "০৩ পৌষ" },
+  "2027-12-18": { bn: "০৪ পৌষ" },
+  "2027-12-19": { bn: "০৫ পৌষ" },
+  "2027-12-20": { bn: "০৬ পৌষ" },
+  "2027-12-21": { bn: "০৭ পৌষ" },
+  "2027-12-22": { bn: "০৮ পৌষ" },
+  "2027-12-23": { bn: "০৯ পৌষ" },
+  "2027-12-24": { bn: "১০ পৌষ" },
+  "2027-12-25": { bn: "১১ পৌষ" },
+  "2027-12-26": { bn: "১২ পৌষ" },
+  "2027-12-27": { bn: "১৩ পৌষ" },
+  "2027-12-28": { bn: "১৪ পৌষ" },
+  "2027-12-29": { bn: "১৫ পৌষ" },
+  "2027-12-30": { bn: "১৬ পৌষ" },
+  "2027-12-31": { bn: "১৭ পৌষ" }
+};
+
+function getBanglaMeta(dateKey) {
+  return BANGLA_CALENDAR_2027_MAP[dateKey] || null;
+}
 
 const BOOKINGS_CACHE_KEY = "sebangan_test_bookings_cache_v3";
 const INSTANT_BOOKINGS_KEY = "sebangan_instant_bookings_v1";
@@ -1439,10 +1855,10 @@ const INTL_ZONES = [
   { label: "🇸🇬 সিঙ্গাপুর (SG)", tz: "Asia/Singapore" }
 ];
 
-let viewYear = 2026;
-let viewMonth = 11;
-let pViewYear = 2026;
-let pViewMonth = 11;
+let viewYear = 2027;
+let viewMonth = 0; // জানুয়ারি ২০২৭
+let pViewYear = 2027;
+let pViewMonth = 0;
 
 let bookingsByDate = {};
 let allBookingRecords = [];
@@ -1459,162 +1875,12 @@ function toBnNumber(num) {
   return String(num ?? "").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 }
 
-function isLeapYear(year) {
-  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-}
-
-// ইংরেজি তারিখ থেকে বাংলা (বঙ্গাব্দ) তারিখ নির্ণয়
-function getBanglaCalendarInfo(year, monthIndex, day) {
-  const key = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-  if (CUSTOM_BN_DATE_OVERRIDES[key]) {
-    const customFull = CUSTOM_BN_DATE_OVERRIDES[key];
-    return {
-      day: 0,
-      monthIndex: 0,
-      monthName: "",
-      year: 0,
-      shortBn: customFull,
-      fullBn: customFull
-    };
-  }
-
-  const m = monthIndex + 1; // 1..12
-  const d = day;
-  let bnDay = 1;
-  let bnMonthIdx = 0;
-  let bnYear = year - 593;
-
-  const febLen = isLeapYear(year) ? 29 : 28;
-
-  if (m === 4) {
-    if (d >= 14) {
-      bnMonthIdx = 0; // বৈশাখ
-      bnDay = d - 13;
-    } else {
-      bnMonthIdx = 11; // চৈত্র
-      bnDay = d + 17;
-      bnYear = year - 594;
-    }
-  } else if (m === 5) {
-    if (d >= 15) {
-      bnMonthIdx = 1; // জ্যৈষ্ঠ
-      bnDay = d - 14;
-    } else {
-      bnMonthIdx = 0; // বৈশাখ
-      bnDay = d + 17;
-    }
-  } else if (m === 6) {
-    if (d >= 15) {
-      bnMonthIdx = 2; // আষাঢ়
-      bnDay = d - 14;
-    } else {
-      bnMonthIdx = 1; // জ্যৈষ্ঠ
-      bnDay = d + 17;
-    }
-  } else if (m === 7) {
-    if (d >= 16) {
-      bnMonthIdx = 3; // শ্রাবণ
-      bnDay = d - 15;
-    } else {
-      bnMonthIdx = 2; // আষাঢ়
-      bnDay = d + 16;
-    }
-  } else if (m === 8) {
-    if (d >= 16) {
-      bnMonthIdx = 4; // ভাদ্র
-      bnDay = d - 15;
-    } else {
-      bnMonthIdx = 3; // শ্রাবণ
-      bnDay = d + 16;
-    }
-  } else if (m === 9) {
-    if (d >= 16) {
-      bnMonthIdx = 5; // আশ্বিন
-      bnDay = d - 15;
-    } else {
-      bnMonthIdx = 4; // ভাদ্র
-      bnDay = d + 16;
-    }
-  } else if (m === 10) {
-    if (d >= 16) {
-      bnMonthIdx = 6; // কার্তিক
-      bnDay = d - 15;
-    } else {
-      bnMonthIdx = 5; // আশ্বিন
-      bnDay = d + 15;
-    }
-  } else if (m === 11) {
-    if (d >= 15) {
-      bnMonthIdx = 7; // অগ্রহায়ণ
-      bnDay = d - 14;
-    } else {
-      bnMonthIdx = 6; // কার্তিক
-      bnDay = d + 16;
-    }
-  } else if (m === 12) {
-    if (d >= 15) {
-      bnMonthIdx = 8; // পৌষ
-      bnDay = d - 14;
-    } else {
-      bnMonthIdx = 7; // অগ্রহায়ণ
-      bnDay = d + 16;
-    }
-  } else if (m === 1) {
-    bnYear = year - 594;
-    if (d >= 14) {
-      bnMonthIdx = 9; // মাঘ
-      bnDay = d - 13;
-    } else {
-      bnMonthIdx = 8; // পৌষ
-      bnDay = d + 18;
-    }
-  } else if (m === 2) {
-    bnYear = year - 594;
-    if (d >= 13) {
-      bnMonthIdx = 10; // ফাল্গুন
-      bnDay = d - 12;
-    } else {
-      bnMonthIdx = 9; // মাঘ
-      bnDay = d + 19;
-    }
-  } else if (m === 3) {
-    bnYear = year - 594;
-    const cutoff = febLen === 29 ? 15 : 15;
-    if (d >= cutoff) {
-      bnMonthIdx = 11; // চৈত্র
-      bnDay = d - (cutoff - 1);
-    } else {
-      bnMonthIdx = 10; // ফাল্গুন
-      bnDay = d + (febLen - cutoff + 1);
-    }
-  }
-
-  const bnMonthName = BANGLA_MONTHS[bnMonthIdx] || "";
-  return {
-    day: bnDay,
-    monthIndex: bnMonthIdx,
-    monthName: bnMonthName,
-    year: bnYear,
-    shortBn: `${toBnNumber(bnDay)} ${bnMonthName}`,
-    fullBn: `${toBnNumber(bnDay)} ${bnMonthName} ${toBnNumber(bnYear)} বঙ্গাব্দ`
-  };
-}
-
-function getMonthBanglaSpanLabel(year, monthIndex) {
-  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-  const firstBn = getBanglaCalendarInfo(year, monthIndex, 1);
-  const lastBn = getBanglaCalendarInfo(year, monthIndex, daysInMonth);
-  if (firstBn.monthName === lastBn.monthName && firstBn.year === lastBn.year) {
-    return `বাংলা: ${firstBn.monthName} ${toBnNumber(firstBn.year)} বঙ্গাব্দ`;
-  }
-  if (firstBn.year === lastBn.year) {
-    return `বাংলা: ${firstBn.monthName}–${lastBn.monthName} ${toBnNumber(firstBn.year)} বঙ্গাব্দ`;
-  }
-  return `বাংলা: ${firstBn.monthName} ${toBnNumber(firstBn.year)} – ${lastBn.monthName} ${toBnNumber(lastBn.year)} বঙ্গাব্দ`;
-}
-
 function formatBilingualMonthYear(year, monthIndex) {
-  return `${BN_MONTHS[monthIndex]} ${toBnNumber(year)} • ${EN_MONTHS[monthIndex]} ${year}<span class="month-sub-bn">${getMonthBanglaSpanLabel(year, monthIndex)}</span>`;
+  const base = `${BN_MONTHS[monthIndex]} ${toBnNumber(year)} • ${EN_MONTHS[monthIndex]} ${year}`;
+  if (year === 2027 && BANGLA_DATE_HEADER_2027[monthIndex]) {
+    return `${base}<div style="font-size:0.78rem;color:#fffbeb;margin-top:2px;">${BANGLA_DATE_HEADER_2027[monthIndex]} বঙ্গাব্দ</div>`;
+  }
+  return base;
 }
 
 function sanitizePlainText(val, maxLen = 500) {
@@ -1640,8 +1906,9 @@ function formatDateKey(year, monthIndex, day) {
 function formatBnDateFromKey(dateKey) {
   if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return dateKey || "";
   const [y, m, d] = dateKey.split("-").map(Number);
-  const bnInfo = getBanglaCalendarInfo(y, m - 1, d);
-  return `${toBnNumber(d)} ${BN_MONTHS[m - 1] || ""} ${toBnNumber(y)} (${d} ${EN_MONTHS[m - 1] || ""} ${y} • বাংলা: ${bnInfo.fullBn})`;
+  const bnMeta = getBanglaMeta(dateKey);
+  const bnPart = bnMeta ? ` | ${bnMeta.bn}` : "";
+  return `${toBnNumber(d)} ${BN_MONTHS[m - 1] || ""} ${toBnNumber(y)}${bnPart} (${d} ${EN_MONTHS[m - 1] || ""} ${y})`;
 }
 
 function normalizeDateKey(raw) {
@@ -1705,7 +1972,7 @@ function renderInternationalClocksAndConverter() {
   const outEl = document.getElementById("intlConvertedOutput");
   if (outEl && /^\d{2}:\d{2}$/.test(timeVal)) {
     const [hh, mm] = timeVal.split(":").map(Number);
-    const refDate = new Date(2026, 11, 13, hh || 0, mm || 0, 0);
+    const refDate = new Date(2027, 0, 1, hh || 0, mm || 0, 0);
     let converted = "";
     try {
       converted = refDate.toLocaleTimeString("en-US", {
@@ -1918,12 +2185,13 @@ function renderCalendar() {
 
   for (let day = 1; day <= daysInMonth; day++) {
     const dateKey = formatDateKey(viewYear, viewMonth, day);
-    const bnInfo = getBanglaCalendarInfo(viewYear, viewMonth, day);
     const dayBookings = bookingsByDate[dateKey] || [];
     const isBooked = dayBookings.length > 0;
+    const bnMeta = getBanglaMeta(dateKey);
+    const hasFest = Boolean(bnMeta && (bnMeta.fest || bnMeta.tithi));
 
     const cell = document.createElement("div");
-    cell.className = `day-cell ${isBooked ? "booked" : "free"}`;
+    cell.className = `day-cell ${isBooked ? "booked" : "free"}${hasFest && !isBooked ? " has-festival" : ""}`;
     if (selectedDateKey === dateKey) cell.classList.add("selected");
 
     const tagText = isBooked
@@ -1935,7 +2203,8 @@ function renderCalendar() {
     cell.innerHTML = `
       <div class="day-num">${toBnNumber(day)}</div>
       <div class="day-num-en">${day}</div>
-      <div class="day-bn-date">${escapeHtml(bnInfo.shortBn)}</div>
+      ${bnMeta ? `<div class="day-bn-date">${escapeHtml(bnMeta.bn)}</div>` : ""}
+      ${bnMeta && bnMeta.fest ? `<div class="day-fest-dot" title="${escapeHtml(bnMeta.fest)}">🔸 ${escapeHtml(bnMeta.fest.slice(0, 14))}</div>` : ""}
       <div class="day-tag">${tagText}</div>
     `;
 
@@ -1957,9 +2226,22 @@ function renderCalendar() {
 }
 
 function buildBookingDetailsHtml(dateKey, items) {
-  return items
-    .map(
-      (b, idx) => `
+  const bnMeta = getBanglaMeta(dateKey);
+  const metaHeader = bnMeta
+    ? `
+      <div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:9px 12px; margin-bottom:10px; font-size:0.86rem;">
+        <div><strong>🇧🇩 বাংলা তারিখ:</strong> ${escapeHtml(bnMeta.bn)}</div>
+        ${bnMeta.tithi ? `<div><strong>🌙 তিথি:</strong> ${escapeHtml(bnMeta.tithi)}</div>` : ""}
+        ${bnMeta.fest ? `<div><strong>✨ বিশেষ উৎসব / ব্রত:</strong> ${escapeHtml(bnMeta.fest)}</div>` : ""}
+      </div>
+    `
+    : "";
+
+  return (
+    metaHeader +
+    items
+      .map(
+        (b, idx) => `
       <div style="${idx > 0 ? "margin-top:14px; padding-top:14px; border-top:1px dashed #fca5a5;" : ""}">
         <div class="seba-banner">
           <img src="${MONOGRAM_IMG_URL}" alt="মন্দির মনোগ্রাম" onerror="this.src='${FAVICON_IMG_URL}';" />
@@ -1978,8 +2260,9 @@ function buildBookingDetailsHtml(dateKey, items) {
         ${b.notes ? `<div class="seba-row">📝 <strong>বিশেষ বিবরণ:</strong> ${escapeHtml(b.notes)}</div>` : ""}
       </div>
     `
-    )
-    .join("");
+      )
+      .join("")
+  );
 }
 
 function showBookedDetails(dateKey, items) {
@@ -2007,13 +2290,17 @@ function updateDateAvailabilityNotice(dateKey) {
     notice.textContent = "";
     return;
   }
+  const bnMeta = getBanglaMeta(dateKey);
+  const festNote = bnMeta && (bnMeta.fest || bnMeta.tithi)
+    ? `<div style="margin-top:4px;font-weight:600;color:#78350f;">✨ ${escapeHtml(bnMeta.fest || "")}${bnMeta.tithi ? ` (${escapeHtml(bnMeta.tithi)})` : ""}</div>`
+    : "";
   const items = bookingsByDate[dateKey] || [];
   if (items.length > 0) {
     notice.className = "availability-alert booked-notice";
-    notice.innerHTML = `🔴 ${escapeHtml(formatBnDateFromKey(dateKey))} তারিখে ইতোমধ্যে ${escapeHtml(toBnNumber(items.length))}টি অনুমোদিত বুকিং রয়েছে। বিবরণ দেখতে তারিখে ক্লিক করুন অথবা বিকল্প বেলার জন্য সম্মতি বক্সে টিক দিন।`;
+    notice.innerHTML = `🔴 ${escapeHtml(formatBnDateFromKey(dateKey))} তারিখে ইতোমধ্যে ${escapeHtml(toBnNumber(items.length))}টি অনুমোদিত বুকিং রয়েছে। বিবরণ দেখতে তারিখে ক্লিক করুন অথবা বিকল্প বেলার জন্য সম্মতি বক্সে টিক দিন।${festNote}`;
   } else {
     notice.className = "availability-alert free-notice";
-    notice.innerHTML = `🟢 ${escapeHtml(formatBnDateFromKey(dateKey))} তারিখটি খালি (Free) রয়েছে — বুকিং আবেদন করা যাবে।`;
+    notice.innerHTML = `🟢 ${escapeHtml(formatBnDateFromKey(dateKey))} তারিখটি খালি (Free) রয়েছে — বুকিং আবেদন করা যাবে।${festNote}`;
   }
 }
 
@@ -2036,18 +2323,20 @@ function renderPersonalCalendar() {
 
   for (let day = 1; day <= daysInMonth; day++) {
     const dateKey = formatDateKey(pViewYear, pViewMonth, day);
-    const bnInfo = getBanglaCalendarInfo(pViewYear, pViewMonth, day);
     const items = personalEventsByDate[dateKey] || [];
     const hasEvent = items.length > 0;
+    const bnMeta = getBanglaMeta(dateKey);
+    const hasFest = Boolean(bnMeta && (bnMeta.fest || bnMeta.tithi));
 
     const cell = document.createElement("div");
-    cell.className = `day-cell ${hasEvent ? "booked" : "free"}`;
+    cell.className = `day-cell ${hasEvent ? "booked" : "free"}${hasFest && !hasEvent ? " has-festival" : ""}`;
     if (selectedPersonalDateKey === dateKey) cell.classList.add("selected");
 
     cell.innerHTML = `
       <div class="day-num">${toBnNumber(day)}</div>
       <div class="day-num-en">${day}</div>
-      <div class="day-bn-date">${escapeHtml(bnInfo.shortBn)}</div>
+      ${bnMeta ? `<div class="day-bn-date">${escapeHtml(bnMeta.bn)}</div>` : ""}
+      ${bnMeta && bnMeta.fest ? `<div class="day-fest-dot" title="${escapeHtml(bnMeta.fest)}">🔸 ${escapeHtml(bnMeta.fest.slice(0, 14))}</div>` : ""}
       <div class="day-tag">${hasEvent ? `🔴 ${toBnNumber(items.length)}টি প্রোগ্রাম<br/>${items.length} Event` : "খালি<br/>Free"}</div>
     `;
 
@@ -2068,9 +2357,22 @@ function renderPersonalCalendar() {
 }
 
 function buildPersonalDetailsHtml(dateKey, items) {
-  return items
-    .map(
-      (ev, idx) => `
+  const bnMeta = getBanglaMeta(dateKey);
+  const metaHeader = bnMeta
+    ? `
+      <div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:9px 12px; margin-bottom:10px; font-size:0.86rem;">
+        <div><strong>🇧🇩 বাংলা তারিখ:</strong> ${escapeHtml(bnMeta.bn)}</div>
+        ${bnMeta.tithi ? `<div><strong>🌙 তিথি:</strong> ${escapeHtml(bnMeta.tithi)}</div>` : ""}
+        ${bnMeta.fest ? `<div><strong>✨ বিশেষ উৎসব / ব্রত:</strong> ${escapeHtml(bnMeta.fest)}</div>` : ""}
+      </div>
+    `
+    : "";
+
+  return (
+    metaHeader +
+    items
+      .map(
+        (ev, idx) => `
       <div style="${idx > 0 ? "margin-top:12px; padding-top:12px; border-top:1px dashed #fca5a5;" : ""}">
         <div class="seba-banner">
           <img src="${MONOGRAM_IMG_URL}" alt="মনোগ্রাম" onerror="this.src='${FAVICON_IMG_URL}';" />
@@ -2085,8 +2387,9 @@ function buildPersonalDetailsHtml(dateKey, items) {
         ${ev.notes ? `<div class="seba-row">📝 <strong>বিবরণ:</strong> ${escapeHtml(ev.notes)}</div>` : ""}
       </div>
     `
-    )
-    .join("");
+      )
+      .join("")
+  );
 }
 
 function showPersonalEventDetails(dateKey, items) {
@@ -2196,20 +2499,18 @@ function renderRecentBookingsTable() {
 
   tbody.innerHTML = filtered
     .slice(0, 60)
-    .map((r) => {
-      const [ry, rm, rd] = String(r.date || "").split("-").map(Number);
-      const bnInfo = ry && rm && rd ? getBanglaCalendarInfo(ry, rm - 1, rd) : null;
-      return `
+    .map(
+      (r) => `
       <tr>
-        <td><strong>${escapeHtml(formatBnDateFromKey(r.date))}</strong> <span style="font-size:0.75rem;color:#6b5349;">(${escapeHtml(r.date)}${bnInfo ? ` • ${escapeHtml(bnInfo.shortBn)}` : ""})</span></td>
+        <td><strong>${escapeHtml(formatBnDateFromKey(r.date))}</strong> <span style="font-size:0.75rem;color:#6b5349;">(${escapeHtml(r.date)})</span></td>
         <td><code>${escapeHtml(r.ticketId)}</code></td>
         <td><strong>${escapeHtml(r.name)}</strong></td>
         <td>${escapeHtml(r.occasion)} <span class="badge-tag">${escapeHtml(r.serviceType)}</span></td>
         <td>${escapeHtml(r.timeSlot)}</td>
         <td>${r.guests ? `${escapeHtml(toBnNumber(r.guests))} জন` : "-"}</td>
       </tr>
-    `;
-    })
+    `
+    )
     .join("");
 }
 
