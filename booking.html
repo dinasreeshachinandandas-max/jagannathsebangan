@@ -362,10 +362,12 @@ header.top-header {
 }
 
 .month-label {
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: #fde68a;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
+  text-align: center;
+  line-height: 1.3;
 }
 
 .nav-btn {
@@ -374,10 +376,11 @@ header.top-header {
   border: none;
   border-radius: 9px;
   padding: 7px 12px;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
 }
 
 .nav-btn:hover {
@@ -390,13 +393,26 @@ header.top-header {
   gap: 6px;
   text-align: center;
   font-weight: 800;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   color: var(--primary-dark);
   background: #fef3c7;
   padding: 7px 4px;
   border-radius: 10px;
   border: 1px solid #f3d28f;
   margin-bottom: 8px;
+}
+
+.weekday-cell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.weekday-en {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #7c2d12;
+  opacity: 0.9;
 }
 
 .calendar-grid {
@@ -406,7 +422,7 @@ header.top-header {
 }
 
 .day-cell {
-  min-height: 62px;
+  min-height: 68px;
   border-radius: 12px;
   border: 1px solid #e7d8c9;
   background: linear-gradient(180deg, #ffffff 0%, #fffcf7 100%);
@@ -452,15 +468,28 @@ header.top-header {
 }
 
 .day-num {
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 800;
+  line-height: 1.1;
+}
+
+.day-num-en {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6b5349;
+  line-height: 1.05;
+}
+
+.day-cell.booked .day-num-en {
+  color: #991b1b;
 }
 
 .day-tag {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   margin-top: 2px;
   text-align: center;
   font-weight: 700;
+  line-height: 1.15;
 }
 
 .sync-bar {
@@ -914,30 +943,30 @@ footer.site-footer {
   <section id="booking-engine-section">
     <div class="section-banner">
       <h2>🗓️ ভক্তদের অনুষ্ঠান ও সেবা বুকিং সিস্টেম (PNR টিকিট ও রেড-মার্ক ক্যালেন্ডার)</h2>
-      <span>অনুমোদিত তারিখ 🔴 রেড মার্ক • খালি তারিখ "খালি"</span>
+      <span>অনুমোদিত তারিখ 🔴 রেড মার্ক • খালি তারিখ "খালি / Free"</span>
     </div>
 
     <div class="container">
       <div class="card gorgeous-calendar-card">
-        <h3 class="card-title">📅 লাইভ বুকিং সিডিউল ক্যালেন্ডার</h3>
+        <h3 class="card-title">📅 লাইভ বুকিং সিডিউল ক্যালেন্ডার (বাংলা + English)</h3>
         <p class="card-desc">
-          অনুমোদিত বুকিংয়ের তারিখগুলো <strong>লাল (🔴 রেড মার্ক)</strong> ও খালি তারিখগুলো <strong>খালি</strong> দেখাবে। রেড মার্ক তারিখে ক্লিক করলে মন্দিরের মনোগ্রাম, সিম্বল, ইমোজি ও সম্পূর্ণ বিবরণ পর্দায় ভেসে উঠবে।
+          অনুমোদিত বুকিংয়ের তারিখগুলো <strong>লাল (🔴 রেড মার্ক)</strong> ও খালি তারিখগুলো <strong>খালি / Free</strong> দেখাবে। রেড মার্ক তারিখে ক্লিক করলে মন্দিরের মনোগ্রাম, সিম্বল, ইমোজি ও সম্পূর্ণ বিবরণ পর্দায় ভেসে উঠবে।
         </p>
 
         <div class="calendar-header">
-          <button type="button" class="nav-btn" id="prevMonthBtn">◀ পূর্ববর্তী</button>
-          <div class="month-label" id="monthLabel">ডিসেম্বর ২০২৬</div>
-          <button type="button" class="nav-btn" id="nextMonthBtn">পরবর্তী ▶</button>
+          <button type="button" class="nav-btn" id="prevMonthBtn">◀ পূর্ববর্তী / Prev</button>
+          <div class="month-label" id="monthLabel">ডিসেম্বর ২০২৬ • December 2026</div>
+          <button type="button" class="nav-btn" id="nextMonthBtn">পরবর্তী / Next ▶</button>
         </div>
 
-        <div class="weekdays">
-          <div>রবি</div>
-          <div>সোম</div>
-          <div>মঙ্গল</div>
-          <div>বুধ</div>
-          <div>বৃহঃ</div>
-          <div>শুক্র</div>
-          <div>শনি</div>
+        <div class="weekdays" id="bookingWeekdays">
+          <div class="weekday-cell"><span>রবি</span><span class="weekday-en">Sun</span></div>
+          <div class="weekday-cell"><span>সোম</span><span class="weekday-en">Mon</span></div>
+          <div class="weekday-cell"><span>মঙ্গল</span><span class="weekday-en">Tue</span></div>
+          <div class="weekday-cell"><span>বুধ</span><span class="weekday-en">Wed</span></div>
+          <div class="weekday-cell"><span>বৃহঃ</span><span class="weekday-en">Thu</span></div>
+          <div class="weekday-cell"><span>শুক্র</span><span class="weekday-en">Fri</span></div>
+          <div class="weekday-cell"><span>শনি</span><span class="weekday-en">Sat</span></div>
         </div>
 
         <div class="calendar-grid" id="calendarGrid"></div>
@@ -1139,25 +1168,25 @@ footer.site-footer {
 
     <div class="container">
       <div class="card gorgeous-calendar-card">
-        <h3 class="card-title">🗓️ ব্যক্তিগত অনুষ্ঠান ক্যালেন্ডার (রেড মার্ক)</h3>
+        <h3 class="card-title">🗓️ ব্যক্তিগত অনুষ্ঠান ক্যালেন্ডার (বাংলা + English)</h3>
         <p class="card-desc">
-          আপনার ব্যক্তিগত প্রোগ্রামের তারিখগুলোতে <strong>লাল (🔴 রেড মার্ক)</strong> থাকবে এবং খালি দিনে <strong>খালি</strong> দেখাবে। যেকোনো রেড মার্ক তারিখে ক্লিক করলে পর্দায় সম্পূর্ণ বিবরণ ভেসে উঠবে।
+          আপনার ব্যক্তিগত প্রোগ্রামের তারিখগুলোতে <strong>লাল (🔴 রেড মার্ক)</strong> থাকবে এবং খালি দিনে <strong>খালি / Free</strong> দেখাবে। যেকোনো রেড মার্ক তারিখে ক্লিক করলে পর্দায় সম্পূর্ণ বিবরণ ভেসে উঠবে।
         </p>
 
         <div class="calendar-header">
-          <button type="button" class="nav-btn" id="pPrevMonthBtn">◀ পূর্ববর্তী</button>
-          <div class="month-label" id="pMonthLabel">ডিসেম্বর ২০২৬</div>
-          <button type="button" class="nav-btn" id="pNextMonthBtn">পরবর্তী ▶</button>
+          <button type="button" class="nav-btn" id="pPrevMonthBtn">◀ পূর্ববর্তী / Prev</button>
+          <div class="month-label" id="pMonthLabel">ডিসেম্বর ২০২৬ • December 2026</div>
+          <button type="button" class="nav-btn" id="pNextMonthBtn">পরবর্তী / Next ▶</button>
         </div>
 
-        <div class="weekdays">
-          <div>রবি</div>
-          <div>সোম</div>
-          <div>মঙ্গল</div>
-          <div>বুধ</div>
-          <div>বৃহঃ</div>
-          <div>শুক্র</div>
-          <div>শনি</div>
+        <div class="weekdays" id="personalWeekdays">
+          <div class="weekday-cell"><span>রবি</span><span class="weekday-en">Sun</span></div>
+          <div class="weekday-cell"><span>সোম</span><span class="weekday-en">Mon</span></div>
+          <div class="weekday-cell"><span>মঙ্গল</span><span class="weekday-en">Tue</span></div>
+          <div class="weekday-cell"><span>বুধ</span><span class="weekday-en">Wed</span></div>
+          <div class="weekday-cell"><span>বৃহঃ</span><span class="weekday-en">Thu</span></div>
+          <div class="weekday-cell"><span>শুক্র</span><span class="weekday-en">Fri</span></div>
+          <div class="weekday-cell"><span>শনি</span><span class="weekday-en">Sat</span></div>
         </div>
 
         <div class="calendar-grid" id="personalCalendarGrid"></div>
@@ -1359,6 +1388,11 @@ const BN_MONTHS = [
   "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
 ];
 
+const EN_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
 const BOOKINGS_CACHE_KEY = "sebangan_test_bookings_cache_v3";
 const INSTANT_BOOKINGS_KEY = "sebangan_instant_bookings_v1";
 const PERSONAL_EVENTS_KEY = "sebangan_test_personal_events_v3";
@@ -1395,6 +1429,10 @@ function toBnNumber(num) {
   return String(num ?? "").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 }
 
+function formatBilingualMonthYear(year, monthIndex) {
+  return `${BN_MONTHS[monthIndex]} ${toBnNumber(year)} • ${EN_MONTHS[monthIndex]} ${year}`;
+}
+
 function sanitizePlainText(val, maxLen = 500) {
   return String(val ?? "")
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
@@ -1418,7 +1456,7 @@ function formatDateKey(year, monthIndex, day) {
 function formatBnDateFromKey(dateKey) {
   if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return dateKey || "";
   const [y, m, d] = dateKey.split("-").map(Number);
-  return `${toBnNumber(d)} ${BN_MONTHS[m - 1] || ""} ${toBnNumber(y)}`;
+  return `${toBnNumber(d)} ${BN_MONTHS[m - 1] || ""} ${toBnNumber(y)} (${d} ${EN_MONTHS[m - 1] || ""} ${y})`;
 }
 
 function normalizeDateKey(raw) {
@@ -1681,7 +1719,7 @@ function renderCalendar() {
   const monthLabel = document.getElementById("monthLabel");
   if (!grid || !monthLabel) return;
 
-  monthLabel.textContent = `${BN_MONTHS[viewMonth]} ${toBnNumber(viewYear)}`;
+  monthLabel.textContent = formatBilingualMonthYear(viewYear, viewMonth);
   grid.innerHTML = "";
 
   const firstDayIndex = new Date(viewYear, viewMonth, 1).getDay();
@@ -1704,12 +1742,13 @@ function renderCalendar() {
 
     const tagText = isBooked
       ? dayBookings.length > 1
-        ? `🔴 ${toBnNumber(dayBookings.length)}টি বুকড`
-        : "🔴 বুকড"
-      : "খালি";
+        ? `🔴 ${toBnNumber(dayBookings.length)}টি বুকড<br/>${dayBookings.length} Booked`
+        : "🔴 বুকড<br/>Booked"
+      : "খালি<br/>Free";
 
     cell.innerHTML = `
       <div class="day-num">${toBnNumber(day)}</div>
+      <div class="day-num-en">${day}</div>
       <div class="day-tag">${tagText}</div>
     `;
 
@@ -1742,7 +1781,7 @@ function buildBookingDetailsHtml(dateKey, items) {
             <div style="font-size:0.78rem; color:var(--text-muted);">📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • 🎟️ PNR/টিকিট: <strong>${escapeHtml(b.ticketId)}</strong></div>
           </div>
         </div>
-        <div class="seba-row">📅 <strong>তারিখ:</strong> ${escapeHtml(formatBnDateFromKey(dateKey))} (${escapeHtml(dateKey)})</div>
+        <div class="seba-row">📅 <strong>তারিখ / Date:</strong> ${escapeHtml(formatBnDateFromKey(dateKey))} (${escapeHtml(dateKey)})</div>
         <div class="seba-row">🎉 <strong>অনুষ্ঠানের উপলক্ষ:</strong> ${escapeHtml(b.occasion)}</div>
         <div class="seba-row">🙏 <strong>ভক্ত / আবেদনকারী:</strong> ${escapeHtml(b.name)}</div>
         <div class="seba-row">🕒 <strong>সময় / বেলা:</strong> ${escapeHtml(b.timeSlot)}</div>
@@ -1787,7 +1826,7 @@ function updateDateAvailabilityNotice(dateKey) {
     notice.innerHTML = `🔴 ${escapeHtml(formatBnDateFromKey(dateKey))} তারিখে ইতোমধ্যে ${escapeHtml(toBnNumber(items.length))}টি অনুমোদিত বুকিং রয়েছে। বিবরণ দেখতে তারিখে ক্লিক করুন অথবা বিকল্প বেলার জন্য সম্মতি বক্সে টিক দিন।`;
   } else {
     notice.className = "availability-alert free-notice";
-    notice.innerHTML = `🟢 ${escapeHtml(formatBnDateFromKey(dateKey))} তারিখটি খালি রয়েছে — বুকিং আবেদন করা যাবে।`;
+    notice.innerHTML = `🟢 ${escapeHtml(formatBnDateFromKey(dateKey))} তারিখটি খালি (Free) রয়েছে — বুকিং আবেদন করা যাবে।`;
   }
 }
 
@@ -1796,7 +1835,7 @@ function renderPersonalCalendar() {
   const monthLabel = document.getElementById("pMonthLabel");
   if (!grid || !monthLabel) return;
 
-  monthLabel.textContent = `${BN_MONTHS[pViewMonth]} ${toBnNumber(pViewYear)}`;
+  monthLabel.textContent = formatBilingualMonthYear(pViewYear, pViewMonth);
   grid.innerHTML = "";
 
   const firstDayIndex = new Date(pViewYear, pViewMonth, 1).getDay();
@@ -1819,7 +1858,8 @@ function renderPersonalCalendar() {
 
     cell.innerHTML = `
       <div class="day-num">${toBnNumber(day)}</div>
-      <div class="day-tag">${hasEvent ? `🔴 ${toBnNumber(items.length)}টি প্রোগ্রাম` : "খালি"}</div>
+      <div class="day-num-en">${day}</div>
+      <div class="day-tag">${hasEvent ? `🔴 ${toBnNumber(items.length)}টি প্রোগ্রাম<br/>${items.length} Event` : "খালি<br/>Free"}</div>
     `;
 
     cell.addEventListener("click", () => {
@@ -1850,7 +1890,7 @@ function buildPersonalDetailsHtml(dateKey, items) {
             <div style="font-size:0.8rem; color:#dc2626; font-weight:700;">🕒 সময়: ${escapeHtml(ev.time)} • ⏰ অ্যালার্ম: ${escapeHtml(toBnNumber(ev.alarmMinutesBefore))} মিনিট আগে</div>
           </div>
         </div>
-        <div class="seba-row">📅 <strong>তারিখ:</strong> ${escapeHtml(formatBnDateFromKey(dateKey))}</div>
+        <div class="seba-row">📅 <strong>তারিখ / Date:</strong> ${escapeHtml(formatBnDateFromKey(dateKey))}</div>
         <div class="seba-row">🎉 <strong>অনুষ্ঠান:</strong> ${escapeHtml(ev.title)}</div>
         <div class="seba-row">📍 <strong>স্থান:</strong> ${escapeHtml(ev.location)}</div>
         ${ev.notes ? `<div class="seba-row">📝 <strong>বিবরণ:</strong> ${escapeHtml(ev.notes)}</div>` : ""}
@@ -2323,7 +2363,6 @@ function initBookingForm() {
     slip.classList.add("show");
     slip.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-    // আবেদন সফলভাবে সাবমিট হওয়ার পর ফর্ম স্বয়ংক্রিয়ভাবে ক্লিয়ার করা হলো
     form.reset();
     selectedDateKey = bookedDateKey;
     const [bYear, bMonth] = bookedDateKey.split("-").map(Number);
