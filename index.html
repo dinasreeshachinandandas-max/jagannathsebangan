@@ -82,145 +82,33 @@
     .main-stack { max-width: 1160px; margin: 22px auto 46px; padding: 0 12px; display: flex; flex-direction: column; gap: 28px; }
     .card { background: var(--card-bg); border: 2px solid var(--border-soft); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
 
-    /* রাজকীয় হিরো ব্যানার */
     .royal-hero-card { position: relative; overflow: hidden; border: 4.5px solid #d97706; background: linear-gradient(135deg, #2d0904 0%, #5d190b 32%, #fef3c7 68%, #fffdf7 100%); color: #291711; }
     .royal-hero-glass { background: rgba(255, 253, 247, 0.96); border: 3.5px solid #f59e0b; border-radius: 22px; padding: 36px 24px; box-shadow: inset 0 0 0 2px rgba(93,25,11,0.08); }
     .hero-logo-ring { width: 210px; height: 210px; margin: 0 auto 24px; border-radius: 50%; padding: 8px; background: linear-gradient(135deg, #f59e0b 0%, #9f1239 50%, #047857 100%); box-shadow: 0 20px 44px rgba(93,25,11,0.36); }
     @media (min-width: 640px) { .hero-logo-ring { width: 256px; height: 256px; } }
     .hero-title-highlight { background: linear-gradient(90deg, #2d0904 0%, #9f1239 45%, #5d190b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 10px 26px rgba(93,25,11,0.12); }
 
-    /* ======== নতুন: বৈষ্ণবীয় অ্যানিমেশন মঞ্চ (CSS + SVG) ======== */
-    .temple-anim-stage {
-      position: relative;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #5c190a 0%, #2e0a04 60%, #170401 100%);
-      border: 4px solid #f59e0b;
-      border-radius: 24px;
-      padding: 28px 18px 24px;
-      color: #fffbeb;
-      box-shadow: 0 16px 40px rgba(45, 9, 4, 0.45), inset 0 0 36px rgba(245, 158, 11, 0.25);
-      text-align: center;
-    }
-    .anim-top-bells {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      position: absolute;
-      top: -6px;
-      left: 16px;
-      right: 16px;
-      pointer-events: none;
-    }
-    .swing-bell {
-      font-size: 2.2rem;
-      transform-origin: top center;
-      display: inline-block;
-      animation: bellSwing 3.4s ease-in-out infinite;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6));
-    }
+    .temple-anim-stage { position: relative; overflow: hidden; background: radial-gradient(circle at 50% 35%, #5c190a 0%, #2e0a04 60%, #170401 100%); border: 4px solid #f59e0b; border-radius: 24px; padding: 28px 18px 24px; color: #fffbeb; box-shadow: 0 16px 40px rgba(45, 9, 4, 0.45), inset 0 0 36px rgba(245, 158, 11, 0.25); text-align: center; }
+    .anim-top-bells { display: flex; justify-content: space-between; align-items: flex-start; position: absolute; top: -6px; left: 16px; right: 16px; pointer-events: none; }
+    .swing-bell { font-size: 2.2rem; transform-origin: top center; display: inline-block; animation: bellSwing 3.4s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
     .swing-bell.delay { animation-delay: 1.1s; }
-    @keyframes bellSwing {
-      0%, 100% { transform: rotate(-10deg); }
-      50% { transform: rotate(10deg); }
-    }
-    .anim-altar-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      gap: 12px;
-      margin: 18px auto 14px;
-      max-width: 720px;
-      position: relative;
-      z-index: 2;
-    }
+    @keyframes bellSwing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+    .anim-altar-row { display: flex; align-items: flex-end; justify-content: space-around; gap: 12px; margin: 18px auto 14px; max-width: 720px; position: relative; z-index: 2; }
     .diya-box { display: flex; flex-direction: column; align-items: center; }
-    .diya-flame {
-      width: 18px;
-      height: 30px;
-      background: radial-gradient(ellipse at 50% 75%, #fff 0%, #fde047 38%, #f97316 78%, rgba(234,88,12,0) 100%);
-      border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
-      margin-bottom: -4px;
-      box-shadow: 0 0 18px #f59e0b, 0 0 36px #ea580c;
-      transform-origin: bottom center;
-      animation: flicker 1.15s ease-in-out infinite alternate;
-    }
+    .diya-flame { width: 18px; height: 30px; background: radial-gradient(ellipse at 50% 75%, #fff 0%, #fde047 38%, #f97316 78%, rgba(234,88,12,0) 100%); border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%; margin-bottom: -4px; box-shadow: 0 0 18px #f59e0b, 0 0 36px #ea580c; transform-origin: bottom center; animation: flicker 1.15s ease-in-out infinite alternate; }
     .diya-flame.alt { animation-duration: 0.9s; animation-delay: 0.3s; }
-    @keyframes flicker {
-      0% { transform: scaleY(0.92) skewX(-2deg); opacity: 0.9; }
-      50% { transform: scaleY(1.08) skewX(3deg); opacity: 1; }
-      100% { transform: scaleY(0.98) skewX(-1deg); opacity: 0.95; }
-    }
-    .diya-base {
-      width: 58px;
-      height: 22px;
-      background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
-      border-radius: 6px 6px 32px 32px;
-      border-top: 3px solid #fde68a;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
-    }
+    @keyframes flicker { 0% { transform: scaleY(0.92) skewX(-2deg); opacity: 0.9; } 50% { transform: scaleY(1.08) skewX(3deg); opacity: 1; } 100% { transform: scaleY(0.98) skewX(-1deg); opacity: 0.95; } }
+    .diya-base { width: 58px; height: 22px; background: linear-gradient(180deg, #b45309 0%, #78350f 100%); border-radius: 6px 6px 32px 32px; border-top: 3px solid #fde68a; box-shadow: 0 6px 14px rgba(0,0,0,0.45); }
     .incense-holder { position: relative; display: flex; flex-direction: column; align-items: center; }
-    .incense-stick {
-      width: 3px;
-      height: 44px;
-      background: linear-gradient(180deg, #ef4444 0%, #78350f 14%, #451a03 100%);
-      border-radius: 2px;
-      position: relative;
-      box-shadow: 0 -2px 8px #f97316;
-    }
-    .smoke-puff {
-      position: absolute;
-      bottom: 44px;
-      width: 14px;
-      height: 14px;
-      background: rgba(255, 250, 235, 0.42);
-      border-radius: 50%;
-      filter: blur(4px);
-      animation: smokeRise 4.2s ease-out infinite;
-    }
+    .incense-stick { width: 3px; height: 44px; background: linear-gradient(180deg, #ef4444 0%, #78350f 14%, #451a03 100%); border-radius: 2px; position: relative; box-shadow: 0 -2px 8px #f97316; }
+    .smoke-puff { position: absolute; bottom: 44px; width: 14px; height: 14px; background: rgba(255, 250, 235, 0.42); border-radius: 50%; filter: blur(4px); animation: smokeRise 4.2s ease-out infinite; }
     .smoke-puff.s2 { animation-delay: 1.4s; left: -6px; }
     .smoke-puff.s3 { animation-delay: 2.8s; left: 4px; }
-    @keyframes smokeRise {
-      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
-      20% { opacity: 0.65; }
-      60% { transform: translateY(-48px) translateX(12px) scale(1.8); opacity: 0.35; }
-      100% { transform: translateY(-96px) translateX(-8px) scale(2.6); opacity: 0; }
-    }
-    .anim-promo-banner {
-      background: rgba(255, 251, 235, 0.12);
-      border: 1.5px solid rgba(253, 230, 138, 0.6);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin: 14px auto 16px;
-      max-width: 780px;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(4px);
-      position: relative;
-      z-index: 2;
-    }
-    .anim-promo-text {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #fde68a;
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .petal {
-      position: absolute;
-      top: -20px;
-      font-size: 1.15rem;
-      opacity: 0.85;
-      pointer-events: none;
-      animation: petalFall linear infinite;
-    }
-    @keyframes petalFall {
-      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.8; }
-      100% { transform: translateY(290px) translateX(28px) rotate(240deg); opacity: 0; }
-    }
-    /* ======== বৈষ্ণবীয় অ্যানিমেশন মঞ্চ শেষ ======== */
+    @keyframes smokeRise { 0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; } 20% { opacity: 0.65; } 60% { transform: translateY(-48px) translateX(12px) scale(1.8); opacity: 0.35; } 100% { transform: translateY(-96px) translateX(-8px) scale(2.6); opacity: 0; } }
+    .anim-promo-banner { background: rgba(255, 251, 235, 0.12); border: 1.5px solid rgba(253, 230, 138, 0.6); border-radius: 16px; padding: 14px 18px; margin: 14px auto 16px; max-width: 780px; min-height: 76px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); position: relative; z-index: 2; }
+    .anim-promo-text { font-size: 1.1rem; font-weight: 800; color: #fde68a; transition: opacity 0.6s ease, transform 0.6s ease; }
+    .petal { position: absolute; top: -20px; font-size: 1.15rem; opacity: 0.85; pointer-events: none; animation: petalFall linear infinite; }
+    @keyframes petalFall { 0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; } 15% { opacity: 0.9; } 85% { opacity: 0.8; } 100% { transform: translateY(290px) translateX(28px) rotate(240deg); opacity: 0; } }
 
     .puja-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
     @media (min-width: 640px) { .puja-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -244,18 +132,17 @@
     .qr-frame { background: #fff; padding: 8px; border: 2.5px solid #d97706; border-radius: 14px; margin: 12px auto; display: inline-flex; align-items: center; justify-content: center; width: 172px; height: 172px; }
     .qr-image-img { width: 164px; height: 196px; object-fit: contain; border-radius: 10px; border: 2.5px solid #d97706; background: #fff; display: block; margin: 10px auto; }
 
-    /* একক কলামে স্ক্রিনশটের মতো বাম-ছবি ও ডান-বিবরণ হাইলাইট ভূমি দাতা কার্ড */
-    .donor-single-col { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 16px; }
-    .donor-highlight-card { background: linear-gradient(135deg, #ffffff 0%, #fffdf7 65%, #fef3c7 100%); border: 3px solid #d97706; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; box-shadow: 0 12px 26px rgba(93,25,11,0.12); transition: transform 0.18s ease; }
-    @media (min-width: 768px) { .donor-highlight-card { flex-direction: row; text-align: left; align-items: center; } }
-    .donor-highlight-card:hover { transform: translateY(-3px); }
-    .donor-card-photo { width: 176px; height: 220px; object-fit: cover; border-radius: 16px; flex-shrink: 0; display: block; border: 4px solid #d97706; background: #fffdf7; box-shadow: 0 8px 20px rgba(93,25,11,0.18); }
+    .donor-single-col { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 18px; }
+    .donor-highlight-card { background: linear-gradient(135deg, #ffffff 0%, #fffdf7 55%, #fef3c7 100%); border: 4px solid #d97706; border-radius: 26px; padding: 28px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; box-shadow: 0 16px 34px rgba(93,25,11,0.16), inset 0 0 0 2px rgba(245,158,11,0.22); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    @media (min-width: 768px) { .donor-highlight-card { flex-direction: row; text-align: left; align-items: center; padding: 30px 34px; } }
+    .donor-highlight-card:hover { transform: translateY(-4px); box-shadow: 0 22px 42px rgba(93,25,11,0.22); }
+    .donor-card-photo { width: 205px; height: 255px; object-fit: cover; border-radius: 20px; flex-shrink: 0; display: block; border: 5px solid #d97706; background: #fffdf7; box-shadow: 0 10px 24px rgba(93,25,11,0.22); }
+    .donor-name-banner { display: inline-block; background: linear-gradient(90deg, #3e0f06 0%, #9f1239 55%, #5d190b 100%); color: #fffbeb; padding: 8px 20px; border-radius: 16px; border: 2px solid #f59e0b; box-shadow: 0 8px 18px rgba(93,25,11,0.22); }
+    .donor-badge-xl { display: inline-block; background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%); color: #291711; border: 2.5px solid #78350f; padding: 7px 18px; border-radius: 999px; font-size: 1.02rem; font-weight: 800; box-shadow: 0 4px 12px rgba(217,119,6,0.24); }
 
-    /* অধ্যক্ষ/ব্যবস্থাপকের ছবির ফ্রেম */
     .principal-photo-frame { max-width: 440px; margin: 0 auto 16px; border-radius: 24px; padding: 8px; background: linear-gradient(135deg, #9f1239 0%, #f59e0b 50%, #047857 100%); box-shadow: 0 16px 36px rgba(93,25,11,0.28); }
     .principal-photo-img { width: 100%; max-height: 540px; object-fit: contain; border-radius: 18px; background: #fffdf7; display: block; }
 
-    /* উন্নয়ন প্রকল্প ও সেবামূলক কার্যক্রমের আলাদা রঙিন অপশন */
     .option-color-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 14px; margin-top: 14px; }
     @media (min-width: 640px) { .option-color-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .option-color-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -381,7 +268,6 @@
   </section>
 
   <main class="main-stack">
-    <!-- আরও বড় ও হাইলাইটেড লোগো ও মন্দিরের নাম -->
     <section class="card royal-hero-card text-center">
       <div class="royal-hero-glass">
         <div class="hero-logo-ring">
@@ -396,13 +282,11 @@
       </div>
     </section>
 
-    <!-- নতুন: হিরো ব্যানারের ঠিক নিচে প্রদীপের আলো, ধূপের ধোঁয়া, শঙ্খের ধ্বনি, ঘণ্টা ও পুষ্পবৃষ্টি অ্যানিমেশন মঞ্চ -->
     <section id="vaishnav-anim-stage" class="temple-anim-stage" aria-label="মন্দিরের দিব্য আরতি অ্যানিমেশন">
       <div class="anim-top-bells">
         <span class="swing-bell" aria-hidden="true">🔔</span>
         <span class="swing-bell delay" aria-hidden="true">🔔</span>
       </div>
-      <!-- পুষ্পবৃষ্টি পাপড়ি -->
       <span class="petal" style="left:8%; animation-duration:7.5s; animation-delay:0s;">🌼</span>
       <span class="petal" style="left:24%; animation-duration:9s; animation-delay:1.8s;">🌸</span>
       <span class="petal" style="left:45%; animation-duration:8s; animation-delay:3.2s;">🌺</span>
@@ -412,13 +296,11 @@
       <span class="badge-tag mb-2" style="background:rgba(254,243,199,0.95); font-size:0.86rem;">🪔 দিব্য আরতি, ধূপ ও শঙ্খ-ঘণ্টা অ্যানিমেশন (অফলাইন ও অনলাইনে সচল)</span>
 
       <div class="anim-altar-row">
-        <!-- বাম প্রদীপ -->
         <div class="diya-box">
           <div class="diya-flame"></div>
           <div class="diya-base"></div>
         </div>
 
-        <!-- ধূপের ধোঁয়া -->
         <div class="incense-holder" title="ধূপের সুবাস ও ধোঁয়া">
           <div class="smoke-puff"></div>
           <div class="smoke-puff s2"></div>
@@ -427,21 +309,18 @@
           <div style="width:36px; height:10px; background:#b45309; border-radius:4px; border-top:2px solid #fde68a;"></div>
         </div>
 
-        <!-- ডান প্রদীপ -->
         <div class="diya-box">
           <div class="diya-flame alt"></div>
           <div class="diya-base"></div>
         </div>
       </div>
 
-      <!-- প্রচারণামূলক অ্যানিমেটেড বৈষ্ণবীয় বার্তা -->
       <div class="anim-promo-banner">
         <div id="animatedPromoText" class="anim-promo-text">
           🙏 হরে কৃষ্ণ! রাধে রাধে! শ্রী শ্রী জগন্নাথ সেবাঙ্গনের দিব্য মঙ্গলারতিতে আপনাকে আন্তরিক স্বাগতম।
         </div>
       </div>
 
-      <!-- শঙ্খ, ঘণ্টা ও আরতি ধ্বনি বাটনসমূহ -->
       <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
         <button type="button" id="playConchBtn" class="btn-action" style="background:#f59e0b; color:#291711;">🐚 শঙ্খের ধ্বনি</button>
         <button type="button" id="playBellBtn" class="btn-action" style="background:#b45309; color:#fffbeb;">🔔 ঘণ্টার ধ্বনি</button>
@@ -451,7 +330,6 @@
       <div id="sacredSoundStatus" style="margin-top:8px; font-size:0.84rem; color:#fde68a; font-weight:700;">✓ অফলাইন Web Audio ইঞ্জিন প্রস্তুত — বাটনে ক্লিক করে শঙ্খ ও ঘণ্টার ধ্বনি শুনুন।</div>
     </section>
 
-    <!-- সার্বক্ষণিক শ্রী শ্রী হরিনাম সংকীর্ত্তন -->
     <section id="harinam-kirtan-section" class="audio-wave-box">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
@@ -487,7 +365,7 @@
       <span class="badge-tag mb-2">🌸 শ্রী শ্রী গুরুদেব — মহিমা প্রকাশ</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950 mb-3">শ্রী শ্রী গুরুদেবের চরণকমলে ভক্তিপূর্ণ প্রণাম ও মহিমা</h2>
       <div class="my-4 max-w-sm mx-auto overflow-hidden rounded-2xl border-4 border-amber-500 shadow-xl bg-white p-2">
-        <img src="images/uploads/1790439362853.png" data-fallbacks="./images/uploads/1790439362853.png,images/uploads/gurudev.jpg,Tample_logo_512.png" alt="শ্রী শ্রী গুরুদেব" class="w-full h-auto rounded-xl object-cover" />
+        <img src="images/uploads/1790439362853.png" data-fallbacks="./images/uploads/1790439362853.png,images/uploads/gurudev.jpg,Tample_logo_512.png" alt="শ্রী শ্রী গুরুদেব" class="w-full h-auto rounded-xl object-contain" />
       </div>
       <div class="bg-white/95 border-2 border-amber-300 rounded-xl p-5 text-base text-gray-800 space-y-2 max-w-3xl mx-auto leading-relaxed">
         <p><strong>অজ্ঞান-তিমিরান্ধস্য জ্ঞানাঞ্জন-শলাকয়া। চক্ষুরুন্মীলিতং যেন তস্মৈ শ্রীগুরবে নমঃ।।</strong></p>
@@ -499,7 +377,7 @@
     <section id="chief-advisor-section" class="card text-center" style="border:3.5px solid #9f1239; background:linear-gradient(180deg, #fffdf7 0%, #ffe4e6 35%, #fef3c7 100%);">
       <span class="badge-tag mb-2">👑 প্রধান উপদেষ্টা ও ধাম-পরম্পরা</span>
       <div class="my-4 max-w-sm mx-auto overflow-hidden rounded-2xl border-4 border-rose-700 shadow-xl bg-white p-2">
-        <img src="images/uploads/1797483118122.jpg" data-fallbacks="./images/uploads/1797483118122.jpg,images/uploads/mahanta_shyamasundar_das.jpg,Tample_logo_512.png" alt="জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ" class="w-full h-auto rounded-xl object-cover" />
+        <img src="images/uploads/1797483118122.jpg" data-fallbacks="./images/uploads/1797483118122.jpg,images/uploads/mahanta_shyamasundar_das.jpg,Tample_logo_512.png" alt="জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ" class="w-full h-auto rounded-xl object-contain" />
       </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-rose-950 mb-1">জগৎ গুরু নিত্যানন্দ দ্বারাচার্য্য মহান্ত শ্রী শ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্ জি মহারাজ</h2>
       <p class="text-base sm:text-lg font-bold text-rose-800 mb-3">প্রধান উপদেষ্টা • কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ, শ্রীধাম বৃন্দাবন</p>
@@ -522,16 +400,16 @@
       </div>
     </section>
 
-    <!-- ভূমি দাতা (০৪ জন — স্ক্রিনশটের মতো বাম-ছবি ও ডান-বিবরণ একক কলাম) -->
-    <section id="land-donors-section" class="card" style="border:3.5px solid #d97706; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 45%, #ecfdf5 100%);">
-      <div class="text-center mb-5">
-        <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
-          <span class="badge-tag">🌾 ভূমি দাতা (০৪ জন) — একক হাইলাইট কলাম ও চিরকৃতজ্ঞতা</span>
+    <!-- ভূমি দাতা (০৪ জন — বড় ও হাইলাইটেড একক কলাম) -->
+    <section id="land-donors-section" class="card" style="border:4.5px solid #d97706; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 45%, #ecfdf5 100%);">
+      <div class="text-center mb-6">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <span class="donor-badge-xl">🌾 ভূমি দাতা (০৪ জন) — বিশেষ হাইলাইট ও চিরকৃতজ্ঞতা</span>
           <button type="button" class="btn-copy" onclick="copyText(document.getElementById('donorGratitudeMsg').innerText.trim(), this)">📋 কৃতজ্ঞতা বার্তা কপি</button>
         </div>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-amber-950">শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পবিত্র ভূমি দাতাবৃন্দের প্রতি কৃতজ্ঞতা প্রকাশ</h2>
-        <p class="text-sm sm:text-base text-gray-700 mt-1 max-w-3xl mx-auto">যে পবিত্র ভূমিধামে আজ নিত্য ছয় বেলা পূজা, হরিনাম সংকীর্তন ও মানবসেবা চলছে, সেই ভূমি দান করে যাঁরা চিরস্মরণীয় হয়ে আছেন—তাঁদের প্রতি আমাদের গভীর শ্রদ্ধা ও প্রণাম।</p>
-        <div id="donorGratitudeMsg" class="mt-3 bg-white/95 border-2 border-amber-400 rounded-2xl p-5 max-w-4xl mx-auto text-base text-amber-950 font-semibold leading-relaxed shadow-sm space-y-2 text-left">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-amber-950 leading-tight">শ্রী শ্রী জগন্নাথ সেবাঙ্গনের পবিত্র ভূমি দাতাবৃন্দের প্রতি কৃতজ্ঞতা প্রকাশ</h2>
+        <p class="text-base sm:text-lg text-gray-700 mt-2 max-w-3xl mx-auto font-semibold">যে পবিত্র ভূমিধামে আজ নিত্য ছয় বেলা পূজা, হরিনাম সংকীর্তন ও মানবসেবা চলছে, সেই ভূমি দান করে যাঁরা চিরস্মরণীয় হয়ে আছেন—তাঁদের প্রতি আমাদের গভীর শ্রদ্ধা ও প্রণাম।</p>
+        <div id="donorGratitudeMsg" class="mt-4 bg-white/95 border-3 border-amber-500 rounded-2xl p-6 max-w-4xl mx-auto text-base sm:text-lg text-amber-950 font-semibold leading-relaxed shadow-md space-y-2 text-left">
           <p>🙏 <strong>বৈষ্ণবীয় কৃতজ্ঞতা বার্তা:</strong> হরে কৃষ্ণ! রাধে রাধে! যে পবিত্র ভূমিধামে আজ নিত্য ছয় বেলা ভোগ-আরতি, তুলসী অর্চন, হরিনাম সংকীর্তন, শাস্ত্রচর্চা ও আর্তমানবতার সেবা অবিরাম প্রবাহিত হচ্ছে, সেই মহৎ সেবার ভিত্তিভূমি যাঁরা নিঃস্বার্থ ভক্তি ও দাক্ষিণ্যে সমর্পণ করেছেন—সেই পরম পূজনীয় ভূমি দাতাবৃন্দের (<strong>শ্রীযুক্ত ননী গোপাল সাহা, শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা, শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা ও শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</strong>) চরণকমলে আমাদের অশেষ প্রণাম ও চিরকৃতজ্ঞতা।</p>
           <p>শাস্ত্রের বাণী অনুযায়ী ধর্ম ও ভগবৎ-সেবার নিমিত্তে ভূমি দান অক্ষয় পুণ্যের হেতু। শ্রীরাধা-গোবিন্দ ও শ্রীগুরুদেবের অহৈতুকী কৃপায় তাঁদের পরিবারবর্গ সর্বদা শান্তি, সদ্ভাব ও বৈষ্ণবীয় মঙ্গলে অধিষ্ঠিত থাকুন।</p>
         </div>
@@ -539,38 +417,46 @@
 
       <div class="donor-single-col">
         <div class="donor-highlight-card" style="border-color:#047857;">
-          <img src="images/uploads/IMG_20261202_224850.jpg" data-fallbacks="./images/uploads/IMG_20261202_224850.jpg,Tample_logo_512.png" alt="শ্রীযুক্ত ননী গোপাল সাহা" class="donor-card-photo" style="border-color:#047857;" />
-          <div>
-            <span class="badge-tag mb-2" style="background:#fef3c7;color:#5d190b;border-color:#d97706;">🌾 ভূমি দাতা ০১ • মহৎ প্রাণ স্মৃতিতর্পণ</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-950">শ্রীযুক্ত ননী গোপাল সাহা</h3>
-            <p class="text-base text-gray-800 mt-2">ধাম-প্রতিষ্ঠার মহৎ সংকল্পে পবিত্র ভূমি দান করে অক্ষয় পুণ্যের অধিকারী; তাঁর স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি।</p>
+          <img src="images/uploads/IMG_20261202_224850.jpg" data-fallbacks="./images/uploads/IMG_20261202_224850.jpg,images/uploads/IMG_20261202_224850.png,Tample_logo_512.png" alt="শ্রীযুক্ত ননী গোপাল সাহা" class="donor-card-photo" style="border-color:#047857;" />
+          <div class="space-y-3 flex-1">
+            <span class="donor-badge-xl" style="background:linear-gradient(135deg,#d1fae5,#34d399);border-color:#065f46;">🌾 ভূমি দাতা ০১ • মহৎ প্রাণ স্মৃতিতর্পণ</span>
+            <div class="donor-name-banner">
+              <h3 class="text-2xl sm:text-4xl font-extrabold text-amber-50 tracking-wide">শ্রীযুক্ত ননী গোপাল সাহা</h3>
+            </div>
+            <p class="text-base sm:text-lg text-gray-900 font-bold leading-relaxed">ধাম-প্রতিষ্ঠার মহৎ সংকল্পে পবিত্র ভূমি দান করে অক্ষয় পুণ্যের অধিকারী; তাঁর স্মৃতিতে বিনম্র শ্রদ্ধাঞ্জলি।</p>
           </div>
         </div>
 
         <div class="donor-highlight-card" style="border-color:#1e3a8a;">
           <img src="images/uploads/1793811028536.jpg" data-fallbacks="./images/uploads/1793811028536.jpg,Tample_logo_512.png" alt="শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা" class="donor-card-photo" style="border-color:#1d4ed8;" />
-          <div>
-            <span class="badge-tag mb-2" style="background:#fef3c7;color:#5d190b;border-color:#d97706;">🌾 ভূমি দাতা ০২ • মহৎ প্রাণ স্মৃতিতর্পণ</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-950">শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
-            <p class="text-base text-gray-800 mt-2">সেবাঙ্গনের ভিত্তি নির্মাণে পবিত্র ভূমি দানের মাধ্যমে ভক্তসমাজের চিরকৃতজ্ঞতা অর্জন করেছেন।</p>
+          <div class="space-y-3 flex-1">
+            <span class="donor-badge-xl" style="background:linear-gradient(135deg,#dbeafe,#60a5fa);border-color:#1e3a8a;">🌾 ভূমি দাতা ০২ • মহৎ প্রাণ স্মৃতিতর্পণ</span>
+            <div class="donor-name-banner">
+              <h3 class="text-2xl sm:text-4xl font-extrabold text-amber-50 tracking-wide">শ্রীযুক্ত বাবু অনিল চন্দ্র সাহা</h3>
+            </div>
+            <p class="text-base sm:text-lg text-gray-900 font-bold leading-relaxed">সেবাঙ্গনের ভিত্তি নির্মাণে পবিত্র ভূমি দানের মাধ্যমে ভক্তসমাজের চিরকৃতজ্ঞতা অর্জন করেছেন।</p>
           </div>
         </div>
 
         <div class="donor-highlight-card" style="border-color:#b45309;">
           <img src="images/uploads/donor_parimal_chandra_saha.jpg" data-fallbacks="./images/uploads/donor_parimal_chandra_saha.jpg,Tample_logo_512.png" alt="শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা" class="donor-card-photo" style="border-color:#b45309;" />
-          <div>
-            <span class="badge-tag mb-2" style="background:#fef3c7;color:#5d190b;border-color:#d97706;">🌾 ভূমি দাতা ০৩ • ভক্তি ও দাক্ষিণ্য স্মরণ</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-950">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
-            <p class="text-base text-gray-800 mt-2">সাহা পরিবারের ঐতিহ্য ও ভক্তি-দাক্ষিণ্যে মন্দির প্রাঙ্গণ সমৃদ্ধ করায় আন্তরিক কৃতজ্ঞতা প্রকাশ।</p>
+          <div class="space-y-3 flex-1">
+            <span class="donor-badge-xl" style="background:linear-gradient(135deg,#ffedd5,#fb923c);border-color:#9a3412;">🌾 ভূমি দাতা ০৩ • ভক্তি ও দাক্ষিণ্য স্মরণ</span>
+            <div class="donor-name-banner">
+              <h3 class="text-2xl sm:text-4xl font-extrabold text-amber-50 tracking-wide">শ্রীযুক্ত বাবু পরিমল চন্দ্র সাহা</h3>
+            </div>
+            <p class="text-base sm:text-lg text-gray-900 font-bold leading-relaxed">সাহা পরিবারের ঐতিহ্য ও ভক্তি-দাক্ষিণ্যে মন্দির প্রাঙ্গণ সমৃদ্ধ করায় আন্তরিক কৃতজ্ঞতা প্রকাশ।</p>
           </div>
         </div>
 
         <div class="donor-highlight-card" style="border-color:#9f1239;">
           <img src="images/uploads/donor_joydev_chandra_saha.jpg" data-fallbacks="./images/uploads/donor_joydev_chandra_saha.jpg,Tample_logo_512.png" alt="শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা" class="donor-card-photo" style="border-color:#9f1239;" />
-          <div>
-            <span class="badge-tag mb-2" style="background:#fef3c7;color:#5d190b;border-color:#d97706;">🌾 ভূমি দাতা ০৪ • অক্ষয় পুণ্য স্মরণ</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-950">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
-            <p class="text-base text-gray-800 mt-2">আধ্যাত্মিক ও মানবসেবামূলক কেন্দ্রের জন্য ভূমি প্রদানের এই মহৎ অবদান চিরকাল স্মরণীয় থাকবে।</p>
+          <div class="space-y-3 flex-1">
+            <span class="donor-badge-xl" style="background:linear-gradient(135deg,#ffe4e6,#fb7185);border-color:#9f1239;">🌾 ভূমি দাতা ০৪ • অক্ষয় পুণ্য স্মরণ</span>
+            <div class="donor-name-banner">
+              <h3 class="text-2xl sm:text-4xl font-extrabold text-amber-50 tracking-wide">শ্রীযুক্ত বাবু জয়দেব চন্দ্র সাহা</h3>
+            </div>
+            <p class="text-base sm:text-lg text-gray-900 font-bold leading-relaxed">আধ্যাত্মিক ও মানবসেবামূলক কেন্দ্রের জন্য ভূমি প্রদানের এই মহৎ অবদান চিরকাল স্মরণীয় থাকবে।</p>
           </div>
         </div>
       </div>
@@ -592,13 +478,12 @@
           <p><strong>প্রতিষ্ঠানের নাম:</strong> শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</p>
           <p><strong>ঠিকানা:</strong> উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</p>
           <p><strong>স্মারক / নম্বর:</strong> ১২৫২১/নোয়া/সেন/০৪</p>
-          <p><strong>তারিখ:</strong> ২৭/১০/২০২২ খ্রি.</p>
+          <p><strong>তারিখ:</strong> ২৬/১০/২০২২ খ্রি.</p>
           <p><strong>অনুমোদনকারী কর্তৃপক্ষ:</strong> উপপরিচালক (প্রশান্ত কুমার বিশ্বাস) ও সচিব, হিন্দুধর্মীয় কল্যাণ ট্রাস্ট।</p>
         </div>
       </div>
     </section>
 
-    <!-- অবকাঠামো উন্নয়ন প্রকল্প (আলাদা রঙিন অপশন) -->
     <section id="infrastructure-plans-section" class="card" style="border:3.5px solid #b45309; background:linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">🏗️ ধাম-নির্মাণ সংকল্প</span>
@@ -616,7 +501,6 @@
       </div>
     </section>
 
-    <!-- ভবিষ্যৎ সেবা ও কর্মপন্থা (আলাদা রঙিন অপশন) -->
     <section id="future-seva-section" class="card" style="border:3.5px solid #047857; background:linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);">
       <div class="text-center mb-3">
         <span class="badge-tag mb-1">🌱 সেবা-ব্রত ও কর্মপন্থা</span>
@@ -671,7 +555,6 @@
       </div>
     </section>
 
-    <!-- নিত্য ছয় বেলা পূজা, আরতি, ভোগরাগ ও কীর্তন (বৈষ্ণবীয় ভাষায় সজ্জিত) -->
     <section id="daily-puja-section" class="card" style="border:3.5px solid #f59e0b; background:linear-gradient(180deg, #fffdf7 0%, #fef3c7 35%, #fffdf7 100%);">
       <div class="text-center mb-3">
         <span class="badge-tag mb-2">🪔 নিত্য ষড়্‌কাল সেবা ও বৈষ্ণবীয় আরাধনা</span>
@@ -746,7 +629,7 @@
       <div class="qr-grid" id="allQrGrid">
         <div class="qr-card" style="border-color:#047857;">
           <div class="font-extrabold text-amber-950 text-base">🏦 Bangla QR (IFIC Bank Official)</div>
-          <img src="images/uploads/1000082760.jpg" data-fallbacks="./images/uploads/1000082760.jpg,images/uploads/1000082759.png" alt="IFIC Bank Bangla QR" class="qr-image-img" />
+          <img src="images/uploads/bangla-qr.png" data-fallbacks="./images/uploads/bangla-qr.png,images/uploads/1000082760.jpg,images/uploads/1000082759.png" alt="IFIC Bank Bangla QR" class="qr-image-img" />
           <div class="text-sm text-gray-700 font-bold mb-2">SREE JAGANNATH SEBANGON</div>
           <button type="button" class="btn-copy" onclick="copyText('01711369035', this)">নম্বর কপি</button>
         </div>
@@ -789,7 +672,6 @@
       </div>
     </section>
 
-    <!-- লোকেশন, যোগাযোগ ও ব্যবস্থাপনায় অধ্যক্ষ -->
     <section id="contact-section" class="card" style="border:3.5px solid #5d190b; background:linear-gradient(135deg, #ffffff 0%, #fffdf7 55%, #fef3c7 100%);">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
         <div>
@@ -847,7 +729,6 @@
     (function () {
       "use strict";
 
-      // ======== নতুন: অফলাইন শঙ্খ, ঘণ্টা ও অ্যানিমেটেড প্রচারণা বার্তা ইঞ্জিন ========
       let sacredCtx = null;
       const sacredStatus = document.getElementById("sacredSoundStatus");
       function ensureSacredCtx() {
@@ -858,7 +739,6 @@
         return sacredCtx;
       }
 
-      // শঙ্খের ধ্বনি (Conch Shell Synthesis)
       function playConchSound() {
         const ctx = ensureSacredCtx();
         if (!ctx) return;
@@ -883,7 +763,6 @@
         if (sacredStatus) sacredStatus.textContent = "🐚 পবিত্র শঙ্খের ধ্বনি বাজছে...";
       }
 
-      // কাঁসার ঘণ্টার ধ্বনি (Temple Bell Synthesis)
       function playBellSound() {
         const ctx = ensureSacredCtx();
         if (!ctx) return;
@@ -908,7 +787,6 @@
       if (conchBtn) conchBtn.addEventListener("click", playConchSound);
       if (bellBtn) bellBtn.addEventListener("click", playBellSound);
 
-      // প্রচারণামূলক বৈষ্ণবীয় বার্তা (Rotating Text)
       const promoMessages = [
         "🙏 হরে কৃষ্ণ! রাধে রাধে! শ্রী শ্রী জগন্নাথ সেবাঙ্গনের দিব্য মঙ্গলারতিতে আপনাকে আন্তরিক স্বাগতম।",
         "🪔 নিত্য ছয় বেলা ভোগ-আরতি, তুলসী অর্চন ও হরিনাম সংকীর্তনে যুক্ত হয়ে অক্ষয় পুণ্যের অধিকারী হোন।",
@@ -931,9 +809,7 @@
       }
       if (nextPromoBtn) nextPromoBtn.addEventListener("click", showNextPromo);
       setInterval(showNextPromo, 6500);
-      // ======== অ্যানিমেশন ইঞ্জিন শেষ ========
 
-      // অফলাইন ও অনলাইন উভয়ের জন্য ষড়্‌কাল নিত্যসেবা ও ক্যাশ ম্যানিফেস্ট
       const dailyPujaSnapshot = [
         { kal: "ব্রাহ্মমূহূর্ত", title: "মঙ্গল আরতি ও মঙ্গল ভোগ" },
         { kal: "প্রভাত", title: "প্রভুর শৃঙ্গার, শৃঙ্গার আরতি ও বাল্য ভোগ" },
@@ -943,7 +819,7 @@
         { kal: "রাত্রি", title: "শীতল ভোগ ও শয়ন আরতী" }
       ];
       window.JS_OFFLINE_MANIFEST = {
-        version: "2026.12.27",
+        version: "2026.12.28",
         dailyPuja: dailyPujaSnapshot,
         coreRoutes: [
           "./", "manifest.json", "Tample_logo_512.png", "audio/seva-audio.mp3",
