@@ -362,12 +362,20 @@ header.top-header {
 }
 
 .month-label {
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #fde68a;
   letter-spacing: 0.2px;
   text-align: center;
-  line-height: 1.3;
+  line-height: 1.35;
+}
+
+.month-sub-bn {
+  display: block;
+  font-size: 0.8rem;
+  color: #fffbeb;
+  font-weight: 600;
+  margin-top: 2px;
 }
 
 .nav-btn {
@@ -422,7 +430,7 @@ header.top-header {
 }
 
 .day-cell {
-  min-height: 68px;
+  min-height: 78px;
   border-radius: 12px;
   border: 1px solid #e7d8c9;
   background: linear-gradient(180deg, #ffffff 0%, #fffcf7 100%);
@@ -480,12 +488,25 @@ header.top-header {
   line-height: 1.05;
 }
 
-.day-cell.booked .day-num-en {
+.day-bn-date {
+  font-size: 0.61rem;
+  font-weight: 700;
+  color: #5d190b;
+  background: #fef3c7;
+  border-radius: 5px;
+  padding: 0 4px;
+  margin-top: 1px;
+  line-height: 1.25;
+}
+
+.day-cell.booked .day-num-en,
+.day-cell.booked .day-bn-date {
   color: #991b1b;
+  background: #fecaca;
 }
 
 .day-tag {
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   margin-top: 2px;
   text-align: center;
   font-weight: 700;
@@ -950,7 +971,7 @@ footer.site-footer {
       <div class="card gorgeous-calendar-card">
         <h3 class="card-title">📅 লাইভ বুকিং সিডিউল ক্যালেন্ডার (বাংলা + English)</h3>
         <p class="card-desc">
-          অনুমোদিত বুকিংয়ের তারিখগুলো <strong>লাল (🔴 রেড মার্ক)</strong> ও খালি তারিখগুলো <strong>খালি / Free</strong> দেখাবে। রেড মার্ক তারিখে ক্লিক করলে মন্দিরের মনোগ্রাম, সিম্বল, ইমোজি ও সম্পূর্ণ বিবরণ পর্দায় ভেসে উঠবে।
+          অনুমোদিত বুকিংয়ের তারিখগুলো <strong>লাল (🔴 রেড মার্ক)</strong> ও খালি তারিখগুলো <strong>খালি / Free</strong> দেখাবে। প্রতিটি সেলে ইংরেজি তারিখের সাথে <strong>বাংলা তারিখ (বঙ্গাব্দ)</strong> সমন্বিত আছে। রেড মার্ক তারিখে ক্লিক করলে মন্দিরের মনোগ্রাম, সিম্বল, ইমোজি ও সম্পূর্ণ বিবরণ পর্দায় ভেসে উঠবে।
         </p>
 
         <div class="calendar-header">
@@ -1170,7 +1191,7 @@ footer.site-footer {
       <div class="card gorgeous-calendar-card">
         <h3 class="card-title">🗓️ ব্যক্তিগত অনুষ্ঠান ক্যালেন্ডার (বাংলা + English)</h3>
         <p class="card-desc">
-          আপনার ব্যক্তিগত প্রোগ্রামের তারিখগুলোতে <strong>লাল (🔴 রেড মার্ক)</strong> থাকবে এবং খালি দিনে <strong>খালি / Free</strong> দেখাবে। যেকোনো রেড মার্ক তারিখে ক্লিক করলে পর্দায় সম্পূর্ণ বিবরণ ভেসে উঠবে।
+          আপনার ব্যক্তিগত প্রোগ্রামের তারিখগুলোতে <strong>লাল (🔴 রেড মার্ক)</strong> থাকবে এবং খালি দিনে <strong>খালি / Free</strong> দেখাবে। প্রতিটি সেলে ইংরেজি তারিখের সাথে <strong>বাংলা তারিখ (বঙ্গাব্দ)</strong> সমন্বিত আছে। যেকোনো রেড মার্ক তারিখে ক্লিক করলে পর্দায় সম্পূর্ণ বিবরণ ভেসে উঠবে।
         </p>
 
         <div class="calendar-header">
@@ -1330,7 +1351,7 @@ footer.site-footer {
         <table class="portal-table">
           <thead>
             <tr>
-              <th>তারিখ</th>
+              <th>তারিখ (ইংরেজি + বাংলা)</th>
               <th>PNR / টিকিট</th>
               <th>ভক্ত / আবেদনকারী</th>
               <th>উপলক্ষ ও সেবা</th>
@@ -1393,6 +1414,15 @@ const EN_MONTHS = [
   "July", "August", "September", "October", "November", "December"
 ];
 
+// বাংলা (বঙ্গাব্দ) মাস ও দিন গণনা (বাংলাদেশ সংশোধিত/প্রচলিত পঞ্জিকা সমন্বয়)
+const BANGLA_MONTHS = [
+  "বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন",
+  "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"
+];
+
+// ঐচ্ছিক ম্যানুয়াল বাংলা তারিখ ওভাররাইড (প্রয়োজনে 'YYYY-MM-DD': '১৩ পৌষ ১৪৩৩')
+const CUSTOM_BN_DATE_OVERRIDES = {};
+
 const BOOKINGS_CACHE_KEY = "sebangan_test_bookings_cache_v3";
 const INSTANT_BOOKINGS_KEY = "sebangan_instant_bookings_v1";
 const PERSONAL_EVENTS_KEY = "sebangan_test_personal_events_v3";
@@ -1429,8 +1459,162 @@ function toBnNumber(num) {
   return String(num ?? "").replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 }
 
+function isLeapYear(year) {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+// ইংরেজি তারিখ থেকে বাংলা (বঙ্গাব্দ) তারিখ নির্ণয়
+function getBanglaCalendarInfo(year, monthIndex, day) {
+  const key = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  if (CUSTOM_BN_DATE_OVERRIDES[key]) {
+    const customFull = CUSTOM_BN_DATE_OVERRIDES[key];
+    return {
+      day: 0,
+      monthIndex: 0,
+      monthName: "",
+      year: 0,
+      shortBn: customFull,
+      fullBn: customFull
+    };
+  }
+
+  const m = monthIndex + 1; // 1..12
+  const d = day;
+  let bnDay = 1;
+  let bnMonthIdx = 0;
+  let bnYear = year - 593;
+
+  const febLen = isLeapYear(year) ? 29 : 28;
+
+  if (m === 4) {
+    if (d >= 14) {
+      bnMonthIdx = 0; // বৈশাখ
+      bnDay = d - 13;
+    } else {
+      bnMonthIdx = 11; // চৈত্র
+      bnDay = d + 17;
+      bnYear = year - 594;
+    }
+  } else if (m === 5) {
+    if (d >= 15) {
+      bnMonthIdx = 1; // জ্যৈষ্ঠ
+      bnDay = d - 14;
+    } else {
+      bnMonthIdx = 0; // বৈশাখ
+      bnDay = d + 17;
+    }
+  } else if (m === 6) {
+    if (d >= 15) {
+      bnMonthIdx = 2; // আষাঢ়
+      bnDay = d - 14;
+    } else {
+      bnMonthIdx = 1; // জ্যৈষ্ঠ
+      bnDay = d + 17;
+    }
+  } else if (m === 7) {
+    if (d >= 16) {
+      bnMonthIdx = 3; // শ্রাবণ
+      bnDay = d - 15;
+    } else {
+      bnMonthIdx = 2; // আষাঢ়
+      bnDay = d + 16;
+    }
+  } else if (m === 8) {
+    if (d >= 16) {
+      bnMonthIdx = 4; // ভাদ্র
+      bnDay = d - 15;
+    } else {
+      bnMonthIdx = 3; // শ্রাবণ
+      bnDay = d + 16;
+    }
+  } else if (m === 9) {
+    if (d >= 16) {
+      bnMonthIdx = 5; // আশ্বিন
+      bnDay = d - 15;
+    } else {
+      bnMonthIdx = 4; // ভাদ্র
+      bnDay = d + 16;
+    }
+  } else if (m === 10) {
+    if (d >= 16) {
+      bnMonthIdx = 6; // কার্তিক
+      bnDay = d - 15;
+    } else {
+      bnMonthIdx = 5; // আশ্বিন
+      bnDay = d + 15;
+    }
+  } else if (m === 11) {
+    if (d >= 15) {
+      bnMonthIdx = 7; // অগ্রহায়ণ
+      bnDay = d - 14;
+    } else {
+      bnMonthIdx = 6; // কার্তিক
+      bnDay = d + 16;
+    }
+  } else if (m === 12) {
+    if (d >= 15) {
+      bnMonthIdx = 8; // পৌষ
+      bnDay = d - 14;
+    } else {
+      bnMonthIdx = 7; // অগ্রহায়ণ
+      bnDay = d + 16;
+    }
+  } else if (m === 1) {
+    bnYear = year - 594;
+    if (d >= 14) {
+      bnMonthIdx = 9; // মাঘ
+      bnDay = d - 13;
+    } else {
+      bnMonthIdx = 8; // পৌষ
+      bnDay = d + 18;
+    }
+  } else if (m === 2) {
+    bnYear = year - 594;
+    if (d >= 13) {
+      bnMonthIdx = 10; // ফাল্গুন
+      bnDay = d - 12;
+    } else {
+      bnMonthIdx = 9; // মাঘ
+      bnDay = d + 19;
+    }
+  } else if (m === 3) {
+    bnYear = year - 594;
+    const cutoff = febLen === 29 ? 15 : 15;
+    if (d >= cutoff) {
+      bnMonthIdx = 11; // চৈত্র
+      bnDay = d - (cutoff - 1);
+    } else {
+      bnMonthIdx = 10; // ফাল্গুন
+      bnDay = d + (febLen - cutoff + 1);
+    }
+  }
+
+  const bnMonthName = BANGLA_MONTHS[bnMonthIdx] || "";
+  return {
+    day: bnDay,
+    monthIndex: bnMonthIdx,
+    monthName: bnMonthName,
+    year: bnYear,
+    shortBn: `${toBnNumber(bnDay)} ${bnMonthName}`,
+    fullBn: `${toBnNumber(bnDay)} ${bnMonthName} ${toBnNumber(bnYear)} বঙ্গাব্দ`
+  };
+}
+
+function getMonthBanglaSpanLabel(year, monthIndex) {
+  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+  const firstBn = getBanglaCalendarInfo(year, monthIndex, 1);
+  const lastBn = getBanglaCalendarInfo(year, monthIndex, daysInMonth);
+  if (firstBn.monthName === lastBn.monthName && firstBn.year === lastBn.year) {
+    return `বাংলা: ${firstBn.monthName} ${toBnNumber(firstBn.year)} বঙ্গাব্দ`;
+  }
+  if (firstBn.year === lastBn.year) {
+    return `বাংলা: ${firstBn.monthName}–${lastBn.monthName} ${toBnNumber(firstBn.year)} বঙ্গাব্দ`;
+  }
+  return `বাংলা: ${firstBn.monthName} ${toBnNumber(firstBn.year)} – ${lastBn.monthName} ${toBnNumber(lastBn.year)} বঙ্গাব্দ`;
+}
+
 function formatBilingualMonthYear(year, monthIndex) {
-  return `${BN_MONTHS[monthIndex]} ${toBnNumber(year)} • ${EN_MONTHS[monthIndex]} ${year}`;
+  return `${BN_MONTHS[monthIndex]} ${toBnNumber(year)} • ${EN_MONTHS[monthIndex]} ${year}<span class="month-sub-bn">${getMonthBanglaSpanLabel(year, monthIndex)}</span>`;
 }
 
 function sanitizePlainText(val, maxLen = 500) {
@@ -1456,7 +1640,8 @@ function formatDateKey(year, monthIndex, day) {
 function formatBnDateFromKey(dateKey) {
   if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return dateKey || "";
   const [y, m, d] = dateKey.split("-").map(Number);
-  return `${toBnNumber(d)} ${BN_MONTHS[m - 1] || ""} ${toBnNumber(y)} (${d} ${EN_MONTHS[m - 1] || ""} ${y})`;
+  const bnInfo = getBanglaCalendarInfo(y, m - 1, d);
+  return `${toBnNumber(d)} ${BN_MONTHS[m - 1] || ""} ${toBnNumber(y)} (${d} ${EN_MONTHS[m - 1] || ""} ${y} • বাংলা: ${bnInfo.fullBn})`;
 }
 
 function normalizeDateKey(raw) {
@@ -1719,7 +1904,7 @@ function renderCalendar() {
   const monthLabel = document.getElementById("monthLabel");
   if (!grid || !monthLabel) return;
 
-  monthLabel.textContent = formatBilingualMonthYear(viewYear, viewMonth);
+  monthLabel.innerHTML = formatBilingualMonthYear(viewYear, viewMonth);
   grid.innerHTML = "";
 
   const firstDayIndex = new Date(viewYear, viewMonth, 1).getDay();
@@ -1733,6 +1918,7 @@ function renderCalendar() {
 
   for (let day = 1; day <= daysInMonth; day++) {
     const dateKey = formatDateKey(viewYear, viewMonth, day);
+    const bnInfo = getBanglaCalendarInfo(viewYear, viewMonth, day);
     const dayBookings = bookingsByDate[dateKey] || [];
     const isBooked = dayBookings.length > 0;
 
@@ -1749,6 +1935,7 @@ function renderCalendar() {
     cell.innerHTML = `
       <div class="day-num">${toBnNumber(day)}</div>
       <div class="day-num-en">${day}</div>
+      <div class="day-bn-date">${escapeHtml(bnInfo.shortBn)}</div>
       <div class="day-tag">${tagText}</div>
     `;
 
@@ -1835,7 +2022,7 @@ function renderPersonalCalendar() {
   const monthLabel = document.getElementById("pMonthLabel");
   if (!grid || !monthLabel) return;
 
-  monthLabel.textContent = formatBilingualMonthYear(pViewYear, pViewMonth);
+  monthLabel.innerHTML = formatBilingualMonthYear(pViewYear, pViewMonth);
   grid.innerHTML = "";
 
   const firstDayIndex = new Date(pViewYear, pViewMonth, 1).getDay();
@@ -1849,6 +2036,7 @@ function renderPersonalCalendar() {
 
   for (let day = 1; day <= daysInMonth; day++) {
     const dateKey = formatDateKey(pViewYear, pViewMonth, day);
+    const bnInfo = getBanglaCalendarInfo(pViewYear, pViewMonth, day);
     const items = personalEventsByDate[dateKey] || [];
     const hasEvent = items.length > 0;
 
@@ -1859,6 +2047,7 @@ function renderPersonalCalendar() {
     cell.innerHTML = `
       <div class="day-num">${toBnNumber(day)}</div>
       <div class="day-num-en">${day}</div>
+      <div class="day-bn-date">${escapeHtml(bnInfo.shortBn)}</div>
       <div class="day-tag">${hasEvent ? `🔴 ${toBnNumber(items.length)}টি প্রোগ্রাম<br/>${items.length} Event` : "খালি<br/>Free"}</div>
     `;
 
@@ -2007,18 +2196,20 @@ function renderRecentBookingsTable() {
 
   tbody.innerHTML = filtered
     .slice(0, 60)
-    .map(
-      (r) => `
+    .map((r) => {
+      const [ry, rm, rd] = String(r.date || "").split("-").map(Number);
+      const bnInfo = ry && rm && rd ? getBanglaCalendarInfo(ry, rm - 1, rd) : null;
+      return `
       <tr>
-        <td><strong>${escapeHtml(formatBnDateFromKey(r.date))}</strong> <span style="font-size:0.75rem;color:#6b5349;">(${escapeHtml(r.date)})</span></td>
+        <td><strong>${escapeHtml(formatBnDateFromKey(r.date))}</strong> <span style="font-size:0.75rem;color:#6b5349;">(${escapeHtml(r.date)}${bnInfo ? ` • ${escapeHtml(bnInfo.shortBn)}` : ""})</span></td>
         <td><code>${escapeHtml(r.ticketId)}</code></td>
         <td><strong>${escapeHtml(r.name)}</strong></td>
         <td>${escapeHtml(r.occasion)} <span class="badge-tag">${escapeHtml(r.serviceType)}</span></td>
         <td>${escapeHtml(r.timeSlot)}</td>
         <td>${r.guests ? `${escapeHtml(toBnNumber(r.guests))} জন` : "-"}</td>
       </tr>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
