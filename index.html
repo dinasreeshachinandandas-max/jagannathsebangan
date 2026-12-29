@@ -11,6 +11,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ | Global Portal</title>
   <meta name="description" content="International Sanatan Spiritual & Humanitarian Hub at Uttar Sahapur, Senbag, Noakhali, Bangladesh (Est. 1380 BS)." />
+  <!-- Open Graph & Social Meta (International Sharing) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন (Global Portal)" />
+  <meta property="og:title" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
+  <meta property="og:description" content="International Sanatan Spiritual & Humanitarian Hub at Uttar Sahapur, Senbag, Noakhali, Bangladesh (Est. 1380 BS)." />
+  <meta property="og:url" content="https://jagannathsebangan.vercel.app" />
+  <meta property="og:image" content="https://jagannathsebangan.vercel.app/Tample_logo_512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন | Global Portal" />
+  <meta name="twitter:description" content="৬ প্রহর নিত্য পূজা, হরিনাম সংকীর্তন, অনুমোদিত পেমেন্ট ও স্বচ্ছতা পোর্টাল।" />
   <link rel="canonical" href="https://jagannathsebangan.vercel.app" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/x-icon" href="https://jagannathsebangan.vercel.app/favicon.ico" />
@@ -23,10 +33,17 @@
   <style>
     :root { --primary: #5d190b; --primary-dark: #3e0f06; --accent: #d97706; --gold: #f59e0b; --emerald: #047857; --royal: #1e3a8a; --bg-cream: #fffdf7; --card-bg: #ffffff; --text-main: #291711; --text-muted: #6b5349; --border-soft: #ead7c3; --shadow: 0 16px 40px rgba(93, 25, 11, 0.14); --radius: 22px; }
     body.night-darshan-theme { --bg-cream: #170d0a; --card-bg: #241410; --text-main: #fff5e6; --text-muted: #e0c2a8; --border-soft: #542818; background: linear-gradient(180deg, #140a08 0%, #20100c 55%, #160b08 100%) !important; color: #fff5e6 !important; }
-    body.night-darshan-theme .card, body.night-darshan-theme .repo-files-vault-strip, body.night-darshan-theme .sector-hub-strip, body.night-darshan-theme .qr-card, body.night-darshan-theme .puja-slot, body.night-darshan-theme .payment-box, body.night-darshan-theme .endorsement-card, body.night-darshan-theme .donor-highlight-card { background: #241410 !important; color: #fff5e6 !important; border-color: #6b331d !important; }
+    body.night-darshan-theme .card, body.night-darshan-theme .repo-files-vault-strip, body.night-darshan-theme .sector-hub-strip, body.night-darshan-theme .qr-card, body.night-darshan-theme .puja-slot, body.night-darshan-theme .payment-box, body.night-darshan-theme .endorsement-card, body.night-darshan-theme .donor-highlight-card, body.night-darshan-theme .intl-utility-strip { background: #241410 !important; color: #fff5e6 !important; border-color: #6b331d !important; }
     body.night-darshan-theme .repo-file-chip, body.night-darshan-theme .sector-option-link { background: #1a0e0b !important; color: #fff5e6 !important; border-color: #f59e0b !important; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top, #fef3c7 0%, #fffdf7 38%, #fff8eb 72%, #fde68a 100%); color: var(--text-main); line-height: 1.72; min-height: 100vh; font-size: 16px; }
+
+    /* Scroll progress & Toast & Floating Back-to-Top */
+    #scrollProgressBar { position: fixed; top: 0; left: 0; height: 4px; width: 0%; z-index: 200; background: linear-gradient(90deg, #f59e0b, #ef4444, #10b981); transition: width 0.1s linear; }
+    #portalToast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: #2d0904; color: #fde68a; border: 2px solid #f59e0b; padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 0.92rem; z-index: 300; opacity: 0; pointer-events: none; transition: all 0.25s ease; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+    #portalToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #backToTopBtn { position: fixed; right: 18px; bottom: 20px; z-index: 150; display: none; background: linear-gradient(135deg, #5d190b, #9f1239); color: #fffbeb; border: 2px solid #f59e0b; border-radius: 999px; padding: 10px 15px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 22px rgba(0,0,0,0.28); }
+    @media (prefers-reduced-motion: reduce) { .swing-bell, .diya-flame, .smoke-puff, .petal { animation: none !important; } }
 
     .network-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.45); }
     .network-online { background: #065f46; color: #d1fae5; }
@@ -51,7 +68,8 @@
     .nav-pill { white-space: nowrap; text-decoration: none; background: rgba(255,255,255,0.16); color: #fffbeb; border: 1.5px solid rgba(253,230,138,0.55); padding: 8px 16px; border-radius: 999px; font-size: 0.96rem; font-weight: 800; transition: all 0.15s ease; }
     .nav-pill:hover { background: var(--gold); color: var(--primary-dark); transform: translateY(-1px); }
 
-    .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip { max-width: 1160px; margin: 16px auto 0; padding: 18px 20px; width: calc(100% - 24px); border-radius: 22px; box-shadow: 0 10px 26px rgba(93,25,11,0.13); }
+    .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip, .intl-utility-strip { max-width: 1160px; margin: 16px auto 0; padding: 18px 20px; width: calc(100% - 24px); border-radius: 22px; box-shadow: 0 10px 26px rgba(93,25,11,0.13); }
+    .intl-utility-strip { background: linear-gradient(135deg, #ecfdf5 0%, #fffdf7 55%, #fef3c7 100%); border: 3px solid #047857; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .sector-hub-strip { background: linear-gradient(135deg, #fffdf7 0%, #fef3c7 55%, #fde68a 100%); border: 3px solid #d97706; }
     .repo-files-vault-strip { background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%); border: 3px solid #0f766e; }
     .world-clock-strip { background: linear-gradient(135deg, #1e1b4b 0%, #5d190b 55%, #7c2d12 100%); color: #fffbeb; border: 3px solid #f59e0b; }
@@ -114,6 +132,7 @@
     @media (min-width: 640px) { .puja-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .puja-grid { grid-template-columns: repeat(3, 1fr); } }
     .puja-slot { background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%); border: 2.5px solid #d97706; border-radius: 18px; padding: 18px; box-shadow: 0 6px 16px rgba(93,25,11,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+    .puja-slot.active-kal { border-color: #047857; box-shadow: 0 0 0 3px rgba(16,185,129,0.35), 0 12px 24px rgba(4,120,87,0.18); }
     .puja-time-pill { display: inline-block; background: #5d190b; color: #fde68a; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; width: fit-content; }
 
     .payment-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
@@ -156,11 +175,12 @@
     .btn-copy:hover { background: #fde68a; }
     .audio-wave-box { background: linear-gradient(135deg, #2d0904 0%, #5d190b 55%, #8b2611 100%); color: #fffbeb; border: 3.5px solid #f59e0b; border-radius: 22px; padding: 24px; box-shadow: 0 14px 30px rgba(93,25,11,0.22); }
     footer.site-footer { max-width: 1160px; margin: 0 auto 36px; padding: 20px; text-align: center; color: var(--text-muted); font-size: 0.96rem; border-top: 2.5px solid var(--border-soft); background: rgba(255,253,247,0.85); border-radius: 18px; }
-    @media print { header.top-header, .portal-nav, .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip, .btn-copy, .btn-action, .temple-anim-stage { display: none !important; } body { background: #fff !important; } }
+    @media print { header.top-header, .portal-nav, .sector-hub-strip, .repo-files-vault-strip, .world-clock-strip, .intl-utility-strip, #backToTopBtn, #portalToast, .btn-copy, .btn-action, .temple-anim-stage { display: none !important; } body { background: #fff !important; } }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HinduTemple","name":"শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ","alternateName":"Sree Sree Jagannath Sebangan","url":"https://jagannathsebangan.vercel.app","telephone":"+8801711369035","foundingDate":"1973","address":{"@type":"PostalAddress","streetAddress":"Uttar Sahapur, Senbag","addressLocality":"Noakhali","addressCountry":"BD"}}</script>
 </head>
 <body>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
   <header class="top-header">
     <div class="header-inner">
       <div class="brand-box">
@@ -204,6 +224,17 @@
       <a href="#contact-section" class="nav-pill">📍 লোকেশন ও যোগাযোগ</a>
     </nav>
   </header>
+
+  <section id="international-donor-bar" class="intl-utility-strip" aria-label="আন্তর্জাতিক সেবা ও শেয়ার বার">
+    <div class="text-sm sm:text-base font-bold text-emerald-950">
+      🌐 <strong>Global Seva Desk:</strong> প্রবাসী ও আন্তর্জাতিক ভক্তদের জন্য যাচাইকৃত ব্যাংক, Bangla QR ও ডিজিটাল রসিদ (<code>receipt.html</code>) সক্রিয়।
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" id="sharePortalBtn" class="btn-action" style="background:#047857;">🔗 পোর্টাল শেয়ার</button>
+      <a href="global-seva-hub.html" class="btn-action" style="background:#1e3a8a;">🌍 গ্লোবাল সেবা হাব</a>
+      <a href="receipt.html" class="btn-action" style="background:#b45309;">🧾 রসিদ যাচাই</a>
+    </div>
+  </section>
 
   <div id="offlineNoticeBanner" style="display:none; max-width:1160px; margin:12px auto 0; padding:12px 16px; background:#fef2f2; color:#991b1b; border:2px solid #f87171; border-radius:14px; font-size:0.95rem; font-weight:800; text-align:center;">
     ⚠️ আপনি বর্তমানে অফলাইনে আছেন। হরিনাম সুর, প্রদীপ-ধূপ ও শঙ্খ-ঘণ্টা অ্যানিমেশন, নিত্য ছয় বেলা পূজা-অর্চনা সূচি, শাখা নিশ্চিতকরণ বার্তা, ওয়ার্ল্ড ঘড়ি, অডিও বার্তা, স্বচ্ছতা সনদ এবং সকল QR কোড অফলাইনেও শতভাগ সচল রয়েছে।
@@ -316,7 +347,7 @@
       </div>
 
       <div class="anim-promo-banner">
-        <div id="animatedPromoText" class="anim-promo-text">
+        <div id="animatedPromoText" class="anim-promo-text" aria-live="polite">
           🙏 হরে কৃষ্ণ! রাধে রাধে! শ্রী শ্রী জগন্নাথ সেবাঙ্গনের দিব্য মঙ্গলারতিতে আপনাকে আন্তরিক স্বাগতম।
         </div>
       </div>
@@ -560,44 +591,45 @@
         <span class="badge-tag mb-2">🪔 নিত্য ষড়্‌কাল সেবা ও বৈষ্ণবীয় আরাধনা</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950">শ্রীশ্রীবিগ্রহের নিত্য ছয় বেলা পূজা-অর্চনা, ভোগরাগ, আরতি ও সংকীর্তন</h2>
         <p class="text-sm sm:text-base text-gray-700 mt-1 max-w-3xl mx-auto">গৌড়ীয় বৈষ্ণব শাস্ত্র ও ধাম-পরম্পরায় শ্রীশ্রীজগন্নাথ, রাধাকৃষ্ণ ও গৌর-নিত্যানন্দের নিত্য সেবায় ছয় প্রহরের দিব্য বিধান (অনলাইন ও অফলাইনে সংরক্ষিত)।</p>
+        <div id="activePujaIndicator" class="inline-block mt-2 bg-emerald-900 text-emerald-100 text-sm font-extrabold px-4 py-1.5 rounded-full">🕒 বর্তমান প্রহর হিসাব হচ্ছে...</div>
       </div>
       <div class="puja-grid" id="dailyPujaGrid">
-        <div class="puja-slot">
+        <div class="puja-slot" data-kal="0">
           <div>
             <span class="puja-time-pill">১ম কাল • ব্রাহ্মমূহূর্ত</span>
             <div class="font-extrabold text-amber-950 text-lg">মঙ্গল আরতি ও মঙ্গল ভোগ</div>
             <p class="text-sm text-gray-800 mt-1.5 leading-relaxed">ব্রাহ্মমূহূর্তে শঙ্খ-ঘণ্টা ও বৈষ্ণবীয় বন্দনার মাধ্যমে শ্রীশ্রীবিগ্রহের জাগরণ, মঙ্গল আরতি নিবেদন এবং ভক্তিপূর্ণ মঙ্গল ভোগ সমর্পণ।</p>
           </div>
         </div>
-        <div class="puja-slot">
+        <div class="puja-slot" data-kal="1">
           <div>
             <span class="puja-time-pill">২য় কাল • প্রভাত</span>
             <div class="font-extrabold text-amber-950 text-lg">প্রভুর শৃঙ্গার, শৃঙ্গার আরতি ও বাল্য ভোগ</div>
             <p class="text-sm text-gray-800 mt-1.5 leading-relaxed">প্রভাতে দিব্য বস্ত্র, পুষ্প-তুলসী মালা ও অলংকারে প্রভুর শৃঙ্গার দর্শন, শৃঙ্গার আরতি এবং স্নেহময় বাল্য ভোগ নিবেদন।</p>
           </div>
         </div>
-        <div class="puja-slot">
+        <div class="puja-slot" data-kal="2">
           <div>
             <span class="puja-time-pill">৩য় কাল • মধ্যাহ্ন</span>
             <div class="font-extrabold text-amber-950 text-lg">রাজভোগ ও ভোগারতি কীর্তন</div>
             <p class="text-sm text-gray-800 mt-1.5 leading-relaxed">মধ্যাহ্নে অন্ন-ব্যঞ্জন-মিষ্টান্নসহ ষোড়শোপচারে রাজভোগ অর্চন, ভোগারতি কীর্তন এবং ভক্তবৃন্দের মাঝে মহাপ্রসাদ বিতরণ।</p>
           </div>
         </div>
-        <div class="puja-slot">
+        <div class="puja-slot" data-kal="3">
           <div>
             <span class="puja-time-pill">৪র্থ কাল • অপরাহ্ন</span>
             <div class="font-extrabold text-amber-950 text-lg">অপরাহ্ন ভোগ ও আরতি</div>
             <p class="text-sm text-gray-800 mt-1.5 leading-relaxed">অপরাহ্নে বিশ্রাম-উত্তর সময়ে হালকা ফলমূল ও বৈষ্ণবীয় উপহারে অপরাহ্ন ভোগ নিবেদন এবং শান্তিময় আরতি দর্শন।</p>
           </div>
         </div>
-        <div class="puja-slot">
+        <div class="puja-slot" data-kal="4">
           <div>
             <span class="puja-time-pill">৫ম কাল • সন্ধ্যা</span>
             <div class="font-extrabold text-amber-950 text-lg">সন্ধ্যা আরতি, কীর্তন ও ভোগ</div>
             <p class="text-sm text-gray-800 mt-1.5 leading-relaxed">সন্ধ্যায় প্রদীপ-ধূপ-চামরসহ গৌর-সুন্দর ও যুগল বিগ্রহের সন্ধ্যা আরতি, সমবেত হরিনাম সংকীর্তন এবং সান্ধ্য ভোগ সমর্পণ।</p>
           </div>
         </div>
-        <div class="puja-slot">
+        <div class="puja-slot" data-kal="5">
           <div>
             <span class="puja-time-pill">৬ষ্ঠ কাল • রাত্রি</span>
             <div class="font-extrabold text-amber-950 text-lg">শীতল ভোগ ও শয়ন আরতী</div>
@@ -704,6 +736,9 @@
     </section>
   </main>
 
+  <button type="button" id="backToTopBtn" aria-label="উপরে যান">⬆️ উপরে</button>
+  <div id="portalToast" role="status" aria-live="polite"></div>
+
   <footer class="site-footer">
     <strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong> • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ<br />
     <span style="font-size:0.88rem;">হরে কৃষ্ণ! রাধে রাধে। • আন্তর্জাতিক সনাতন আধ্যাত্মিক ও মানবসেবা পোর্টাল</span>
@@ -715,9 +750,21 @@
         new window.google.translate.TranslateElement({ pageLanguage: "bn", includedLanguages: "bn,en,hi,ar,es,fr,de,ja", layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE }, "google_translate_element");
       }
     }
+    function showPortalToast(msg) {
+      const el = document.getElementById("portalToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
     function copyText(text, btn) {
       const original = btn.textContent;
-      const done = () => { btn.textContent = "✓ কপি হয়েছে"; setTimeout(() => { btn.textContent = original; }, 1800); };
+      const done = () => {
+        btn.textContent = "✓ কপি হয়েছে";
+        showPortalToast("✓ কপি হয়েছে");
+        setTimeout(() => { btn.textContent = original; }, 1800);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done)); }
       else { fallbackCopy(text, done); }
     }
@@ -728,6 +775,57 @@
 
     (function () {
       "use strict";
+
+      // Scroll progress & Back-to-top
+      const progBar = document.getElementById("scrollProgressBar");
+      const topBtn = document.getElementById("backToTopBtn");
+      function onScroll() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        if (progBar) progBar.style.width = pct + "%";
+        if (topBtn) topBtn.style.display = window.scrollY > 420 ? "inline-flex" : "none";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      // Web Share API
+      const shareBtn = document.getElementById("sharePortalBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const shareData = {
+            title: document.title,
+            text: "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — Global Portal",
+            url: window.location.href
+          };
+          if (navigator.share) {
+            try { await navigator.share(shareData); showPortalToast("✓ শেয়ার সম্পন্ন হয়েছে"); return; } catch (_) {}
+          }
+          copyText(window.location.href, shareBtn);
+        });
+      }
+
+      // Highlight active daily puja kal (Bangladesh Time)
+      const pujaInd = document.getElementById("activePujaIndicator");
+      function updateActivePujaKal() {
+        try {
+          const bdHourStr = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", hour: "2-digit", hour12: false }).format(new Date());
+          const h = parseInt(bdHourStr, 10) % 24;
+          let activeIdx = 5;
+          if (h >= 4 && h < 7) activeIdx = 0;
+          else if (h >= 7 && h < 11) activeIdx = 1;
+          else if (h >= 11 && h < 15) activeIdx = 2;
+          else if (h >= 15 && h < 18) activeIdx = 3;
+          else if (h >= 18 && h < 21) activeIdx = 4;
+          const labels = ["১ম কাল • মঙ্গল আরতি", "২য় কাল • শৃঙ্গার ও বাল্য ভোগ", "৩য় কাল • রাজভোগ", "৪র্থ কাল • অপরাহ্ন ভোগ", "৫ম কাল • সন্ধ্যা আরতি", "৬ষ্ঠ কাল • শীতল ভোগ ও শয়ন"];
+          document.querySelectorAll(".puja-slot[data-kal]").forEach((slot) => {
+            slot.classList.toggle("active-kal", parseInt(slot.getAttribute("data-kal"), 10) === activeIdx);
+          });
+          if (pujaInd) pujaInd.textContent = "🕒 ঢাকা সময় অনুযায়ী বর্তমান প্রহর: " + labels[activeIdx];
+        } catch (_) {}
+      }
+      updateActivePujaKal();
+      setInterval(updateActivePujaKal, 60000);
 
       let sacredCtx = null;
       const sacredStatus = document.getElementById("sacredSoundStatus");
@@ -819,7 +917,7 @@
         { kal: "রাত্রি", title: "শীতল ভোগ ও শয়ন আরতী" }
       ];
       window.JS_OFFLINE_MANIFEST = {
-        version: "2026.12.28",
+        version: "2026.12.29",
         dailyPuja: dailyPujaSnapshot,
         coreRoutes: [
           "./", "manifest.json", "Tample_logo_512.png", "audio/seva-audio.mp3",
