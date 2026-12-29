@@ -114,7 +114,18 @@
       --ring-color: rgba(245, 158, 11, 0.78);
       --halo-color: rgba(253, 230, 138, 0.62);
       --ray-color: rgba(245, 158, 11, 0.24);
+      --zoom-duration: 7.6s;
       position: relative; overflow: hidden; background: var(--stage-bg); border: 4px solid var(--stage-border); border-radius: 24px; padding: 28px 18px 24px; color: #fffbeb; box-shadow: 0 16px 40px rgba(45, 9, 4, 0.45), inset 0 0 36px var(--stage-glow); text-align: center; transition: background 0.7s ease, border-color 0.7s ease, box-shadow 0.7s ease;
+    }
+    .temple-anim-stage.anim-paused .swing-bell,
+    .temple-anim-stage.anim-paused .diya-flame,
+    .temple-anim-stage.anim-paused .smoke-puff,
+    .temple-anim-stage.anim-paused .petal,
+    .temple-anim-stage.anim-paused .sacred-orbit-ring,
+    .temple-anim-stage.anim-paused .sacred-halo-pulse,
+    .temple-anim-stage.anim-paused .mandala-center-logo,
+    .temple-anim-stage.anim-paused::before {
+      animation-play-state: paused !important;
     }
     .temple-anim-stage::before {
       content: ""; position: absolute; inset: -35%; border-radius: 50%; pointer-events: none; z-index: 0;
@@ -161,10 +172,10 @@
     .swing-bell.delay { animation-delay: 1.1s; }
     @keyframes bellSwing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
 
-    /* Circular Mandala Orbit Animation + Slow Logo Zoom In/Out inside #vaishnav-anim-stage */
+    /* Circular Mandala Orbit Animation + Slow, Clear Logo Zoom In/Out inside #vaishnav-anim-stage */
     .sacred-circle-mandala { position: relative; width: 224px; height: 224px; margin: 14px auto 10px; display: flex; align-items: center; justify-content: center; z-index: 2; }
-    .sacred-halo-pulse { position: absolute; inset: 8px; border-radius: 50%; border: 2.5px solid var(--halo-color); box-shadow: 0 0 34px var(--stage-glow), inset 0 0 22px var(--stage-glow); animation: haloPulse 4.6s ease-in-out infinite; }
-    @keyframes haloPulse { 0%, 100% { transform: scale(0.92); opacity: 0.55; } 50% { transform: scale(1.12); opacity: 1; } }
+    .sacred-halo-pulse { position: absolute; inset: 8px; border-radius: 50%; border: 2.5px solid var(--halo-color); box-shadow: 0 0 34px var(--stage-glow), inset 0 0 22px var(--stage-glow); animation: haloPulse 5.2s ease-in-out infinite; }
+    @keyframes haloPulse { 0%, 100% { transform: scale(0.9); opacity: 0.55; } 50% { transform: scale(1.16); opacity: 1; } }
     .sacred-orbit-ring { position: absolute; inset: 0; border-radius: 50%; border: 2.5px dashed var(--ring-color); animation: mandalaSpin 22s linear infinite; }
     @keyframes mandalaSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .orbit-node { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px; border-radius: 50%; background: rgba(45, 9, 4, 0.92); border: 2px solid var(--halo-color); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; box-shadow: 0 0 14px var(--stage-glow); }
@@ -175,17 +186,25 @@
     .mandala-center-logo {
       position: relative; z-index: 3; width: 122px; height: 122px; border-radius: 50%; object-fit: cover;
       border: 4px solid var(--stage-border); background: #2d0904;
-      animation: logoBreatheZoom 5.6s ease-in-out infinite;
+      animation: logoBreatheZoom var(--zoom-duration, 7.6s) ease-in-out infinite;
       will-change: transform, box-shadow;
     }
     @keyframes logoBreatheZoom {
       0%, 100% {
-        transform: scale(0.95);
+        transform: scale(0.92);
         box-shadow: 0 0 18px var(--stage-glow), 0 0 0 3px rgba(255, 251, 235, 0.25);
       }
+      38% {
+        transform: scale(1.1);
+        box-shadow: 0 0 32px var(--stage-glow), 0 0 0 5px rgba(255, 251, 235, 0.42);
+      }
       50% {
-        transform: scale(1.14);
-        box-shadow: 0 0 42px var(--halo-color), 0 0 70px var(--stage-glow), 0 0 0 6px rgba(255, 251, 235, 0.55);
+        transform: scale(1.22);
+        box-shadow: 0 0 52px var(--halo-color), 0 0 84px var(--stage-glow), 0 0 0 8px rgba(255, 251, 235, 0.68);
+      }
+      62% {
+        transform: scale(1.1);
+        box-shadow: 0 0 32px var(--stage-glow), 0 0 0 5px rgba(255, 251, 235, 0.42);
       }
     }
 
@@ -411,6 +430,8 @@
         <button type="button" class="anim-theme-btn" data-mandala-theme="crimson">🌹 গৌর-রক্তিম সন্ধ্যা</button>
         <button type="button" class="anim-theme-btn" data-mandala-theme="emerald">🌿 তুলসী-সবুজ ভোর</button>
         <button type="button" class="anim-theme-btn" data-mandala-theme="dynamic">🌈 ডায়নামিক লাইটিং</button>
+        <button type="button" class="anim-theme-btn" id="toggleZoomSpeedBtn" title="জুম গতি পরিবর্তন">🐢 আরও ধীর জুম</button>
+        <button type="button" class="anim-theme-btn" id="toggleAnimPauseBtn" title="অ্যানিমেশন বিরতি/চালু">⏸️ বিরতি</button>
       </div>
 
       <!-- সার্কেল মণ্ডল অ্যানিমেশন + মনোগ্রাম ধীরে বড় ও ছোট হওয়া -->
@@ -457,7 +478,8 @@
         <button type="button" id="nextPromoBtn" class="btn-action" style="background:#047857; color:#fffbeb;">📜 পরবর্তী বাণী</button>
         <a href="donation-system.html" class="btn-action" style="background:#9f1239; color:#fffbeb;">💝 নিত্য সেবায় যুক্ত হোন</a>
       </div>
-      <div id="sacredSoundStatus" style="margin-top:8px; font-size:0.84rem; color:#fde68a; font-weight:700;">✓ অফলাইন Web Audio ইঞ্জিন প্রস্তুত — মনোগ্রাম ধীরে বড়-ছোট হচ্ছে ও থিম লাইটিং সক্রিয়।</div>
+      <div id="sacredSoundStatus" style="margin-top:8px; font-size:0.84rem; color:#fde68a; font-weight:700;">✓ অফলাইন Web Audio ইঞ্জিন প্রস্তুত — মনোগ্রাম ৭.৬ সেকেন্ডে স্পষ্ট জুম (১.২২x) হচ্ছে ও থিম লাইটিং সক্রিয়।</div>
+      <div id="dhakaDateBadge" style="margin-top:6px; font-size:0.82rem; color:#fef3c7; font-weight:700; opacity:0.92;">📅 ঢাকা সময় লোড হচ্ছে...</div>
     </section>
 
     <section id="harinam-kirtan-section" class="audio-wave-box">
@@ -875,9 +897,12 @@
     (function () {
       "use strict";
 
-      // Mandala Theme & Lighting Switcher
+      // Mandala Theme, Zoom Speed & Pause Controls
       const animStage = document.getElementById("vaishnav-anim-stage");
       const themeButtons = document.querySelectorAll(".anim-theme-btn[data-mandala-theme]");
+      const zoomSpeedBtn = document.getElementById("toggleZoomSpeedBtn");
+      const pauseAnimBtn = document.getElementById("toggleAnimPauseBtn");
+      const dhakaDateBadge = document.getElementById("dhakaDateBadge");
       const themeLabels = {
         gold: "✨ স্বর্ণালী আরতি",
         cyan: "🩵 বৃন্দাবন নীলাম্ভর",
@@ -902,6 +927,46 @@
         const savedMandalaTheme = localStorage.getItem("js_mandala_theme_v1");
         if (savedMandalaTheme) applyMandalaTheme(savedMandalaTheme, false);
       } catch (_) {}
+
+      let isSlowZoom = false;
+      function applyZoomSpeed(slow, notify) {
+        if (!animStage) return;
+        isSlowZoom = !!slow;
+        animStage.style.setProperty("--zoom-duration", isSlowZoom ? "11s" : "7.6s");
+        if (zoomSpeedBtn) {
+          zoomSpeedBtn.textContent = isSlowZoom ? "⚡ স্বাভাবিক জুম (৭.৬স.)" : "🐢 আরও ধীর জুম (১১স.)";
+          zoomSpeedBtn.classList.toggle("active", isSlowZoom);
+        }
+        if (notify) showPortalToast(isSlowZoom ? "ধীর জুম (১১ সে.) সক্রিয়" : "স্বাভাবিক জুম (৭.৬ সে.) সক্রিয়");
+      }
+      if (zoomSpeedBtn) {
+        zoomSpeedBtn.addEventListener("click", () => applyZoomSpeed(!isSlowZoom, true));
+      }
+      if (pauseAnimBtn && animStage) {
+        pauseAnimBtn.addEventListener("click", () => {
+          const paused = animStage.classList.toggle("anim-paused");
+          pauseAnimBtn.textContent = paused ? "▶️ চালু" : "⏸️ বিরতি";
+          pauseAnimBtn.classList.toggle("active", paused);
+          showPortalToast(paused ? "অ্যানিমেশন বিরতিতে আছে" : "অ্যানিমেশন চালু হয়েছে");
+        });
+      }
+
+      function updateDhakaDateBadge() {
+        if (!dhakaDateBadge) return;
+        try {
+          const now = new Date();
+          const bnDate = new Intl.DateTimeFormat("bn-BD", {
+            timeZone: "Asia/Dhaka",
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          }).format(now);
+          dhakaDateBadge.textContent = "📅 ঢাকা সময়: " + bnDate + " • নিত্য সেবা ও হরিনাম স্মরণ";
+        } catch (_) {}
+      }
+      updateDhakaDateBadge();
+      setInterval(updateDhakaDateBadge, 60000);
 
       // Scroll progress & Back-to-top
       const progBar = document.getElementById("scrollProgressBar");
@@ -1044,7 +1109,7 @@
         { kal: "রাত্রি", title: "শীতল ভোগ ও শয়ন আরতী" }
       ];
       window.JS_OFFLINE_MANIFEST = {
-        version: "2026.12.29",
+        version: "2026.12.29-r2",
         dailyPuja: dailyPujaSnapshot,
         coreRoutes: [
           "./", "manifest.json", "Tample_logo_512.png", "audio/seva-audio.mp3",
