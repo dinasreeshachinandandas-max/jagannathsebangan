@@ -80,14 +80,33 @@
 
     @keyframes bongFadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes bongHalo { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 43, 58, 0.35); } 50% { box-shadow: 0 0 0 10px rgba(217, 43, 58, 0); } }
-    @keyframes diyaGlow { 0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 200, 60, 0.45)); transform: scale(1); } 50% { filter: drop-shadow(0 0 14px rgba(255, 210, 75, 0.95)); transform: scale(1.05); } }
+    @keyframes diyaGlow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 195, 40, 0.55)); transform: scale(1); } 50% { filter: drop-shadow(0 0 18px rgba(255, 220, 90, 1)); transform: scale(1.08); } }
     @keyframes chakraSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes sunFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    @keyframes dhupSmokeRise {
+      0% { transform: translate(0, 8px) scale(0.75); opacity: 0; }
+      25% { opacity: 0.65; }
+      65% { transform: translate(12px, -24px) scale(1.25); opacity: 0.38; }
+      100% { transform: translate(-8px, -54px) scale(1.65); opacity: 0; }
+    }
+    @keyframes mandirLightingGlow {
+      0% { box-shadow: 0 0 12px rgba(255, 183, 0, 0.45), inset 0 0 10px rgba(255, 94, 58, 0.15); border-color: #fbbf24; }
+      33% { box-shadow: 0 0 18px rgba(255, 77, 109, 0.55), inset 0 0 12px rgba(251, 191, 36, 0.18); border-color: #fb7185; }
+      66% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(192, 132, 252, 0.16); border-color: #38bdf8; }
+      100% { box-shadow: 0 0 12px rgba(255, 183, 0, 0.45), inset 0 0 10px rgba(255, 94, 58, 0.15); border-color: #fbbf24; }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', Arial, sans-serif; font-variant-numeric: tabular-nums lining-nums; }
     .card, .bibaho-highlight-card, .vaishnava-enhanced-banner, .featured-mantra-card, .sevangan-footer-card, .quick-jump-bar, .guide-media-card, #vaishnava-live-panjika, #studio-live-broadcast-suite { scroll-margin-top: 86px; animation: bongFadeSlide 0.35s ease both; }
     body { background: radial-gradient(circle at top, #fff5f6 0%, var(--bg-body) 46%, var(--bg-body) 100%); color: var(--text-main); padding-bottom: 168px; line-height: 1.65; transition: background 0.3s, color 0.3s; }
+
+    .divya-atmosphere-layer { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+    .dhup-smoke-plume { position: absolute; bottom: 68px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.34) 0%, rgba(255,244,214,0.12) 45%, transparent 72%); filter: blur(10px); animation: dhupSmokeRise 7.5s ease-in-out infinite; }
+    .dhup-smoke-plume.p1 { left: 10%; animation-delay: 0s; }
+    .dhup-smoke-plume.p2 { left: 48%; animation-delay: -2.6s; }
+    .dhup-smoke-plume.p3 { left: 82%; animation-delay: -5.1s; }
+    .divya-lighting-strip { animation: mandirLightingGlow 6s linear infinite; }
 
     .offline-status-bar { background: linear-gradient(90deg, #14532d, #15803d, #166534); color: #fff; font-size: 12px; text-align: center; padding: 7px 12px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
     .offline-status-bar.is-offline { background: linear-gradient(90deg, #7f1d1d, #b91c1c); }
@@ -117,12 +136,14 @@
     .tz-select { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 8px; padding: 6px 10px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .tz-select option { color: #222; background: #fff; }
 
-    .divya-arati-strip { max-width: 780px; margin: 10px auto; width: calc(100% - 24px); background: radial-gradient(circle at center, #7c2d12 0%, #450a0a 75%); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 10px 14px; color: #fffbeb; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: relative; overflow: hidden; }
-    .divya-arati-strip::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(251,191,36,0.12) 0deg 12deg, transparent 12deg 24deg); animation: chakraSpin 42s linear infinite; pointer-events: none; }
+    .divya-arati-strip { max-width: 780px; margin: 10px auto; width: calc(100% - 24px); background: radial-gradient(circle at center, #7c2d12 0%, #450a0a 75%); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 12px 14px; color: #fffbeb; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: relative; overflow: hidden; }
+    .divya-arati-strip::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(251,191,36,0.14) 0deg 12deg, rgba(236,72,153,0.06) 12deg 18deg, transparent 18deg 24deg); animation: chakraSpin 42s linear infinite; pointer-events: none; }
     .divya-arati-left { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; }
-    .divya-mandala-dot { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle, #fef08a, #f59e0b 60%, #9e1b32); border: 2px solid #fde68a; display: flex; align-items: center; justify-content: center; font-size: 20px; animation: diyaGlow 2.6s ease-in-out infinite; }
+    .divya-mandala-dot { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, #fef08a, #f59e0b 60%, #9e1b32); border: 2px solid #fde68a; display: flex; align-items: center; justify-content: center; font-size: 21px; animation: diyaGlow 2.4s ease-in-out infinite; position: relative; }
+    .divya-mandala-dot::after { content: "💨"; position: absolute; top: -14px; right: -8px; font-size: 13px; opacity: 0.75; animation: dhupSmokeRise 3.8s ease-in-out infinite; }
     .divya-arati-actions { position: relative; z-index: 1; display: flex; gap: 6px; flex-wrap: wrap; }
     .arati-mini-btn { background: rgba(255,251,235,0.14); color: #fde68a; border: 1px solid #f59e0b; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .arati-mini-btn.active-sound { background: #f59e0b; color: #2b180a; }
 
     .quick-jump-bar { max-width: 780px; margin: 10px auto; width: calc(100% - 24px); background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid #c92a42; border-radius: 14px; padding: 10px 12px; }
     .quick-jump-title { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -142,7 +163,7 @@
     .promo-btn-copy { cursor: pointer; padding: 9px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; background: #fff; color: #3a0f06; border: 1.5px solid #9e1b32; }
 
     .hero-header { background: linear-gradient(160deg, #f07b8a 0%, #d94a5e 42%, #9e1b32 100%); color: #fff; padding: 18px 16px 42px 16px; position: relative; overflow: hidden; }
-    .hero-header::after { content: "🪷"; position: absolute; right: 14px; bottom: 26px; font-size: 64px; opacity: 0.16; animation: diyaGlow 3.5s ease-in-out infinite; pointer-events: none; }
+    .hero-header::after { content: "🪔"; position: absolute; right: 14px; bottom: 26px; font-size: 64px; opacity: 0.24; animation: diyaGlow 3.2s ease-in-out infinite; pointer-events: none; }
     .hero-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; max-width: 780px; margin-left: auto; margin-right: auto; flex-wrap: wrap; }
     .hero-brand-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.38); color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
     .location-pill { background: rgba(255,255,255,0.96); color: #9e1b32; border: none; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
@@ -356,6 +377,12 @@
   </style>
 </head>
 <body>
+  <div class="divya-atmosphere-layer" aria-hidden="true">
+    <div class="dhup-smoke-plume p1"></div>
+    <div class="dhup-smoke-plume p2"></div>
+    <div class="dhup-smoke-plume p3"></div>
+  </div>
+
   <div id="offline-status-bar" class="offline-status-bar">
     <span id="auto-sync-banner-text">✓ স্বয়ংক্রিয় অফলাইন মোড, IndexedDB ব্যাকআপ ও লাইভ সিঙ্ক সক্রিয় • ১৪৩৩ বঙ্গাব্দ</span>
     <button type="button" class="install-pill-btn" id="pwa-install-btn" onclick="installPanjikaPwa()">📲 অ্যাপ ইনস্টল</button>
@@ -412,11 +439,11 @@
     </div>
   </header>
 
-  <div class="divya-arati-strip">
+  <div class="divya-arati-strip divya-lighting-strip">
     <div class="divya-arati-left">
       <div class="divya-mandala-dot" id="divya-arati-symbol">🪔</div>
       <div>
-        <div style="font-size:12.5px;font-weight:800;color:#fde68a;">দিব্য আরতি, প্রদীপ ও অটো-আপডেট ইঞ্জিন</div>
+        <div style="font-size:12.5px;font-weight:800;color:#fde68a;">দিব্য আরতি, ধূপ-প্রদীপ ও বাদ্যযন্ত্র ইঞ্জিন</div>
         <div style="font-size:11px;opacity:0.92;" id="auto-update-ticker-text">মধ্যরাত ও রিমোট JSON অটো-আপডেট চালু</div>
       </div>
     </div>
@@ -424,6 +451,11 @@
       <button type="button" class="arati-mini-btn" onclick="cycleAratiSymbol()">🪷 আরতি</button>
       <button type="button" class="arati-mini-btn" onclick="playConchSound()">🐚 শঙ্খ</button>
       <button type="button" class="arati-mini-btn" onclick="playBellSound()">🔔 ঘণ্টা</button>
+      <button type="button" class="arati-mini-btn" onclick="playDhakSound()">🥁 ঢাক</button>
+      <button type="button" class="arati-mini-btn" onclick="playMridangaSound()">🪘 মৃদঙ্গ</button>
+      <button type="button" class="arati-mini-btn" onclick="playHarmoniumOrganSound()">🎹 অর্গান/হারমোনিয়াম</button>
+      <button type="button" class="arati-mini-btn" onclick="playFluteSound()">🪈 বাঁশি</button>
+      <button type="button" class="arati-mini-btn" id="arati-symphony-btn" onclick="toggleFullAratiSymphony()">🎶 কীর্তন সুর</button>
     </div>
   </div>
 
@@ -460,7 +492,7 @@
     </div>
   </div>
 
-  <section class="hero-header">
+  <section class="hero-header divya-lighting-strip">
     <div class="hero-top-row">
       <button type="button" class="hero-brand-btn" onclick="openTodayCompletePanjika()">☰ বং ক্যালেন্ডার</button>
       <button type="button" class="location-pill" id="hero-location-badge" onclick="pjAutoDetect()">📍 সেনবাগ / নোয়াখালী</button>
@@ -781,14 +813,17 @@
         <div id="chirkutList"></div>
       </div>
 
-      <div class="card management-card">
-        <img id="manager-profile-img" src="https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস — শ্রী শ্রী জগন্নাথ সেবাঙ্গন" class="profile-img" onclick="openPosterPreviewModal()" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()">
+      <div class="card management-card divya-lighting-strip">
+        <img id="manager-profile-img" src="./images/uploads/1797480332317.jpg" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস — শ্রী শ্রী জগন্নাথ সেবাঙ্গন" class="profile-img" onclick="openPosterPreviewModal()">
         <div class="management-info">
           <span class="badge">🪷 ব্যবস্থাপনায় ও অধ্যক্ষ</span>
           <h3>দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস</h3>
           <p><strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong></p>
           <p style="font-size:12px;">📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • হোয়াটসঅ্যাপ: +88 01711369035</p>
-          <button type="button" class="btn-outline" style="margin-top:6px;font-size:11.5px;" onclick="openPosterPreviewModal()">🖼️ পূর্ণাঙ্গ পোস্টার দেখুন</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="btn-outline" style="font-size:11.5px;" onclick="openPosterPreviewModal()">🖼️ পূর্ণাঙ্গ পোস্টার দেখুন</button>
+            <label class="btn-outline" style="font-size:11.5px;cursor:pointer;">📤 অফলাইন ছবি সেট <input type="file" accept="image/*" style="display:none;" onchange="setCustomPublisherPhoto(this.files[0])"></label>
+          </div>
           <div id="manager-daily-bani" class="manager-bani-box"></div>
         </div>
       </div>
@@ -971,8 +1006,8 @@
     <div class="pj-grid" id="pj-grid-utsob"></div>
   </section>
 
-  <section class="sevangan-footer-card">
-    <img id="footer-poster-img" src="https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস — শ্রী শ্রী জগন্নাথ সেবাঙ্গন" class="sevangan-footer-img" onclick="openPosterPreviewModal()" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()">
+  <section class="sevangan-footer-card divya-lighting-strip">
+    <img id="footer-poster-img" src="./images/uploads/1797480332317.jpg" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস — শ্রী শ্রী জগন্নাথ সেবাঙ্গন" class="sevangan-footer-img" onclick="openPosterPreviewModal()">
     <div class="sevangan-leader">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস, অধ্যক্ষ</div>
     <div style="font-size:0.95rem;font-weight:600;margin-top:4px;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।</div>
     <div style="font-size:0.9rem;color:#fef3c7;margin-top:4px;">আপনার যেকোন সনাতনী জিজ্ঞাসায় হোয়াটসঅ্যাপ করুন: +88 01711369035</div>
@@ -1022,7 +1057,13 @@
 
   <script>
     const OFFICIAL_PANJIKA_BASE_URL = "https://jagannathsebangan.vercel.app";
-    const OFFICIAL_POSTER_URL = "https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg";
+    const PUBLISHER_PHOTO_KEY = "panjikaPublisherCustomPhotoV1";
+    const PHOTO_CANDIDATES = [
+      "./images/uploads/1797480332317.jpg",
+      "https://cdn.jsdelivr.net/gh/dinasreeshachinandas-max/jagannathsebangan@main/images/uploads/1797480332317.jpg",
+      "https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg"
+    ];
+    const OFFICIAL_POSTER_URL = PHOTO_CANDIDATES[1];
     const PANJIKA_INTL_CERT_ID = "INTL-VAISHNAVA-PANJIKA-1433-2026-BD-01";
     const PANJIKA_AAB_SHA256 = "6c5b3cff99b7b02582bb91910838e83397c4575601358fa92be2f3940e9ff99e";
     const REMOTE_FEED_URL_KEY = "panjikaRemoteJsonFeedUrlV1";
@@ -1143,25 +1184,173 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="148" height="186" viewBox="0 0 148 186"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="148" height="186" rx="20" fill="url(#g)"/><circle cx="74" cy="64" r="28" fill="#fde68a"/><path d="M26 164 C36 116, 112 116, 122 164" fill="#fffbeb"/><text x="74" y="177" text-anchor="middle" fill="#fde68a" font-size="11" font-family="sans-serif">শ্রীবাস • অধ্যক্ষ</text></svg>`);
     }
 
+    function applyPublisherPhotoWithFallback(imgEl) {
+      if (!imgEl) return;
+      const custom = localStorage.getItem(PUBLISHER_PHOTO_KEY);
+      const list = custom ? [custom, ...PHOTO_CANDIDATES] : [...PHOTO_CANDIDATES];
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= list.length) {
+          imgEl.src = buildFallbackAvatarSvg();
+          return;
+        }
+        imgEl.src = list[idx++];
+      };
+      imgEl.onerror = tryNext;
+      tryNext();
+    }
+
+    function refreshAllPublisherPhotos() {
+      document.querySelectorAll("#manager-profile-img, #footer-poster-img").forEach(applyPublisherPhotoWithFallback);
+    }
+
+    function setCustomPublisherPhoto(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(PUBLISHER_PHOTO_KEY, String(reader.result));
+          refreshAllPublisherPhotos();
+        } catch (e) {}
+      };
+      reader.readAsDataURL(file);
+    }
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
     function cycleAratiSymbol() {
       aratiIdx = (aratiIdx + 1) % ARATI_SYMBOLS.length;
       document.getElementById("divya-arati-symbol").innerText = ARATI_SYMBOLS[aratiIdx];
     }
-    function playTone(freq, dur) {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "sine"; o.frequency.value = freq; g.gain.value = 0.12;
-        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
-      } catch(e){}
+
+    function playConchSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(415, now + 0.35);
+      osc.frequency.exponentialRampToValueAtTime(392, now + 1.3);
+      filter.type = "lowpass"; filter.frequency.value = 950;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 1.5);
     }
-    function playConchSound() { playTone(392, 0.85); }
-    function playBellSound() { playTone(1046, 0.42); }
+
+    function playBellSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime;
+      [1046.5, 1568, 2093].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12 / (i + 1), now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 1.15);
+      });
+    }
+
+    function playDhakSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime;
+      [0, 0.22, 0.44].forEach((offset, idx) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(idx === 2 ? 135 : 105, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(48, now + offset + 0.2);
+        gain.gain.setValueAtTime(0.32, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.22);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + offset); osc.stop(now + offset + 0.24);
+      });
+    }
+
+    function playMridangaSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime;
+      const beats = [
+        { t: 0, f: 92, type: "sine" },
+        { t: 0.16, f: 260, type: "triangle" },
+        { t: 0.32, f: 110, type: "sine" },
+        { t: 0.48, f: 310, type: "triangle" }
+      ];
+      beats.forEach(b => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = b.type;
+        osc.frequency.setValueAtTime(b.f, now + b.t);
+        osc.frequency.exponentialRampToValueAtTime(b.f * 0.55, now + b.t + 0.14);
+        gain.gain.setValueAtTime(0.22, now + b.t);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + b.t + 0.16);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + b.t); osc.stop(now + b.t + 0.18);
+      });
+    }
+
+    function playHarmoniumOrganSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime;
+      [261.63, 392.0, 523.25].forEach(freq => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+        osc.type = "sawtooth"; osc.frequency.value = freq;
+        filter.type = "lowpass"; filter.frequency.value = 1400;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.07, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 1.4);
+      });
+    }
+
+    function playFluteSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 587.33, 659.25, 783.99, 659.25];
+      notes.forEach((freq, i) => {
+        const start = now + i * 0.22;
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.11, start + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.26);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(start); osc.stop(start + 0.28);
+      });
+    }
+
+    let aratiSymphonyTimer = null, aratiStep = 0;
+    function toggleFullAratiSymphony() {
+      const btn = document.getElementById("arati-symphony-btn");
+      if (aratiSymphonyTimer) {
+        clearInterval(aratiSymphonyTimer); aratiSymphonyTimer = null;
+        btn?.classList.remove("active-sound");
+        return;
+      }
+      btn?.classList.add("active-sound");
+      const seq = [playConchSound, playHarmoniumOrganSound, playMridangaSound, playFluteSound, playBellSound, playDhakSound];
+      seq[0](); aratiStep = 1;
+      aratiSymphonyTimer = setInterval(() => {
+        seq[aratiStep % seq.length]();
+        aratiStep++;
+      }, 1500);
+    }
 
     function openPosterPreviewModal() {
+      const custom = localStorage.getItem(PUBLISHER_PHOTO_KEY);
+      const previewSrc = custom || OFFICIAL_POSTER_URL;
       pjOpenModal(
         "🖼️ অধ্যক্ষ পরিচিতি ও সেবাঙ্গন পোস্টার",
         `<div style="text-align:center;">
-          <img src="${OFFICIAL_POSTER_URL}" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন পোস্টার" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()" style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;border:2px solid #d97706;background:#fff8e7;">
+          <img src="${escapeHtml(previewSrc)}" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন পোস্টার" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()" style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;border:2px solid #d97706;background:#fff8e7;">
           <p style="margin-top:10px;font-weight:700;color:#7f1d1d;">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস, অধ্যক্ষ</p>
           <p style="font-size:12.5px;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।</p>
         </div>`
@@ -1475,6 +1664,8 @@
     window.addEventListener("DOMContentLoaded", async () => {
       if (localStorage.getItem("panjikaDarkMode")==="1") document.body.classList.add("dark-theme");
       if ("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw-panjika.js").catch(()=>{});
+
+      refreshAllPublisherPhotos();
 
       try {
         const snap = JSON.parse(localStorage.getItem("panjikaOfflineSnapshotV1433")||"null");
