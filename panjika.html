@@ -1,4 +1,4 @@
-‌<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn" data-panjika-origin="jagannathsebangan.vercel.app" data-panjika-authority="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" data-panjika-standard="ISO-8601-IANA-Vaishnava-Siddhanta-1433">
 <head>
   <meta charset="UTF-8">
@@ -91,6 +91,7 @@
     .offline-status-bar { background: linear-gradient(90deg, #14532d, #15803d, #166534); color: #fff; font-size: 12px; text-align: center; padding: 7px 12px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
     .offline-status-bar.is-offline { background: linear-gradient(90deg, #7f1d1d, #b91c1c); }
     .sync-pill-btn { background: #fbbf24; color: #291711; border: none; border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .install-pill-btn { background: #fef3c7; color: #7f1d1d; border: 1px solid #f59e0b; border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: none; }
     .admin-lock-pill { background: #1f2937; color: #fde68a; border: 1px solid #f59e0b; border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .admin-lock-pill.unlocked { background: #065f46; color: #d1fae5; border-color: #34d399; }
 
@@ -232,7 +233,8 @@
 
     .management-card { display: flex; align-items: flex-start; gap: 14px; background: linear-gradient(135deg, #fff8e7, #fff1d4); border: 1.5px solid var(--secondary-color); color: #222; }
     body.dark-theme .management-card { background: #252015; color: #eee; }
-    .profile-img { width: 96px; height: 96px; min-width: 96px; border-radius: 16px; border: 3px solid var(--primary); object-fit: cover; background: #fff; }
+    .profile-img { width: 104px; height: 124px; min-width: 104px; border-radius: 16px; border: 3px solid var(--primary); object-fit: cover; object-position: center 22%; background: #fff; cursor: pointer; transition: transform 0.2s ease; }
+    .profile-img:hover { transform: scale(1.03); }
     .management-info h3 { margin: 2px 0 4px; color: var(--primary); font-size: 15.5px; }
     .manager-bani-box { margin-top: 8px; padding: 10px; background: rgba(158,27,50,0.08); border-left: 3px solid var(--primary); border-radius: 8px; font-size: 12.5px; line-height: 1.55; }
 
@@ -319,7 +321,7 @@
     .pj-label { font-size: 0.82rem; font-weight: 600; color: var(--primary); }
 
     .sevangan-footer-card { background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%); color: #fffbeb; border: 2px solid #f59e0b; border-radius: 16px; padding: 18px; margin: 14px auto; max-width: 780px; text-align: center; }
-    .sevangan-footer-img { width: 112px; height: 112px; border-radius: 18px; border: 3px solid #fde68a; object-fit: cover; margin: 0 auto 10px; display: block; background: #fff; }
+    .sevangan-footer-img { width: 148px; height: 186px; border-radius: 18px; border: 3px solid #fde68a; object-fit: cover; object-position: center 20%; margin: 0 auto 10px; display: block; background: #fff; cursor: pointer; }
     .sevangan-leader { font-size: 1.1rem; font-weight: 800; color: #fde68a; }
     .sevangan-wa-link { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; margin-top: 10px; border: 1px solid #bbf7d0; }
 
@@ -347,6 +349,7 @@
 <body>
   <div id="offline-status-bar" class="offline-status-bar">
     <span id="auto-sync-banner-text">✓ স্বয়ংক্রিয় অফলাইন মোড, IndexedDB ব্যাকআপ ও লাইভ সিঙ্ক সক্রিয় • ১৪৩৩ বঙ্গাব্দ</span>
+    <button type="button" class="install-pill-btn" id="pwa-install-btn" onclick="installPanjikaPwa()">📲 অ্যাপ ইনস্টল</button>
     <button type="button" class="sync-pill-btn" onclick="triggerGlobalAutoSync(true)">🔄 এখনই সিঙ্ক</button>
     <button type="button" class="admin-lock-pill" id="admin-lock-top-btn" onclick="toggleAdminMode()">🔒 অ্যাডমিন লক (শুধু পাঠযোগ্য)</button>
   </div>
@@ -414,6 +417,7 @@
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('tab-panjika','tab-panjika')">📅 মাসিক ক্যালেন্ডার</button>
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('bibidh-lagn-slot-list','tab-bibidho')">💍 বিবাহ লগ্নসূচী</button>
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('rashiGrid','tab-bibidho')">⭐ রাশিফল</button>
+      <button type="button" class="quick-jump-chip" onclick="openPosterPreviewModal()">🖼️ অধ্যক্ষ পোস্টার</button>
       <button type="button" class="quick-jump-chip" onclick="jumpToSection('bottom-feedback-rating-card','tab-overview')">⭐ মন্তব্য ও রেটিং</button>
     </div>
   </div>
@@ -451,6 +455,7 @@
       <div class="hero-sun-box">
         <div id="sun-rise">সূর্যোদয় ০৬:৩৫ 🌅</div>
         <div id="sun-set">সূর্যাস্ত ১৭:০৮ 🌇</div>
+        <div id="hero-ekadashi-countdown" style="font-size:11.5px;color:#fef08a;margin-top:2px;">🪔 পরবর্তী একাদশী: ৪ দিন</div>
       </div>
     </div>
     <div class="hero-festival-strip">
@@ -760,12 +765,13 @@
       </div>
 
       <div class="card management-card">
-        <img src="https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস" class="profile-img" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()">
+        <img id="manager-profile-img" src="https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস — শ্রী শ্রী জগন্নাথ সেবাঙ্গন" class="profile-img" onclick="openPosterPreviewModal()" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()">
         <div class="management-info">
           <span class="badge">🪷 ব্যবস্থাপনায় ও অধ্যক্ষ</span>
           <h3>দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস</h3>
           <p><strong>শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</strong></p>
           <p style="font-size:12px;">📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • হোয়াটসঅ্যাপ: +88 01711369035</p>
+          <button type="button" class="btn-outline" style="margin-top:6px;font-size:11.5px;" onclick="openPosterPreviewModal()">🖼️ পূর্ণাঙ্গ পোস্টার দেখুন</button>
           <div id="manager-daily-bani" class="manager-bani-box"></div>
         </div>
       </div>
@@ -949,7 +955,7 @@
   </section>
 
   <section class="sevangan-footer-card">
-    <img src="https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস" class="sevangan-footer-img" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()">
+    <img id="footer-poster-img" src="https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg" alt="দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস — শ্রী শ্রী জগন্নাথ সেবাঙ্গন" class="sevangan-footer-img" onclick="openPosterPreviewModal()" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()">
     <div class="sevangan-leader">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস, অধ্যক্ষ</div>
     <div style="font-size:0.95rem;font-weight:600;margin-top:4px;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।</div>
     <div style="font-size:0.9rem;color:#fef3c7;margin-top:4px;">আপনার যেকোন সনাতনী জিজ্ঞাসায় হোয়াটসঅ্যাপ করুন: +88 01711369035</div>
@@ -999,6 +1005,7 @@
 
   <script>
     const OFFICIAL_PANJIKA_BASE_URL = "https://jagannathsebangan.vercel.app";
+    const OFFICIAL_POSTER_URL = "https://raw.githubusercontent.com/dinasreeshachinandas-max/jagannathsebangan/main/images/uploads/1797480332317.jpg";
     const PANJIKA_INTL_CERT_ID = "INTL-VAISHNAVA-PANJIKA-1433-2026-BD-01";
     const PANJIKA_AAB_SHA256 = "6c5b3cff99b7b02582bb91910838e83397c4575601358fa92be2f3940e9ff99e";
     const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
@@ -1094,6 +1101,7 @@
     let adminUnlocked = false;
     let calViewMode = "list", calFilter = "all";
     let lastTriggeredAlarmKey = "";
+    let deferredPwaPrompt = null;
     const getTz = () => document.getElementById("timezoneSelect")?.value || "Asia/Dhaka";
     const getManualStore = () => { try { return JSON.parse(localStorage.getItem("panjikaDirectManualCorrectionsV1")||"{}"); } catch(e){return{};} };
     const saveManualStore = (o) => { try { localStorage.setItem("panjikaDirectManualCorrectionsV1", JSON.stringify(o)); } catch(e){} };
@@ -1105,7 +1113,26 @@
     const saveSuiteAlarms = (l) => { try { localStorage.setItem("panjikaSuiteTimedAlarmsV1", JSON.stringify(l)); } catch(e){} };
 
     function buildFallbackAvatarSvg() {
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="18" fill="#fff3d1"/><circle cx="55" cy="40" r="18" fill="#c92a42"/><path d="M22 95 C28 70, 82 70, 88 95" fill="#c92a42"/></svg>`);
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="148" height="186" viewBox="0 0 148 186"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="148" height="186" rx="20" fill="url(#g)"/><circle cx="74" cy="64" r="28" fill="#fde68a"/><path d="M26 164 C36 116, 112 116, 122 164" fill="#fffbeb"/><text x="74" y="177" text-anchor="middle" fill="#fde68a" font-size="11" font-family="sans-serif">শ্রীবাস • অধ্যক্ষ</text></svg>`);
+    }
+
+    function openPosterPreviewModal() {
+      pjOpenModal(
+        "🖼️ অধ্যক্ষ পরিচিতি ও সেবাঙ্গন পোস্টার",
+        `<div style="text-align:center;">
+          <img src="${OFFICIAL_POSTER_URL}" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন পোস্টার" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()" style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;border:2px solid #d97706;background:#fff8e7;">
+          <p style="margin-top:10px;font-weight:700;color:#7f1d1d;">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস, অধ্যক্ষ</p>
+          <p style="font-size:12.5px;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।</p>
+        </div>`
+      );
+    }
+
+    function updateEkadashiCountdown(iso) {
+      const nextEk = FESTIVALS_1433.find(f => f.fest.includes("একাদশী") && f.iso >= iso) || FESTIVALS_1433.find(f => f.fest.includes("একাদশী"));
+      const el = document.getElementById("hero-ekadashi-countdown");
+      if (!el || !nextEk) return;
+      const diff = Math.max(0, diffDaysIso(nextEk.iso, iso));
+      el.innerText = diff === 0 ? `🪔 আজ ${nextEk.fest}` : `🪔 পরবর্তী একাদশী: ${toBanglaDigits(diff)} দিন (${nextEk.eng})`;
     }
 
     function getEngInfo(iso, tz) {
@@ -1167,6 +1194,7 @@
       document.getElementById("hero-bangla-month").innerText = man.banglaDateText || `${bn.full} • একাডেমি: ${ac.full}`;
       document.getElementById("hero-eng-sub").innerText = man.engDateText || `${eng.formatted} • ${eng.wdBn}`;
       document.getElementById("hero-festival-title").innerText = `🪔 ${man.vratFestText || (fest?fest.fest:lunar.full)}`;
+      updateEkadashiCountdown(selectedDayIso);
       if (man.sunText) {
         const parts = man.sunText.split("|");
         document.getElementById("sun-rise").innerText = (parts[0]||"সূর্যোদয় ০৬:৩৫").trim()+" 🌅";
@@ -1348,6 +1376,14 @@
     function addToGoogleCalendar(){const d=selectedDayIso.replace(/-/g,"");window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=Vaishnava+Panjika&dates=${d}/${d}`,"_blank","noopener,noreferrer");}
     function downloadIcsFile(){const d=selectedDayIso.replace(/-/g,"");const b=new Blob([`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${d}\nSUMMARY:Vaishnava Panjika\nEND:VEVENT\nEND:VCALENDAR`],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`panjika-${selectedDayIso}.ics`;a.click();}
     function copyAllMantras(){navigator.clipboard?.writeText("ওঁ কেশবায় নমঃ • ওঁ নারায়ণায় নমঃ • ওঁ মাধবায় নমঃ • ওঁ গোবিন্দায় নমঃ • তব প্রসাদস্বীকারাৎ কৃতং যৎ পারণং ময়া।").catch(()=>{});alert("✓ মন্ত্রসমূহ কপি হয়েছে।");}
+    async function installPanjikaPwa(){if(!deferredPwaPrompt)return;deferredPwaPrompt.prompt();await deferredPwaPrompt.userChoice;deferredPwaPrompt=null;document.getElementById("pwa-install-btn").style.display="none";}
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById("pwa-install-btn");
+      if (btn) btn.style.display = "inline-block";
+    });
 
     window.addEventListener("DOMContentLoaded", async () => {
       if (localStorage.getItem("panjikaDarkMode")==="1") document.body.classList.add("dark-theme");
