@@ -892,6 +892,56 @@ table.portal-table tr:nth-child(even) {
   font-weight: 700;
 }
 
+/* Booking Modify / Cancel Controls */
+.booking-action-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tbl-action-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.tbl-action-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+.tbl-btn-reschedule {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+.tbl-btn-cancel {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+.cancel-history-box {
+  margin-top: 16px;
+  border: 1.5px solid #fca5a5;
+  background: #fff5f5;
+  border-radius: 14px;
+  padding: 14px;
+}
+.cancel-pill {
+  display: inline-block;
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
 footer.site-footer {
   max-width: 1120px;
   margin: 0 auto 36px;
@@ -1348,7 +1398,7 @@ footer.site-footer {
   <section id="recent-bookings-section">
     <div class="section-banner">
       <h2>📋 অনুমোদিত ও সংরক্ষিত বুকিং তালিকা</h2>
-      <span>তারিখ, PNR বা নাম দিয়ে খুঁজুন</span>
+      <span>তারিখ, PNR বা নাম দিয়ে খুঁজুন • সিডিউল পরিবর্তন ও বাতিল করুন</span>
     </div>
 
     <div class="card">
@@ -1361,7 +1411,10 @@ footer.site-footer {
           />
           <button type="button" class="sync-btn" id="clearSearchBtn">মুছুন</button>
         </div>
-        <span id="bookingCountBadge" style="font-size:0.85rem; font-weight:700; color:var(--primary);">মোট রেকর্ড: ০</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="tbl-action-btn tbl-btn-reschedule" id="openManageByPnrBtn">✏️ PNR দিয়ে পরিবর্তন/বাতিল</button>
+          <span id="bookingCountBadge" style="font-size:0.85rem; font-weight:700; color:var(--primary);">মোট রেকর্ড: ০</span>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -1373,7 +1426,7 @@ footer.site-footer {
               <th>ভক্ত / আবেদনকারী</th>
               <th>উপলক্ষ ও সেবা</th>
               <th>সময় / বেলা</th>
-              <th>সংখ্যা</th>
+              <th>সংখ্যা / অ্যাকশন</th>
             </tr>
           </thead>
           <tbody id="recentBookingsBody">
@@ -1381,9 +1434,95 @@ footer.site-footer {
           </tbody>
         </table>
       </div>
+
+      <div class="cancel-history-box" id="cancelledBookingsSection">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong style="color:#991b1b; font-size:0.95rem;">🗑️ বাতিলকৃত বুকিং লগ (Audit Trail / অফলাইন ও অনলাইন সিংক)</strong>
+          <span id="cancelledCountBadge" class="cancel-pill">০টি বাতিল</span>
+        </div>
+        <div id="cancelledBookingsList" style="font-size:0.84rem; color:#7f1d1d;">
+          এখনও কোনো বুকিং বাতিল করা হয়নি।
+        </div>
+      </div>
     </div>
   </section>
 </main>
+
+<!-- Booking Reschedule / Cancel Modal -->
+<div class="screen-popup-backdrop" id="bookingManageModalBackdrop" role="dialog" aria-modal="true">
+  <div class="screen-popup-card" style="border-color:#d97706;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:10px; margin-bottom:12px; border-bottom:2px solid #fde68a;">
+      <div id="bookingManageModalTitle" style="font-weight:800; color:#5d190b; font-size:1.05rem;">✏️ বুকিং সিডিউল পরিবর্তন বা বাতিল</div>
+      <button type="button" class="close-btn" id="closeBookingManageModalBtn">বন্ধ করুন ✕</button>
+    </div>
+
+    <form id="bookingManageForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="manageTicketId">PNR / টিকিট নম্বর *</label>
+          <input type="text" id="manageTicketId" required />
+        </div>
+        <div class="form-group">
+          <label for="manageActionMode">করণীয় নির্বাচন করুন *</label>
+          <select id="manageActionMode" required>
+            <option value="reschedule">✏️ সিডিউল / তথ্য পরিবর্তন (Reschedule)</option>
+            <option value="cancel">❌ অনুষ্ঠান বুকিং বাতিল (Cancel)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="rescheduleFieldsGroup">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="manageNewDate">নতুন তারিখ *</label>
+            <input type="date" id="manageNewDate" />
+          </div>
+          <div class="form-group">
+            <label for="manageNewTimeSlot">নতুন সময় / বেলা *</label>
+            <select id="manageNewTimeSlot">
+              <option value="সকালে বাল্য ভোগ">সকালে বাল্য ভোগ</option>
+              <option value="দুপুরে রাজভোগ ও প্রসাদ বিতরণ">দুপুরে রাজভোগ ও প্রসাদ বিতরণ</option>
+              <option value="সন্ধ্যায় আরতি ও কীর্তন">সন্ধ্যায় আরতি ও কীর্তন</option>
+              <option value="সারাদিনব্যাপী বিশেষ সেবা">সারাদিনব্যাপী বিশেষ সেবা</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="manageNewOccasion">উপলক্ষ</label>
+            <input type="text" id="manageNewOccasion" />
+          </div>
+          <div class="form-group">
+            <label for="manageNewServiceType">সেবার ধরন</label>
+            <select id="manageNewServiceType">
+              <option value="প্রসাদের বাটা সংগ্রহ">প্রসাদের বাটা সংগ্রহ</option>
+              <option value="পূর্ণাঙ্গ প্রসাদ সেবা">পূর্ণাঙ্গ প্রসাদ সেবা</option>
+              <option value="পূজা ও অর্চনা সেবা">পূজা ও অর্চনা সেবা</option>
+              <option value="বিশেষ ভোগ নিবেদন">বিশেষ ভোগ নিবেদন</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="manageNewGuests">ভক্ত / প্রসাদ সংখ্যা</label>
+          <input type="number" id="manageNewGuests" min="1" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="manageReason">পরিবর্তন বা বাতিলের কারণ / নোট *</label>
+        <textarea id="manageReason" rows="2" placeholder="যেমন: পারিবারিক জরুরি প্রয়োজন বা তিথি সমন্বয়ের কারণে পরিবর্তন/বাতিল" required></textarea>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="submit" class="submit-btn" id="confirmBookingManageBtn" style="flex:1;">
+          ✅ আপডেট সংরক্ষণ ও সিংক করুন
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div class="screen-popup-backdrop" id="eventDetailModalBackdrop" role="dialog" aria-modal="true">
   <div class="screen-popup-card">
@@ -1844,6 +1983,7 @@ function getBanglaMeta(dateKey) {
 
 const BOOKINGS_CACHE_KEY = "sebangan_test_bookings_cache_v3";
 const INSTANT_BOOKINGS_KEY = "sebangan_instant_bookings_v1";
+const CANCELLED_BOOKINGS_KEY = "sebangan_cancelled_bookings_v1";
 const PERSONAL_EVENTS_KEY = "sebangan_test_personal_events_v3";
 const OFFLINE_QUEUE_KEY = "sebangan_test_offline_queue_v3";
 const FIRED_ALARMS_KEY = "sebangan_test_fired_alarms_v3";
@@ -1937,6 +2077,58 @@ function isStrictlyApproved(statusVal) {
   return true;
 }
 
+function getCancelledBookingsLocal() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CANCELLED_BOOKINGS_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveCancelledBookingLocal(entry) {
+  const list = getCancelledBookingsLocal().filter(
+    (x) => !(x.ticketId === entry.ticketId && x.date === entry.date)
+  );
+  list.unshift(entry);
+  localStorage.setItem(CANCELLED_BOOKINGS_KEY, JSON.stringify(list));
+}
+
+function isBookingCancelledLocally(ticketId, dateKey) {
+  const id = String(ticketId || "").trim();
+  const dt = normalizeDateKey(dateKey || "");
+  return getCancelledBookingsLocal().some(
+    (c) => String(c.ticketId || "").trim() === id && (!dt || normalizeDateKey(c.date || "") === dt)
+  );
+}
+
+function renderCancelledBookingsLog() {
+  const listEl = document.getElementById("cancelledBookingsList");
+  const badgeEl = document.getElementById("cancelledCountBadge");
+  const cancelled = getCancelledBookingsLocal();
+  if (badgeEl) badgeEl.textContent = `${toBnNumber(cancelled.length)}টি বাতিল`;
+  if (!listEl) return;
+
+  if (!cancelled.length) {
+    listEl.textContent = "এখনও কোনো বুকিং বাতিল করা হয়নি।";
+    return;
+  }
+
+  listEl.innerHTML = cancelled
+    .slice(0, 20)
+    .map(
+      (c) => `
+      <div style="padding:6px 8px; margin-bottom:6px; background:#fff; border:1px solid #fecaca; border-radius:8px;">
+        <strong>🎟️ ${escapeHtml(c.ticketId)}</strong> • ${escapeHtml(c.name || "ভক্তবৃন্দ")} •
+        <span>${escapeHtml(formatBnDateFromKey(c.date))}</span> •
+        <span class="cancel-pill">বাতিল</span>
+        ${c.reason ? `<div style="font-size:0.78rem;color:#6b5349;margin-top:2px;">কারণ: ${escapeHtml(c.reason)}</div>` : ""}
+      </div>
+    `
+    )
+    .join("");
+}
+
 function renderInternationalClocksAndConverter() {
   const grid = document.getElementById("intlLiveClocksGrid");
   const now = new Date();
@@ -2025,6 +2217,13 @@ function saveInstantBookingLocal(entry) {
   localStorage.setItem(INSTANT_BOOKINGS_KEY, JSON.stringify(list));
 }
 
+function removeInstantBookingLocal(ticketId, dateKey) {
+  const list = getInstantBookingsLocal().filter(
+    (x) => !(String(x.ticketId || "").trim() === String(ticketId || "").trim() && (!dateKey || normalizeDateKey(x.date || "") === normalizeDateKey(dateKey)))
+  );
+  localStorage.setItem(INSTANT_BOOKINGS_KEY, JSON.stringify(list));
+}
+
 function getOfflineQueue() {
   try {
     const q = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
@@ -2101,8 +2300,11 @@ function rebuildBookingsMap(rows) {
     const dateKey = normalizeDateKey(row.date || row.Date || "");
     if (!dateKey) return;
 
+    const ticketId = row.ticketId || "JSB-APPROVED";
+    if (isBookingCancelledLocally(ticketId, dateKey)) return;
+
     const entry = {
-      ticketId: row.ticketId || "JSB-APPROVED",
+      ticketId,
       name: row.name || "ভক্তবৃন্দ",
       phone: row.phone || "",
       address: row.address || "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
@@ -2261,6 +2463,10 @@ function buildBookingDetailsHtml(dateKey, items) {
         ${b.guests ? `<div class="seba-row">👥 <strong>ভক্ত / প্রসাদ সংখ্যা:</strong> ${escapeHtml(toBnNumber(b.guests))} জন</div>` : ""}
         <div class="seba-row">🏠 <strong>ঠিকানা:</strong> ${escapeHtml(b.address)}</div>
         ${b.notes ? `<div class="seba-row">📝 <strong>বিশেষ বিবরণ:</strong> ${escapeHtml(b.notes)}</div>` : ""}
+        <div class="booking-action-btns">
+          <button type="button" class="tbl-action-btn tbl-btn-reschedule" onclick="openBookingManageModal('${escapeHtml(b.ticketId)}', 'reschedule')">✏️ সিডিউল পরিবর্তন</button>
+          <button type="button" class="tbl-action-btn tbl-btn-cancel" onclick="openBookingManageModal('${escapeHtml(b.ticketId)}', 'cancel')">❌ বুকিং বাতিল</button>
+        </div>
       </div>
     `
       )
@@ -2388,6 +2594,9 @@ function buildPersonalDetailsHtml(dateKey, items) {
         <div class="seba-row">🎉 <strong>অনুষ্ঠান:</strong> ${escapeHtml(ev.title)}</div>
         <div class="seba-row">📍 <strong>স্থান:</strong> ${escapeHtml(ev.location)}</div>
         ${ev.notes ? `<div class="seba-row">📝 <strong>বিবরণ:</strong> ${escapeHtml(ev.notes)}</div>` : ""}
+        <div class="booking-action-btns">
+          <button type="button" class="tbl-action-btn tbl-btn-cancel" onclick="deletePersonalEventById('${escapeHtml(ev.id)}', '${escapeHtml(dateKey)}')">🗑️ ইভেন্ট মুছুন</button>
+        </div>
       </div>
     `
       )
@@ -2406,6 +2615,23 @@ function showPersonalEventDetails(dateKey, items) {
     box.classList.add("active");
   }
   openScreenPopup(`🔴 ${formatBnDateFromKey(dateKey)} — ব্যক্তিগত প্রোগ্রামের বিবরণ`, html);
+}
+
+function deletePersonalEventById(eventId, dateKey) {
+  const filtered = getSavedPersonalEventsLocal().filter((ev) => ev.id !== eventId);
+  localStorage.setItem(PERSONAL_EVENTS_KEY, JSON.stringify(filtered));
+  const rebuiltP = rebuildPersonalEventsMap(filtered);
+  personalEventsByDate = rebuiltP.map;
+  allPersonalEvents = rebuiltP.list;
+  renderPersonalCalendar();
+  const remaining = personalEventsByDate[dateKey] || [];
+  if (remaining.length) {
+    showPersonalEventDetails(dateKey, remaining);
+  } else {
+    document.getElementById("personalDetailBox")?.classList.remove("active");
+    document.getElementById("eventDetailModalBackdrop")?.classList.remove("active");
+  }
+  alert("🗑️ ব্যক্তিগত প্রোগ্রাম ও অ্যালার্ম মুছে ফেলা হয়েছে।");
 }
 
 function playAlarmToneOnce() {
@@ -2494,6 +2720,7 @@ function renderRecentBookingsTable() {
   });
 
   if (badge) badge.textContent = `মোট রেকর্ড: ${toBnNumber(filtered.length)}`;
+  renderCancelledBookingsLog();
 
   if (!filtered.length) {
     tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:14px;">কোনো অনুমোদিত বুকিং রেকর্ড পাওয়া যায়নি। (Telegram-এ Approve চাপলে এখানে আসবে)</td></tr>`;
@@ -2510,11 +2737,208 @@ function renderRecentBookingsTable() {
         <td><strong>${escapeHtml(r.name)}</strong></td>
         <td>${escapeHtml(r.occasion)} <span class="badge-tag">${escapeHtml(r.serviceType)}</span></td>
         <td>${escapeHtml(r.timeSlot)}</td>
-        <td>${r.guests ? `${escapeHtml(toBnNumber(r.guests))} জন` : "-"}</td>
+        <td>
+          <div>${r.guests ? `${escapeHtml(toBnNumber(r.guests))} জন` : "-"}</div>
+          <div class="booking-action-btns">
+            <button type="button" class="tbl-action-btn tbl-btn-reschedule" onclick="openBookingManageModal('${escapeHtml(r.ticketId)}', 'reschedule')">✏️ পরিবর্তন</button>
+            <button type="button" class="tbl-action-btn tbl-btn-cancel" onclick="openBookingManageModal('${escapeHtml(r.ticketId)}', 'cancel')">❌ বাতিল</button>
+          </div>
+        </td>
       </tr>
     `
     )
     .join("");
+}
+
+function toggleManageActionFields() {
+  const mode = document.getElementById("manageActionMode")?.value || "reschedule";
+  const resGroup = document.getElementById("rescheduleFieldsGroup");
+  const btn = document.getElementById("confirmBookingManageBtn");
+  if (resGroup) resGroup.style.display = mode === "cancel" ? "none" : "block";
+  if (btn) {
+    btn.textContent =
+      mode === "cancel"
+        ? "❌ বুকিং বাতিল নিশ্চিত ও সিংক করুন"
+        : "✅ নতুন সিডিউল সংরক্ষণ ও সিংক করুন";
+  }
+}
+
+function openBookingManageModal(ticketId = "", mode = "reschedule") {
+  const modal = document.getElementById("bookingManageModalBackdrop");
+  const ticketInp = document.getElementById("manageTicketId");
+  const modeSel = document.getElementById("manageActionMode");
+  const rec = allBookingRecords.find((r) => String(r.ticketId) === String(ticketId));
+
+  if (ticketInp) ticketInp.value = ticketId || "";
+  if (modeSel) modeSel.value = mode;
+
+  if (rec) {
+    document.getElementById("manageNewDate").value = rec.date || "";
+    document.getElementById("manageNewTimeSlot").value = rec.timeSlot || "সকালে বাল্য ভোগ";
+    document.getElementById("manageNewOccasion").value = rec.occasion || "";
+    document.getElementById("manageNewServiceType").value = rec.serviceType || "প্রসাদ সেবা";
+    document.getElementById("manageNewGuests").value = rec.guests || "";
+  }
+  document.getElementById("manageReason").value = "";
+  toggleManageActionFields();
+  if (modal) modal.classList.add("active");
+}
+
+function initBookingManageModal() {
+  document.getElementById("openManageByPnrBtn")?.addEventListener("click", () => {
+    openBookingManageModal("", "reschedule");
+  });
+  document.getElementById("closeBookingManageModalBtn")?.addEventListener("click", () => {
+    document.getElementById("bookingManageModalBackdrop")?.classList.remove("active");
+  });
+  document.getElementById("manageActionMode")?.addEventListener("change", toggleManageActionFields);
+
+  document.getElementById("bookingManageForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const ticketId = sanitizePlainText(document.getElementById("manageTicketId").value, 80);
+    const mode = document.getElementById("manageActionMode").value;
+    const reason = sanitizePlainText(document.getElementById("manageReason").value, 400);
+
+    if (!ticketId || !reason) {
+      alert("PNR / টিকিট নম্বর এবং কারণ অবশ্যই লিখুন।");
+      return;
+    }
+
+    const existing = allBookingRecords.find((r) => String(r.ticketId) === ticketId);
+    const oldDate = existing ? existing.date : "";
+
+    if (mode === "cancel") {
+      saveCancelledBookingLocal({
+        ticketId,
+        date: oldDate,
+        name: existing ? existing.name : "ভক্তবৃন্দ",
+        occasion: existing ? existing.occasion : "",
+        reason,
+        cancelledAt: new Date().toISOString()
+      });
+      removeInstantBookingLocal(ticketId, oldDate);
+
+      // ক্যাশ থেকেও বাতিলকৃতটি সরানো
+      try {
+        const cached = JSON.parse(localStorage.getItem(BOOKINGS_CACHE_KEY) || "[]");
+        const updatedCache = (Array.isArray(cached) ? cached : []).map((row) =>
+          String(row.ticketId || "") === ticketId ? { ...row, status: "Cancelled" } : row
+        );
+        localStorage.setItem(BOOKINGS_CACHE_KEY, JSON.stringify(updatedCache));
+      } catch (_) {}
+
+      const cancelPayload = {
+        action: "cancelBooking",
+        ticketId,
+        date: oldDate,
+        reason,
+        status: "Cancelled"
+      };
+
+      let sentLive = false;
+      if (navigator.onLine && BOOKING_SCRIPT_URL) {
+        try {
+          const formBody = new URLSearchParams();
+          Object.entries(cancelPayload).forEach(([k, v]) => formBody.append(k, String(v)));
+          const res = await fetch(BOOKING_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: formBody.toString()
+          });
+          if (res.ok) sentLive = true;
+        } catch (_) {}
+      }
+      if (!sentLive) addToOfflineQueue(cancelPayload);
+
+      // তাৎক্ষণিক স্টেট আপডেট
+      allBookingRecords = allBookingRecords.filter((r) => String(r.ticketId) !== ticketId);
+      const rebuilt = rebuildBookingsMap(allBookingRecords);
+      bookingsByDate = rebuilt.map;
+      allBookingRecords = rebuilt.records;
+      hideBookedDetails();
+      document.getElementById("eventDetailModalBackdrop")?.classList.remove("active");
+      document.getElementById("bookingManageModalBackdrop")?.classList.remove("active");
+      renderCalendar();
+      renderRecentBookingsTable();
+      alert(`❌ বুকিং (${ticketId}) বাতিল করা হয়েছে এবং ক্যালেন্ডার থেকে রেড মার্ক সরানো হয়েছে।`);
+      return;
+    }
+
+    // Reschedule / Update
+    const newDate = sanitizePlainText(document.getElementById("manageNewDate").value, 20);
+    const newTimeSlot = sanitizePlainText(document.getElementById("manageNewTimeSlot").value, 100);
+    const newOccasion = sanitizePlainText(document.getElementById("manageNewOccasion").value, 160);
+    const newServiceType = sanitizePlainText(document.getElementById("manageNewServiceType").value, 100);
+    const newGuests = sanitizePlainText(document.getElementById("manageNewGuests").value, 20);
+
+    if (!newDate) {
+      alert("নতুন তারিখ নির্বাচন করুন।");
+      return;
+    }
+
+    const updatedRecord = {
+      ticketId,
+      name: existing ? existing.name : "ভক্তবৃন্দ",
+      phone: existing ? existing.phone : "",
+      address: existing ? existing.address : "উত্তর সাহাপুর, সেনবাগ, নোয়াখালী",
+      date: newDate,
+      timeSlot: newTimeSlot || (existing ? existing.timeSlot : "সকালে বাল্য ভোগ"),
+      occasion: newOccasion || (existing ? existing.occasion : "বিশেষ সেবা"),
+      serviceType: newServiceType || (existing ? existing.serviceType : "প্রসাদ সেবা"),
+      guests: newGuests || (existing ? existing.guests : ""),
+      notes: `${existing && existing.notes ? existing.notes + " | " : ""}পরিবর্তনের কারণ: ${reason}`,
+      status: "Approved"
+    };
+
+    saveInstantBookingLocal(updatedRecord);
+
+    const resPayload = {
+      action: "rescheduleBooking",
+      ticketId,
+      oldDate,
+      newDate,
+      timeSlot: updatedRecord.timeSlot,
+      occasion: updatedRecord.occasion,
+      serviceType: updatedRecord.serviceType,
+      guests: updatedRecord.guests,
+      reason
+    };
+
+    let sentLive = false;
+    if (navigator.onLine && BOOKING_SCRIPT_URL) {
+      try {
+        const formBody = new URLSearchParams();
+        Object.entries(resPayload).forEach(([k, v]) => formBody.append(k, String(v)));
+        const res = await fetch(BOOKING_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: formBody.toString()
+        });
+        if (res.ok) sentLive = true;
+      } catch (_) {}
+    }
+    if (!sentLive) addToOfflineQueue(resPayload);
+
+    const merged = [
+      updatedRecord,
+      ...allBookingRecords.filter((r) => String(r.ticketId) !== ticketId)
+    ];
+    const rebuilt = rebuildBookingsMap(merged);
+    bookingsByDate = rebuilt.map;
+    allBookingRecords = rebuilt.records;
+
+    const [yy, mm] = newDate.split("-").map(Number);
+    if (yy && mm) {
+      viewYear = yy;
+      viewMonth = mm - 1;
+    }
+    selectedDateKey = newDate;
+    document.getElementById("bookingManageModalBackdrop")?.classList.remove("active");
+    renderCalendar();
+    renderRecentBookingsTable();
+    showBookedDetails(newDate, bookingsByDate[newDate] || [updatedRecord]);
+    alert(`✏️ বুকিং (${ticketId}) নতুন তারিখ ${formatBnDateFromKey(newDate)}-এ পরিবর্তন করা হয়েছে!`);
+  });
 }
 
 function getSavedPersonalEventsLocal() {
@@ -3154,6 +3578,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("stopAlarmBtn")?.addEventListener("click", stopProgramAlarm);
 
   initBookingForm();
+  initBookingManageModal();
   initPersonalEventForm();
   renderCalendar();
   renderPersonalCalendar();
