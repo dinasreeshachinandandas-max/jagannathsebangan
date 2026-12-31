@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="author" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src 'self' https://calendar.google.com https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com; connect-src 'self' https: http:;" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src 'self' https://calendar.google.com https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com; connect-src 'self' https: http:;" />
 <link rel="manifest" href="/manifest.json" />
 <meta name="theme-color" content="#5d190b" />
 <title>অনলাইন বুকিং ও ব্যক্তিগত ক্যালেন্ডার সিস্টেম | শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
@@ -13,7 +13,7 @@
 
 <!-- Open Graph / WhatsApp Link Preview Monogram Meta Tags -->
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
+<meta property="og:site_name" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
 <meta property="og:title" content="শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ" />
 <meta property="og:description" content="উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ — অনলাইন বুকিং, PNR টিকিট ও বৈষ্ণবীয় সেবা পোর্টাল।" />
 <meta property="og:image" content="https://jagannathsebangan.vercel.app/Tample_logo_192.png" />
@@ -1437,7 +1437,7 @@ footer.site-footer {
 
       <div class="cancel-history-box" id="cancelledBookingsSection">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <strong style="color:#991b1b; font-size:0.95rem;">🗑️ বাতিলকৃত বুকিং লগ (Audit Trail / অফলাইন ও অনলাইন সিংক)</strong>
+          <strong style="color:#991b1b; font-size:0.95rem;">🗑️ বাতিলকৃত ও রিসিডিউলকৃত তারিখ লগ (Audit Trail / অফলাইন ও অনলাইন সিংক)</strong>
           <span id="cancelledCountBadge" class="cancel-pill">০টি বাতিল</span>
         </div>
         <div id="cancelledBookingsList" style="font-size:0.84rem; color:#7f1d1d;">
@@ -2071,7 +2071,7 @@ function normalizeDateKey(raw) {
 function isStrictlyApproved(statusVal) {
   const s = String(statusVal || "").trim().toLowerCase();
   if (!s) return true;
-  if (s.includes("reject") || s.includes("cancel") || s.includes("বাতিল")) {
+  if (s.includes("reject") || s.includes("cancel") || s.includes("বাতিল") || s.includes("rescheduled")) {
     return false;
   }
   return true;
@@ -2106,7 +2106,7 @@ function renderCancelledBookingsLog() {
   const listEl = document.getElementById("cancelledBookingsList");
   const badgeEl = document.getElementById("cancelledCountBadge");
   const cancelled = getCancelledBookingsLocal();
-  if (badgeEl) badgeEl.textContent = `${toBnNumber(cancelled.length)}টি বাতিল`;
+  if (badgeEl) badgeEl.textContent = `${toBnNumber(cancelled.length)}টি বাতিল/রিসিডিউল`;
   if (!listEl) return;
 
   if (!cancelled.length) {
@@ -2121,12 +2121,56 @@ function renderCancelledBookingsLog() {
       <div style="padding:6px 8px; margin-bottom:6px; background:#fff; border:1px solid #fecaca; border-radius:8px;">
         <strong>🎟️ ${escapeHtml(c.ticketId)}</strong> • ${escapeHtml(c.name || "ভক্তবৃন্দ")} •
         <span>${escapeHtml(formatBnDateFromKey(c.date))}</span> •
-        <span class="cancel-pill">বাতিল</span>
+        <span class="cancel-pill">${escapeHtml(c.tag || "বাতিল")}</span>
         ${c.reason ? `<div style="font-size:0.78rem;color:#6b5349;margin-top:2px;">কারণ: ${escapeHtml(c.reason)}</div>` : ""}
       </div>
     `
     )
     .join("");
+}
+
+function buildWhatsappUrlFromPhone(phone, message) {
+  const cleanPhone = String(phone || "").replace(/[^0-9]/g, "");
+  const waPhone = cleanPhone.startsWith("880")
+    ? cleanPhone
+    : cleanPhone.startsWith("0")
+    ? `88${cleanPhone}`
+    : cleanPhone;
+  return waPhone
+    ? `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`
+    : `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
+async function postToBookingBackend(payload) {
+  if (!navigator.onLine || !BOOKING_SCRIPT_URL) {
+    return { sentLive: false, telegramSent: false, raw: null };
+  }
+  try {
+    const formBody = new URLSearchParams();
+    Object.entries(payload).forEach(([k, v]) => formBody.append(k, String(v)));
+    const res = await fetch(BOOKING_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: formBody.toString()
+    });
+    if (!res.ok) return { sentLive: false, telegramSent: false, raw: null };
+    const text = await res.text();
+    let parsed = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      parsed = { ok: true, rawText: text };
+    }
+    const telegramSent = Boolean(
+      parsed &&
+        (parsed.telegramSent === true ||
+          parsed.telegram_ok === true ||
+          (parsed.telegram && parsed.telegram.ok === true))
+    );
+    return { sentLive: true, telegramSent, raw: parsed };
+  } catch (_) {
+    return { sentLive: false, telegramSent: false, raw: null };
+  }
 }
 
 function renderInternationalClocksAndConverter() {
@@ -2266,20 +2310,12 @@ async function flushOfflineQueue() {
   }
   const remaining = [];
   for (const item of q) {
-    try {
-      const formBody = new URLSearchParams();
-      Object.entries(item).forEach(([k, v]) => {
-        if (k !== "queuedAt") formBody.append(k, String(v));
-      });
-      const res = await fetch(BOOKING_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-        body: formBody.toString()
-      });
-      if (!res.ok) remaining.push(item);
-    } catch (_) {
-      remaining.push(item);
-    }
+    const cleanPayload = {};
+    Object.entries(item).forEach(([k, v]) => {
+      if (k !== "queuedAt") cleanPayload[k] = v;
+    });
+    const res = await postToBookingBackend(cleanPayload);
+    if (!res.sentLive) remaining.push(item);
   }
   localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(remaining));
   updateOfflineStatusBar();
@@ -2784,6 +2820,91 @@ function openBookingManageModal(ticketId = "", mode = "reschedule") {
   if (modal) modal.classList.add("active");
 }
 
+function showBookingActionReceiptSlip(data, modeLabel, telegramSent, sentLive) {
+  const slip = document.getElementById("ticketSlip");
+  const slipId = document.getElementById("slipTicketId");
+  const slipSummary = document.getElementById("slipSummary");
+  const preview = document.getElementById("fullDigitalMessagePreview");
+  const copyBtn = document.getElementById("copyFullMessageBtn");
+  const shareBtn = document.getElementById("shareMonogramBtn");
+  const waBtn = document.getElementById("slipWhatsappBtn");
+  const smsBtn = document.getElementById("slipSmsBtn");
+  const qrContainer = document.getElementById("bookingReceiptQr");
+  const verifyLinkText = document.getElementById("bookingVerifyLinkText");
+  const sealBox = document.getElementById("bookingVerifiedSealBox");
+  if (!slip || !slipId || !slipSummary || !preview) return;
+
+  const verifyUrl = `${PORTAL_URL}/booking-test.html?ticket=${encodeURIComponent(data.ticketId)}`;
+  const fullMsg = [
+    `🖼️ মন্দিরের মনোগ্রাম: ${MONOGRAM_IMG_URL}`,
+    "🌸 ► ॐ ◄ 🌸",
+    "🛕 শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধা-কৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+    "📍 উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ",
+    modeLabel,
+    `🎟️ টিকিট / PNR নম্বর: ${data.ticketId}`,
+    `🙏 ভক্তের নাম: ${data.name}`,
+    data.phone ? `📞 মোবাইল / হোয়াটসঅ্যাপ: ${data.phone}` : "",
+    data.oldDate ? `🗓️ পূর্বের তারিখ (বাতিল/মুক্ত): ${formatBnDateFromKey(data.oldDate)} (${data.oldDate})` : "",
+    `📅 বর্তমান/নতুন তারিখ: ${formatBnDateFromKey(data.date)} (${data.date})`,
+    `🕒 সময় / বেলা: ${data.timeSlot}`,
+    `🎉 উপলক্ষ ও সেবা: ${data.occasion} (${data.serviceType})`,
+    data.reason ? `📝 কারণ: ${data.reason}` : "",
+    `🔗 ভেরিফিকেশন টিকিট: ${verifyUrl}`,
+    "হরে কৃষ্ণ! রাধে রাধে। 🙏"
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  slipId.textContent = data.ticketId;
+  if (verifyLinkText) verifyLinkText.textContent = `ভেরিফিকেশন লিংক: ${verifyUrl}`;
+  renderQrCodeIntoElement(qrContainer, verifyUrl, 2);
+
+  const tgLine = telegramSent
+    ? "✅ টেলিগ্রাম বটে আপডেট ও কনফার্মেশন পাঠানো হয়েছে।"
+    : sentLive
+    ? "⚠️ ব্যাকএন্ডে আপডেট গেছে, কিন্তু টেলিগ্রাম বট ডেলিভারি নিশ্চিত হয়নি (Apps Script Webhook যাচাই করুন)।"
+    : "📴 অফলাইনে সংরক্ষিত হয়েছে; নেট এলে সিংক হবে।";
+
+  slipSummary.innerHTML = `
+    <div><strong>${escapeHtml(modeLabel)}</strong></div>
+    <div><strong>🎟️ PNR / টিকিট নম্বর:</strong> ${escapeHtml(data.ticketId)}</div>
+    <div><strong>🙏 ভক্তের নাম:</strong> ${escapeHtml(data.name)} ${data.phone ? `(${escapeHtml(data.phone)})` : ""}</div>
+    ${data.oldDate ? `<div><strong>🗑️ বাতিলকৃত পূর্বের তারিখ:</strong> ${escapeHtml(formatBnDateFromKey(data.oldDate))}</div>` : ""}
+    <div><strong>📅 তারিখ:</strong> ${escapeHtml(formatBnDateFromKey(data.date))} — ${escapeHtml(data.timeSlot)}</div>
+    <div style="margin-top:4px; color:#b45309; font-weight:700;">${tgLine}</div>
+  `;
+
+  if (sealBox) {
+    sealBox.innerHTML = `<strong>🌸 ► ॐ ◄ 🌸 আপডেট সিল:</strong> রেফারেন্স <code>${escapeHtml(data.ticketId)}</code> • ${escapeHtml(tgLine)}`;
+  }
+
+  preview.textContent = fullMsg;
+  const cleanPhone = String(data.phone || "").replace(/[^0-9]/g, "");
+  if (waBtn) waBtn.href = buildWhatsappUrlFromPhone(data.phone, fullMsg);
+  if (smsBtn) {
+    smsBtn.href = cleanPhone
+      ? `sms:${cleanPhone}?body=${encodeURIComponent(fullMsg)}`
+      : `sms:?body=${encodeURIComponent(fullMsg)}`;
+  }
+  if (shareBtn) {
+    shareBtn.onclick = () => shareConfirmationWithMonogram(fullMsg, data.ticketId);
+  }
+  if (copyBtn) {
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(fullMsg);
+      } catch (_) {}
+      copyBtn.textContent = "✓ কপি হয়েছে!";
+      setTimeout(() => {
+        copyBtn.textContent = "📋 কনফার্মেশন মেসেজ কপি করুন";
+      }, 2000);
+    };
+  }
+
+  slip.classList.add("show");
+  slip.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 function initBookingManageModal() {
   document.getElementById("openManageByPnrBtn")?.addEventListener("click", () => {
     openBookingManageModal("", "reschedule");
@@ -2805,7 +2926,7 @@ function initBookingManageModal() {
     }
 
     const existing = allBookingRecords.find((r) => String(r.ticketId) === ticketId);
-    const oldDate = existing ? existing.date : "";
+    const oldDate = existing ? normalizeDateKey(existing.date) : "";
 
     if (mode === "cancel") {
       saveCancelledBookingLocal({
@@ -2814,11 +2935,11 @@ function initBookingManageModal() {
         name: existing ? existing.name : "ভক্তবৃন্দ",
         occasion: existing ? existing.occasion : "",
         reason,
+        tag: "বাতিল",
         cancelledAt: new Date().toISOString()
       });
       removeInstantBookingLocal(ticketId, oldDate);
 
-      // ক্যাশ থেকেও বাতিলকৃতটি সরানো
       try {
         const cached = JSON.parse(localStorage.getItem(BOOKINGS_CACHE_KEY) || "[]");
         const updatedCache = (Array.isArray(cached) ? cached : []).map((row) =>
@@ -2831,26 +2952,15 @@ function initBookingManageModal() {
         action: "cancelBooking",
         ticketId,
         date: oldDate,
+        name: existing ? existing.name : "ভক্তবৃন্দ",
+        phone: existing ? existing.phone : "",
         reason,
         status: "Cancelled"
       };
 
-      let sentLive = false;
-      if (navigator.onLine && BOOKING_SCRIPT_URL) {
-        try {
-          const formBody = new URLSearchParams();
-          Object.entries(cancelPayload).forEach(([k, v]) => formBody.append(k, String(v)));
-          const res = await fetch(BOOKING_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-            body: formBody.toString()
-          });
-          if (res.ok) sentLive = true;
-        } catch (_) {}
-      }
-      if (!sentLive) addToOfflineQueue(cancelPayload);
+      const backendResult = await postToBookingBackend(cancelPayload);
+      if (!backendResult.sentLive) addToOfflineQueue(cancelPayload);
 
-      // তাৎক্ষণিক স্টেট আপডেট
       allBookingRecords = allBookingRecords.filter((r) => String(r.ticketId) !== ticketId);
       const rebuilt = rebuildBookingsMap(allBookingRecords);
       bookingsByDate = rebuilt.map;
@@ -2860,12 +2970,32 @@ function initBookingManageModal() {
       document.getElementById("bookingManageModalBackdrop")?.classList.remove("active");
       renderCalendar();
       renderRecentBookingsTable();
-      alert(`❌ বুকিং (${ticketId}) বাতিল করা হয়েছে এবং ক্যালেন্ডার থেকে রেড মার্ক সরানো হয়েছে।`);
+
+      showBookingActionReceiptSlip(
+        {
+          ticketId,
+          name: existing ? existing.name : "ভক্তবৃন্দ",
+          phone: existing ? existing.phone : "",
+          date: oldDate,
+          timeSlot: existing ? existing.timeSlot : "",
+          occasion: existing ? existing.occasion : "",
+          serviceType: existing ? existing.serviceType : "",
+          reason
+        },
+        "❌ বুকিং বাতিলকৃত রসিদ",
+        backendResult.telegramSent,
+        backendResult.sentLive
+      );
+
+      alert(
+        `❌ বুকিং (${ticketId}) বাতিল করা হয়েছে এবং ক্যালেন্ডার থেকে রেড মার্ক সরানো হয়েছে।` +
+          (backendResult.telegramSent ? "" : "\n⚠️ টেলিগ্রাম বট ডেলিভারি নিশ্চিত হয়নি; রসিদ থেকে WhatsApp/কপি করে পাঠাতে পারেন।")
+      );
       return;
     }
 
-    // Reschedule / Update
-    const newDate = sanitizePlainText(document.getElementById("manageNewDate").value, 20);
+    // Reschedule / Update + পুরনো তারিখ বাধ্যতামূলক বাতিল/মুক্ত
+    const newDate = normalizeDateKey(sanitizePlainText(document.getElementById("manageNewDate").value, 20));
     const newTimeSlot = sanitizePlainText(document.getElementById("manageNewTimeSlot").value, 100);
     const newOccasion = sanitizePlainText(document.getElementById("manageNewOccasion").value, 160);
     const newServiceType = sanitizePlainText(document.getElementById("manageNewServiceType").value, 100);
@@ -2874,6 +3004,19 @@ function initBookingManageModal() {
     if (!newDate) {
       alert("নতুন তারিখ নির্বাচন করুন।");
       return;
+    }
+
+    if (oldDate && oldDate !== newDate) {
+      saveCancelledBookingLocal({
+        ticketId,
+        date: oldDate,
+        name: existing ? existing.name : "ভক্তবৃন্দ",
+        occasion: existing ? existing.occasion : "",
+        reason: `রিসিডিউল হয়ে ${newDate}-এ স্থানান্তরিত (${reason})`,
+        tag: "রিসিডিউল-মুক্ত",
+        cancelledAt: new Date().toISOString()
+      });
+      removeInstantBookingLocal(ticketId, oldDate);
     }
 
     const updatedRecord = {
@@ -2892,11 +3035,27 @@ function initBookingManageModal() {
 
     saveInstantBookingLocal(updatedRecord);
 
+    try {
+      const cached = JSON.parse(localStorage.getItem(BOOKINGS_CACHE_KEY) || "[]");
+      const updatedCache = (Array.isArray(cached) ? cached : []).map((row) => {
+        const sameTicket = String(row.ticketId || "") === ticketId;
+        const sameOldDate = oldDate && normalizeDateKey(row.date || row.Date || "") === oldDate;
+        if (sameTicket || sameOldDate) {
+          return { ...row, date: newDate, Date: newDate, status: "Approved" };
+        }
+        return row;
+      });
+      localStorage.setItem(BOOKINGS_CACHE_KEY, JSON.stringify(updatedCache));
+    } catch (_) {}
+
     const resPayload = {
       action: "rescheduleBooking",
       ticketId,
       oldDate,
+      cancelOldDate: oldDate && oldDate !== newDate ? "true" : "false",
       newDate,
+      name: updatedRecord.name,
+      phone: updatedRecord.phone,
       timeSlot: updatedRecord.timeSlot,
       occasion: updatedRecord.occasion,
       serviceType: updatedRecord.serviceType,
@@ -2904,20 +3063,8 @@ function initBookingManageModal() {
       reason
     };
 
-    let sentLive = false;
-    if (navigator.onLine && BOOKING_SCRIPT_URL) {
-      try {
-        const formBody = new URLSearchParams();
-        Object.entries(resPayload).forEach(([k, v]) => formBody.append(k, String(v)));
-        const res = await fetch(BOOKING_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-          body: formBody.toString()
-        });
-        if (res.ok) sentLive = true;
-      } catch (_) {}
-    }
-    if (!sentLive) addToOfflineQueue(resPayload);
+    const backendResult = await postToBookingBackend(resPayload);
+    if (!backendResult.sentLive) addToOfflineQueue(resPayload);
 
     const merged = [
       updatedRecord,
@@ -2933,11 +3080,25 @@ function initBookingManageModal() {
       viewMonth = mm - 1;
     }
     selectedDateKey = newDate;
+    hideBookedDetails();
+    document.getElementById("eventDetailModalBackdrop")?.classList.remove("active");
     document.getElementById("bookingManageModalBackdrop")?.classList.remove("active");
     renderCalendar();
     renderRecentBookingsTable();
     showBookedDetails(newDate, bookingsByDate[newDate] || [updatedRecord]);
-    alert(`✏️ বুকিং (${ticketId}) নতুন তারিখ ${formatBnDateFromKey(newDate)}-এ পরিবর্তন করা হয়েছে!`);
+
+    showBookingActionReceiptSlip(
+      { ...updatedRecord, oldDate, reason },
+      "✏️ সিডিউল পরিবর্তন (Reschedule) রসিদ",
+      backendResult.telegramSent,
+      backendResult.sentLive
+    );
+
+    alert(
+      `✏️ বুকিং (${ticketId}) নতুন তারিখ ${formatBnDateFromKey(newDate)}-এ পরিবর্তন করা হয়েছে` +
+        (oldDate && oldDate !== newDate ? ` এবং পুরনো তারিখ (${formatBnDateFromKey(oldDate)}) বাতিল/মুক্ত করা হয়েছে।` : "।") +
+        (backendResult.telegramSent ? "" : "\n⚠️ টেলিগ্রাম বট ডেলিভারি নিশ্চিত হয়নি; রসিদ থেকে WhatsApp/কপি করে পাঠাতে পারেন।")
+    );
   });
 }
 
@@ -2998,6 +3159,7 @@ async function syncAllDataFromBackend(showToast = false) {
     ...sheetBookings.filter((srv) => {
       const srvId = String(srv.ticketId || "").trim();
       const srvDate = normalizeDateKey(srv.date || srv.Date || "");
+      if (isBookingCancelledLocally(srvId, srvDate)) return false;
       const inInstant = instantList.some(
         (inst) =>
           String(inst.ticketId || "").trim() === srvId &&
@@ -3226,19 +3388,8 @@ function initBookingForm() {
       ? "⏳ আবেদন ও টেলিগ্রাম নোটিফিকেশন পাঠানো হচ্ছে..."
       : "📴 অফলাইনে আবেদন সংরক্ষণ করা হচ্ছে...";
 
-    let sentLive = false;
-    if (navigator.onLine && BOOKING_SCRIPT_URL) {
-      try {
-        const formBody = new URLSearchParams();
-        Object.entries(payload).forEach(([k, v]) => formBody.append(k, String(v)));
-        const res = await fetch(BOOKING_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-          body: formBody.toString()
-        });
-        if (res.ok) sentLive = true;
-      } catch (_) {}
-    }
+    const backendResult = await postToBookingBackend(payload);
+    const sentLive = backendResult.sentLive;
 
     if (!sentLive) {
       addToOfflineQueue(payload);
@@ -3251,8 +3402,10 @@ function initBookingForm() {
     if (verifyLinkText) verifyLinkText.textContent = `ভেরিফিকেশন লিংক: ${verifyUrl}`;
     renderQrCodeIntoElement(qrContainer, verifyUrl, 2);
 
-    const statusLine = sentLive
-      ? "✅ ক্যালেন্ডারে তাৎক্ষণিক রেড মার্ক যুক্ত হয়েছে এবং টেলিগ্রামে নোটিফিকেশন পাঠানো হয়েছে।"
+    const statusLine = backendResult.telegramSent
+      ? "✅ ক্যালেন্ডারে তাৎক্ষণিক রেড মার্ক যুক্ত হয়েছে এবং টেলিগ্রাম বটে অনুমোদনের জন্য পাঠানো হয়েছে।"
+      : sentLive
+      ? "⚠️ ব্যাকএন্ডে আবেদন গেছে, কিন্তু টেলিগ্রাম বট থেকে কনফার্মেশন/বাতিল মেসেজ নিশ্চিত হয়নি (Apps Script Webhook চেক করুন)।"
       : "📴 অফলাইনে সংরক্ষিত হয়েছে ও ক্যালেন্ডারে রেড মার্ক যুক্ত হয়েছে; নেট এলে টেলিগ্রামে পাঠানো হবে।";
 
     slipSummary.innerHTML = `
@@ -3271,15 +3424,7 @@ function initBookingForm() {
     preview.textContent = fullMsg;
 
     const cleanPhone = phone.replace(/[^0-9]/g, "");
-    const waPhone = cleanPhone.startsWith("880")
-      ? cleanPhone
-      : cleanPhone.startsWith("0")
-      ? `88${cleanPhone}`
-      : cleanPhone;
-
-    waBtn.href = waPhone
-      ? `https://wa.me/${waPhone}?text=${encodeURIComponent(fullMsg)}`
-      : `https://wa.me/?text=${encodeURIComponent(fullMsg)}`;
+    waBtn.href = buildWhatsappUrlFromPhone(phone, fullMsg);
     smsBtn.href = cleanPhone
       ? `sms:${cleanPhone}?body=${encodeURIComponent(fullMsg)}`
       : `sms:?body=${encodeURIComponent(fullMsg)}`;
@@ -3369,20 +3514,8 @@ function initPersonalEventForm() {
     savePersonalEventLocal(newEv);
 
     const eventPayload = { action: "savePersonalEvent", ...newEv };
-    let sentLive = false;
-    if (navigator.onLine && BOOKING_SCRIPT_URL) {
-      try {
-        const formBody = new URLSearchParams();
-        Object.entries(eventPayload).forEach(([k, v]) => formBody.append(k, String(v)));
-        const res = await fetch(BOOKING_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-          body: formBody.toString()
-        });
-        if (res.ok) sentLive = true;
-      } catch (_) {}
-    }
-    if (!sentLive) {
+    const backendResult = await postToBookingBackend(eventPayload);
+    if (!backendResult.sentLive) {
       addToOfflineQueue(eventPayload);
     }
 
