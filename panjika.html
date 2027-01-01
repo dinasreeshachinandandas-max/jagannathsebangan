@@ -411,7 +411,10 @@
       <button type="button" id="btn-en" onclick="setLanguage('en')">EN</button>
       <button type="button" id="btn-hi" onclick="setLanguage('hi')">HI</button>
     </div>
-    <div class="theme-switch"><button type="button" onclick="toggleDarkMode()">🌙 / ☀️</button></div>
+    <div class="theme-switch">
+      <button type="button" id="date-order-quick-btn" onclick="toggleDateOrderQuick()">📆 ইংরেজি তারিখ আগে</button>
+      <button type="button" onclick="toggleDarkMode()">🌙 / ☀️</button>
+    </div>
   </div>
 
   <div class="printed-header-banner">
@@ -503,9 +506,9 @@
     </div>
     <div class="hero-main-grid">
       <div>
-        <div class="hero-big-day" id="hero-big-day">৩১</div>
-        <div class="hero-bangla-month" id="hero-bangla-month">পৌষ ১৪৩৩ • একাডেমি: ১৬ পৌষ ১৪৩৩</div>
-        <div class="hero-eng-sub" id="hero-eng-sub">৩১ ডিসেম্বর ২০২৬ • বৃহস্পতিবার</div>
+        <div class="hero-big-day" id="hero-big-day">০১</div>
+        <div class="hero-bangla-month" id="hero-bangla-month">০১ জানুয়ারি ২০২৭ • শুক্রবার</div>
+        <div class="hero-eng-sub" id="hero-eng-sub">১৭ পৌষ ১৪৩৩ • একাডেমি: ১৬ পৌষ ১৪৩৩</div>
         <div class="hero-live-clock" id="hero-live-clock">🕒 সময় সিঙ্ক সক্রিয়</div>
       </div>
       <div class="hero-sun-box">
@@ -847,6 +850,10 @@
             <button type="button" id="view-btn-list" class="cal-view-btn active" onclick="setCalendarViewMode('list')">📋 বং লিস্ট ভিউ</button>
             <button type="button" id="view-btn-grid" class="cal-view-btn" onclick="setCalendarViewMode('grid')">🗓️ গ্রিড ভিউ</button>
           </div>
+          <div class="cal-view-toggle-group">
+            <button type="button" id="order-btn-eng" class="cal-view-btn active" onclick="setDateOrder('eng_first')">ইংরেজি আগে</button>
+            <button type="button" id="order-btn-bn" class="cal-view-btn" onclick="setDateOrder('bn_first')">বাংলা আগে</button>
+          </div>
           <button type="button" class="btn-outline" onclick="triggerGlobalAutoSync(true)">↻ সিঙ্ক</button>
         </div>
         <div class="calendar-filter-row" id="calendar-filter-row">
@@ -863,8 +870,8 @@
           <option value="9">September (সেপ্টেম্বর ২০২৬ - ভাদ্র/আশ্বিন ১৪৩৩)</option>
           <option value="10">October (অক্টোবর ২০২৬ - আশ্বিন/কার্তিক ১৪৩৩)</option>
           <option value="11">November (নভেম্বর ২০২৬ - কার্তিক/অগ্রহায়ণ ১৪৩৩)</option>
-          <option value="12" selected>December (ডিসেম্বর ২০২৬ - অগ্রহায়ণ/পৌষ ১৪৩৩)</option>
-          <option value="1">January (জানুয়ারি ২০২৭ - পৌষ/মাঘ ১৪৩৩)</option>
+          <option value="12">December (ডিসেম্বর ২০২৬ - অগ্রহায়ণ/পৌষ ১৪৩৩)</option>
+          <option value="1" selected>January (জানুয়ারি ২০২৭ - পৌষ/মাঘ ১৪৩৩)</option>
           <option value="2">February (ফেব্রুয়ারি ২০২৭ - মাঘ/ফাল্গুন ১৪৩৩)</option>
           <option value="3">March (মার্চ ২০২৭ - ফাল্গুন/চৈত্র ১৪৩৩)</option>
         </select>
@@ -879,8 +886,8 @@
       </div>
 
       <div class="card">
-        <div class="section-heading">🪔 ব্রত, পারণ ও বিশেষ উৎসব তালিকা</div>
-        <table><thead><tr><th>খ্রীষ্টাব্দ</th><th>বঙ্গাব্দ</th><th>বার</th><th>ব্রতসমূহ ও মহোৎসব</th><th>পারণ</th></tr></thead><tbody id="festival-table-body"></tbody></table>
+        <div class="section-heading">🪔 ব্রত, পারণ ও বিশেষ উৎসব তালিকা (ইংরেজি তারিখ আগে)</div>
+        <table><thead><tr><th>খ্রীষ্টাব্দ (ইংরেজি)</th><th>বঙ্গাব্দ</th><th>বার</th><th>ব্রতসমূহ ও মহোৎসব</th><th>পারণের সময় তৎপরদিন</th></tr></thead><tbody id="festival-table-body"></tbody></table>
       </div>
     </section>
 
@@ -913,13 +920,14 @@
       </div>
 
       <div class="card">
-        <div class="section-heading">💍 শুভ বিবাহ, লগ্ন ও মাঙ্গলিক দিনসূচী</div>
+        <div class="section-heading">💍 শুভ বিবাহ, পঞ্চামৃত, সাতভক্ষণ ও অন্নপ্রাশন দিনসূচী (১৪৩৩ বঙ্গাব্দ)</div>
         <ul class="lagn-slot-list" id="bibidh-lagn-slot-list">
           <li><strong>০৯ অগ্রহায়ণ ১৪৩৩:</strong> সন্ধ্যা ১৬:৪৭ এরপর বৃষ, মিথুন, কর্কট ও সিংহ লগ্নে।</li>
           <li><strong>১৮ অগ্রহায়ণ ১৪৩৩ (০৫ ডিসে ২০২৬):</strong> রাত্রি ২২:৫২ এরপর সিংহ ও তুলা লগ্নে।</li>
           <li><strong>২২ অগ্রহায়ণ ১৪৩৩ (০৯ ডিসে ২০২৬):</strong> পূর্ণিমা, সাধভক্ষণ ও সুতিহিবৃকযোগে বিবাহ।</li>
-          <li><strong>১৩ মাঘ ১৪৩৩ (২৬ জানুয়ারি ২০২৭):</strong> বৃশ্চিক ও ধনু লগ্নে বিবাহ।</li>
-          <li><strong>১৬ ফাল্গুন ১৪৩৩ (০১ মার্চ ২০২৭):</strong> মকর লগ্নে বিবাহ।</li>
+          <li><strong>মাঘ (শ্রী মাধব) মাস, ৩০ দিন (জানুয়ারি-ফেব্রুয়ারি ২০২৭):</strong> বিবাহ: ০৩/১১/১৩/১৪/২৭/২৮ • পঞ্চামৃত: ৭/২৭ • সাতভক্ষণ: ০৭/২৩/২৪/২৭ • অন্নপ্রাশন: ০৫/২৪/২৭।</li>
+          <li><strong>ফাল্গুন (শ্রী গোবিন্দ) মাস, ৩০ দিন (ফেব্রুয়ারি-মার্চ ২০২৭):</strong> বিবাহ: ০৩/০৯/১১/১৬/২৮/২৯ • পঞ্চামৃত: ০৫/০৬/২৬ • সাতভক্ষণ: ০৫/০৬/২৫/২৬/২৯ • অন্নপ্রাশন: ০৫/০৬/২৫/২৬।</li>
+          <li><strong>চৈত্র (শ্রী বিষ্ণু) মাস, ৩০ দিন (মার্চ-এপ্রিল ২০২৭):</strong> বিবাহ: নাই • পঞ্চামৃত: ০৩/২৪ • সাতভক্ষণ: ০২/০৩/০৭/২৩/২৭ • অন্নপ্রাশন: ০২/২৪/২৭।</li>
         </ul>
       </div>
 
@@ -932,6 +940,13 @@
     <section id="tab-settings" class="tab-pane">
       <div class="card">
         <div class="section-heading">⚙️ পঞ্জিকা ও সিস্টেম সেটিংস</div>
+        <div class="setting-row">
+          <div><strong>তারিখ প্রদর্শনের ক্রম (ক্যালেন্ডার)</strong></div>
+          <select id="date-order-select" onchange="setDateOrder(this.value)">
+            <option value="eng_first" selected>ইংরেজি তারিখ আগে (ডিফল্ট)</option>
+            <option value="bn_first">বাংলা তারিখ আগে</option>
+          </select>
+        </div>
         <div class="setting-row">
           <div><strong>গণনা পদ্ধতি</strong></div>
           <select id="calc-method" class="admin-controlled-field" onchange="updateCalculation()">
@@ -1067,6 +1082,7 @@
   <script>
     const OFFICIAL_PANJIKA_BASE_URL = "https://jagannathsebangan.vercel.app";
     const PUBLISHER_PHOTO_KEY = "panjikaPublisherCustomPhotoV1";
+    const DATE_ORDER_KEY = "panjikaDateOrderPrefV1";
     const PHOTO_CANDIDATES = [
       "./images/uploads/1797480332317.jpg",
       "https://cdn.jsdelivr.net/gh/dinasreeshachinandas-max/jagannathsebangan@main/images/uploads/1797480332317.jpg",
@@ -1080,7 +1096,7 @@
     const toBanglaDigits = (s) => String(s).split('').map(c => bnDigits[c] || c).join('');
     const escapeHtml = (r) => String(r ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const padTwo = (n) => String(n).padStart(2,'0');
-    const parseIso = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); return m ? {yr:+m[1],mo:+m[2],da:+m[3]} : {yr:2026,mo:12,da:31}; };
+    const parseIso = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); return m ? {yr:+m[1],mo:+m[2],da:+m[3]} : {yr:2027,mo:1,da:1}; };
     const formatIso = (y,m,d) => { const dt = new Date(Date.UTC(y,m-1,d)); return `${dt.getUTCFullYear()}-${padTwo(dt.getUTCMonth()+1)}-${padTwo(dt.getUTCDate())}`; };
     const addDaysIso = (iso, d) => { const p = parseIso(iso); return formatIso(p.yr,p.mo,p.da+d); };
     const diffDaysIso = (a,b) => Math.round((Date.UTC(parseIso(a).yr,parseIso(a).mo-1,parseIso(a).da)-Date.UTC(parseIso(b).yr,parseIso(b).mo-1,parseIso(b).da))/86400000);
@@ -1092,8 +1108,8 @@
       {key:"আষাঢ়",start:"2026-06-15",end:"2026-07-16",yr:1433},{key:"শ্রাবণ",start:"2026-07-17",end:"2026-08-16",yr:1433},
       {key:"ভাদ্র",start:"2026-08-17",end:"2026-09-16",yr:1433},{key:"আশ্বিন",start:"2026-09-17",end:"2026-10-17",yr:1433},
       {key:"কার্তিক",start:"2026-10-18",end:"2026-11-16",yr:1433},{key:"অগ্রহায়ণ",start:"2026-11-17",end:"2026-12-16",yr:1433},
-      {key:"পৌষ",start:"2026-12-17",end:"2027-01-14",yr:1433},{key:"মাঘ",start:"2027-01-15",end:"2027-02-12",yr:1433},
-      {key:"ফাল্গুন",start:"2027-02-13",end:"2027-03-14",yr:1433},{key:"চৈত্র",start:"2027-03-15",end:"2027-04-14",yr:1433}
+      {key:"পৌষ",start:"2026-12-17",end:"2027-01-15",yr:1433},{key:"মাঘ",start:"2027-01-16",end:"2027-02-13",yr:1433},
+      {key:"ফাল্গুন",start:"2027-02-14",end:"2027-03-15",yr:1433},{key:"চৈত্র",start:"2027-03-16",end:"2027-04-14",yr:1433}
     ];
     const ACAD_SEQ = BN_SEQ.map(m => ({...m, start:addDaysIso(m.start,-1), end:addDaysIso(m.end,-1)}));
     function getBnDate(iso, seq=BN_SEQ) {
@@ -1125,25 +1141,53 @@
       {type:"চন্দ্রগ্রহণ",date:"২০২৬-০৮-২৮",desc:"সূতক কাল: ০৯ ঘণ্টা পূর্বে আরম্ভ। গ্রহণান্তে স্নান, আহ্নিক ও ভগবৎ কর্ম।"},
       {type:"সূর্যগ্রহণ",date:"২০২৭-০২-০৬",desc:"সূতক কাল: ১২ ঘণ্টা পূর্বে আরম্ভ। গ্রহণান্তে স্নান ও হরিনাম জপ।"}
     ];
+
+    /* === আপনার দেওয়া ক্যালেন্ডার অনুযায়ী মাঘ, ফাল্গুন ও চৈত্র মাসের হুবহু তিথি, ব্রত ও পারণের সময় সংযোজিত === */
     let FESTIVALS_1433 = [
-      {iso:"2026-04-15",eng:"১৫ এপ্রি ২০২৬",bn:"০১ বৈশাখ ১৪৩৩",wd:"বুধবার",fest:"পহেলা বৈশাখ ও নববর্ষ মহোৎসব",paran:"-"},
-      {iso:"2026-05-27",eng:"২৭ মে ২০২৬",bn:"১৩ জ্যৈষ্ঠ ১৪৩৩",wd:"বুধবার",fest:"শ্রী মোহিনী একাদশী",paran:"২৮ মে প্রাতঃ ০৫:২৫ – ০৭:৪৮ (BST)"},
-      {iso:"2026-06-25",eng:"২৫ জুন ২০২৬",bn:"১১ আষাঢ় ১৪৩৩",wd:"বৃহস্পতিবার",fest:"শ্রী নির্জলা একাদশী",paran:"২৬ জুন প্রাতঃ ০৫:২২ – ০৭:৪৫ (BST)"},
-      {iso:"2026-07-16",eng:"১৬ জুলাই ২০২৬",bn:"০১ শ্রাবণ ১৪৩৩",wd:"বৃহস্পতিবার",fest:"শ্রী জগন্নাথ দেবের রথযাত্রা",paran:"-"},
-      {iso:"2026-08-24",eng:"২৪ আগস্ট ২০২৬",bn:"০৮ ভাদ্র ১৪৩৩",wd:"সোমবার",fest:"শ্রী পবিত্রা একাদশী",paran:"২৫ আগস্ট প্রাতঃ ০৫:৪৪ – ০৮:০২ (BST)"},
-      {iso:"2026-09-04",eng:"০৪ সেপ্টে ২০২৬",bn:"১৯ ভাদ্র ১৪৩৩",wd:"শুক্রবার",fest:"শ্রীকৃষ্ণ জন্মাষ্টমী মহোৎসব",paran:"-"},
-      {iso:"2026-09-18",eng:"১৮ সেপ্টে ২০২৬",bn:"০২ আশ্বিন ১৪৩৩",wd:"শুক্রবার",fest:"শ্রীরাধারাণীর আবির্ভাব তিথি (রাধাষ্টমী)",paran:"-"},
-      {iso:"2026-10-20",eng:"২০ অক্টো ২০২৬",bn:"০৩ কার্তিক ১৪৩৩",wd:"মঙ্গলবার",fest:"বিজয়া দশমী",paran:"-"},
-      {iso:"2026-11-08",eng:"০৮ নভে ২০২৬",bn:"২২ কার্তিক ১৪৩৩",wd:"রবিবার",fest:"দীপাবলি ও শ্যামা পূজা",paran:"-"},
-      {iso:"2026-12-04",eng:"০৪ ডিসে ২০২৬",bn:"১৮ অগ্রহায়ণ ১৪৩৩",wd:"শুক্রবার",fest:"শ্রী উৎপন্না একাদশী",paran:"০৫ ডিসে প্রাতঃ ০৬:৩৫ – ০৮:৫০ (BST)"},
-      {iso:"2026-12-20",eng:"২০ ডিসে ২০২৬",bn:"০৪ পৌষ ১৪৩৩",wd:"রবিবার",fest:"শ্রী মোক্ষদা একাদশী ও গীতা জয়ন্তী",paran:"২১ ডিসে প্রাতঃ ০৬:৪৬ – ০৯:০২ (BST)"},
-      {iso:"2026-12-31",eng:"৩১ ডিসে ২০২৬",bn:"১৬ পৌষ ১৪৩৩",wd:"বৃহস্পতিবার",fest:"বর্ষবিদায় • বৈষ্ণব নিত্যসেবা ও হরিনাম সংকীর্তন",paran:"প্রযোজ্য নয় (নিত্য প্রসাদ সেবা)"},
-      {iso:"2027-01-03",eng:"০৩ জানু ২০২৭",bn:"১৯ পৌষ ১৪৩৩",wd:"রবিবার",fest:"শ্রী সফলা একাদশী",paran:"০৪ জানু প্রাতঃ ০৬:৪৮ – ০৯:০৬ (BST)"},
-      {iso:"2027-01-14",eng:"১৪ জানু ২০২৭",bn:"৩০ পৌষ ১৪৩৩",wd:"বৃহস্পতিবার",fest:"মকর সংক্রান্তি ও গঙ্গাস্নান",paran:"-"},
-      {iso:"2027-01-18",eng:"১৮ জানু ২০২৭",bn:"০৪ মাঘ ১৪৩৩",wd:"সোমবার",fest:"শ্রী পুত্রদা একাদশী",paran:"১৯ জানু প্রাতঃ ০৬:৪৯ – ০৯:০৯ (BST)"},
-      {iso:"2027-02-18",eng:"১৮ ফেব ২০২৭",bn:"০৬ ফাল্গুন ১৪৩৩",wd:"বৃহস্পতিবার",fest:"শ্রী ভীষ্ম একাদশী",paran:"১৯ ফেব প্রাতঃ ০৬:৩৯ – ০৮:৫৮ (BST)"},
-      {iso:"2027-03-22",eng:"২২ মার্চ ২০২৭",bn:"০৮ চৈত্র ১৪৩৩",wd:"সোমবার",fest:"শ্রী গৌর পূর্ণিমা",paran:"-"}
+      {iso:"2026-04-15",eng:"১৫ এপ্রিল-২০২৬",bn:"০১ বৈশাখ ১৪৩৩",wd:"বুধবার",fest:"পহেলা বৈশাখ ও নববর্ষ মহোৎসব",paran:"-"},
+      {iso:"2026-05-27",eng:"২৭ মে-২০২৬",bn:"১৩ জ্যৈষ্ঠ ১৪৩৩",wd:"বুধবার",fest:"শ্রী মোহিনী একাদশী",paran:"২৮ মে প্রাতঃ ০৫:২৫ – ০৭:৪৮ (BST)"},
+      {iso:"2026-06-25",eng:"২৫ জুন-২০২৬",bn:"১১ আষাঢ় ১৪৩৩",wd:"বৃহস্পতিবার",fest:"শ্রী নির্জলা একাদশী",paran:"২৬ জুন প্রাতঃ ০৫:২২ – ০৭:৪৫ (BST)"},
+      {iso:"2026-07-16",eng:"১৬ জুলাই-২০২৬",bn:"০১ শ্রাবণ ১৪৩৩",wd:"বৃহস্পতিবার",fest:"শ্রী জগন্নাথ দেবের রথযাত্রা",paran:"-"},
+      {iso:"2026-08-24",eng:"২৪ আগস্ট-২০২৬",bn:"০৮ ভাদ্র ১৪৩৩",wd:"সোমবার",fest:"শ্রী পবিত্রা একাদশী",paran:"২৫ আগস্ট প্রাতঃ ০৫:৪৪ – ০৮:০২ (BST)"},
+      {iso:"2026-09-04",eng:"০৪ সেপ্টেম্বর-২০২৬",bn:"১৯ ভাদ্র ১৪৩৩",wd:"শুক্রবার",fest:"শ্রীকৃষ্ণ জন্মাষ্টমী মহোৎসব",paran:"-"},
+      {iso:"2026-09-18",eng:"১৮ সেপ্টেম্বর-২০২৬",bn:"০২ আশ্বিন ১৪৩৩",wd:"শুক্রবার",fest:"শ্রীরাধারাণীর আবির্ভাব তিথি (রাধাষ্টমী)",paran:"-"},
+      {iso:"2026-10-20",eng:"২০ অক্টোবর-২০২৬",bn:"০৩ কার্তিক ১৪৩৩",wd:"মঙ্গলবার",fest:"বিজয়া দশমী",paran:"-"},
+      {iso:"2026-11-08",eng:"০৮ নভেম্বর-২০২৬",bn:"২২ কার্তিক ১৪৩৩",wd:"রবিবার",fest:"দীপাবলি ও শ্যামা পূজা",paran:"-"},
+      {iso:"2026-12-04",eng:"০৪ ডিসেম্বর-২০২৬",bn:"১৮ অগ্রহায়ণ ১৪৩৩",wd:"শুক্রবার",fest:"শ্রী উৎপন্না একাদশী",paran:"০৫ ডিসে প্রাতঃ ০৬:৩৫ – ০৮:৫০ (BST)"},
+      {iso:"2026-12-20",eng:"২০ ডিসেম্বর-২০২৬",bn:"০৪ পৌষ ১৪৩৩",wd:"রবিবার",fest:"শ্রী মোক্ষদা একাদশী ও গীতা জয়ন্তী",paran:"২১ ডিসে প্রাতঃ ০৬:৪৬ – ০৯:০২ (BST)"},
+      {iso:"2026-12-31",eng:"৩১ ডিসেম্বর-২০২৬",bn:"১৬ পৌষ ১৪৩৩",wd:"বৃহস্পতিবার",fest:"বর্ষবিদায় • বৈষ্ণব নিত্যসেবা ও হরিনাম সংকীর্তন",paran:"প্রযোজ্য নয় (নিত্য প্রসাদ সেবা)"},
+      {iso:"2027-01-03",eng:"০৩ জানুয়ারি-২০২৭",bn:"১৯ পৌষ ১৪৩৩",wd:"রবিবার",fest:"শ্রী সফলা একাদশী",paran:"০৪ জানু প্রাতঃ ০৬:৪৮ – ০৯:০৬ (BST)"},
+      {iso:"2027-01-14",eng:"১৪ জানুয়ারি-২০২৭",bn:"৩০ পৌষ ১৪৩৩",wd:"বৃহস্পতিবার",fest:"মকর সংক্রান্তি ও গঙ্গাস্নান",paran:"-"},
+      {iso:"2027-01-18",eng:"১৮ জানুয়ারি-২০২৭",bn:"০৪ মাঘ ১৪৩৩",wd:"সোমবার",fest:"শ্রী পুত্রদা একাদশী",paran:"১৯ জানু প্রাতঃ ০৬:৪৯ – ০৯:০৯ (BST)"},
+
+      /* মাঘ (শ্রী মাধব) মাস, ৩০ দিন, জানুয়ারি-ফেব্রুয়ারি ২০২৭ */
+      {iso:"2027-01-19",eng:"১৯ জানুয়ারি-২০২৭",bn:"০৪ মাঘ",wd:"মঙ্গলবার",fest:"শ্রী কূর্মদ্বাদশী ব্রত",paran:"প্রাতঃ ০৬/৫৪/২৪ গতে ১০/২৯/১৮ মধ্যে"},
+      {iso:"2027-02-02",eng:"০২ ফেব্রুয়ারি-২০২৭",bn:"১৮ মাঘ",wd:"মঙ্গলবার",fest:"শ্রী ষট্‌তিলা একাদশী ব্রত",paran:"প্রাতঃ ০৬/৫০/০৯ গতে ১০/২৯/৫৫ মধ্যে"},
+      {iso:"2027-02-05",eng:"০৫ ফেব্রুয়ারি-২০২৭",bn:"২১ মাঘ",wd:"শুক্রবার",fest:"বৈষ্ণবাচার্য্য ড. শ্রীরাধাগোবিন্দ নাথজির স্মরণমঙ্গল উৎসব ও বৈষ্ণব সম্মেলন, চন্দ্রগঞ্জ, লক্ষ্মীপুর।",paran:"-"},
+      {iso:"2027-02-09",eng:"০৯ ফেব্রুয়ারি-২০২৭",bn:"২৫ মাঘ",wd:"মঙ্গলবার",fest:"বৃন্দাবনস্থিত কেশীঘাট শ্রীশ্রী মুরারীমোহন কুঞ্জের বর্তমান মহান্ত শ্রীশ্রী জগৎগুরু নিত্যানন্দ দ্বারাচার্য্য শ্রীশ্রী ১০৮ শ্যামসুন্দর দাস দেবাচার্য্য মহারাজজীর শুভ আবির্ভাব তিথি",paran:"-"},
+      {iso:"2027-02-11",eng:"১১ ফেব্রুয়ারি-২০২৭",bn:"২৭ মাঘ",wd:"বৃহস্পতিবার",fest:"শ্রীবসন্ত পঞ্চমী, শ্রীশ্রী গৌরপ্রিয়া শ্রীমতী বিষ্ণুপ্রিয়াদেবীর আবির্ভাব তিথি",paran:"-"},
+      {iso:"2027-02-13",eng:"১৩ ফেব্রুয়ারি-২০২৭",bn:"২৯ মাঘ",wd:"শনিবার",fest:"শ্রী শ্রী অদ্বৈত জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক",paran:"প্রাতঃ ০৬/৪৪/২৩ গতে ১০/২৮/১৯ মধ্যে"},
+
+      /* ফাল্গুন (শ্রী গোবিন্দ) মাস, ৩০ দিন, ফেব্রুয়ারি-মার্চ ২০২৭ */
+      {iso:"2027-02-14",eng:"১৪ ফেব্রুয়ারি-২০২৭",bn:"০১ ফাল্গুন",wd:"রবিবার",fest:"শ্রীশ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ-গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ মন্দিরের ৩য় প্রতিষ্ঠাবার্ষিকী উপলক্ষ্যে ৬৪ মোহান্তের ভোগ আরাধনা ও মহোৎসব, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।",paran:"-"},
+      {iso:"2027-02-17",eng:"১৭ ফেব্রুয়ারি-২০২৭",bn:"০৪ ফাল্গুন",wd:"বুধবার",fest:"শ্রীভৈমী একাদশী ব্রত",paran:"প্রাতঃ ০৬/৪১/৫৪ গতে ১০/২৭/২২ মধ্যে"},
+      {iso:"2027-02-19",eng:"১৯ ফেব্রুয়ারি-২০২৭",bn:"০৬ ফাল্গুন",wd:"শুক্রবার",fest:"৫৫৪ তম শ্রীশ্রী নিত্যানন্দ জয়ন্তী ব্রত, মধ্যাহ্নে অভিষেক",paran:"প্রাতঃ ০৬/৪০/৩৬ গতে ০৭/৫১/২৬ মধ্যে"},
+      {iso:"2027-02-20",eng:"২০ ফেব্রুয়ারি-২০২৭",bn:"০৭ ফাল্গুন",wd:"শনিবার",fest:"মাঘী পূর্ণিমা, প্রভুপাদ ১০৮ শ্রীশ্রী তিনকড়ি গোস্বামী মহারাজজীর শুভ আবির্ভাব।",paran:"-"},
+      {iso:"2027-03-01",eng:"০১ মার্চ-২০২৭",bn:"১৬ ফাল্গুন",wd:"সোমবার",fest:"প্রভুপাদ ১০৮ শ্রীশ্রী তিনকড়ি গোস্বামী মহারাজজীর তিরোভাব মহোৎসব",paran:"-"},
+      {iso:"2027-03-04",eng:"০৪ মার্চ-২০২৭",bn:"১৯ ফাল্গুন",wd:"বৃহস্পতিবার",fest:"শ্রী উন্মীলনী মহাদ্বাদশী ব্রত",paran:"প্রাতঃ ০৬/২৯/৩১ গতে ১০/২১/৪৩ মধ্যে"},
+      {iso:"2027-03-07",eng:"০৭ মার্চ-২০২৭",bn:"২২ ফাল্গুন",wd:"রবিবার",fest:"শ্রীশিব চতুর্দশী, মহাশিবরাত্রি ব্রত (বৃন্দাবনস্থিত কেশীঘাট শ্রীশ্রী মুরারীমোহন কুঞ্জের ভূতপূর্ব মহান্ত ১০৮ শ্রীশ্রী মুরারীদাস বাবাজী মহারাজজীর আবির্ভাব তিথি)",paran:"প্রাতঃ ০৬/২৬/৪৬ গতে ১০/২০/২০ মধ্যে"},
+
+      /* চৈত্র (শ্রী বিষ্ণু) মাস, ৩০ দিন, মার্চ-এপ্রিল ২০২৭ */
+      {iso:"2027-03-16",eng:"১৬ মার্চ-২০২৭",bn:"০১ চৈত্র",wd:"মঙ্গলবার",fest:"শ্রীবর্ষাণাতে রঙ্গোলী হোলি",paran:"-"},
+      {iso:"2027-03-19",eng:"১৯ মার্চ-২০২৭",bn:"০৪ চৈত্র",wd:"শুক্রবার",fest:"শ্রী আমলকী একাদশী ব্রত",paran:"প্রাতঃ ০৬/১৫/১৪ গতে ১০/১৪/১৮ মধ্যে"},
+      {iso:"2027-03-22",eng:"২২ মার্চ-২০২৭",bn:"০৭ চৈত্র",wd:"সোমবার",fest:"৫৪২তম শ্রীশ্রী গৌরপূর্ণিমা-সন্ধ্যায় অভিষেক, শ্রীশ্রী গৌরাঙ্গ মহাপ্রভুর জন্ম-জয়ন্তী ব্রত, শ্রীশ্রী রাধাকৃষ্ণের দোলযাত্রা, হোলি উৎসব",paran:"প্রাতঃ ০৬/১২/১৯ গতে ১০/১২/৪৫ মধ্যে"},
+      {iso:"2027-03-27",eng:"২৭ মার্চ-২০২৭",bn:"১২ চৈত্র",wd:"শনিবার",fest:"শ্রীপঞ্চমদোল",paran:"-"},
+      {iso:"2027-04-02",eng:"০২ এপ্রিল-২০২৭",bn:"১৮ চৈত্র",wd:"শুক্রবার",fest:"শ্রী পাপমোচনী একাদশী ব্রত",paran:"প্রাতঃ ০৮/৩৯/২৬ গতে ১০/০৬/৫৮ মধ্যে"},
+      {iso:"2027-04-04",eng:"০৪ এপ্রিল-২০২৭",bn:"২০ চৈত্র",wd:"রবিবার",fest:"শ্রী মধুকৃষ্ণা ত্রয়োদশী, বারুণী স্নান",paran:"-"},
+      {iso:"2027-04-10",eng:"১০ এপ্রিল-২০২৭",bn:"২৬ চৈত্র",wd:"শনিবার",fest:"শ্রীশ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেমসেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী- মন্দিরের ভূমিদাতা ও বিশিষ্ট দানবীর নিত্যধামগত শ্রী ননী গোপাল সাহা এর ১ম তিরোধান দিবস",paran:"-"},
+      {iso:"2027-04-14",eng:"১৪ এপ্রিল-২০২৭",bn:"৩০ চৈত্র",wd:"বুধবার",fest:"মহাবিষুব সংক্রান্তি / বর্ষ সমাপন",paran:"-"}
     ];
+
     const BIBAHO_MAP = {
       "2026-11-25":"সন্ধ্যা ১৬:৪৭ এরপর বৃষ, মিথুন, কর্কট ও সিংহ লগ্নে বিবাহ।",
       "2026-12-05":"রাত্রি ২২:৫২ এরপর সিংহ ও তুলা লগ্নে বিবাহ।",
@@ -1176,9 +1220,27 @@
 
     let selectedDayIso = getRealTodayIso();
     let lastAutoDay = selectedDayIso;
+    let dateOrderPref = localStorage.getItem(DATE_ORDER_KEY) || "eng_first";
     let adminUnlocked = false, calViewMode = "list", calFilter = "all", lastTriggeredAlarmKey = "", deferredPwaPrompt = null;
     const ARATI_SYMBOLS = ["🪔","🪷","☸️","🕉️"];
     let aratiIdx = 0;
+
+    function setDateOrder(pref) {
+      dateOrderPref = pref === "bn_first" ? "bn_first" : "eng_first";
+      localStorage.setItem(DATE_ORDER_KEY, dateOrderPref);
+      const qBtn = document.getElementById("date-order-quick-btn");
+      if (qBtn) qBtn.innerText = dateOrderPref === "eng_first" ? "📆 ইংরেজি তারিখ আগে" : "📖 বাংলা তারিখ আগে";
+      const sEl = document.getElementById("date-order-select");
+      if (sEl) sEl.value = dateOrderPref;
+      document.getElementById("order-btn-eng")?.classList.toggle("active", dateOrderPref === "eng_first");
+      document.getElementById("order-btn-bn")?.classList.toggle("active", dateOrderPref === "bn_first");
+      updateDateTimeDisplays(selectedDayIso);
+      renderCalendar(+(document.getElementById("eng-month-select")?.value || parseIso(selectedDayIso).mo));
+      renderFestivalTable();
+    }
+    function toggleDateOrderQuick() {
+      setDateOrder(dateOrderPref === "eng_first" ? "bn_first" : "eng_first");
+    }
 
     const getManualStore = () => { try { return JSON.parse(localStorage.getItem("panjikaDirectManualCorrectionsV1")||"{}"); } catch(e){return{};} };
     const saveManualStore = (o) => { try { localStorage.setItem("panjikaDirectManualCorrectionsV1", JSON.stringify(o)); } catch(e){} };
@@ -1199,29 +1261,19 @@
       const list = custom ? [custom, ...PHOTO_CANDIDATES] : [...PHOTO_CANDIDATES];
       let idx = 0;
       const tryNext = () => {
-        if (idx >= list.length) {
-          imgEl.src = buildFallbackAvatarSvg();
-          return;
-        }
+        if (idx >= list.length) { imgEl.src = buildFallbackAvatarSvg(); return; }
         imgEl.src = list[idx++];
       };
       imgEl.onerror = tryNext;
       tryNext();
     }
-
     function refreshAllPublisherPhotos() {
       document.querySelectorAll("#manager-profile-img, #footer-poster-img").forEach(applyPublisherPhotoWithFallback);
     }
-
     function setCustomPublisherPhoto(file) {
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          localStorage.setItem(PUBLISHER_PHOTO_KEY, String(reader.result));
-          refreshAllPublisherPhotos();
-        } catch (e) {}
-      };
+      reader.onload = () => { try { localStorage.setItem(PUBLISHER_PHOTO_KEY, String(reader.result)); refreshAllPublisherPhotos(); } catch (e) {} };
       reader.readAsDataURL(file);
     }
 
@@ -1233,137 +1285,77 @@
       if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       return audioCtx;
     }
-
-    function cycleAratiSymbol() {
-      aratiIdx = (aratiIdx + 1) % ARATI_SYMBOLS.length;
-      document.getElementById("divya-arati-symbol").innerText = ARATI_SYMBOLS[aratiIdx];
-    }
-
+    function cycleAratiSymbol() { aratiIdx = (aratiIdx + 1) % ARATI_SYMBOLS.length; document.getElementById("divya-arati-symbol").innerText = ARATI_SYMBOLS[aratiIdx]; }
     function playConchSound() {
       const ctx = getAudioCtx(); if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(340, now);
-      osc.frequency.exponentialRampToValueAtTime(415, now + 0.35);
-      osc.frequency.exponentialRampToValueAtTime(392, now + 1.3);
+      const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(415, now + 0.35); osc.frequency.exponentialRampToValueAtTime(392, now + 1.3);
       filter.type = "lowpass"; filter.frequency.value = 950;
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.18);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
-      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 1.5);
+      gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.18, now + 0.18); gain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 1.5);
     }
-
     function playBellSound() {
       const ctx = getAudioCtx(); if (!ctx) return;
       const now = ctx.currentTime;
       [1046.5, 1568, 2093].forEach((freq, i) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = "sine"; osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.12 / (i + 1), now);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 1.15);
+        gain.gain.setValueAtTime(0.12 / (i + 1), now); gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 1.15);
       });
     }
-
     function playDhakSound() {
       const ctx = getAudioCtx(); if (!ctx) return;
       const now = ctx.currentTime;
       [0, 0.22, 0.44].forEach((offset, idx) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(idx === 2 ? 135 : 105, now + offset);
-        osc.frequency.exponentialRampToValueAtTime(48, now + offset + 0.2);
-        gain.gain.setValueAtTime(0.32, now + offset);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.22);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now + offset); osc.stop(now + offset + 0.24);
+        osc.type = "triangle"; osc.frequency.setValueAtTime(idx === 2 ? 135 : 105, now + offset); osc.frequency.exponentialRampToValueAtTime(48, now + offset + 0.2);
+        gain.gain.setValueAtTime(0.32, now + offset); gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.22);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(now + offset); osc.stop(now + offset + 0.24);
       });
     }
-
     function playMridangaSound() {
       const ctx = getAudioCtx(); if (!ctx) return;
       const now = ctx.currentTime;
-      const beats = [
-        { t: 0, f: 92, type: "sine" },
-        { t: 0.16, f: 260, type: "triangle" },
-        { t: 0.32, f: 110, type: "sine" },
-        { t: 0.48, f: 310, type: "triangle" }
-      ];
-      beats.forEach(b => {
+      [{ t: 0, f: 92, type: "sine" }, { t: 0.16, f: 260, type: "triangle" }, { t: 0.32, f: 110, type: "sine" }, { t: 0.48, f: 310, type: "triangle" }].forEach(b => {
         const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = b.type;
-        osc.frequency.setValueAtTime(b.f, now + b.t);
-        osc.frequency.exponentialRampToValueAtTime(b.f * 0.55, now + b.t + 0.14);
-        gain.gain.setValueAtTime(0.22, now + b.t);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + b.t + 0.16);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now + b.t); osc.stop(now + b.t + 0.18);
+        osc.type = b.type; osc.frequency.setValueAtTime(b.f, now + b.t); osc.frequency.exponentialRampToValueAtTime(b.f * 0.55, now + b.t + 0.14);
+        gain.gain.setValueAtTime(0.22, now + b.t); gain.gain.exponentialRampToValueAtTime(0.001, now + b.t + 0.16);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(now + b.t); osc.stop(now + b.t + 0.18);
       });
     }
-
     function playHarmoniumOrganSound() {
       const ctx = getAudioCtx(); if (!ctx) return;
       const now = ctx.currentTime;
       [261.63, 392.0, 523.25].forEach(freq => {
         const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
-        osc.type = "sawtooth"; osc.frequency.value = freq;
-        filter.type = "lowpass"; filter.frequency.value = 1400;
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.07, now + 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
-        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 1.4);
+        osc.type = "sawtooth"; osc.frequency.value = freq; filter.type = "lowpass"; filter.frequency.value = 1400;
+        gain.gain.setValueAtTime(0.001, now); gain.gain.linearRampToValueAtTime(0.07, now + 0.12); gain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 1.4);
       });
     }
-
     function playFluteSound() {
       const ctx = getAudioCtx(); if (!ctx) return;
       const now = ctx.currentTime;
-      const notes = [523.25, 587.33, 659.25, 783.99, 659.25];
-      notes.forEach((freq, i) => {
-        const start = now + i * 0.22;
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.11, start + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.26);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(start); osc.stop(start + 0.28);
+      [523.25, 587.33, 659.25, 783.99, 659.25].forEach((freq, i) => {
+        const start = now + i * 0.22, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start); gain.gain.linearRampToValueAtTime(0.11, start + 0.05); gain.gain.exponentialRampToValueAtTime(0.001, start + 0.26);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(start); osc.stop(start + 0.28);
       });
     }
-
     let aratiSymphonyTimer = null, aratiStep = 0;
     function toggleFullAratiSymphony() {
       const btn = document.getElementById("arati-symphony-btn");
-      if (aratiSymphonyTimer) {
-        clearInterval(aratiSymphonyTimer); aratiSymphonyTimer = null;
-        btn?.classList.remove("active-sound");
-        return;
-      }
+      if (aratiSymphonyTimer) { clearInterval(aratiSymphonyTimer); aratiSymphonyTimer = null; btn?.classList.remove("active-sound"); return; }
       btn?.classList.add("active-sound");
       const seq = [playConchSound, playHarmoniumOrganSound, playMridangaSound, playFluteSound, playBellSound, playDhakSound];
       seq[0](); aratiStep = 1;
-      aratiSymphonyTimer = setInterval(() => {
-        seq[aratiStep % seq.length]();
-        aratiStep++;
-      }, 1500);
+      aratiSymphonyTimer = setInterval(() => { seq[aratiStep % seq.length](); aratiStep++; }, 1500);
     }
-
     function openPosterPreviewModal() {
-      const custom = localStorage.getItem(PUBLISHER_PHOTO_KEY);
-      const previewSrc = custom || OFFICIAL_POSTER_URL;
-      pjOpenModal(
-        "🖼️ অধ্যক্ষ পরিচিতি ও সেবাঙ্গন পোস্টার",
-        `<div style="text-align:center;">
-          <img src="${escapeHtml(previewSrc)}" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন পোস্টার" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()" style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;border:2px solid #d97706;background:#fff8e7;">
-          <p style="margin-top:10px;font-weight:700;color:#7f1d1d;">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস, অধ্যক্ষ</p>
-          <p style="font-size:12.5px;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।</p>
-        </div>`
-      );
+      const custom = localStorage.getItem(PUBLISHER_PHOTO_KEY), previewSrc = custom || OFFICIAL_POSTER_URL;
+      pjOpenModal("🖼️ অধ্যক্ষ পরিচিতি ও সেবাঙ্গন পোস্টার", `<div style="text-align:center;"><img src="${escapeHtml(previewSrc)}" alt="শ্রী শ্রী জগন্নাথ সেবাঙ্গন পোস্টার" onerror="this.onerror=null;this.src=buildFallbackAvatarSvg()" style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;border:2px solid #d97706;background:#fff8e7;"><p style="margin-top:10px;font-weight:700;color:#7f1d1d;">দীনশ্রী শচীনন্দন দাসানুদাস শ্রীবাস, অধ্যক্ষ</p><p style="font-size:12.5px;">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী।</p></div>`);
     }
 
     function updateEkadashiCountdown(iso) {
@@ -1375,17 +1367,17 @@
     }
 
     function renderUpcomingVratParanStrip(iso) {
-      const upcoming = FESTIVALS_1433.filter(f => f.iso >= iso).slice(0, 2);
-      const list = upcoming.length ? upcoming : FESTIVALS_1433.slice(0, 2);
+      const upcoming = FESTIVALS_1433.filter(f => f.iso >= iso).slice(0, 4);
+      const list = upcoming.length ? upcoming : FESTIVALS_1433.slice(0, 4);
       document.getElementById("upcoming-vrat-paran-strip").innerHTML = list.map(f => {
         const d = Math.max(0, diffDaysIso(f.iso, iso));
-        return `<div class="upcoming-mini-card" onclick="selectCalendarDate('${f.iso}')"><div class="up-title">🪔 ${escapeHtml(f.fest)}</div><div class="up-sub">${escapeHtml(f.eng)} (${escapeHtml(f.bn)})</div><span class="upcoming-pill-badge">${d===0?'আজ':toBanglaDigits(d)+' দিন বাকি'} • পারণ: ${escapeHtml(f.paran)}</span></div>`;
+        const dateHeading = dateOrderPref === "eng_first" ? `${escapeHtml(f.eng)} (${escapeHtml(f.bn)})` : `${escapeHtml(f.bn)} (${escapeHtml(f.eng)})`;
+        return `<div class="upcoming-mini-card" onclick="selectCalendarDate('${f.iso}')"><div class="up-title">🪔 ${escapeHtml(f.fest)}</div><div class="up-sub">${dateHeading} • ${escapeHtml(f.wd)}</div><span class="upcoming-pill-badge">${d===0?'আজ':toBanglaDigits(d)+' দিন বাকি'} • পারণ: ${escapeHtml(f.paran)}</span></div>`;
       }).join("");
     }
 
     function getEngInfo(iso, tz) {
-      const p = parseIso(iso);
-      const dt = new Date(Date.UTC(p.yr,p.mo-1,p.da,12,0,0));
+      const p = parseIso(iso), dt = new Date(Date.UTC(p.yr,p.mo-1,p.da,12,0,0));
       let wd = dt.getUTCDay();
       try {
         const w = new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"long"}).format(dt);
@@ -1396,30 +1388,18 @@
     }
 
     function renderWorldClocks() {
-      const zones = [
-        ["সেনবাগ / ঢাকা","Asia/Dhaka"],["কলকাতা / মায়াপুর","Asia/Kolkata"],["রিয়াদ","Asia/Riyadh"],
-        ["দুবাই","Asia/Dubai"],["লন্ডন","Europe/London"],["নিউ ইয়র্ক","America/New_York"],["সিডনি","Australia/Sydney"]
-      ];
+      const zones = [["সেনবাগ / ঢাকা","Asia/Dhaka"],["কলকাতা / মায়াপুর","Asia/Kolkata"],["রিয়াদ","Asia/Riyadh"],["দুবাই","Asia/Dubai"],["লন্ডন","Europe/London"],["নিউ ইয়র্ক","America/New_York"],["সিডনি","Australia/Sydney"]];
       const now = new Date();
       document.getElementById("world-clock-grid").innerHTML = zones.map(([city,tz])=>{
-        let t = "";
-        try { t = toBanglaDigits(new Intl.DateTimeFormat("bn-BD",{timeZone:tz,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now)); } catch(e){ t = "--:--"; }
+        let t = ""; try { t = toBanglaDigits(new Intl.DateTimeFormat("bn-BD",{timeZone:tz,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now)); } catch(e){ t = "--:--"; }
         return `<div class="world-clock-tile"><div class="world-clock-city">${city}</div><div class="world-clock-time">${t}</div></div>`;
       }).join("");
     }
 
     function renderWeatherMetrics(iso, tz) {
-      const p = parseIso(iso);
-      const isWinter = p.mo===12||p.mo===1||p.mo===2;
-      const temp = isWinter ? (p.da%4===0?"১৯°C":"২২°C") : "৩০°C";
-      const hum = tz==="Asia/Kolkata"?"৬৪%":"৬৮%";
+      const p = parseIso(iso), isWinter = p.mo===12||p.mo===1||p.mo===2, temp = isWinter ? (p.da%4===0?"১৯°C":"২২°C") : "৩০°C", hum = tz==="Asia/Kolkata"?"৬৪%":"৬৮%";
       document.getElementById("weather-daily-summary-text").innerHTML = `<strong>${escapeHtml(tz)}</strong> • ${isWinter?"শীতল ও শুষ্ক আবহাওয়া; প্রাতঃকালীন কীর্তন ও যাত্রায় উষ্ণ বস্ত্র রাখুন।":"স্বাভাবিক মৌসুমি আবহাওয়া; জলপান ও সেবায় সতর্ক থাকুন।"}`;
-      document.getElementById("weather-metrics-grid").innerHTML = `
-        <div class="panchang-pill-box"><span>তাপমাত্রা</span><strong>${toBanglaDigits(temp)}</strong></div>
-        <div class="panchang-pill-box"><span>আর্দ্রতা</span><strong>${toBanglaDigits(hum)}</strong></div>
-        <div class="panchang-pill-box"><span>বাতাস</span><strong>মৃদু দক্ষিণ-পূর্ব</strong></div>
-        <div class="panchang-pill-box"><span>জলবায়ু সতর্কতা</span><strong>ভোরের কুয়াশা</strong></div>
-      `;
+      document.getElementById("weather-metrics-grid").innerHTML = `<div class="panchang-pill-box"><span>তাপমাত্রা</span><strong>${toBanglaDigits(temp)}</strong></div><div class="panchang-pill-box"><span>আর্দ্রতা</span><strong>${toBanglaDigits(hum)}</strong></div><div class="panchang-pill-box"><span>বাতাস</span><strong>মৃদু দক্ষিণ-পূর্ব</strong></div><div class="panchang-pill-box"><span>জলবায়ু সতর্কতা</span><strong>ভোরের কুয়াশা</strong></div>`;
     }
 
     function renderEclipseList() {
@@ -1428,19 +1408,18 @@
 
     function updateDateTimeDisplays(iso) {
       selectedDayIso = iso || selectedDayIso;
-      const tz = getTz();
-      const eng = getEngInfo(selectedDayIso, tz);
-      const bn = getBnDate(selectedDayIso, BN_SEQ);
-      const ac = getBnDate(selectedDayIso, ACAD_SEQ);
-      const lunar = getLunar(selectedDayIso);
-      const fest = FESTIVALS_1433.find(f=>f.iso===selectedDayIso);
-      const bib = BIBAHO_MAP[selectedDayIso];
-      const man = getManualStore()[selectedDayIso] || {};
+      const tz = getTz(), eng = getEngInfo(selectedDayIso, tz), bn = getBnDate(selectedDayIso, BN_SEQ), ac = getBnDate(selectedDayIso, ACAD_SEQ), lunar = getLunar(selectedDayIso);
+      const fest = FESTIVALS_1433.find(f=>f.iso===selectedDayIso), bib = BIBAHO_MAP[selectedDayIso], man = getManualStore()[selectedDayIso] || {};
       const bani = man.baniText || VAISHNAVA_BANIS[Math.abs(diffDaysIso(selectedDayIso,"2026-12-31")) % VAISHNAVA_BANIS.length];
 
       document.getElementById("hero-big-day").innerText = eng.dayBn;
-      document.getElementById("hero-bangla-month").innerText = man.banglaDateText || `${bn.full} • একাডেমি: ${ac.full}`;
-      document.getElementById("hero-eng-sub").innerText = man.engDateText || `${eng.formatted} • ${eng.wdBn}`;
+      if (dateOrderPref === "eng_first") {
+        document.getElementById("hero-bangla-month").innerText = man.engDateText || `${eng.formatted} • ${eng.wdBn}`;
+        document.getElementById("hero-eng-sub").innerText = man.banglaDateText || `${bn.full} • একাডেমি: ${ac.full}`;
+      } else {
+        document.getElementById("hero-bangla-month").innerText = man.banglaDateText || `${bn.full} • একাডেমি: ${ac.full}`;
+        document.getElementById("hero-eng-sub").innerText = man.engDateText || `${eng.formatted} • ${eng.wdBn}`;
+      }
       document.getElementById("hero-festival-title").innerText = `🪔 ${man.vratFestText || (fest?fest.fest:lunar.full)}`;
       updateEkadashiCountdown(selectedDayIso);
       renderUpcomingVratParanStrip(selectedDayIso);
@@ -1491,10 +1470,12 @@
     function renderVpCards(iso) {
       const eng = getEngInfo(iso, getTz()), bn = getBnDate(iso), lunar = getLunar(iso);
       const fest = FESTIVALS_1433.find(f=>f.iso===iso);
+      const nextFest = FESTIVALS_1433.find(f=>f.iso>iso);
       document.getElementById("vpCardsGrid").innerHTML = `
         <div style="background:#fff;border:1px solid #ead7c3;border-radius:12px;padding:12px;"><strong>📅 তারিখ</strong><br>${eng.formatted}<br>${bn.full}</div>
         <div style="background:#fff;border:1px solid #ead7c3;border-radius:12px;padding:12px;"><strong>🌙 তিথি ও নক্ষত্র</strong><br>${lunar.full}</div>
         <div style="background:#fff;border:1px solid #ead7c3;border-radius:12px;padding:12px;"><strong>🍽️ ব্রত ও পারণ</strong><br>${fest ? escapeHtml(fest.fest) : "নিত্যসেবা"}<br><small>পারণ: ${fest ? escapeHtml(fest.paran) : "-"}</small></div>
+        <div style="background:#fff8eb;border:1px solid #d97706;border-radius:12px;padding:12px;"><strong>⏭️ পরবর্তী পালনীয় তিথি</strong><br>${nextFest ? `${escapeHtml(nextFest.eng)} • ${escapeHtml(nextFest.fest)}<br><small>পারণ: ${escapeHtml(nextFest.paran)}</small>` : "পরবর্তী বর্ষের সূচি প্রস্তুত হচ্ছে"}</div>
       `;
     }
 
@@ -1507,10 +1488,10 @@
       document.getElementById("panjikaCustomOutput").innerHTML = `<strong>${eng.formatted}</strong> • ${bn.full} • ${lunar.full}`;
     }
 
-    function setCalendarViewMode(m) { calViewMode=m; document.getElementById("view-btn-list").classList.toggle("active",m==="list"); document.getElementById("view-btn-grid").classList.toggle("active",m==="grid"); document.getElementById("bong-list-view-box").style.display=m==="list"?"block":"none"; document.getElementById("bong-grid-view-box").style.display=m==="grid"?"block":"none"; renderCalendar(+(document.getElementById("eng-month-select").value||12)); }
-    function setCalendarFilter(f,btn) { calFilter=f; document.querySelectorAll(".cal-filter-pill").forEach(p=>p.classList.remove("active")); btn.classList.add("active"); renderCalendar(+(document.getElementById("eng-month-select").value||12)); }
-    function changeEngMonth() { renderCalendar(+(document.getElementById("eng-month-select").value||12)); }
-    function renderCalendar(mo=12) {
+    function setCalendarViewMode(m) { calViewMode=m; document.getElementById("view-btn-list").classList.toggle("active",m==="list"); document.getElementById("view-btn-grid").classList.toggle("active",m==="grid"); document.getElementById("bong-list-view-box").style.display=m==="list"?"block":"none"; document.getElementById("bong-grid-view-box").style.display=m==="grid"?"block":"none"; renderCalendar(+(document.getElementById("eng-month-select").value||1)); }
+    function setCalendarFilter(f,btn) { calFilter=f; document.querySelectorAll(".cal-filter-pill").forEach(p=>p.classList.remove("active")); btn.classList.add("active"); renderCalendar(+(document.getElementById("eng-month-select").value||1)); }
+    function changeEngMonth() { renderCalendar(+(document.getElementById("eng-month-select").value||1)); }
+    function renderCalendar(mo=1) {
       const yr = (mo>=4&&mo<=12)?2026:2027, days = new Date(Date.UTC(yr,mo,0)).getUTCDate(), first = new Date(Date.UTC(yr,mo-1,1)).getUTCDay();
       let list="", grid="";
       for(let i=0;i<first;i++) grid+=`<div class="day-cell" style="opacity:0.25;"></div>`;
@@ -1519,7 +1500,9 @@
         const fObj = FESTIVALS_1433.find(f=>f.iso===iso), fest = fObj?.fest||"", paran = fObj?.paran||"", bib = BIBAHO_MAP[iso]||"";
         if(calFilter==="special"&&!fest&&!bib) continue;
         if(calFilter==="bibaho"&&!bib) continue;
-        list+=`<div class="bong-day-row ${iso===selectedDayIso?'is-selected':''}" onclick="selectCalendarDate('${iso}')"><div class="bong-day-left"><div class="bong-day-num">${eng.dayBn}</div><div><strong>${eng.formatted} • ${eng.wdBn}</strong><div style="font-size:12px;color:var(--text-muted);">পঞ্জিকা: ${bn.full} • একাডেমি: ${ac.full}</div>${fest?`<div class="bong-day-fest">🪔 ${fest}</div>`:''}${paran && paran!=="-"?`<div class="bong-day-paran">🍽️ পারণ: ${paran}</div>`:''}${bib?`<div class="bong-day-bibaho">💍 ${bib}</div>`:''}</div></div><div style="font-size:11px;font-weight:700;color:#1565c0;">দেখুন ➔</div></div>`;
+        const primaryLabel = dateOrderPref === "eng_first" ? `${eng.formatted} • ${eng.wdBn}` : `${bn.full} • ${eng.wdBn}`;
+        const secondaryLabel = dateOrderPref === "eng_first" ? `বঙ্গাব্দ: ${bn.full} • একাডেমি: ${ac.full}` : `ইংরেজি: ${eng.formatted} • একাডেমি: ${ac.full}`;
+        list+=`<div class="bong-day-row ${iso===selectedDayIso?'is-selected':''}" onclick="selectCalendarDate('${iso}')"><div class="bong-day-left"><div class="bong-day-num">${dateOrderPref==="eng_first"?eng.dayBn:toBanglaDigits(padTwo(bn.day))}</div><div><strong>${primaryLabel}</strong><div style="font-size:12px;color:var(--text-muted);">${secondaryLabel}</div>${fest?`<div class="bong-day-fest">🪔 ${fest}</div>`:''}${paran && paran!=="-"?`<div class="bong-day-paran">🍽️ পারণ: ${paran}</div>`:''}${bib?`<div class="bong-day-bibaho">💍 ${bib}</div>`:''}</div></div><div style="font-size:11px;font-weight:700;color:#1565c0;">দেখুন ➔</div></div>`;
         grid+=`<div class="day-cell ${iso===selectedDayIso?'active-day':''}" onclick="selectCalendarDate('${iso}')"><div class="eng-date">${eng.dayBn}</div><div style="font-size:9.5px;">${bn.short}</div></div>`;
       }
       document.getElementById("bong-list-view-box").innerHTML = list || '<div style="padding:12px;text-align:center;">কোনো দিন নেই।</div>';
@@ -1528,7 +1511,7 @@
     }
 
     function renderFestivalTable() {
-      document.getElementById("festival-table-body").innerHTML = FESTIVALS_1433.map(f=>`<tr onclick="selectCalendarDate('${f.iso}')" style="cursor:pointer;"><td>${f.eng}</td><td>${f.bn}</td><td>${f.wd}</td><td style="text-align:left;">${f.fest}</td><td>${f.paran}</td></tr>`).join("");
+      document.getElementById("festival-table-body").innerHTML = FESTIVALS_1433.map(f=>`<tr onclick="selectCalendarDate('${f.iso}')" style="cursor:pointer;"><td><strong>${f.eng}</strong></td><td>${f.bn}</td><td>${f.wd}</td><td style="text-align:left;">${f.fest}</td><td>${f.paran}</td></tr>`).join("");
     }
 
     function loadManualCorrectionForDate(iso) {
@@ -1592,7 +1575,7 @@
     function stopLiveBroadcastCard(reset=true){if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null;}if(reset){document.getElementById("live-media-player-container").innerHTML="";document.getElementById("live-stage-heading").innerText="⚪ লাইভ স্ট্রিম স্ট্যান্ডবাই";}}
 
     function addPanjikaEventAlarm(){const date=document.getElementById("panjikaAlarmDateInput").value||selectedDayIso,time=document.getElementById("panjikaAlarmTimeInput").value||"06:47",title=document.getElementById("panjikaAlarmTitleInput").value.trim()||"ব্রত/পারণ অ্যালার্ম";const l=getAlarms();l.push({id:Date.now(),date,time,title});saveAlarms(l);renderAlarms();}
-    function autoSyncPanjikaAlarmsFromCalendar(){const l=getAlarms();FESTIVALS_1433.filter(f=>f.fest.includes("একাদশী")).forEach(f=>{if(!l.some(a=>a.date===f.iso))l.push({id:Date.now()+Math.random(),date:f.iso,time:"06:47",title:f.fest});});saveAlarms(l);renderAlarms();}
+    function autoSyncPanjikaAlarmsFromCalendar(){const l=getAlarms();FESTIVALS_1433.filter(f=>f.fest.includes("একাদশী")||f.fest.includes("ব্রত")).forEach(f=>{if(!l.some(a=>a.date===f.iso))l.push({id:Date.now()+Math.random(),date:f.iso,time:"06:47",title:f.fest});});saveAlarms(l);renderAlarms();}
     function renderAlarms(){document.getElementById("panjika-alarms-list-box").innerHTML=getAlarms().map(a=>`<div class="alarm-row-chip"><span>⏰ <strong>${a.date} ${a.time}</strong> — ${escapeHtml(a.title)}</span><button type="button" class="chip-btn chip-del" onclick="saveAlarms(getAlarms().filter(x=>x.id!==${a.id}));renderAlarms()">মুছুন</button></div>`).join("");}
     function addSuiteTimedAlarmAndMessage(){const date=document.getElementById("suiteAlarmDateInput").value||selectedDayIso,hhmm=document.getElementById("suiteAlarmHhmmInput").value,message=document.getElementById("suiteAlarmMessageInput").value.trim()||"রিমাইন্ডার";const l=getSuiteAlarms();l.push({id:Date.now(),date,hhmm,message});saveSuiteAlarms(l);renderSuiteAlarms();}
     function renderSuiteAlarms(){document.getElementById("suite-timed-alarms-list").innerHTML=getSuiteAlarms().map(a=>`<div class="alarm-row-chip"><span>⏰ <strong>${a.date} ${a.hhmm}</strong> — ${escapeHtml(a.message)}</span><button type="button" class="chip-btn chip-del" onclick="saveSuiteAlarms(getSuiteAlarms().filter(x=>x.id!==${a.id}));renderSuiteAlarms()">মুছুন</button></div>`).join("");}
@@ -1664,10 +1647,8 @@
     async function installPanjikaPwa(){if(!deferredPwaPrompt)return;deferredPwaPrompt.prompt();await deferredPwaPrompt.userChoice;deferredPwaPrompt=null;document.getElementById("pwa-install-btn").style.display="none";}
 
     window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPwaPrompt = e;
-      const btn = document.getElementById("pwa-install-btn");
-      if (btn) btn.style.display = "inline-block";
+      e.preventDefault(); deferredPwaPrompt = e;
+      const btn = document.getElementById("pwa-install-btn"); if (btn) btn.style.display = "inline-block";
     });
 
     window.addEventListener("DOMContentLoaded", async () => {
@@ -1678,16 +1659,18 @@
 
       try {
         const snap = JSON.parse(localStorage.getItem("panjikaOfflineSnapshotV1433")||"null");
-        if (snap && Array.isArray(snap.festivals) && snap.festivals.length) FESTIVALS_1433 = snap.festivals;
+        if (snap && Array.isArray(snap.festivals) && snap.festivals.length) {
+          const map = new Map(FESTIVALS_1433.map(f=>[f.iso,f]));
+          snap.festivals.forEach(item=>{ if(item.iso && !map.has(item.iso)) map.set(item.iso, item); });
+          FESTIVALS_1433 = [...map.values()].sort((a,b)=>a.iso.localeCompare(b.iso));
+        }
       } catch(e){}
       const savedFeed = localStorage.getItem(REMOTE_FEED_URL_KEY) || "";
       if (savedFeed) document.getElementById("remoteJsonFeedInput").value = savedFeed;
 
       document.getElementById("timezoneSelect").addEventListener("change", ()=>{
-        selectedDayIso = getRealTodayIso();
-        lastAutoDay = selectedDayIso;
-        updateDateTimeDisplays(selectedDayIso);
-        renderCalendar(parseIso(selectedDayIso).mo);
+        selectedDayIso = getRealTodayIso(); lastAutoDay = selectedDayIso;
+        updateDateTimeDisplays(selectedDayIso); renderCalendar(parseIso(selectedDayIso).mo);
       });
       document.getElementById("pj-grid-utsob").innerHTML = [
         ["🎉","উৎসব","pjOpenModal('উৎসব তালিকা','একাদশী, পূর্ণিমা, রথযাত্রা, জন্মাষ্টমী ও গৌর পূর্ণিমা।')"],
@@ -1696,6 +1679,11 @@
         ["🌍","ওয়ার্ল্ড ঘড়ি","jumpToSection('world-clock-card','tab-overview')"]
       ].map(([ic,l,fn])=>`<button type="button" class="pj-btn" onclick="${fn}"><div class="pj-circle">${ic}</div><span class="pj-label">${l}</span></button>`).join("");
 
+      const curMo = parseIso(selectedDayIso).mo;
+      const moSel = document.getElementById("eng-month-select");
+      if (moSel) moSel.value = String(curMo);
+
+      setDateOrder(dateOrderPref);
       selectRashi("aries");
       renderJapa();
       renderChirkut();
@@ -1706,21 +1694,19 @@
       renderFestivalTable();
       loadManualCorrectionForDate(selectedDayIso);
       updateDateTimeDisplays(selectedDayIso);
-      renderCalendar(parseIso(selectedDayIso).mo);
+      renderCalendar(curMo);
       renderWorldClocks();
       await triggerGlobalAutoSync(Boolean(savedFeed));
 
       setInterval(() => {
         renderWorldClocks();
         checkScheduledAlarms();
-        const tz = getTz();
-        const clk = toBanglaDigits(new Date().toLocaleTimeString("bn-BD",{timeZone:tz}));
+        const tz = getTz(), clk = toBanglaDigits(new Date().toLocaleTimeString("bn-BD",{timeZone:tz}));
         document.getElementById("hero-live-clock").innerText = "🕒 " + clk;
         document.getElementById("pj-live-clock").innerText = "🕒 " + clk;
         const todayNow = getRealTodayIso(tz);
         if (todayNow !== lastAutoDay) {
-          lastAutoDay = todayNow;
-          selectedDayIso = todayNow;
+          lastAutoDay = todayNow; selectedDayIso = todayNow;
           updateDateTimeDisplays(selectedDayIso);
           renderCalendar(parseIso(selectedDayIso).mo);
           loadManualCorrectionForDate(selectedDayIso);
